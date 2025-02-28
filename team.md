@@ -27,15 +27,15 @@
 | Kostiantyn Ilnytskyi      | 30235641  |
 
 ### Networking
-| Name                      | UCID      |
-|---------------------------|-----------|
-| Rojina Dayhimi            | 30232355  |
-| Owen Hills                | 30209974  |
-| Christopher Umukoro       | 30228900  |
-| Saw Daniel Aung Khant Moe | 30227027  |
-| Dhruv Pujara              | 30210700  |
-| Henis Patel               | 30212728  |
-| Elina Pachhai             |           |
+| Name                      | UCID     |
+|---------------------------|----------|
+| Rojina Dayhimi            | 30232355 |
+| Owen Hills                | 30209974 |
+| Christopher Umukoro       | 30228900 |
+| Saw Daniel Aung Khant Moe | 30227027 |
+| Dhruv Pujara              | 30210700 |
+| Henis Patel               | 30212728 |
+| Elina Pachhai             | 30175227 |
 
 ### Leaderboard & Matchmaking
 | Name                      | UCID       |

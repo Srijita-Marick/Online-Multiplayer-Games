@@ -29,3 +29,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Extra ###
+notes/Pages.md
+use_case_descriptions/*.md
