@@ -20,14 +20,29 @@
 - Support authentication via email/password and potential third-party authentication (OAuth, Google, etc.).
 - Potentially enforce security measures like password hashing and account lockout after multiple failed attempts.
 
-2. **User Profile Management**
-- Enable users to create and edit their profiles (avatar, username, bio, preferences).
+2. **User Profile HomePage**
+- Enable users to create and edit their profiles.
 - Store and display user stats, such as total games played, win/loss record, ranking, and favorite games.
 - Provide visibility into other users' profiles for community engagement.
+- Allow Friends list to be public or private.
 
 3. **Profile Privacy & Settings**
-- Allow users to set privacy preferences (public, friends-only, private).
-- Implement profile visibility controls for match history and ranking.
+- Username
+- Password
+- Location
+- Personal details
+  - Contact information (email)
+  - Date of Birth
+  - Account created on
+- Avatar (Choose from options provided)
+- Privacy Settings/ Preferences
+  - Account visibility (public/private)
+  - Friends list (hide/show/edit)
+  - Game Inventory
+  - Game details (match with friends only/match with anyone)
+  - Visibility controls for match history and ranking
+- Language 
+- Help
 
 4. **Game History & Statistics**
 - Track and store match history, including opponents, results, and timestamps.
@@ -41,7 +56,7 @@
 
 6. **Session & Security Management**
 - Implement session management (logout, session expiration, remember-me functionality).
-- Ensure security best practices, including JWT token handling (Or any other method of authenticating with server for login, updating profile, joining match, etc.).
+- Ensure security best practices, including password principles (alphanumeric, minimum of 8 characters, upper and lowercase, symbols, etc.).
 - Provide account recovery options (password reset via email).
 
 7. **Integration with Other Teams**
