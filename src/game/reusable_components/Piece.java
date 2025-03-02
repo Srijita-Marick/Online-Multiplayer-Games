@@ -1,4 +1,4 @@
-package game.universal;
+package game.reusable_components;
 
 public abstract class Piece implements Team {
     private int x;

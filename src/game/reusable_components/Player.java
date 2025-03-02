@@ -1,4 +1,4 @@
-package game.universal;
+package game.reusable_components;
 
 public abstract class Player implements Team {
     private Enum<Teams> team;
