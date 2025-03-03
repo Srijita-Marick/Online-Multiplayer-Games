@@ -39,6 +39,7 @@ public class TicTacToe extends JFrame implements ActionListener {
      * The length of a winning line.
      */
     public static final int WINNING_LINE_LENGTH = 3;
+    public static final int MAX_TURNS = 9;
     /**
      * Primary color for the board.
      */
@@ -56,6 +57,14 @@ public class TicTacToe extends JFrame implements ActionListener {
      */
     public static final Color PIECE_COLOR = Color.BLACK;
     /**
+     * Image for the 'X' piece.
+     */
+    public static final Icon X_ICON = new ImageIcon("resources/tic_tac_toe/x.png", "X");
+    /**
+     * Image for the 'O' piece.
+     */
+    public static final Icon O_ICON = new ImageIcon("resources/tic_tac_toe/o.png", "O");
+    /**
      * The game is being played while this boolean is set to true.
      */
     private volatile boolean playing = true;
@@ -63,6 +72,7 @@ public class TicTacToe extends JFrame implements ActionListener {
      * The number of turns played.
      */
     private int turns = 0;
+    private String winMessage = "No winner.";
     /**
      * The backend board containing pieces.
      */
@@ -81,7 +91,7 @@ public class TicTacToe extends JFrame implements ActionListener {
         clearBackendBoard();
         for (int i = 0; i < TOTAL_ROWS; i++) {
             for (int j = 0; j < TOTAL_COLUMNS; j++) {
-                frontendBoard[i][j] = new JButton(String.valueOf(backendBoard[i][j]));
+                frontendBoard[i][j] = new JButton();
                 frontendBoard[i][j].addActionListener(this);
                 frontendBoard[i][j].putClientProperty("x", i);
                 frontendBoard[i][j].putClientProperty("y", j);
@@ -100,14 +110,6 @@ public class TicTacToe extends JFrame implements ActionListener {
                 if ((i+j)%2==1) {frontendBoard[i][j].setBackground(SECONDARY_COLOR);}
                 frontendBoard[i][j].setBorder(BorderFactory.createLineBorder(ACCENT_COLOR));
 //                frontendBoard[i][j].setBorderPainted(false); // This would make it so there is no border.
-
-//                frontendBoard[i][j].setFocusable(false);
-//                frontendBoard[i][j].setIcon(new ImageIcon("../cat.png", "cat"));
-//                frontendBoard[i][j].setPressedIcon(new ImageIcon("../dog.png", "dog"));
-//                frontendBoard[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-//                frontendBoard[i][j].setVerticalAlignment(SwingConstants.CENTER);
-//                frontendBoard[i][j].setHorizontalTextPosition(SwingConstants.CENTER);
-//                frontendBoard[i][j].setVerticalTextPosition(SwingConstants.CENTER);
                 add(frontendBoard[i][j]);
             }
         }
@@ -123,31 +125,35 @@ public class TicTacToe extends JFrame implements ActionListener {
      */
     public void run() {
         clearBackendBoard();
-        for (int i = 0; i < TOTAL_ROWS; i++) {
-            for (int j = 0; j < TOTAL_COLUMNS; j++) {
-                updateFrontendBoard(i, j);
-            }
-        }
+        updateFrontendBoard();
         setVisible(true);
         while (playing) {
             Thread.onSpinWait();
         }
-        System.out.println(ALLOWED_PIECES[turns % ALLOWED_PIECES.length] + " won!");
+        end();
+    }
+
+    public void end() {
+        System.out.println(winMessage);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         JButton button = (JButton) e.getSource();
+        int x = (int) button.getClientProperty("x");
+        int y = (int) button.getClientProperty("y");
+        char piece = ALLOWED_PIECES[turns % ALLOWED_PIECES.length];
 
-        if (button.getText().equals(String.valueOf(EMPTY_PIECE)) && playing) {
-            int x = (int) button.getClientProperty("x");
-            int y = (int) button.getClientProperty("y");
-            char placedPiece = ALLOWED_PIECES[turns % ALLOWED_PIECES.length];
-            placePiece(x, y, placedPiece);
+        if (playing && isValidMove(x, y, piece)) {
+            placePiece(x, y, piece);
             updateFrontendBoard(x, y);
-            if (isWin(x, y, placedPiece)) {playing = false;}
+            if (isWin(x, y, piece)) {
+                winMessage = piece + " won!";
+                playing = false;
+            }
             else {turns++;}
         }
+        if (turns >= MAX_TURNS) {playing = false;}
     }
 
     /**
@@ -156,7 +162,28 @@ public class TicTacToe extends JFrame implements ActionListener {
      * @param y y-coordinate
      */
     public void updateFrontendBoard(int x, int y) {
-        frontendBoard[x][y].setText(String.valueOf(backendBoard[x][y]));
+        switch (backendBoard[x][y]) {
+            case ('X'):
+                frontendBoard[x][y].setIcon(X_ICON);
+                break;
+            case ('O'):
+                frontendBoard[x][y].setIcon(O_ICON);
+                break;
+            default:
+                frontendBoard[x][y].setIcon(null);
+                break;
+        }
+    }
+
+    /**
+     * Updates entire rendered board to match the backend board.
+     */
+    public void updateFrontendBoard() {
+        for (int i = 0; i < TOTAL_ROWS; i++) {
+            for (int j = 0; j < TOTAL_COLUMNS; j++) {
+                updateFrontendBoard(i, j);
+            }
+        }
     }
 
     /**
@@ -187,6 +214,10 @@ public class TicTacToe extends JFrame implements ActionListener {
      */
     public boolean isValidPiece(char piece) {
         return (piece == ALLOWED_PIECES[0] || piece == ALLOWED_PIECES[1]);
+    }
+
+    public boolean isValidMove(int x, int y, char piece) {
+        return (isValidCoordinate(x, y) && backendBoard[x][y]==EMPTY_PIECE);
     }
 
     /**
