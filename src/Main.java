@@ -1,5 +1,8 @@
+import game.tic_tac_toe.TicTacToe;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello, World!");
+        TicTacToe game = new TicTacToe();
+        game.run();
     }
 }
