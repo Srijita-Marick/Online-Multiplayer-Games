@@ -1,6 +1,22 @@
 package game.tic_tac_toe;
 
-public class TicTacToe {
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+/**
+ * A prototype for a game of Tic-Tac-Toe. Simply create an object for the game and run it:
+ * <pre>
+ *     TicTacToe game = new TicTacToe();
+ *     game.run()
+ * </pre>
+ * This was created early on to help get an idea of how a board game would be made in Java and to help inspire the design of reusable board game components.
+ * <p> </p>
+ * ChatGPT WAS used to help learn how the Java Swing and Abstract Window Toolkit frameworks may be used to make the game render and take user input.
+ * ChatGPT WAS NOT used to provide final implementations.
+ */
+public class TicTacToe extends JFrame implements ActionListener {
     /**
      * The pieces that are allowed on a Tic Tac Toe board.
      */
@@ -26,39 +42,89 @@ public class TicTacToe {
     /**
      * The game is being played while this boolean is set to true.
      */
-    private boolean playing = true;
+    private volatile boolean playing = true;
     /**
-     * Array or list of players in the game.
+     * The number of turns played.
      */
-    private int[] players = {1, 2};
+    private int turns = 0;
     /**
-     * The player currently taking a turn.
+     * The backend board containing pieces.
      */
-    private int currentPlayer = players[0];
-    /**
-     * The board containing pieces
-     */
-    private final char[][] board = new char[TOTAL_ROWS][TOTAL_COLUMNS];
     private final char[][] backendBoard = new char[TOTAL_ROWS][TOTAL_COLUMNS];
+    /**
+     * The frontend board containing rendered components.
+     */
+    private final JButton[][] frontendBoard = new JButton[TOTAL_ROWS][TOTAL_COLUMNS];
 
     /**
-     * Run the game.
+     * When constructing a TicTacToe object, the configuration for rendering the game is set up.
+     */
+    public TicTacToe() {
+        super("Tic-Tac-Toe");
+        setLayout(new GridLayout(TOTAL_ROWS, TOTAL_COLUMNS));
+        clearBackendBoard();
+        for (int i = 0; i < TOTAL_ROWS; i++) {
+            for (int j = 0; j < TOTAL_COLUMNS; j++) {
+                frontendBoard[i][j] = new JButton(String.valueOf(backendBoard[i][j]));
+                frontendBoard[i][j].setFont(new Font("Courier", Font.BOLD, 64));
+                frontendBoard[i][j].addActionListener(this);
+                frontendBoard[i][j].putClientProperty("x", i);
+                frontendBoard[i][j].putClientProperty("y", j);
+                add(frontendBoard[i][j]);
+            }
+        }
+
+        setSize(TOTAL_ROWS*100, TOTAL_COLUMNS*100);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setAutoRequestFocus(true);
+    }
+
+    /**
+     * Run the game from a cleared board.
      */
     public void run() {
-        clearBoard();
-        while (playing) {
-            /*
-            Game loop goes here.
-            E.g., player input.
-             */
+        clearBackendBoard();
+        for (int i = 0; i < TOTAL_ROWS; i++) {
+            for (int j = 0; j < TOTAL_COLUMNS; j++) {
+                updateFrontendBoard(i, j);
+            }
         }
-        System.out.println("Winner: Player " + currentPlayer);
+        setVisible(true);
+        while (playing) {
+            Thread.onSpinWait();
+        }
+        System.out.println(ALLOWED_PIECES[turns % ALLOWED_PIECES.length] + " won!");
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        JButton button = (JButton) e.getSource();
+
+        if (button.getText().equals(String.valueOf(EMPTY_PIECE))) {
+            int x = (int) button.getClientProperty("x");
+            int y = (int) button.getClientProperty("y");
+            char placedPiece = ALLOWED_PIECES[turns % ALLOWED_PIECES.length];
+            placePiece(x, y, placedPiece);
+            updateFrontendBoard(x, y);
+            if (isWin(x, y, placedPiece)) {playing = false;}
+            else {turns++;}
+        }
+    }
+
+    /**
+     * Updates a specific cell of the rendered board to match the backend board.
+     * @param x x-coordinate
+     * @param y y-coordinate
+     */
+    public void updateFrontendBoard(int x, int y) {
+        frontendBoard[x][y].setText(String.valueOf(backendBoard[x][y]));
     }
 
     /**
      * Clears the backend board.
      */
-    public void clearBoard() {
+    public void clearBackendBoard() {
         for (int i = 0; i < TOTAL_ROWS; i++) {
             for (int j = 0; j < TOTAL_COLUMNS; j++) {
                 backendBoard[i][j] = EMPTY_PIECE;
