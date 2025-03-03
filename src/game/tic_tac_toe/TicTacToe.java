@@ -39,6 +39,7 @@ public class TicTacToe {
      * The board containing pieces
      */
     private final char[][] board = new char[TOTAL_ROWS][TOTAL_COLUMNS];
+    private final char[][] backendBoard = new char[TOTAL_ROWS][TOTAL_COLUMNS];
 
     /**
      * Run the game.
@@ -55,12 +56,12 @@ public class TicTacToe {
     }
 
     /**
-     * Clears the board.
+     * Clears the backend board.
      */
     public void clearBoard() {
         for (int i = 0; i < TOTAL_ROWS; i++) {
             for (int j = 0; j < TOTAL_COLUMNS; j++) {
-                board[i][j] = EMPTY_PIECE;
+                backendBoard[i][j] = EMPTY_PIECE;
             }
         }
     }
@@ -71,8 +72,8 @@ public class TicTacToe {
      * @param y y-coordinate on the board
      * @return True, iff coordinates are valid.
      */
-    public boolean validCoordinate(int x, int y) {
-        return (0 <= x && x <= TOTAL_ROWS && 0 <= y && y <= TOTAL_COLUMNS);
+    public boolean isValidCoordinate(int x, int y) {
+        return (0 <= x && x < TOTAL_ROWS && 0 <= y && y < TOTAL_COLUMNS);
     }
 
     /**
@@ -80,7 +81,7 @@ public class TicTacToe {
      * @param piece piece to check
      * @return True, iff piece is valid.
      */
-    public boolean validPiece(char piece) {
+    public boolean isValidPiece(char piece) {
         return (piece == ALLOWED_PIECES[0] || piece == ALLOWED_PIECES[1]);
     }
 
@@ -91,11 +92,11 @@ public class TicTacToe {
      * @param piece the piece to be place
      */
     public void placePiece(int x, int y, char piece) {
-        if (validCoordinate(x, y) && validPiece(piece)) {
-            board[x][y] = piece;
+        if (isValidCoordinate(x, y) && isValidPiece(piece)) {
+            backendBoard[x][y] = piece;
         }
         else {
-            throw new IllegalArgumentException("Illegal piece: " + piece);
+            throw new IllegalArgumentException("Illegal coordinates or piece: (" + x + ',' + y + "), " + piece);
         }
     }
 
@@ -130,8 +131,29 @@ public class TicTacToe {
      * @return The length of the line.
      */
     public int getHorizontalLineLength(int x, int y, char piece) {
-        if (validCoordinate(x, y) && board[x][y] == piece) {
-            return getHorizontalLineLength(x-1, y, piece) + 1 + getHorizontalLineLength(x+1, y, piece);
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            return getHorizontalLineLength(x-1, y, piece, true) + 1 + getHorizontalLineLength(x+1, y, piece, false);
+        }
+        return 0;
+    }
+
+    /**
+     * This a helper method for the version of the method without parameter 'left'.
+     * This version of the method only recursively calls in one direction; 'left' or 'right'.
+     * @param x x-coordinate being checked
+     * @param y y-coordinate being checked
+     * @param piece piece that is being checked
+     * @param left recursively call left?
+     * @return The length of the line, left or right from the search origin.
+     */
+    public int getHorizontalLineLength(int x, int y, char piece, boolean left) {
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            if (left) {
+                return getHorizontalLineLength(x-1, y, piece, true) + 1;
+            }
+            else {
+                return 1 + getHorizontalLineLength(x+1, y, piece, false);
+            }
         }
         return 0;
     }
@@ -144,8 +166,29 @@ public class TicTacToe {
      * @return The length of the line.
      */
     public int getVerticalLineLength(int x, int y, char piece) {
-        if (validCoordinate(x, y) && board[x][y] == piece) {
-            return getVerticalLineLength(x, y-1, piece) + 1 + getVerticalLineLength(x, y+1, piece);
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            return getVerticalLineLength(x, y-1, piece, true) + 1 + getVerticalLineLength(x, y+1, piece, false);
+        }
+        return 0;
+    }
+
+    /**
+     * This is a helper method for the version of the method without parameter 'up'.
+     * This version of the method only recursively calls in one direction; 'up' or 'down'.
+     * @param x x-coordinate being checked
+     * @param y y-coordinate being checked
+     * @param piece piece that is being checked
+     * @param up recursively call up?
+     * @return The length of the line, up or down from the search origin
+     */
+    public int getVerticalLineLength(int x, int y, char piece, boolean up) {
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            if (up) {
+                return getVerticalLineLength(x, y-1, piece, true) + 1;
+            }
+            else {
+                return 1 + getVerticalLineLength(x, y+1, piece, false);
+            }
         }
         return 0;
     }
@@ -158,8 +201,29 @@ public class TicTacToe {
      * @return The length of the line.
      */
     public int getForwardSlashLineLength(int x, int y, char piece) {
-        if (validCoordinate(x, y) && board[x][y] == piece) {
-            return getForwardSlashLineLength(x-1, y-1, piece) + 1 + getForwardSlashLineLength(x+1, y+1, piece);
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            return getForwardSlashLineLength(x-1, y-1, piece, true) + 1 + getForwardSlashLineLength(x+1, y+1, piece, false);
+        }
+        return 0;
+    }
+
+    /**
+     * This is a helper method for the version of this method without parameter 'up'.
+     * This version of the method only recursively  calls in one direction; 'up' or 'down'.
+     * @param x x-coordinate being checked
+     * @param y y-coordinate being checked
+     * @param piece piece that is being checked
+     * @param up recursively call up?
+     * @return The length of the line, up or down from the search origin.
+     */
+    public int getForwardSlashLineLength(int x, int y, char piece, boolean up) {
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            if (up) {
+                return getForwardSlashLineLength(x-1, y-1, piece, true) + 1;
+            }
+            else {
+                return 1 + getForwardSlashLineLength(x+1, y+1, piece, false);
+            }
         }
         return 0;
     }
@@ -172,8 +236,29 @@ public class TicTacToe {
      * @return The length of the line.
      */
     public int getBackwardSlashLineLength(int x, int y, char piece) {
-        if (validCoordinate(x, y) && board[x][y] == piece) {
-            return getBackwardSlashLineLength(x-1, y+1, piece) + 1 + getBackwardSlashLineLength(x+1, y-1, piece);
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            return getBackwardSlashLineLength(x-1, y+1, piece, true) + 1 + getBackwardSlashLineLength(x+1, y-1, piece, false);
+        }
+        return 0;
+    }
+
+    /**
+     * This is a helper method for the version of this method without parameter 'down'.
+     * This version of the method only recursively calls in one direction; 'down' or 'up'.
+     * @param x x-coordinate being checked
+     * @param y y-coordinate being checked
+     * @param piece piece that is being checked
+     * @param down recursively call down?
+     * @return The length of the line, down or up from the search origin.
+     */
+    public int getBackwardSlashLineLength(int x, int y, char piece, boolean down) {
+        if (isValidCoordinate(x, y) && backendBoard[x][y] == piece) {
+            if (down) {
+                return getBackwardSlashLineLength(x-1, y+1, piece, true) + 1;
+            }
+            else {
+                return 1 + getBackwardSlashLineLength(x+1, y-1, piece, false);
+            }
         }
         return 0;
     }
