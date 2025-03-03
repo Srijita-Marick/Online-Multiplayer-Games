@@ -100,6 +100,14 @@ public class TicTacToe extends JFrame implements ActionListener {
                 if ((i+j)%2==1) {frontendBoard[i][j].setBackground(SECONDARY_COLOR);}
                 frontendBoard[i][j].setBorder(BorderFactory.createLineBorder(ACCENT_COLOR));
 //                frontendBoard[i][j].setBorderPainted(false); // This would make it so there is no border.
+
+//                frontendBoard[i][j].setFocusable(false);
+//                frontendBoard[i][j].setIcon(new ImageIcon("../cat.png", "cat"));
+//                frontendBoard[i][j].setPressedIcon(new ImageIcon("../dog.png", "dog"));
+//                frontendBoard[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+//                frontendBoard[i][j].setVerticalAlignment(SwingConstants.CENTER);
+//                frontendBoard[i][j].setHorizontalTextPosition(SwingConstants.CENTER);
+//                frontendBoard[i][j].setVerticalTextPosition(SwingConstants.CENTER);
                 add(frontendBoard[i][j]);
             }
         }
@@ -131,7 +139,7 @@ public class TicTacToe extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         JButton button = (JButton) e.getSource();
 
-        if (button.getText().equals(String.valueOf(EMPTY_PIECE))) {
+        if (button.getText().equals(String.valueOf(EMPTY_PIECE)) && playing) {
             int x = (int) button.getClientProperty("x");
             int y = (int) button.getClientProperty("y");
             char placedPiece = ALLOWED_PIECES[turns % ALLOWED_PIECES.length];
