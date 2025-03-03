@@ -40,6 +40,22 @@ public class TicTacToe extends JFrame implements ActionListener {
      */
     public static final int WINNING_LINE_LENGTH = 3;
     /**
+     * Primary color for the board.
+     */
+    public static final Color PRIMARY_COLOR = new Color(0xba55d3);
+    /**
+     * Secondary color for the board.
+     */
+    public static final Color SECONDARY_COLOR = new Color(0x7b68ee);
+    /**
+     * Accent color for the board.
+     */
+    public static final Color ACCENT_COLOR = new Color(0xc71585);
+    /**
+     * Color for the pieces.
+     */
+    public static final Color PIECE_COLOR = Color.BLACK;
+    /**
      * The game is being played while this boolean is set to true.
      */
     private volatile boolean playing = true;
@@ -66,10 +82,24 @@ public class TicTacToe extends JFrame implements ActionListener {
         for (int i = 0; i < TOTAL_ROWS; i++) {
             for (int j = 0; j < TOTAL_COLUMNS; j++) {
                 frontendBoard[i][j] = new JButton(String.valueOf(backendBoard[i][j]));
-                frontendBoard[i][j].setFont(new Font("Courier", Font.BOLD, 64));
                 frontendBoard[i][j].addActionListener(this);
                 frontendBoard[i][j].putClientProperty("x", i);
                 frontendBoard[i][j].putClientProperty("y", j);
+                /*
+                Appearance configurations.
+                 */
+                frontendBoard[i][j].setFocusPainted(false);
+                frontendBoard[i][j].setFont(new Font("Courier", Font.BOLD, 64));
+                frontendBoard[i][j].setForeground(PIECE_COLOR); // Foreground affects text color
+                /*
+                The two lines of code below seem like a nice algorithm for applying a checkered pattern.
+                The second if-statement could just be simplified to an else clause.
+                I just wanted to make the idea explicit as of now in case others would like to see.
+                 */
+                if ((i+j)%2==0) {frontendBoard[i][j].setBackground(PRIMARY_COLOR);}
+                if ((i+j)%2==1) {frontendBoard[i][j].setBackground(SECONDARY_COLOR);}
+                frontendBoard[i][j].setBorder(BorderFactory.createLineBorder(ACCENT_COLOR));
+//                frontendBoard[i][j].setBorderPainted(false); // This would make it so there is no border.
                 add(frontendBoard[i][j]);
             }
         }
