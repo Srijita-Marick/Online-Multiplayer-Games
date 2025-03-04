@@ -1,4 +1,6 @@
-# Authentication & Profile Team - Draft Planning
+# Authentication & Profile Team's
+## Overview
+To ensure users have the best possible experience with our gaming platform, we need to make sure that the authentication experience is simple and effective. When they first open the application, they have the option to either login or sign-up. We collect basic information from them such as email, username, and password. All of these values are verified to ensure they are valid entries. These, along with other preferences -- such as notification and privacy settings -- can be confirmed and edited under the user profile. This is also where the user can edit their friendlist by either adding or removing friends, and blocking players they no longer want to interact with. This document outlines our initial planning of these details.
 
 ## Core Responsibilities
 1. **User Authentication**
@@ -17,7 +19,7 @@
     - Contact Us
     - Forgot Password
     - FAQ
-- Support authentication via email/password and potential third-party authentication (OAuth, Google, etc.).
+- Support authentication via email/password
 - Potentially enforce security measures like password hashing and account lockout after multiple failed attempts.
 
 2. **User Profile HomePage**
