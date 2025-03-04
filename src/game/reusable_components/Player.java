@@ -2,13 +2,13 @@ package game.reusable_components;
 
 public abstract class Player implements Team {
     private Enum<Teams> team;
-    private Piece selectedPiece;
+    private AbstractPiece selectedPiece;
 
-    public Piece getSelectedPiece() {
+    public AbstractPiece getSelectedPiece() {
         return selectedPiece;
     }
 
-    public void setSelectedPiece(Piece selectedPiece) {
+    public void setSelectedPiece(AbstractPiece selectedPiece) {
         this.selectedPiece = selectedPiece;
     }
 
