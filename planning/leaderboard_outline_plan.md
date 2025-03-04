@@ -9,14 +9,17 @@
 - W/L Ratio
 - Total Wins, Losses, Draws
 - Number of moves in a match/average moves per match in Win or Loss scenarios
+- How much real world time the player has spent in that game 
+- Average moves
 
 **Chess Specific**
 
-- Castling moves made, total and per match
-- Average moves 
-- 
+- Castling moves made, total and per match 
+- Number of promotions
 
 **Connect4**
+
+- A state to track how many times the player has won in a direction (horizontally, vertically, diagonally)
 
 **Tic-Tac-Toe**
 
