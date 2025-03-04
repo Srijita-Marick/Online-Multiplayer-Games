@@ -34,19 +34,19 @@ Responsible for:
 - Updating the state of the game.
                 
 Used for Game Logic and Matchmaking parts of the project.
-
+> Completion date: Before Iteration 2
 ### DatabaseManager:
 Responsible for:
 - Connecting to the server to access stored information.
 
 Used for Authentication and Matchmaking & leaderboard parts of the project.
-
+> Completion date: Before Iteration 2
 ### NetworkManager:
 Responsible for:
 - Handling server communication, ensuring smooth data transmission between clients and server
 
 Provides a base structure for subclasses to implement specific networking tasks.
-
+> Completion date: Before Iteration 2
 ## Class Structure Diagram:
 Illustrating classes that will be combined with other parts of the project. Will illustrate how NetworkManager, GameServerManager, and DatabaseManager interact with other parts of the system. 
 
