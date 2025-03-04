@@ -1,4 +1,4 @@
-package game.connectfour;
+package game.connect_four;
 
 public class ConnectFour {
 }

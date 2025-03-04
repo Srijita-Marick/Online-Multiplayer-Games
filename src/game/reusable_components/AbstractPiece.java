@@ -1,6 +1,6 @@
-package game.universal;
+package game.reusable_components;
 
-public abstract class Piece implements Team {
+public abstract class AbstractPiece implements Team {
     private int x;
     private int y;
     private Enum<Teams> team;

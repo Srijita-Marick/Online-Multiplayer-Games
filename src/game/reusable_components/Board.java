@@ -1,14 +1,14 @@
-package game.universal;
+package game.reusable_components;
 
 public abstract class Board {
-    private final Piece[][] board;
+    private final AbstractPiece[][] board;
     private final int rows;
     private final int cols;
 
     public Board(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
-        this.board = new Piece[rows][cols];
+        this.board = new AbstractPiece[rows][cols];
     }
 
     public int getRows() {
@@ -19,11 +19,11 @@ public abstract class Board {
         return cols;
     }
 
-    public Piece getPiece(int row, int col) {
+    public AbstractPiece getPiece(int row, int col) {
         return board[row][col];
     }
 
-    public void setPiece(int row, int col, Piece piece) {
+    public void setPiece(int row, int col, AbstractPiece piece) {
         board[row][col] = piece;
     }
 }
