@@ -24,19 +24,6 @@
 **Tic-Tac-Toe**
 
 
-## ELO Ranking System
-
-The ELO ranking system works as follows:
-
-- The expected score of player A is $ E_A =  \frac{1}{1+10^{(R_{B} - R_{A})/400}} $
-
-- Similarly fof player B is $ E_B =  \frac{1}{1+10^{(R_{A} - R_{B})/400}} $
-
-- To update a players' score after a match we use $ R'_{A} = R_{A} + K(S_{A} - E_{A})$ where 
-$ K $ is the K-factor the maximum possible adjustment per game, and $ S_{A} $ is the actual score player A recieves in a game. 
-
-- Standard starting ranking would be 1000.
-
 
     * there should be a list of the rank of all the top players and what there rank is
 # Matchmaking algo
