@@ -16,6 +16,8 @@
     * there should be a list of the rank of all the top players and what there rank is
 # Matchmaking algo
 
+## Automatic Matching
+
 K-factor Used for players with ratings:
 
 K = 32 below 2100
@@ -27,6 +29,16 @@ K = 16 above 2400
 Ideally players would be matched with available players whose current rating is most similar to their own. Ratings would then be updated after each match using the algorithm described in the ELO_SENG300_project image. 
 
     * an algorithm that pits players of similar players against each other
+
+
+## Match Hosting
+
+Start a match and wait for a player to join in a lobby
+
+## Challenge a Player
+
+Challenge a player directly
+
 # ELO
     * adding either a public elo as in something like trophies or a private number that players can't see
     * whne two players player with each other the elo formula should be fair to both winner and loser of the game
