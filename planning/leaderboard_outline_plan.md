@@ -12,18 +12,6 @@
 - How much real world time the player has spent in that game 
 - Average moves
 
-**Chess Specific**
-
-- Castling moves made, total and per match 
-- Number of promotions
-
-**Connect4**
-
-- A state to track how many times the player has won in a direction (horizontally, vertically, diagonally)
-
-**Tic-Tac-Toe**
-
-
 
     * there should be a list of the rank of all the top players and what there rank is
 # Matchmaking algo
