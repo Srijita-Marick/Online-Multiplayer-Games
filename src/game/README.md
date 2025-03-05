@@ -1,6 +1,7 @@
-# chessREADME.MD
+# README.MD
 ``` 
 
 ```    
 
 ### Overview
+### Contact
