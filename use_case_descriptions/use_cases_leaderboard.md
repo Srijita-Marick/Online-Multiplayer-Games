@@ -3,6 +3,12 @@
 2. [Find a Match Automatically](#use-case-find-a-match-automatically)
 3. [Select a Match to Join](#use-case-select-a-match-to-join)
 4. [Host a Match](#use-case-host-a-match)
+5. [Manual Change of Leaderboard](#use-case-manual-change-of-leaderboard-use-case)
+6. [View Personal Leaderboards](#use-case-view-personal-leaderboards)
+7. [View Friend's List Leaderbaord](#use-case-view-friends-list-leaderboard)
+8. [View Top Player Leaderboards](#use-case-view-top-player-leaderboards)
+9. [Auto Deletion of Inactive Server](#use-case-auto-deletion-of-inactive-server)
+10. [Manual Leaderboard Reset](#use-case-manual-leaderboard-reset)
 
 
 <div style="page-break-after: always;"></div>
