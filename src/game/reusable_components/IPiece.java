@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Prototype interface for defining general piece method traces.
+ * Prototype interface for defining general piece methods.
  * As of now, this interface is not actually in use.
  */
 @Deprecated
