@@ -3,7 +3,11 @@ package game.reusable_components;
 import javax.swing.*;
 import java.awt.*;
 
-public interface Piece {
+/**
+ * Prototype interface for defining general piece method traces.
+ * As of now, this interface is not actually in use.
+ */
+public interface IPiece {
     /**
      * A method used to get the symbol of a board game piece.
      * @return A piece's symbol, represented by a character.

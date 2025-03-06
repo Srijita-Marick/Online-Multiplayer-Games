@@ -1,0 +1,27 @@
+package game.tic_tac_toe.pieces;
+
+import game.reusable_components.IPiece;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class O implements IPiece {
+    private static final Character SYMBOL = 'O';
+    private static final Color COLOR = Color.BLACK;
+    private static final ImageIcon ICON = new ImageIcon("resources/tic_tac_toe/o.png");
+
+    @Override
+    public Character getSymbol() {
+        return SYMBOL;
+    }
+
+    @Override
+    public Color getColor() {
+        return COLOR;
+    }
+
+    @Override
+    public Icon getIcon() {
+        return ICON;
+    }
+}
