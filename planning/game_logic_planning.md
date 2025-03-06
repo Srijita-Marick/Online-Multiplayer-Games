@@ -7,7 +7,7 @@ Our primary goal is to implement demonstration games for OMG.
 ### Core Responsibilities
 
 1. Coding the game logic 
-   - e.g., designing the algorithms for validating piece interaction.
+   - e.g., designing the algorithms for validating piece interaction, checking for win conditions, and collecting game data (NOT processing).
 
 2. Unit testing for game logic.
 
