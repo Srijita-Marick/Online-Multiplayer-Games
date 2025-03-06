@@ -24,7 +24,7 @@ K = 32 below 2100
 
 K = 24 between 2100 and 2400
 
-K = 16 above 2400
+K = 16 above 2400 
 
 Ideally players would be matched with available players whose current rating is most similar to their own. Ratings would then be updated after each match using the algorithm described in the ELO_SENG300_project image. 
 
