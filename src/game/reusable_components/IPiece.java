@@ -7,6 +7,7 @@ import java.awt.*;
  * Prototype interface for defining general piece method traces.
  * As of now, this interface is not actually in use.
  */
+@Deprecated
 public interface IPiece {
     /**
      * A method used to get the symbol of a board game piece.

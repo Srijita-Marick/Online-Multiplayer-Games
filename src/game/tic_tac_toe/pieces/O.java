@@ -5,6 +5,10 @@ import game.reusable_components.IPiece;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * This class is not currently in use. It is simply a prototype.
+ */
+@Deprecated
 public class O implements IPiece {
     private static final Character SYMBOL = 'O';
     private static final Color COLOR = Color.BLACK;
