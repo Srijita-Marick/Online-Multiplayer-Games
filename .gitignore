@@ -33,3 +33,5 @@ bin/
 ### Extra ###
 notes/Pages.md
 use_case_descriptions/*.md
+*.bkp
+*.dtmp
