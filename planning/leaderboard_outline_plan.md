@@ -1,22 +1,26 @@
-## Planning notes:
+# Leaderboard Planning notes:
 
-# Ranking system
+### Ranking system
+# Main Leaderboard
 
-## Listed Stats
+- There should be a list of the rank of all the top players and what there rank is
 
-**General Stats for Players**
+# ELO
 
+- adding a public elo as in something like chess.com 
+- when two players player with each other the elo formula should be fair to both winner and loser of the game
+
+# General Stat List For Players
+
+- Note each game will have it's own separate so players will have a win rate for chess and a different win rate for tic tac toe
 - W/L Ratio
 - Total Wins, Losses, Draws
 - Number of moves in a match/average moves per match in Win or Loss scenarios
 - How much real world time the player has spent in that game 
 - Average moves
 
-
-    * there should be a list of the rank of all the top players and what there rank is
-# Matchmaking algo
-
-## Automatic Matching
+### Matchmaking
+# Matchmaking Algorithm and Automatic Matching
 
 K-factor Used for players with ratings:
 
@@ -26,24 +30,31 @@ K = 24 between 2100 and 2400
 
 K = 16 above 2400 
 
-Ideally players would be matched with available players whose current rating is most similar to their own. Ratings would then be updated after each match using the algorithm described in the ELO_SENG300_project image. 
+- Ideally players would be matched with available players whose current rating is most similar to their own. Ratings would then be updated after each match using the algorithm described in the ELO_SENG300_project image. 
 
-    * an algorithm that pits players of similar players against each other
+# Challenge a Player
+
+- Challenge a player directly with similar elo that is also online 
+
+# Match Hosting
+
+- Start a match and wait for a player to join in a lobby
 
 
-## Match Hosting
-
-Start a match and wait for a player to join in a lobby
-
-## Challenge a Player
-
-Challenge a player directly
-
-# ELO
-    * adding either a public elo as in something like trophies or a private number that players can't see
-    * whne two players player with each other the elo formula should be fair to both winner and loser of the game
-# Interface with games
-    * elo should be seen in game if it is something that is publicly visible
-    * the games will have to record the relevant data (who won, time it took, number of moves played, ect)and send it to the leader board
+### DatabaseManager/NetworkManager:
 # Interface with UI
-    * should let players view their own data
+
+- Should let players view their own data/stats
+
+# Interface with games
+
+- Elo should be seen in game it is publicly visible
+- The games will have to record the relevant data (who won, time it took, number of moves played, ect)and send it to the network, at the end of every game, that way leader board can get the data off the network
+
+
+> Completion date: Before Iteration 2
+- Game Logic collecting and passing data to Leaderboard
+- Process data that is collected from Game Logic
+- Making the processed data available to GUi and Game Logic so both can display the stats in the right places
+- Work with Game Logic to get started on the matchmaking
+- Work with GUI to get the main ranked leaderboard set up
