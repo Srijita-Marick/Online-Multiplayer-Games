@@ -5,7 +5,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="yi8ECdukHCjcZoOfT7Rs-1" value="&lt;div&gt;&amp;lt;&amp;lt;Abstract&amp;gt;&amp;gt;&lt;/div&gt;Game" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="225" y="409" width="400" height="282" as="geometry">
+          <mxGeometry x="225" y="409" width="400" height="360" as="geometry">
             <mxRectangle x="190" y="340" width="100" height="34" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -27,17 +27,26 @@
         <mxCell id="yi8ECdukHCjcZoOfT7Rs-7" value="# playing: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
           <mxGeometry y="170" width="400" height="26" as="geometry" />
         </mxCell>
+        <mxCell id="nqi0z-nlgBQhSS4V3V9J-1" value="# turnsPlayed: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
+          <mxGeometry y="196" width="400" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="nqi0z-nlgBQhSS4V3V9J-2" value="# timePlayed: long" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
+          <mxGeometry y="222" width="400" height="26" as="geometry" />
+        </mxCell>
         <mxCell id="yi8ECdukHCjcZoOfT7Rs-8" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
-          <mxGeometry y="196" width="400" height="8" as="geometry" />
+          <mxGeometry y="248" width="400" height="8" as="geometry" />
         </mxCell>
         <mxCell id="yi8ECdukHCjcZoOfT7Rs-9" value="+ run(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
-          <mxGeometry y="204" width="400" height="26" as="geometry" />
+          <mxGeometry y="256" width="400" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="yi8ECdukHCjcZoOfT7Rs-10" value="+ isValidCoordinate(int x int y): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
-          <mxGeometry y="230" width="400" height="26" as="geometry" />
+        <mxCell id="YJF5CxPnpqzxeMzNvane-1" value="+ printBoard: void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="yi8ECdukHCjcZoOfT7Rs-1">
+          <mxGeometry y="282" width="400" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="yi8ECdukHCjcZoOfT7Rs-10" value="+ isValidCoordinate(int x, int y): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
+          <mxGeometry y="308" width="400" height="26" as="geometry" />
         </mxCell>
         <mxCell id="yi8ECdukHCjcZoOfT7Rs-11" value="+ isValidPiece(char piece): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="yi8ECdukHCjcZoOfT7Rs-1" vertex="1">
-          <mxGeometry y="256" width="400" height="26" as="geometry" />
+          <mxGeometry y="334" width="400" height="26" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
