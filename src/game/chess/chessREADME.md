@@ -35,6 +35,7 @@ Chess is a two player strategy game with the objective of putting your opponent 
 4. ♛ |The queen is placed on the central square of the same color of that of the piece: white queen on the white square and black queen on the black square.
 5. ♚ | The king takes the vacant spot next to the queen.
 6. ♟ | Pawns are placed one square in front of all the other pieces
+7. White Player Starts (Color of player assignment TBD)
 ```
 8 |♜|♞|♝|♛|♚|♝|♞|♜| #: Represents Black Tile 
 7 |♟|♟|♟|♟|♟|♟|♟|♟| _: Represents White Tile
@@ -47,8 +48,10 @@ Chess is a two player strategy game with the objective of putting your opponent 
    a  b  c d  e f  g  h 
 ```
 
-### 2. Movement
-For Movement to happen the piece needs to be un obstructed else it can attack.
+### 2. Movement/GameLoop
+Players take turns move 1 piece.
+For movement to happen the piece needs to be un obstructed.
+If a Piece collides with another it is considered the piece that started the collision "Takes" the collided piece.
 1. ♜ | Rooks move any number of tiles vertically or horizontally. Rooks are also involved in the special move `castling`
 2. ♞ | Knights move in an L shape pattern and can hop over other pieces.
 3. ♝ | Bishops move any number of tiles diagonally.
