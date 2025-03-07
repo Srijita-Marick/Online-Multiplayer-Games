@@ -28,6 +28,7 @@ board games online with friends and other players.
 
 ## Contributors
 Project Manager: `Srijita Marick`
+
 ### Teams
 1. Game Logic Team
     1. `Billy Kreuger` | Team Lead
