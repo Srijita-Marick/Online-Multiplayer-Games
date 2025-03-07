@@ -26,6 +26,7 @@
 ```
 ## Overview
 This is the Readme for the game of Chess, it includes the rules, general program layout and major contacts for developers.
+Chess is a two player strategy game with the objective of putting your opponent in `chekmate`.
 ## Rules
 ### 1. Setup
 1. ♜ | Rooks are placed on the outside corners, right and left edge.
@@ -85,7 +86,5 @@ The game ends in a draw if any of these conditions occur:
 2. The game reaches a dead position (No player has the pieces to successfully checkmate the other).
 3. Both players agree to a draw.
 
-    
-
-## Contact
-Team Lead of Game Logic: `Billy Kreuger | billy.kreuger@ucalgary.ca`
+### Contributors
+See `\team.md` for full list of contributors.
