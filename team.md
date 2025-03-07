@@ -17,7 +17,6 @@
 | Parker Gueth              | 30207744 |
 | Billy Kreuger             | 30193923 |
 | Mahdiyar Ashrafioun       | 30232243 |
-| Christopher Umukoro       | 30228900 |
 
 ### GUI
 | Name                      | UCID      |
@@ -26,6 +25,7 @@
 | Justice Olson             | 30211124  |
 | Nathan Welch              | 30231941  |
 | Kostiantyn Ilnytskyi      | 30235641  |
+| Christopher Umukoro       | 30228900  |
 
 ### Networking
 | Name                      | UCID     |
