@@ -32,3 +32,5 @@ bin/
 
 ### Extra ###
 notes/Pages.md
+*.bkp
+*.dtmp
