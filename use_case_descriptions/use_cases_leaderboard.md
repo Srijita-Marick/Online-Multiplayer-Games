@@ -33,10 +33,10 @@
 2. The player selects a game in their library
 3. The app displays the portion of the leaderboard for that game around where the user is in the rankings, alongside the player's personal statistics and those of their friends.
 
-**Post conditions:** 
+**Post conditions:**
 
 **Exceptions:**
-1. The player has not previously played the game they selected 
+1. The player has not previously played the game they selected
 
 **Priority:** High. This is a core system requirement.
 
@@ -48,7 +48,7 @@
 
 **Secondary actors:** None
 
-**Channel to secondary actors:** N/A 
+**Channel to secondary actors:** N/A
 
 **Open issues:**
 1. How to view the statistics of a specific friend
@@ -72,7 +72,7 @@
 **Trigger:** The player decides they want to play a match.
 
 **Scenario:**
-1. The app displays a button for "Auto Match" with a checkbox for choosing to restrict matchmaking to friends 
+1. The app displays a button for "Auto Match" with a checkbox for choosing to restrict matchmaking to friends
 2. The player selects the "Auto Match" button
 3. The app displays a waiting screen
 4. Upon finding a suitable opponent, the app displays the game board in a match with the selected opponent
@@ -123,7 +123,7 @@ The use can play a match against the chosen opponent
 4. The use selects a match of interest from the list
 5. The user presses the "Join Match" button
 6. The app displays a message telling the player to wait while the host approves them joining
-7. If the host of the match approves the player joining the system places both players in a match, otherwise the player is brought back to the list of games 
+7. If the host of the match approves the player joining the system places both players in a match, otherwise the player is brought back to the list of games
 
 **Post conditions:**
 
@@ -291,36 +291,36 @@ The use can play a match against the chosen opponent
 
 ## Use Case: View personal leaderboards
 
-**Iteration:** 1
+**Iteration:** 3
 
-**Description** A button that update the leaderboard to show the player's standing and 50 other players directly ranked above and below the player
+**Description** Make a like of 50 players that are above and below the players current rank and pass the list to GUI
 
 **Primary Actor:** Player
 
-**Goal in context:** To view the player standing and 50 other players ranked above and below the player
+**Goal in context:** A player wants to view where they are in relation to player at the same skill level
 
 **Preconditions:**
-1. The player is log in
-2. The player navigated to the leaderboard
-3. The player pressed the view my standing button
+1. The player opens the game
+2. The game is connection to the internet
+3. The player is log in
+4. The game is connected to the internet
+5. The player navigated to their profile
 
-**Trigger:** Display the player standing and 50 people that directly rankk above and below them
+**Trigger:** Make a sorted list of 50 players that are directly ranked abive and below them
 
 **Scenario:**
-1. The game will display the leaderboard and my standing button
-2. The player selects my standing button
-3. The leaderboard will update to show the player standing along with the player directly above and below them along with their elo
-
-**Post conditions:**
+1. The player logs in
+2. The player navigated to their profile
+2. The player wants to check their standing with players of similar elo
 
 **Exceptions:**
 1. Communication with the server is interrupted
 
 **Priority:** Low. This is a quality-of-life feature that will encourage plaers, and help them to be mroe engagin with the game
 
-**When available:** Fourth Iteration
+**Frequency of use:** How ever often the player wants to know their rank
 
-**Frequency of use:** Dependent on how much the player cares about the game, ranging from after every match to once per day
+**When available:** Iteration 3
 
 **Channel to actor:** Interaction with game UI
 
@@ -328,46 +328,43 @@ The use can play a match against the chosen opponent
 
 **Channel to secondary actors:** N/A
 
-**Open issues:** None
+**Open issues:** Have not picked a data type to pass to GUI
 
 
 <div style="page-break-after: always;"></div>
 
-## Use Case: View Friend's List Leaderboard
+## Use Case: View Friend's List
 
-**Iteration:** 1
+**Iteration:** 3
 
-**Description** Viewing the player standing and elo in their friend list
+**Description** Returns a sorted list of all the other players that have been firneded and sorted them by elo
 
 **Primary Actor:** Player
 
-**Goal in context:** To view the player rank in their friendlist
+**Goal in context:** To view the player elo in their friend's list
 
 **Preconditions:**
-1. The player is loged in
-2. The game is connected to the internet
-3. The player navigates to the leaderboard
-4. The player clicks on the view friend's button
+1. The player opens the game
+2. The game is connection to the internet
+3. The player is loged in
+4. The game is connected to the internet
+5. The player navigates to the friend's list
 
-**Trigger:** Update the leaderboard to only shows player ID in friend's list along with sorting their rank for standing and showing elo
+**Trigger:** Gives an up to date list of all their friends sorted by their elo
 
 **Scenario:**
-1. The opens the game with connection to the internet
-2. The player logs in
-3. The player navigate to the leaderboard
-4. The player clicks on the view friend's button
-5. The leaderboard update to only show player in their friend list and the player elo and sorting to in order of the elo
-
-**Post conditions:**
+1. The player logs in
+2. The player navigate to the firend's list
+3. The player wants to check where they stand in elo ranking to their friends
 
 **Exceptions:**
 1. Interuption with server
 
 **Priority:** Low. This is a quality-of-life feature that boost the competitiveness of the player and encourage interactions with the game
 
-**When available:** Fourth Iteration
-
 **Frequency of use:** Dependent on how serious the player is about the game, ranging from after every match to once per day.
+
+**When available:** Iteration 3
 
 **Channel to actor:** Interaction with game UI.
 
@@ -375,47 +372,40 @@ The use can play a match against the chosen opponent
 
 **Channel to secondary actors:** N/A
 
-**Open issues:** None
+**Open issues:** coordinating with GUI
 
 
 <div style="page-break-after: always;"></div>
 
 ## Use Case: View top player leaderboards
 
-**Iteration:** 1
+**Iteration:** 2
 
-**Description** Viewing the top 500 players in the game
+**Description** Provides a list of global player base sorted by elo
 
 **Primary Actor:** Player
 
-**Goal in context:** To view the top 500 players and their elo
+**Goal in context:** To have a list of the top 500 players sorted by elo
 
 **Preconditions:**
-1. The player is logged in
-2. The player navigate to the leaderboard
+1. The player opens the game
+2. The game is connection to the internet
+3. The player logs in
+5. The player navigate to the leaderboard
 
-**Trigger:** Show the leaderboard with the top 500 players and their elo
+**Trigger:** Show the leaderboard with the top 500 players
 
 **Scenario:**
-1. The game displays a leaderboard button
+1. The player logs in
 2. The player selects the leaderboard button
 3. The game will show a list of teh top 500 players that the player can scroll through
-
-**Post conditions:**
-1. The player clicks on other view button and wants to navigate back to the top 500 players
-2. The player click on the top 500 players button
-
-**Scenario:**
-1. The player clicks on another view button and wishes to go back to the top 500 players
-2. The player then select the top 500 players button
-3. The game will show the list of the top 500 players that the player can scroll through
 
 **Exceptions:**
 1. Interruption with server
 
 **Priority:** Low. This is a quality-of-life feature that can be implemented later
 
-**When available:** Fourth Iteration
+**When available:** Iteration 3
 
 **Frequency of use:** Low, once per day
 
@@ -425,100 +415,7 @@ The use can play a match against the chosen opponent
 
 **Channel to secondary actors:** N/A
 
-**Open issues:** None
-
-
-<div style="page-break-after: always;"></div>
-
-## Use Case: Auto Deletion of Inactive Server
-
-**Iteration:** 1
-
-**Description** The game will automatically delete matches that are inactive after a period of time
-
-**Primary Actor:** Game console
-
-**Goal in context:** To delete inactive matches automatically
-
-**Preconditions:**
-1. Their must be available matches that was made in the past
-2. The matches must be inactive for 24 hours
-
-**Trigger:** Auto deletions of the match
-
-**Scenario:**
-1. The player makes a match
-2. After playing every player leaves the match
-3. The match remains open for 24 hours
-4. After 24 hours the system automatically delete the match
-
-**Post conditions:**
-
-**Exceptions:**
-1. No matches found
-
-**Priority:** Medium. This feature ensure matches that are made can be used again by player to prevent to many matches made while ensuring to free up memory spaces by deleting un-used matches
-
-**When available:** Third Iteration
-
-**Frequency of use:** High, mulitple times a day
-
-**Channel to actor:** Interaction with the game match's queues
-
-**Secondary actors:** None
-
-**Channel to secondary actors:** N/A
-
-**Open issues:** None
-
-
-<div style="page-break-after: always;"></div>
-
-## Use Case: Manual Leaderboard Reset
-
-**Iteration:** 1
-
-**Description** Reset all player's elo and standing
-
-**Primary Actor:** Game Master
-
-**Goal in context:** Reset the rank and elo
-
-**Preconditions:**
-1. The Game Master is logged into a Game Master's admin account
-2. The Game Master navigates to the leaderboard's management
-3. The Game Master presses the reset rank button
-
-**Trigger:** Start a count down for the rank reset
-
-**Scenario:**
-1. The game master naviagates to the rank reset button
-2. Once pressed, a confirmation button will pop up and required to be clicked
-3. Once clicked, it will prompt the game master to enter his or her password
-4. A date prompter will pop up along with the date that is no less than 7 days to pick
-5. A counter will start, and the rank reset count down will be sent to every player
-
-**Post conditions:**
-
-**Exceptions:**
-1. Authentication unknown
-2. Incorrect password
-3. Date to short
-4. Interuption with server
-
-**Priority:** Low. This is a feature for later on when the game might become staler
-
-**When available:** Fourth Iteration
-
-**Frequency of use:** Low, once per 2 months
-
-**Channel to actor:** Interaction with managing UI.
-
-**Secondary actors:** None
-
-**Channel to secondary actors:** N/A
-
-**Open issues:** None
+**Open issues:** coordinating with GUI
 
 
 <div style="page-break-after: always;"></div>
