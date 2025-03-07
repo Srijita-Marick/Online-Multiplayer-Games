@@ -18,7 +18,7 @@ tic-tac-toe is a two player game where the players take turns dropping colored d
 
 ## Rules
 ### 1. Setup
-1. Empty 3x3 Board is generated
+1. Empty 3x3 Board is generated.
 2. Player is randomly assigned X or O.
 3. X Player goes first.
 

@@ -11,4 +11,6 @@ public class gameController {
     // ^ This will then check is valid(piece we are checking)
     // update board method()
     // Then Return this board to Controller/Server
+
+    //!!!!!!!!!!!!!!!!! HEY NETWORKING YOU ARE GETTING YOUR STUFF FROM HERE !!!!!!!!!!!!!!!!!!!!!!
 }

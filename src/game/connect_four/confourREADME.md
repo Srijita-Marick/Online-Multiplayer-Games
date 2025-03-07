@@ -17,7 +17,7 @@ Connect 4 is a two player game where the players take turns dropping colored dis
 ## Rules
 ### 1. Setup
 1. Empty 7x6 board is generated.
-2. Random player starts.
+2. Random player starts. 
 3. Color of pieces are typically Red and Yellow.
 ### 2. Movement/GameLoop
 1. Players will take turns placing pieces in columns.

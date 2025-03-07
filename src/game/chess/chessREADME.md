@@ -52,7 +52,7 @@ Chess is a two player strategy game with the objective of putting your opponent 
 Players take turns move 1 piece.
 For movement to happen the piece needs to be un obstructed.
 If a Piece collides with another it is considered the piece that started the collision "Takes" the collided piece.
-1. ♜ | Rooks move any number of tiles vertically or horizontally. Rooks are also involved in the special move `castling`
+1. ♜ | Rooks move any number of tiles vertically or horizontally. Rooks are also involved in the special move `castling`.
 2. ♞ | Knights move in an L shape pattern and can hop over other pieces.
 3. ♝ | Bishops move any number of tiles diagonally.
 4. ♛ | Queen moves any number of tiles diagonally, horizontally or vertically. 
