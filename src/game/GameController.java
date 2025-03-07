@@ -1,6 +1,6 @@
 package game;
 
-public class gameController {
+public abstract class GameController {
     // Current Board
     // Game being Played
     // Player 1

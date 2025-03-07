@@ -1,6 +1,6 @@
 package game;
 
-public class gameModel {
+public abstract class GameModel {
     // Generate empty grid | Board()
 
     // Define is valid

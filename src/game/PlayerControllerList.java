@@ -1,4 +1,4 @@
-package game.reusable_components;
+package game;
 
 import java.util.ArrayList;
 

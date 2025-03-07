@@ -1,4 +1,4 @@
-package game.reusable_components;
+package game;
 
 public class PlayerController {
     protected final long playerID;
