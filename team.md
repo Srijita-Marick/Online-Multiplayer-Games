@@ -25,13 +25,13 @@
 | Justice Olson             | 30211124  |
 | Nathan Welch              | 30231941  |
 | Kostiantyn Ilnytskyi      | 30235641  |
+| Christopher Umukoro       | 30228900 |
 
 ### Networking
 | Name                      | UCID     |
 |---------------------------|----------|
 | Rojina Dayhimi            | 30232355 |
 | Owen Hills                | 30209974 |
-| Christopher Umukoro       | 30228900 |
 | Saw Daniel Aung Khant Moe | 30227027 |
 | Dhruv Pujara              | 30210700 |
 | Henis Patel               | 30212728 |
