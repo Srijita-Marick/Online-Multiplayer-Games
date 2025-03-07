@@ -17,6 +17,7 @@
 | Parker Gueth              | 30207744 |
 | Billy Kreuger             | 30193923 |
 | Mahdiyar Ashrafioun       | 30232243 |
+| Christopher Umukoro       | 30228900 |
 
 ### GUI
 | Name                      | UCID      |
@@ -31,7 +32,6 @@
 |---------------------------|----------|
 | Rojina Dayhimi            | 30232355 |
 | Owen Hills                | 30209974 |
-| Christopher Umukoro       | 30228900 |
 | Saw Daniel Aung Khant Moe | 30227027 |
 | Dhruv Pujara              | 30210700 |
 | Henis Patel               | 30212728 |
