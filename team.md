@@ -25,7 +25,7 @@
 | Justice Olson             | 30211124  |
 | Nathan Welch              | 30231941  |
 | Kostiantyn Ilnytskyi      | 30235641  |
-| Christopher Umukoro       | 30228900  |
+| Christopher Umukoro       | 30228900 |
 
 ### Networking
 | Name                      | UCID     |
