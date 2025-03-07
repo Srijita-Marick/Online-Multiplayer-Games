@@ -6,7 +6,7 @@ This document outlines the planning details for the GUI team before P2, includin
 ---
 
 ## **Use Case Descriptions**
-The system features a leaderboard to view top-ranked players that are shown when a game is selected, and track personal and friends' rankings. Players get notifications for match invitations and can accept or decline. Users can access personal stats like ELO, win/loss ratio, and compare with friends. The matchmaking system helps players start or join matches with similar ELO ratings. Games like Tic Tac Toe, Chess, and Connect 4 have interactive, turn-based mechanics. A chat system supports in-game communication with message notifications and session-based history. The game menu lets users browse, view descriptions, and join/create matches.
+- The system features a leaderboard to view top-ranked players that are shown when a game is selected, and track personal and friends' rankings. Players get notifications for match invitations and can accept or decline. Users can access personal stats like ELO, win/loss ratio, and compare with friends. The matchmaking system helps players start or join matches with similar ELO ratings. Games like Tic Tac Toe, Chess, and Connect 4 have interactive, turn-based mechanics. A chat system supports in-game communication with message notifications and session-based history. The game menu lets users browse, view descriptions, and join/create matches.
 ---
 
 ## **Diagrams**
@@ -39,7 +39,7 @@ The system features a leaderboard to view top-ranked players that are shown when
 - Implement a way to display the top player rankings based on data from the leaderboard.
 - Develop a notification system for match invitations.
 - Ensure integration with matchmaking and leaderboard data.
-- Work with the database team to retrieve player stats efficiently.
+- Work with the leaderboard team to retrieve player stats efficiently.
 
 ### **Leaderboard & Matchmaking Teams**
 - Provide data for top player rankings.
