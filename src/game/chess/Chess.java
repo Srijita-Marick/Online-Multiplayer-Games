@@ -1,4 +1,6 @@
 package game.chess;
 
-public class Chess {
+import game.GameController;
+
+public class Chess extends GameController {
 }

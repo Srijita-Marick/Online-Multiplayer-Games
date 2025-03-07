@@ -1,11 +1,9 @@
 import game.connect_four.ConnectFour;
-import game.tic_tac_toe.TicTacToe;
+import game.tic_tac_toe.TicTacToe_Prototype;
 
 public class Main {
     public static void main(String[] args) {
-        TicTacToe game = new TicTacToe();
-        ConnectFour gameC = new ConnectFour();
+        TicTacToe_Prototype game = new TicTacToe_Prototype();
         game.run();
-        gameC.run();
     }
 }

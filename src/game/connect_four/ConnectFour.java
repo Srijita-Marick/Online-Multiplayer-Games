@@ -1,7 +1,6 @@
 package game.connect_four;
 
-public class ConnectFour {
-    public static void run(){
+import game.GameController;
 
-    }
+public class ConnectFour extends GameController {
 }
