@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.16 Chrome/132.0.6834.196 Electron/34.2.0 Safari/537.36" version="26.0.16">
   <diagram name="Page-1" id="OIWeiEagrWL2akPY1-Sj">
-    <mxGraphModel dx="1900" dy="621" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1955" dy="654" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -82,7 +82,7 @@
           <mxGeometry y="376" width="440" height="26" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-25" value="&lt;i&gt;Piece&lt;/i&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="1480" y="546" width="420" height="160" as="geometry" />
+          <mxGeometry x="1480" y="546" width="420" height="142" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-26" value="# x: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-25" vertex="1">
           <mxGeometry y="30" width="420" height="26" as="geometry" />
@@ -96,8 +96,8 @@
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-29" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="hkVJ6yvL6FPhxT0JC92P-25" vertex="1">
           <mxGeometry y="108" width="420" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="hkVJ6yvL6FPhxT0JC92P-30" value="+ isValidMovementPattern(toX: int, toY: int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-25" vertex="1">
-          <mxGeometry y="116" width="420" height="44" as="geometry" />
+        <mxCell id="VNrBzjezH-j0cDZz1jUa-21" value="+ isValidMovementPattern(toX: int, toY: int): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="hkVJ6yvL6FPhxT0JC92P-25">
+          <mxGeometry y="116" width="420" height="26" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-31" value="PlayerController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="850" y="100" width="320" height="168" as="geometry" />
@@ -121,16 +121,16 @@
           <mxGeometry y="142" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-38" value="PlayerControllerList" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="265" y="130" width="160" height="108" as="geometry" />
+          <mxGeometry x="247.5" y="130" width="195" height="108" as="geometry" />
         </mxCell>
-        <mxCell id="hkVJ6yvL6FPhxT0JC92P-39" value="+ current(): Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
-          <mxGeometry y="30" width="160" height="26" as="geometry" />
+        <mxCell id="hkVJ6yvL6FPhxT0JC92P-39" value="+ current(): PlayerController" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
+          <mxGeometry y="30" width="195" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="hkVJ6yvL6FPhxT0JC92P-40" value="+ next(): Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
-          <mxGeometry y="56" width="160" height="26" as="geometry" />
+        <mxCell id="hkVJ6yvL6FPhxT0JC92P-40" value="+ next(): PlayerController" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
+          <mxGeometry y="56" width="195" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="hkVJ6yvL6FPhxT0JC92P-41" value="+ previous(): Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
-          <mxGeometry y="82" width="160" height="26" as="geometry" />
+        <mxCell id="hkVJ6yvL6FPhxT0JC92P-41" value="+ previous(): PlayerController" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="hkVJ6yvL6FPhxT0JC92P-38" vertex="1">
+          <mxGeometry y="82" width="195" height="26" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-42" value="" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" parent="1" source="hkVJ6yvL6FPhxT0JC92P-1" target="hkVJ6yvL6FPhxT0JC92P-38" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -157,9 +157,6 @@
           <mxGeometry x="1" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="hkVJ6yvL6FPhxT0JC92P-49" value="This structure&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;diagram&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;is entirely&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;related to game logic such as storing game info, validating piece movement, and handling player controllers&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(NOT user profiles).&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;In terms of the MVC application architecture, think of the games made with this structure as a &#39;model&#39; component.&lt;/span&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;size=21;verticalAlign=bottom;" parent="1" vertex="1">
-          <mxGeometry x="440" y="300" width="230" height="140" as="geometry" />
         </mxCell>
         <mxCell id="hkVJ6yvL6FPhxT0JC92P-50" value="" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" parent="1" source="hkVJ6yvL6FPhxT0JC92P-1" target="hkVJ6yvL6FPhxT0JC92P-9" edge="1">
           <mxGeometry relative="1" as="geometry">
