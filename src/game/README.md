@@ -13,7 +13,7 @@
 
 ## Overview
 WELCOME, to the Online Multiplayer Board Game Platform AKA OMG! This is a platform that allows users to play classic 
-board games online with friends and other players.
+board games online with friends and other player!
 
 ## Available Games
 1. **Tic Tac Toe**

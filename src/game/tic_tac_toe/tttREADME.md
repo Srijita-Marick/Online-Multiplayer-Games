@@ -14,12 +14,20 @@
 
 ```    
 ## Overview
-tic tac toe is a two player game where the players take turns dropping colored discs into a vertical grid.
-## Rules
-1. Game is played on a 3 column by 3 row grid.
-2. players take turns placing x's or O's
-3. The piece is placed on the selected tile
-4. The game ends when a player connects three of their pieces in a row, column, diagonal or board is filled with no winner.
+tic-tac-toe is a two player game where the players take turns dropping colored discs into a vertical grid.
 
+## Rules
+### 1. Setup
+1. Empty 3x3 Board is generated.
+2. Player is randomly assigned X or O.
+3. X Player goes first.
+
+### 2. Movement/GameLoop
+1. Players take turns placing pieces into an unfilled spot on the board.
+
+### 3. End of Game
+1. If a player connects three pieces of their letter, in a horizontal, vertical or diagonal line they win.
+2. If the board fills and no player has connected three pieces game is considered a draw.
+3. A player resigns from the game granting the victory to the opponent.
 ## Contributors
 See `team.md` for full list of contributors.
