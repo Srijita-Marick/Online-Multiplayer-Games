@@ -1,8 +1,20 @@
 package game;
 
+/**
+ * Stores player info and helps with player input.
+ */
 public class PlayerController {
+    /**
+     * The ID of the player assigned to this player controller.
+     */
     private final long playerID;
+    /**
+     * The piece that is currently selected by this player controller.
+     */
     private Piece selectedPiece;
+    /**
+     * An integer representing the game outcome for this player controller.
+     */
     private int gameOutcome;
 
     public PlayerController(long playerID) {
