@@ -15,19 +15,23 @@ public abstract class GameController {
     /**
      * Boolean that is true while the game is in play.
      */
-    protected boolean playing;
+    private boolean playing;
     /**
      * The amount of turns played in this game.
      */
-    protected int turnsPlayed;
+    private int turnsPlayed;
     /**
      * The amount of time played in this game.
      */
-    protected long timePlayed;
+    private long timePlayed;
 
     public GameController(GameModel model, int maxPlayers) {
         this.model = model;
         this.players = new PlayerControllerList(maxPlayers);
+    }
+
+    public boolean isPlaying() {
+        return playing;
     }
 
     /**
