@@ -2,8 +2,12 @@ package game;
 
 import java.util.ArrayList;
 
+/**
+ * A list for storing and iterating through player controllers.
+ */
 public class PlayerControllerList extends ArrayList<PlayerController> {
-    int currentIndex = 0;
+    private int maxPlayers;
+    private int currentIndex = 0;
 
     public PlayerControllerList(int initialCapacity) {
         super(initialCapacity);
@@ -21,5 +25,23 @@ public class PlayerControllerList extends ArrayList<PlayerController> {
     public PlayerController previous() {
         currentIndex = (currentIndex - 1) % this.size();
         return this.get(currentIndex);
+    }
+
+    public void skip() {
+        currentIndex = (currentIndex + 1) % this.size();
+    }
+
+    public boolean isFull() {
+        return (size() >= maxPlayers);
+    }
+
+    @Override
+    public boolean add(PlayerController player) {
+        if (contains(player)) {
+            throw new IllegalArgumentException("Player is already in the list");
+        } else if (isFull()) {
+            throw new IllegalArgumentException("Player list is already full");
+        }
+        return super.add(player);
     }
 }
