@@ -1,15 +1,41 @@
 package game;
 
+/**
+ * A class for storing methods which interpret player input and updates the game model accordingly.
+ */
 public abstract class GameController {
+    /**
+     * The data model of the game being played.
+     */
     private final GameModel model;
+    /**
+     * The players in the game.
+     */
     private final PlayerControllerList players;
+    /**
+     * Boolean that is true while the game is in play.
+     */
     protected boolean playing;
+    /**
+     * The amount of turns played in this game.
+     */
     protected int turnsPlayed;
+    /**
+     * The amount of time played in this game.
+     */
     protected long timePlayed;
 
     public GameController(GameModel model, int maxPlayers) {
         this.model = model;
         this.players = new PlayerControllerList(maxPlayers);
+    }
+
+    /**
+     * Get a copy of the game's current board state.
+     * @return A two-dimensional array of pieces representing the game's current state.
+     */
+    public Piece[][] getBoard() {
+        return model.getBoard();
     }
 
     public void addPlayer(PlayerController player) {
