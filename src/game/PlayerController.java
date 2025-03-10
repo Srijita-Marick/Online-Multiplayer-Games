@@ -1,9 +1,9 @@
 package game;
 
 public class PlayerController {
-    protected final long playerID;
-    protected Piece selectedPiece;
-    protected int gameOutcome;
+    private final long playerID;
+    private Piece selectedPiece;
+    private int gameOutcome;
 
     public PlayerController(long playerID) {
         this.playerID = playerID;
