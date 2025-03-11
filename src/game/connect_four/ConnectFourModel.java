@@ -8,10 +8,10 @@ public class ConnectFourModel extends GameModel {
         super( totalRows, totalCols, allowedPieceClass );
     }
 //Check functions, like win conditions or full board
-    //winCol(piece)
-    //winRow(piece)
-    //ForwardSlashDiagonal(piece) /
-    //BackwardSlashDiagonl(piece) \
-    //checkFull
-    //toString
+    //winCol(piece) - C
+    //winRow(piece) - A
+    //ForwardSlashDiagonal(piece) / - C
+    //BackwardSlashDiagonl(piece) \ - A
+    //checkFull - C
+    //toString - A
 }
