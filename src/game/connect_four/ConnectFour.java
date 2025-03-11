@@ -10,5 +10,6 @@ public class ConnectFour extends GameController {
         super( model, maxPlayers );
     }
     ConnectFourModel model = new ConnectFourModel(7,6, RedCircle.class );
-
+    //Take input, add piece and call check functions, return board//print string??
+    //
 }
