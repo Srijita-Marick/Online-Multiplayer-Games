@@ -1,0 +1,2042 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36" version="26.1.1" pages="6">
+  <diagram id="uiom5FouMAqEmGGAdl9Q" name="Overview (class structure)">
+    <mxGraphModel dx="2284" dy="772" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-1" value="&lt;div&gt;&amp;lt;&amp;lt;static&amp;gt;&amp;gt;&lt;/div&gt;Leaderboard" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="120" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-2" value="Draw Leaderboard" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=150;height=30;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="1120" height="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-3" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="190" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-4" value="getLeaderboard(&lt;br&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;requestingPlayer&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;game,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortProperty,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortAscending,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;firstIndex,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;lastIndex)&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-3" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-48" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-5" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="150" width="20" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-6" value="&lt;span style=&quot;font-size: 11px; text-align: left; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;requestingPlayer&lt;/span&gt;:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="320" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-7" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="20" y="260" width="1160" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-8" value="[if requestingPlayer is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="50" y="289.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-9" value="players:&lt;div&gt;HashSet&amp;lt;Player&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="720" y="200" width="160" height="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-10" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="790" y="270" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-11" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="280" as="sourcePoint" />
+            <mxPoint x="790" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-12" value="players.addAll(database.getAllPlayers())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-11" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-13" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="340" as="sourcePoint" />
+            <mxPoint x="210" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-14" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="360" as="sourcePoint" />
+            <mxPoint x="1170" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-15" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="50" y="379.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-16" value="database: Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="520" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-17" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="220" as="sourcePoint" />
+            <mxPoint x="720" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-18" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-17" vertex="1" connectable="0">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-19" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="290" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-20" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="300" as="sourcePoint" />
+            <mxPoint x="610" y="299.16" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-21" value="database.getAllPlayers()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-20" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-78" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-22" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="610" y="319.58" as="sourcePoint" />
+            <mxPoint x="790" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="790" y="370" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-24" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="380" as="sourcePoint" />
+            <mxPoint x="790" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-25" value="players.add(requestingPlayer)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-24" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-26" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="400" as="sourcePoint" />
+            <mxPoint x="210" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-27" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="790" y="420" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-28" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="430" as="sourcePoint" />
+            <mxPoint x="790" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-29" value="players.addAll(requestingPlayer.getFriends())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-28" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-30" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="489.66" as="sourcePoint" />
+            <mxPoint x="210" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-31" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="440" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-32" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="450" as="sourcePoint" />
+            <mxPoint x="410" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-33" value="requestingPlayer.getAllFriends()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-32" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-84" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-34" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="410" y="470" as="sourcePoint" />
+            <mxPoint x="790" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-35" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="20" y="660" width="1160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-36" value="[if game is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="50" y="689.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-37" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" parent="1" vertex="1">
+          <mxGeometry x="785" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-38" value="leaderboardRows:&lt;div&gt;ArrayList&amp;lt;String[]&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="920" y="600" width="160" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-39" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="620" as="sourcePoint" />
+            <mxPoint x="920" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-40" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-39" vertex="1" connectable="0">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-41" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="1000" as="sourcePoint" />
+            <mxPoint x="1170" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-42" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="50" y="1019.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-43" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="60" y="1030" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-44" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="70" y="1059.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-45" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="1040" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-46" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1050" as="sourcePoint" />
+            <mxPoint x="990" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-47" value="leaderboardRows.add(player.getGameStatistics(game).toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-46" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-48" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="540" as="sourcePoint" />
+            <mxPoint x="210" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="540" />
+              <mxPoint x="240" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-49" value="lastIndex = firstIndex + min(lastIndex - firstIndex, players.size())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-48" vertex="1" connectable="0">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-50" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1070" as="sourcePoint" />
+            <mxPoint x="210" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-51" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="1350" as="sourcePoint" />
+            <mxPoint x="40" y="1350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-52" value="return leaderboardRows.toArray()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-51" vertex="1" connectable="0">
+          <mxGeometry x="0.0333" relative="1" as="geometry">
+            <mxPoint x="18" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-53" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="60" y="700" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-54" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="70" y="729.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-55" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="710" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-56" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="720" as="sourcePoint" />
+            <mxPoint x="990" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-57" value="leaderboardRows.add(player.getCombinedStatistics().toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-56" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-58" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="740" as="sourcePoint" />
+            <mxPoint x="210" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-59" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="830" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-60" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="839.5799999999999" as="sourcePoint" />
+            <mxPoint x="990" y="839.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-61" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-60" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-62" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="859.5799999999999" as="sourcePoint" />
+            <mxPoint x="210" y="859.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-63" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="890" as="sourcePoint" />
+            <mxPoint x="990" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-64" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-63" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-65" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="960" as="sourcePoint" />
+            <mxPoint x="210" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-66" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="880" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-67" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="910" as="sourcePoint" />
+            <mxPoint x="210" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-68" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="940" as="sourcePoint" />
+            <mxPoint x="990" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-69" value="leaderboardRows.add(0, players[0].getCombinedStatistics().getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-68" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-70" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="930" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-71" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="780" as="sourcePoint" />
+            <mxPoint x="210" y="820" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="780" />
+              <mxPoint x="240" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-72" value="int sortPropertyIndex = players[0].getCombinedStatistics().getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-71" vertex="1" connectable="0">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-73" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="1160" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-74" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1169.58" as="sourcePoint" />
+            <mxPoint x="990" y="1169.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-75" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-74" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-76" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1189.58" as="sourcePoint" />
+            <mxPoint x="210" y="1189.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-77" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1220" as="sourcePoint" />
+            <mxPoint x="990" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-78" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-77" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-79" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1290" as="sourcePoint" />
+            <mxPoint x="210" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-80" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="1210" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-81" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1240" as="sourcePoint" />
+            <mxPoint x="210" y="1240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-82" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1270" as="sourcePoint" />
+            <mxPoint x="990" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-83" value="leaderboardRows.add(0, players[0].getGameStatistics(game).getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-82" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-84" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="990" y="1260" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-85" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1110" as="sourcePoint" />
+            <mxPoint x="210" y="1150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="1110" />
+              <mxPoint x="240" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-86" value="int sortPropertyIndex = players[0].getGameStatistics(game).getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-85" vertex="1" connectable="0">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-87" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" parent="1" vertex="1">
+          <mxGeometry x="985" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-88" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;This is the proper way to self call methods.&lt;/span&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" parent="1" vertex="1">
+          <mxGeometry x="-300" y="480" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-89" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="-260" y="490" width="10" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-90" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="-250" y="540" width="10" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-91" value="" style="endArrow=open;startArrow=none;endFill=0;startFill=0;endSize=8;html=1;verticalAlign=bottom;labelBackgroundColor=none;strokeWidth=1;rounded=0;jumpSize=6;" parent="1" source="pXQpxyXl_hOXSIpxsgKq-89" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-239.02999999999997" y="520" as="sourcePoint" />
+            <mxPoint x="-239.99511627906975" y="540" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="-220" y="520" />
+              <mxPoint x="-220" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-92" value="&lt;span style=&quot;background-color: rgb(251, 251, 251);&quot;&gt;function()&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="pXQpxyXl_hOXSIpxsgKq-91" vertex="1" connectable="0">
+          <mxGeometry x="-0.4574" y="1" relative="1" as="geometry">
+            <mxPoint x="41" y="11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-93" value="" style="endArrow=block;startArrow=none;endFill=0;startFill=0;endSize=8;html=1;verticalAlign=bottom;dashed=1;labelBackgroundColor=none;rounded=0;entryX=-0.007;entryY=0.881;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="pXQpxyXl_hOXSIpxsgKq-90" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-164.99999999999977" y="620" as="sourcePoint" />
+            <mxPoint x="-250" y="620" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="-220" y="600" />
+              <mxPoint x="-220" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-94" value="&lt;span style=&quot;background-color: rgb(251, 251, 251);&quot;&gt;function(-)&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="-180.00285714285712" y="555" as="geometry">
+            <mxPoint x="-5" y="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-95" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="180" y="520" width="370" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pXQpxyXl_hOXSIpxsgKq-96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="pXQpxyXl_hOXSIpxsgKq-88" target="pXQpxyXl_hOXSIpxsgKq-95" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="10" y="564.57" as="targetPoint" />
+            <mxPoint x="100" y="564.57" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-1" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" vertex="1" parent="1">
+          <mxGeometry x="160" y="130" width="90" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-2" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;Activation bars should have arrows point at the very top and leave at the very bottom of the bar not before or after" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" vertex="1" parent="1">
+          <mxGeometry x="-310" y="50" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-3" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="-175" y="60" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-4" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-250" y="60" as="sourcePoint" />
+            <mxPoint x="-175" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-5" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="J2a7-ganKlgAxn7oIJ6W-3">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="-190" y="140" as="sourcePoint" />
+            <mxPoint x="-250" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J2a7-ganKlgAxn7oIJ6W-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;exitX=0;exitY=0;exitDx=280;exitDy=86;exitPerimeter=0;" edge="1" parent="1" target="J2a7-ganKlgAxn7oIJ6W-1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="150" as="targetPoint" />
+            <mxPoint x="-30" y="150.13" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="110" y="150" />
+              <mxPoint x="110" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Record match outcome (sequence)" id="eSbic8TLuXk09iYYQ22r">
+    <mxGraphModel dx="989" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-2" value="outcome:MatchOutcome" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="120" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-3" value="Record Match Outcome" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=150;height=30;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="780" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-4" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="190" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-5" value="&lt;span&gt;new MatchOutcome(&lt;/span&gt;&lt;div&gt;&lt;span&gt;game,&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;matchID,&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;player1,&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;player2,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;winner,&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;loser,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;player1Results,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;player2Statistics)&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="j7dJhMN7xBHNUgbCSAFa-4" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-48" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="310" />
+              <mxPoint x="240" y="370" />
+            </Array>
+            <mxPoint x="210" y="309.5" as="sourcePoint" />
+            <mxPoint x="210" y="369.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-4" value="updatePlayersStatistics()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="x3r-WqZbLvp-gNH3LtgM-3" connectable="0" vertex="1">
+          <mxGeometry x="-0.0731" relative="1" as="geometry">
+            <mxPoint x="30" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="150" width="20" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-2" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="340" width="20" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-5" value="player1:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="320" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-6" value="player2:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="520" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="x3r-WqZbLvp-gNH3LtgM-7" target="I2u4Pr0SGDeHknnT1Nyj-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="420" />
+              <mxPoint x="440" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-4" value="statistics.get(outcome.game).updateElo()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="I2u4Pr0SGDeHknnT1Nyj-3" connectable="0" vertex="1">
+          <mxGeometry x="-0.0667" relative="1" as="geometry">
+            <mxPoint x="80" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="390" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-9" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="610" as="sourcePoint" />
+            <mxPoint x="40" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lh8JurbTdjyLqvnOBLGb-1" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="480" as="sourcePoint" />
+            <mxPoint x="210" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="20" y="210" width="820" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-3" value="[if match data is invalid]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="30" y="239.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;exitX=0;exitY=0.747;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.001;entryY=0.747;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="299.57999999999987" as="sourcePoint" />
+            <mxPoint x="830.81" y="299.57999999999987" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CqKXj70bzNyZhcsJSTZi-5" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="280" as="sourcePoint" />
+            <mxPoint x="40" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CqKXj70bzNyZhcsJSTZi-6" value="throw new MatchOutcomeFormatException()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="CqKXj70bzNyZhcsJSTZi-5" connectable="0" vertex="1">
+          <mxGeometry x="0.2" y="-1" relative="1" as="geometry">
+            <mxPoint x="40" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-4" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="30" y="309.4966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-6" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="400" as="sourcePoint" />
+            <mxPoint x="390" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-7" value="player1.addMatchOutcome(outcome)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="IczXduXC30aI7cjShDOp-6" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-72" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="450" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="CFMTBgChTQ67k_U6N_kS-3" target="CFMTBgChTQ67k_U6N_kS-7" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="540" />
+              <mxPoint x="640" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-2" value="statistics.get(outcome.game).updateElo()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="CFMTBgChTQ67k_U6N_kS-1" connectable="0" vertex="1">
+          <mxGeometry x="-0.0667" relative="1" as="geometry">
+            <mxPoint x="80" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-3" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="510" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-4" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="590" y="600" as="sourcePoint" />
+            <mxPoint x="210" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-5" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="520" as="sourcePoint" />
+            <mxPoint x="590" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-6" value="player2.addMatchOutcome(outcome)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="CFMTBgChTQ67k_U6N_kS-5" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-72" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="570" width="20" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Draw Leaderboard (sequence)" id="X_mZoMkA85F-btb7Hj88">
+    <mxGraphModel dx="1793" dy="933" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-1" value="&lt;div&gt;&amp;lt;&amp;lt;static&amp;gt;&amp;gt;&lt;/div&gt;Leaderboard" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="120" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-2" value="Draw Leaderboard" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=150;height=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1120" height="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="190" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-4" value="getLeaderboard(&lt;br&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;requestingPlayer&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;game,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortProperty,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortAscending,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;firstIndex,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;lastIndex)&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="t6Ev9RfMKmRJfJEjozjR-3">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-48" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="150" width="20" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-9" value="&lt;span style=&quot;font-size: 11px; text-align: left; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;requestingPlayer&lt;/span&gt;:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="mM5ii_iImyfXbNUJmPpj-1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="1160" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="mM5ii_iImyfXbNUJmPpj-2" value="[if requestingPlayer is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="289.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="xjCUV1ZTfc0GYrnXG2VC-6" value="players:&lt;div&gt;HashSet&amp;lt;Player&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="720" y="200" width="160" height="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="270" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="280" as="sourcePoint" />
+            <mxPoint x="790" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-3" value="players.addAll(database.getAllPlayers())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="TQYGnhLWn6e8a2zJ87Do-2">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-4" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="340" as="sourcePoint" />
+            <mxPoint x="210" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="360" as="sourcePoint" />
+            <mxPoint x="1170" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-8" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="379.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-2" value="database: Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="520" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-9" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="220" as="sourcePoint" />
+            <mxPoint x="720" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-10" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="fJHdtSzdq_PFF0Y0dcv6-9">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-11" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="290" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-12" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="300" as="sourcePoint" />
+            <mxPoint x="610" y="299.16" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-13" value="database.getAllPlayers()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-12">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-78" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-14" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="610" y="319.58" as="sourcePoint" />
+            <mxPoint x="790" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-15" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="370" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-16" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="380" as="sourcePoint" />
+            <mxPoint x="790" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-17" value="players.add(requestingPlayer)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-16">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-18" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="400" as="sourcePoint" />
+            <mxPoint x="210" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="420" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-24" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="430" as="sourcePoint" />
+            <mxPoint x="790" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-25" value="players.addAll(requestingPlayer.getFriends())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-24">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-26" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="489.66" as="sourcePoint" />
+            <mxPoint x="210" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-27" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="440" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-28" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="450" as="sourcePoint" />
+            <mxPoint x="410" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-29" value="requestingPlayer.getAllFriends()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-28">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-84" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-30" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="410" y="470" as="sourcePoint" />
+            <mxPoint x="790" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-32" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="660" width="1160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-33" value="[if game is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="689.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-1" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" vertex="1" parent="1">
+          <mxGeometry x="785" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-2" value="leaderboardRows:&lt;div&gt;ArrayList&amp;lt;String[]&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="920" y="600" width="160" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="620" as="sourcePoint" />
+            <mxPoint x="920" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-4" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="1DqArvgrgUgt3iCVfvg9-3">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-5" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="1000" as="sourcePoint" />
+            <mxPoint x="1170" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-4" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="1019.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-5" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1030" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-6" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="70" y="1059.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1040" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-8" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1050" as="sourcePoint" />
+            <mxPoint x="990" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-9" value="leaderboardRows.add(player.getGameStatistics(game).toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="MZPcAMocbMUa606m-ZzA-8">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VpYA747LAQcxkK5yudsg-1" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="540" as="sourcePoint" />
+            <mxPoint x="210" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="540" />
+              <mxPoint x="240" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VpYA747LAQcxkK5yudsg-2" value="lastIndex = firstIndex + min(lastIndex - firstIndex, players.size())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="VpYA747LAQcxkK5yudsg-1">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-1" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1070" as="sourcePoint" />
+            <mxPoint x="210" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-12" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="1350" as="sourcePoint" />
+            <mxPoint x="40" y="1350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-13" value="return leaderboardRows.toArray()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="OEziD2cusv8SrV4gv15K-12">
+          <mxGeometry x="0.0333" relative="1" as="geometry">
+            <mxPoint x="18" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-2" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-3" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="70" y="729.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-4" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="710" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-5" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="720" as="sourcePoint" />
+            <mxPoint x="990" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-6" value="leaderboardRows.add(player.getCombinedStatistics().toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-5">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-7" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="740" as="sourcePoint" />
+            <mxPoint x="210" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-8" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="830" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-9" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="839.5799999999999" as="sourcePoint" />
+            <mxPoint x="990" y="839.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-10" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-9">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-11" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="859.5799999999999" as="sourcePoint" />
+            <mxPoint x="210" y="859.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-12" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="890" as="sourcePoint" />
+            <mxPoint x="990" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-13" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-12">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-14" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="960" as="sourcePoint" />
+            <mxPoint x="210" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-15" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="880" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-16" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="910" as="sourcePoint" />
+            <mxPoint x="210" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-17" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="940" as="sourcePoint" />
+            <mxPoint x="990" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-18" value="leaderboardRows.add(0, players[0].getCombinedStatistics().getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-17">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-19" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="930" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-20" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="780" as="sourcePoint" />
+            <mxPoint x="210" y="820" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="780" />
+              <mxPoint x="240" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-21" value="int sortPropertyIndex = players[0].getCombinedStatistics().getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="XJFfzaQSRcV-zN8nUzun-20">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1160" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-24" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1169.58" as="sourcePoint" />
+            <mxPoint x="990" y="1169.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-25" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-24">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-26" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1189.58" as="sourcePoint" />
+            <mxPoint x="210" y="1189.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-27" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1220" as="sourcePoint" />
+            <mxPoint x="990" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-28" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-27">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-29" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1290" as="sourcePoint" />
+            <mxPoint x="210" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-30" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1210" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-31" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1240" as="sourcePoint" />
+            <mxPoint x="210" y="1240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-32" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1270" as="sourcePoint" />
+            <mxPoint x="990" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-33" value="leaderboardRows.add(0, players[0].getGameStatistics(game).getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-32">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-34" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1260" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-35" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1110" as="sourcePoint" />
+            <mxPoint x="210" y="1150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="1110" />
+              <mxPoint x="240" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-36" value="int sortPropertyIndex = players[0].getGameStatistics(game).getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="XJFfzaQSRcV-zN8nUzun-35">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-7" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" vertex="1" parent="1">
+          <mxGeometry x="985" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Overview (class structure)" id="PON-FVTZZuAATEqLHI-1">
+    <mxGraphModel dx="2049" dy="1066" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-1" value="Player" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="520" width="320" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-2" value="- statistics: HashMap&amp;lt;Game, GameStatistics&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="26" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-128" value="- matchHistory: ArrayList&amp;lt;MatchOutcome&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="52" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-2" value="- username: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="78" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-3" value="- ID: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="104" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-5" value="- email: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="130" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-4" value="- friends: HashSet&amp;lt;Player&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="156" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-3" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="182" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="M51bZEyc36VyUbAZNhgZ-3" value="+ Player(String, String): Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="190" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-13" value="+ getCombinedGameStatistics(): GameStatistics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="216" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-14" value="+ getGameStatistics(GamesEnum): GameStatistics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="242" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-11" value="+ addMatchOutcome(MatchOutcome): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="268" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-142" value="+ getMatchHistory(): String[][]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="294" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-6" value="+ getUsername(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="320" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-9" value="+ getID(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="346" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-8" value="+ getEmail(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="372" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-7" value="+ updateName(String): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="398" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-10" value="+ updateEmail(String): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="424" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-11" value="+ addFriend(Player): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="450" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-12" value="+ addFriendByID(int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="476" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-13" value="+ addFriendByUsername(String): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="502" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-14" value="+ removeFriend(Player): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-1" vertex="1">
+          <mxGeometry y="528" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cs0qYSG7pUiqa2ADj12v-1" value="+ getAllFriends(): HashSet&amp;lt;Player&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="X5snRsxX6lbd1nBU4L1L-1">
+          <mxGeometry y="554" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-35" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/span&gt;&lt;div style=&quot;font-weight: 400;&quot;&gt;&lt;b&gt;GamesEnum&lt;/b&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="280" width="160" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-39" value="+ checkers" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-35" vertex="1">
+          <mxGeometry y="40" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-40" value="+ chess" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-35" vertex="1">
+          <mxGeometry y="66" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-41" value="+ connectFour" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-35" vertex="1">
+          <mxGeometry y="92" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-42" value="+ ticTacToe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-35" vertex="1">
+          <mxGeometry y="118" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-47" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;MatchOutcome&lt;/span&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="840" y="80" width="300" height="352" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-48" value="- game: GamesEnum" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="30" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-49" value="- matchID: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="56" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-50" value="- player1: Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="82" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-51" value="- player2: Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="108" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="M51bZEyc36VyUbAZNhgZ-1" value="- winner: Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="134" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="M51bZEyc36VyUbAZNhgZ-2" value="- loser: Player" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="160" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-121" value="- winnerResults: HashMap&amp;lt;GameStatisticEnum, int&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="186" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-122" value="- loserResults: HashMap&amp;lt;GameStatisticEnum, int&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="212" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-53" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="238" width="300" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="4yD1WBCL6ZOMhgR_a6rb-1" value="+ MatchOutcome(GamesEnum, int, Player, Player, Player, Player, HashMap&amp;lt;GameStatisticEnum&amp;gt;, HashMap&amp;lt;GameStatisticEnum&amp;gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="X5snRsxX6lbd1nBU4L1L-47">
+          <mxGeometry y="246" width="300" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="gVv9OBzJ2jmB-N9UWVQ5-1" value="- updatePlayersStatistics(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="300" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-54" value="+ toStringArray(): String[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-47" vertex="1">
+          <mxGeometry y="326" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-67" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/span&gt;&lt;div style=&quot;font-weight: 400;&quot;&gt;&lt;b&gt;GameStatisticEnum&lt;/b&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="520" width="200" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-73" value="+ numberOfTurns" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="40" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-72" value="+ pawnsCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="66" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-75" value="+ knightsCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="92" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-74" value="+ bishopsCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="118" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-77" value="+ rooksCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="144" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-69" value="+ queensCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="170" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-70" value="+ kingsCaptured" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="196" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-76" value="+ piecesPromoted" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="222" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-78" value="+ connectFoursBlocked" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="248" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-123" value="+ ..." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-67" vertex="1">
+          <mxGeometry y="274" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-92" value="Leaderboard" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="280" y="280" width="520" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-100" value="+ getLeaderboard(Player, GamesEnum,&amp;nbsp;GameStatisticEnum, bool): String[][]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-92" vertex="1">
+          <mxGeometry y="26" width="520" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-106" value="&lt;div&gt;&lt;span style=&quot;text-align: left; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;GameStatistics&lt;/span&gt;&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="840" y="680" width="340" height="428" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-107" value="- wins: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="30" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-120" value="- losses: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="56" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-124" value="- draws: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="82" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-15" value="- elo: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="108" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-108" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="134" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="M51bZEyc36VyUbAZNhgZ-4" value="+ GameStatistics(): GameStatistics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="142" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-134" value="+ updateWithMatchOutcome(MatchOutcome): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="168" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-130" value="+ getWins(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="194" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-133" value="+ getLosses(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="220" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-141" value="+ getWinLossRatio(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="246" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-131" value="+ getElo(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="272" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-137" value="+ getDraws(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="298" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-138" value="+ getStatistic(GameStatisticEnum): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="X5snRsxX6lbd1nBU4L1L-106" vertex="1">
+          <mxGeometry y="324" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="k-ROdTgtkAqscF3J5YJr-1" value="+ getStringArrayHeaders(): String[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="X5snRsxX6lbd1nBU4L1L-106">
+          <mxGeometry y="350" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="LpFt6GIj23JPggNJzuDX-1" value="+ getIndexOfPropertyInStringArray(GameStatisticEnum): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="X5snRsxX6lbd1nBU4L1L-106">
+          <mxGeometry y="376" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-24" value="+ toStringArray(): String[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="X5snRsxX6lbd1nBU4L1L-106">
+          <mxGeometry y="402" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="X5snRsxX6lbd1nBU4L1L-147" value="" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;jumpStyle=arc;jumpSize=15;" parent="1" source="X5snRsxX6lbd1nBU4L1L-1" target="X5snRsxX6lbd1nBU4L1L-106" edge="1">
+          <mxGeometry x="-1" y="3" relative="1" as="geometry">
+            <mxPoint x="680" y="722" as="sourcePoint" />
+            <mxPoint x="580" y="452" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="770" y="760" />
+              <mxPoint x="770" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lq5Lzr1LRX6yuASTmo49-2" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;jumpStyle=arc;jumpSize=15;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="160" y="478" as="sourcePoint" />
+            <mxPoint x="159.88" y="424" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lq5Lzr1LRX6yuASTmo49-5" value="" style="endArrow=none;endSize=12;dashed=1;html=1;rounded=0;startFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="519.47" y="520" as="sourcePoint" />
+            <mxPoint x="519.47" y="481" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lq5Lzr1LRX6yuASTmo49-6" value="" style="endArrow=none;endSize=12;dashed=1;html=1;rounded=0;startFill=0;jumpStyle=arc;jumpSize=15;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="880" y="433" as="sourcePoint" />
+            <mxPoint x="160" y="480" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="880" y="480" />
+              <mxPoint x="480" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M51bZEyc36VyUbAZNhgZ-21" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;jumpStyle=arc;jumpSize=15;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="160" y="480" as="sourcePoint" />
+            <mxPoint x="160" y="520" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="160" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4yD1WBCL6ZOMhgR_a6rb-2" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;jumpStyle=arc;jumpSize=15;" edge="1" parent="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="600" y="332" as="sourcePoint" />
+            <mxPoint x="600.59" y="520" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="398" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bOGKKmF7CHH5KWPSwWTJ-1" value="" style="endArrow=none;endSize=12;dashed=1;html=1;rounded=0;startFill=0;jumpStyle=arc;jumpSize=15;" edge="1" parent="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="519.47" y="478" as="sourcePoint" />
+            <mxPoint x="520" y="330" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-1" value="&lt;div style=&quot;text-align: left;&quot;&gt;ChessStatistics&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="680" width="340" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-2" value="- wins: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="30" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-3" value="- losses: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="56" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-4" value="- draws: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="82" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-5" value="- elo: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="108" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-6" value="- numberOfTurns: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="134" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-20" value="- knightsCaptured: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="160" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-21" value="- ..." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="186" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-7" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="212" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-8" value="+ GameStatistics(): GameStatistics" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="220" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-9" value="+ updateWithMatchOutcome(MatchOutcome): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="246" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-10" value="+ getWins(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="272" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-11" value="+ getLosses(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="298" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-12" value="+ getWinLossRatio(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="324" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-16" value="+ getElo(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="350" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-13" value="+ getDraws(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="376" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-14" value="+ getStatistic(GameStatisticEnum): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="402" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-25" value="+ getStringArrayHeaders(): String[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="428" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="LpFt6GIj23JPggNJzuDX-2" value="+ getIndexOfPropertyInStringArray(GameStatisticEnum): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="454" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="whxv8gb_HJ26l-5eUsKv-1" value="+ toStringArray(): String[]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="vjgZurEybMTsxbwrpXRh-1">
+          <mxGeometry y="480" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-17" value="" style="endArrow=classic;html=1;rounded=0;jumpStyle=arc;jumpSize=15;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1240" y="760" as="sourcePoint" />
+            <mxPoint x="1180" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjgZurEybMTsxbwrpXRh-19" value="" style="endArrow=none;endSize=12;dashed=1;html=1;rounded=0;startFill=0;jumpStyle=arc;flowAnimation=0;jumpSize=15;" edge="1" parent="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="880" y="680" as="sourcePoint" />
+            <mxPoint x="880.53" y="476" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bOGKKmF7CHH5KWPSwWTJ-2" value="" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;jumpStyle=arc;flowAnimation=0;jumpSize=15;" edge="1" parent="1" source="X5snRsxX6lbd1nBU4L1L-47" target="X5snRsxX6lbd1nBU4L1L-1">
+          <mxGeometry x="-1" y="3" relative="1" as="geometry">
+            <mxPoint x="960" y="440" as="sourcePoint" />
+            <mxPoint x="680" y="598" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="960" y="598" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0QXmJYTbOMclzyh8CQeU-1" value="" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;jumpStyle=arc;flowAnimation=0;jumpSize=15;" parent="1" source="X5snRsxX6lbd1nBU4L1L-1" target="X5snRsxX6lbd1nBU4L1L-47" edge="1">
+          <mxGeometry x="-1" y="3" relative="1" as="geometry">
+            <mxPoint x="749" y="320" as="sourcePoint" />
+            <mxPoint x="759" y="400" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1000" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Record match outcome (sequence)" id="w0W1HZSMv-lyewYEh0YN">
+    <mxGraphModel dx="989" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-2" value="outcome:MatchOutcome" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="120" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-3" value="Record Match Outcome" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=150;height=30;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="780" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-4" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="190" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="j7dJhMN7xBHNUgbCSAFa-5" value="&lt;span&gt;new MatchOutcome(&lt;/span&gt;&lt;div&gt;&lt;span&gt;game,&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;matchID,&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;player1,&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;player2,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;winner,&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;loser,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;player1Results,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;player2Statistics)&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="j7dJhMN7xBHNUgbCSAFa-4" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-48" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="310" />
+              <mxPoint x="240" y="370" />
+            </Array>
+            <mxPoint x="210" y="309.5" as="sourcePoint" />
+            <mxPoint x="210" y="369.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-4" value="updatePlayersStatistics()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="x3r-WqZbLvp-gNH3LtgM-3" connectable="0" vertex="1">
+          <mxGeometry x="-0.0731" relative="1" as="geometry">
+            <mxPoint x="30" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="150" width="20" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-2" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="340" width="20" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-5" value="player1:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="320" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-6" value="player2:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="520" y="80" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="x3r-WqZbLvp-gNH3LtgM-7" target="I2u4Pr0SGDeHknnT1Nyj-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="420" />
+              <mxPoint x="440" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-4" value="statistics.get(outcome.game).updateElo()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="I2u4Pr0SGDeHknnT1Nyj-3" connectable="0" vertex="1">
+          <mxGeometry x="-0.0667" relative="1" as="geometry">
+            <mxPoint x="80" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="390" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x3r-WqZbLvp-gNH3LtgM-9" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="610" as="sourcePoint" />
+            <mxPoint x="40" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Lh8JurbTdjyLqvnOBLGb-1" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="480" as="sourcePoint" />
+            <mxPoint x="210" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" parent="1" vertex="1">
+          <mxGeometry x="20" y="210" width="820" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-3" value="[if match data is invalid]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="30" y="239.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="nA4vyyD5g0F59LzMUFWa-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;exitX=0;exitY=0.747;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.001;entryY=0.747;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="299.57999999999987" as="sourcePoint" />
+            <mxPoint x="830.81" y="299.57999999999987" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CqKXj70bzNyZhcsJSTZi-5" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="280" as="sourcePoint" />
+            <mxPoint x="40" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CqKXj70bzNyZhcsJSTZi-6" value="throw new MatchOutcomeFormatException()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="CqKXj70bzNyZhcsJSTZi-5" connectable="0" vertex="1">
+          <mxGeometry x="0.2" y="-1" relative="1" as="geometry">
+            <mxPoint x="40" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-4" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="1" connectable="0" vertex="1">
+          <mxGeometry x="30" y="309.4966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-6" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="400" as="sourcePoint" />
+            <mxPoint x="390" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IczXduXC30aI7cjShDOp-7" value="player1.addMatchOutcome(outcome)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="IczXduXC30aI7cjShDOp-6" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-72" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I2u4Pr0SGDeHknnT1Nyj-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="450" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="CFMTBgChTQ67k_U6N_kS-3" target="CFMTBgChTQ67k_U6N_kS-7" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="540" />
+              <mxPoint x="640" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-2" value="statistics.get(outcome.game).updateElo()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="CFMTBgChTQ67k_U6N_kS-1" connectable="0" vertex="1">
+          <mxGeometry x="-0.0667" relative="1" as="geometry">
+            <mxPoint x="80" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-3" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="510" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-4" value="" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="590" y="600" as="sourcePoint" />
+            <mxPoint x="210" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-5" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="520" as="sourcePoint" />
+            <mxPoint x="590" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-6" value="player2.addMatchOutcome(outcome)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" parent="CFMTBgChTQ67k_U6N_kS-5" connectable="0" vertex="1">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-72" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CFMTBgChTQ67k_U6N_kS-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="590" y="570" width="20" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Draw Leaderboard (sequence)" id="6-nBAekvx4qwIuNaiFkv">
+    <mxGraphModel dx="1793" dy="933" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-1" value="&lt;div&gt;&amp;lt;&amp;lt;static&amp;gt;&amp;gt;&lt;/div&gt;Leaderboard" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="120" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-2" value="Draw Leaderboard" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=150;height=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1120" height="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="190" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-4" value="getLeaderboard(&lt;br&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;requestingPlayer&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;game,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortProperty,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;sortAscending,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;firstIndex,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;lastIndex)&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="t6Ev9RfMKmRJfJEjozjR-3">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-48" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="150" width="20" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="t6Ev9RfMKmRJfJEjozjR-9" value="&lt;span style=&quot;font-size: 11px; text-align: left; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;requestingPlayer&lt;/span&gt;:Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="mM5ii_iImyfXbNUJmPpj-1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="1160" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="mM5ii_iImyfXbNUJmPpj-2" value="[if requestingPlayer is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="289.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="xjCUV1ZTfc0GYrnXG2VC-6" value="players:&lt;div&gt;HashSet&amp;lt;Player&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="720" y="200" width="160" height="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="270" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="280" as="sourcePoint" />
+            <mxPoint x="790" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-3" value="players.addAll(database.getAllPlayers())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="TQYGnhLWn6e8a2zJ87Do-2">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-4" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="340" as="sourcePoint" />
+            <mxPoint x="210" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-7" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="360" as="sourcePoint" />
+            <mxPoint x="1170" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TQYGnhLWn6e8a2zJ87Do-8" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="379.9966666666666" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-2" value="database: Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="520" y="80" width="160" height="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-9" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="220" as="sourcePoint" />
+            <mxPoint x="720" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-10" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="fJHdtSzdq_PFF0Y0dcv6-9">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-11" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="290" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-12" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="300" as="sourcePoint" />
+            <mxPoint x="610" y="299.16" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-13" value="database.getAllPlayers()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-12">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-78" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-14" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="610" y="319.58" as="sourcePoint" />
+            <mxPoint x="790" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-15" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="370" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-16" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="380" as="sourcePoint" />
+            <mxPoint x="790" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-17" value="players.add(requestingPlayer)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-16">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-18" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="400" as="sourcePoint" />
+            <mxPoint x="210" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="420" width="20" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-24" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="430" as="sourcePoint" />
+            <mxPoint x="790" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-25" value="players.addAll(requestingPlayer.getFriends())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-24">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-82" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-26" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="489.66" as="sourcePoint" />
+            <mxPoint x="210" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-27" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="440" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-28" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="790" y="450" as="sourcePoint" />
+            <mxPoint x="410" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-29" value="requestingPlayer.getAllFriends()" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="fJHdtSzdq_PFF0Y0dcv6-28">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-84" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-30" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="410" y="470" as="sourcePoint" />
+            <mxPoint x="790" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-32" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="660" width="1160" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="fJHdtSzdq_PFF0Y0dcv6-33" value="[if game is null]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="689.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-1" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" vertex="1" parent="1">
+          <mxGeometry x="785" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-2" value="leaderboardRows:&lt;div&gt;ArrayList&amp;lt;String[]&amp;gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
+          <mxGeometry x="920" y="600" width="160" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="620" as="sourcePoint" />
+            <mxPoint x="920" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-4" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="1DqArvgrgUgt3iCVfvg9-3">
+          <mxGeometry x="-0.0221" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1DqArvgrgUgt3iCVfvg9-5" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30" y="1000" as="sourcePoint" />
+            <mxPoint x="1170" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-4" value="[else]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="50" y="1019.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-5" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1030" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-6" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="70" y="1059.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-7" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1040" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-8" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1050" as="sourcePoint" />
+            <mxPoint x="990" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MZPcAMocbMUa606m-ZzA-9" value="leaderboardRows.add(player.getGameStatistics(game).toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="MZPcAMocbMUa606m-ZzA-8">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VpYA747LAQcxkK5yudsg-1" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="540" as="sourcePoint" />
+            <mxPoint x="210" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="540" />
+              <mxPoint x="240" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VpYA747LAQcxkK5yudsg-2" value="lastIndex = firstIndex + min(lastIndex - firstIndex, players.size())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="VpYA747LAQcxkK5yudsg-1">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-1" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1070" as="sourcePoint" />
+            <mxPoint x="210" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-12" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="190" y="1350" as="sourcePoint" />
+            <mxPoint x="40" y="1350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-13" value="return leaderboardRows.toArray()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="OEziD2cusv8SrV4gv15K-12">
+          <mxGeometry x="0.0333" relative="1" as="geometry">
+            <mxPoint x="18" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-2" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="1080" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-3" value="[for player in players]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="1">
+          <mxGeometry x="70" y="729.9966666666667" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-4" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="710" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-5" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="720" as="sourcePoint" />
+            <mxPoint x="990" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-6" value="leaderboardRows.add(player.getCombinedStatistics().toStringArray()&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-5">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-242" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-7" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="740" as="sourcePoint" />
+            <mxPoint x="210" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-8" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="830" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-9" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="839.5799999999999" as="sourcePoint" />
+            <mxPoint x="990" y="839.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-10" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-9">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-11" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="859.5799999999999" as="sourcePoint" />
+            <mxPoint x="210" y="859.5799999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-12" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="890" as="sourcePoint" />
+            <mxPoint x="990" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-13" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-12">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-14" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="960" as="sourcePoint" />
+            <mxPoint x="210" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-15" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="880" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-16" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="910" as="sourcePoint" />
+            <mxPoint x="210" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-17" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="940" as="sourcePoint" />
+            <mxPoint x="990" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-18" value="leaderboardRows.add(0, players[0].getCombinedStatistics().getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-17">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-19" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="930" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-20" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="780" as="sourcePoint" />
+            <mxPoint x="210" y="820" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="780" />
+              <mxPoint x="240" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-21" value="int sortPropertyIndex = players[0].getCombinedStatistics().getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="XJFfzaQSRcV-zN8nUzun-20">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1160" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-24" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1169.58" as="sourcePoint" />
+            <mxPoint x="990" y="1169.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-25" value="leaderboardRows.sort( (a,b) -&amp;gt; {return (-1)^ascendingSort *&amp;nbsp;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;a[sortPropertyIndex]).&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;compareTo(&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Integer.parseInt(b[&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;sortPropertyIndex&lt;/span&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;])); } )&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-24">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-26" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1189.58" as="sourcePoint" />
+            <mxPoint x="210" y="1189.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-27" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1220" as="sourcePoint" />
+            <mxPoint x="990" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-28" value="leaderboardRows = leaderboardRows.subList(firstIndex, lastIndex + 1)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-27">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-29" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1290" as="sourcePoint" />
+            <mxPoint x="210" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-30" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1210" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-31" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="1240" as="sourcePoint" />
+            <mxPoint x="210" y="1240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-32" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1270" as="sourcePoint" />
+            <mxPoint x="990" y="1270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-33" value="leaderboardRows.add(0, players[0].getGameStatistics(game).getStringArrayHeaders())" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" connectable="0" vertex="1" parent="XJFfzaQSRcV-zN8nUzun-32">
+          <mxGeometry x="-0.0952" y="3" relative="1" as="geometry">
+            <mxPoint x="-303" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-34" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1260" width="20" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-35" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="210" y="1110" as="sourcePoint" />
+            <mxPoint x="210" y="1150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="240" y="1110" />
+              <mxPoint x="240" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XJFfzaQSRcV-zN8nUzun-36" value="int sortPropertyIndex = players[0].getGameStatistics(game).getIndexOfPropertyInStringArray(sortProperty)" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="XJFfzaQSRcV-zN8nUzun-35">
+          <mxGeometry x="0.0257" relative="1" as="geometry">
+            <mxPoint x="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OEziD2cusv8SrV4gv15K-7" value="" style="shape=umlDestroy;whiteSpace=wrap;html=1;strokeWidth=3;targetShapes=umlLifeline;" vertex="1" parent="1">
+          <mxGeometry x="985" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
