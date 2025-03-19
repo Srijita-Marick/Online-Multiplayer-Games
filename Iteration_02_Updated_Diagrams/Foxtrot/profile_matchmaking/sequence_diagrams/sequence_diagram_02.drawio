@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36" version="26.1.1">
+  <diagram name="Page-1" id="wgcQzuuEtjTFcDCN1TlA">
+    <mxGraphModel dx="1669" dy="441" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-1" value="Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="33" y="340" width="150" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-2" value="AccountManager" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="233" y="340" width="150" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-3" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="ttjeTq0sIwaeS2wu7q3j-2" vertex="1">
+          <mxGeometry x="70" y="103" width="10" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-4" value="AuthenticationService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="433" y="340" width="184" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-5" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="ttjeTq0sIwaeS2wu7q3j-4" vertex="1">
+          <mxGeometry x="87" y="151" width="10" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-6" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="667" y="340" width="150" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-7" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="ttjeTq0sIwaeS2wu7q3j-6" vertex="1">
+          <mxGeometry x="70" y="247" width="10" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-8" value="Request Update" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-1" target="ttjeTq0sIwaeS2wu7q3j-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="443" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-9" value="Validate Credentials" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-3" target="ttjeTq0sIwaeS2wu7q3j-5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="491" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-10" value="Validation Result" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-5" target="ttjeTq0sIwaeS2wu7q3j-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="428" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-11" value="Update User Data" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-3" target="ttjeTq0sIwaeS2wu7q3j-7" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-12" value="Confirmation" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-7" target="ttjeTq0sIwaeS2wu7q3j-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="537" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-13" value="Success Message" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-3" target="ttjeTq0sIwaeS2wu7q3j-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="218" y="683" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-14" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="80" y="420" width="210" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=0.034;entryY=0.16;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="ttjeTq0sIwaeS2wu7q3j-16" target="ttjeTq0sIwaeS2wu7q3j-14" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ttjeTq0sIwaeS2wu7q3j-16" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;Missing enter and exit into sequence diagram. Also diagram is supposed to show methods interacting in the system but not methods actually exist in this (ex: Request Update should be requestUpdate())." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" parent="1" vertex="1">
+          <mxGeometry x="-250" y="440" width="283" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="8cIh2TiXNf-sRq-2pRnP-1" value="&lt;div&gt;Missing border frame and title.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" vertex="1" parent="1">
+          <mxGeometry x="-90" y="260" width="190" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

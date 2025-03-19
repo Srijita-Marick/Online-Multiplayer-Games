@@ -1,0 +1,203 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36" version="26.1.1">
+  <diagram name="Page-1" id="rtb5xHK6YwCekfUxZ3DS">
+    <mxGraphModel dx="2284" dy="1872" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-1" value="Player" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="20" y="20" width="150" height="1033" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-2" value="FriendSystem" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="381" y="20" width="150" height="1033" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-3" value="DataBase" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" parent="1" vertex="1">
+          <mxGeometry x="690" y="20" width="150" height="1033" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-4" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="Id3Eg4jqLLiBnxcXm7Nx-3" vertex="1">
+          <mxGeometry x="70" y="151" width="10" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-5" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="Id3Eg4jqLLiBnxcXm7Nx-3" vertex="1">
+          <mxGeometry x="70" y="292" width="10" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-6" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" parent="Id3Eg4jqLLiBnxcXm7Nx-3" vertex="1">
+          <mxGeometry x="70" y="681" width="10" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-7" value="alt" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" parent="1" vertex="1">
+          <mxGeometry x="84" y="239" width="696" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-8" value="[Friend Exists]" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" parent="Id3Eg4jqLLiBnxcXm7Nx-7" vertex="1">
+          <mxGeometry x="30" width="666" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-9" value="[Friend Does Not Exist]" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" parent="Id3Eg4jqLLiBnxcXm7Nx-7" vertex="1">
+          <mxGeometry y="194" width="696" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-10" value="alt" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" parent="1" vertex="1">
+          <mxGeometry x="84" y="580" width="696" height="378" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-11" value="[Friend Accepts Request]" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" parent="Id3Eg4jqLLiBnxcXm7Nx-10" vertex="1">
+          <mxGeometry x="30" width="666" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-12" value="[Friend Declines Request]" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" parent="Id3Eg4jqLLiBnxcXm7Nx-10" vertex="1">
+          <mxGeometry y="242" width="696" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-13" value="Send Friend Request (Friend Username)" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-1" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="282" y="123" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-14" value="Check if Friend Exists" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-4" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="619" y="171" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-15" value="Friend Exists?" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-4" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="219" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-16" value="Store Friend Request" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="619" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-17" value="Request Stored" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-5" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-18" value="Friend Request Sent" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="408" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-19" value="Friend Not Found (Error)" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="501" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-20" value="Accept Friend Request" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-1" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="282" y="653" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-21" value="Add Friend to Player&#39;s Friend List" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-6" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="701" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-22" value="Friend Added Successfully" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-3" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625" y="749" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-23" value="Friend Added" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="797" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-24" value="Decline Friend Request" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-1" target="Id3Eg4jqLLiBnxcXm7Nx-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="282" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-25" value="Friend Request Declined" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-2" target="Id3Eg4jqLLiBnxcXm7Nx-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="938" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-26" value="Await Friend Acceptance" style="fillColor=#ffff88;strokeColor=#9E916F;" parent="1" vertex="1">
+          <mxGeometry x="70" y="531" width="411" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-27" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Missing activation bar.&lt;/span&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" parent="1" vertex="1">
+          <mxGeometry x="190" y="140" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-28" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" parent="1" vertex="1">
+          <mxGeometry x="330" y="152.5" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-34" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="70" y="150" width="70" height="910" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-35" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="430" y="140" width="70" height="910" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=1.029;entryY=0.069;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-27" target="Id3Eg4jqLLiBnxcXm7Nx-34" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="167.17000000000002" as="targetPoint" />
+            <mxPoint x="210" y="167.17000000000002" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=-0.01;entryY=0.089;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" target="Id3Eg4jqLLiBnxcXm7Nx-35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="273" y="186" as="targetPoint" />
+            <mxPoint x="390" y="185" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="410" y="185" />
+              <mxPoint x="410" y="221" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-40" value="Sequence never really begins and missing sequence frame and title.&lt;div&gt;Like this:&lt;br&gt;&lt;br&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" parent="1" vertex="1">
+          <mxGeometry x="-210" y="90" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-41" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="60" y="100" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" target="Id3Eg4jqLLiBnxcXm7Nx-41" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="29" y="150" as="targetPoint" />
+            <mxPoint x="-10" y="114" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="10" y="114" />
+              <mxPoint x="10" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-44" value="" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/png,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;" parent="1" vertex="1">
+          <mxGeometry x="-140" y="160" width="91.28" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-45" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=none;strokeColor=#FF9933;" parent="1" vertex="1">
+          <mxGeometry x="160" y="90" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-46" value="Functions should be functions:&lt;div&gt;Send Friend Request (Friend Username) sendFriendRequest(String friendUsername)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFD966;size=22;align=left;" parent="1" vertex="1">
+          <mxGeometry x="160" y="-60" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Id3Eg4jqLLiBnxcXm7Nx-47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#000000;strokeColor=#FF9933;entryX=0;entryY=0;entryDx=110;entryDy=0;entryPerimeter=0;" parent="1" source="Id3Eg4jqLLiBnxcXm7Nx-46" target="Id3Eg4jqLLiBnxcXm7Nx-45" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="289" y="49.97" as="targetPoint" />
+            <mxPoint x="250" y="13.969999999999999" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="270" y="60" />
+              <mxPoint x="270" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
