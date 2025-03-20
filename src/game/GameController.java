@@ -1,7 +1,7 @@
 package game;
 
 /**
- * A class for storing methods which interpret player input and updates the game model accordingly.
+ * A class for storing methods which interpret player input and updates the game data model accordingly.
  */
 public abstract class GameController {
     /**

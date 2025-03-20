@@ -1,7 +1,7 @@
 package game;
 
 /**
- * A class for modelling games. Stores game data and methods for interacting with that data.
+ * A class for modelling game data. Stores game data and methods for interacting with that data.
  */
 public abstract class GameModel {
     /**
