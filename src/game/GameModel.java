@@ -28,7 +28,7 @@ public abstract class GameModel {
     public GameModel(int totalRows, int totalCols, Class<?> allowedPieceClass) {
         this.totalRows = totalRows;
         this.totalCols = totalCols;
-        board = new Piece[totalRows][totalCols];
+        board = new Piece[this.totalRows][this.totalCols];
         this.allowedPieceClass = allowedPieceClass;
     }
 
