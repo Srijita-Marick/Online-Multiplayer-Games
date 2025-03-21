@@ -6,7 +6,7 @@ import game.GameController;
 import java.util.Queue;
 import java.util.Random;
 
-public class MatchMaker {
+public class    MatchMaker {
     protected String MATCHID = "DEFAULT";
     protected Game GAME;
     //Game ENUM needs to move to game package. This is a temporary location
