@@ -5,11 +5,10 @@ import game.GameModel;
 import game.Piece;
 
 
-public class ConnectFour extends GameController {
+public class ConnectFourController extends GameController {
     //This is recommended might change
-    public ConnectFour(ConnectFourModel model) {
-        super(model, 2);
-
+    public ConnectFourController(ConnectFourModel model) {
+        super( model, 2 );
     }
 
 

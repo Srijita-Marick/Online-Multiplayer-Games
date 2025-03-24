@@ -17,7 +17,7 @@ public abstract class Piece {
      */
     private final char symbol;
     /**
-     * The ID of the player who this piece belongs to.
+     * An ID to represent who this piece belongs to.
      */
     private final long ownerID;
 

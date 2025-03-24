@@ -1,17 +1,17 @@
 package game;
 
 /**
- * A class for storing methods which interpret player input and updates the game model accordingly.
+ * A class for storing methods which interpret player input and updates the game data model accordingly.
  */
 public abstract class GameController {
     /**
      * The data model of the game being played.
      */
-    private final GameModel model;
+    protected final GameModel model;
     /**
      * The players in the game.
      */
-    private final PlayerControllerList players;
+    protected final PlayerControllerList players;
     /**
      * Boolean that is true while the game is in play.
      */
@@ -54,6 +54,10 @@ public abstract class GameController {
         Code to handle a player leaving the game and being removed from the player controller list.
          */
         players.remove(player);
+    }
+
+    public PlayerController getCurrentPlayer() {
+        return players.current();
     }
 
     //-------------------------------------------------------------------------------------------------
