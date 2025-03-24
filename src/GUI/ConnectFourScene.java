@@ -7,7 +7,7 @@ public class ConnectFourScene extends GameScene {
     JPanel panel;
 
     public ConnectFourScene(Window window) {
-        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.LIGHTPINK);
+        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.GREEN);
 
         window.add(panel);
     }

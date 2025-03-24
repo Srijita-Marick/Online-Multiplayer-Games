@@ -8,11 +8,11 @@ public class LeaderboardScene extends Scene {
     private JPanel panel;
 
     public LeaderboardScene(Window window, String gameName) {
-        panel = createPanel(0, 0, 1920, 1080, Color.pink);
+        panel = createPanel(0, 0, 1920, 1080, CustomColor.LIGHTPINK);
 
         window.add(panel);
-        panel.add(createButton("Back", 50, 50, 100, 100, Color.white));
-        panel.add(createButton("Start " + gameName, 450, 300, 500, 500, Color.white));
+        panel.add(createButton("Back", 50, 50, 100, 100, CustomColor.WHITE));
+        panel.add(createButton("Start " + gameName, 450, 300, 500, 500, CustomColor.WHITE));
 
     }
 

@@ -8,11 +8,11 @@ public class ProfileScene extends Scene {
     private JPanel panel;
 
     public ProfileScene(Window window) {
-        panel = createPanel(0, 0, screenSize.width, screenSize.height, Color.red);
+        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.RED);
 
         window.add(panel);
 
-        panel.add(createButton("Back", 900, 50, 100, 100, Color.green));
+        panel.add(createButton("Back", 900, 50, 100, 100, CustomColor.GREEN));
     }
 
     @Override

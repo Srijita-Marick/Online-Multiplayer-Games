@@ -9,12 +9,12 @@ public class LoginScene extends Scene {
     private JPanel panel;
 
     public LoginScene(Window window) {
-        panel = createPanel(0, 0, screenSize.width, screenSize.height, Color.GRAY);
+        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.GRAY);
 
         window.add(panel);
 
-        panel.add(createButton("Create Account", 900, 600, 200, 150, Color.cyan));
-        panel.add(createButton("Submit", 300, 600, 200, 150, Color.cyan));
+        panel.add(createButton("Create Account", 900, 600, 200, 150, CustomColor.CYAN));
+        panel.add(createButton("Submit", 300, 600, 200, 150, CustomColor.CYAN));
 
     }
 

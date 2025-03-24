@@ -12,8 +12,8 @@ public class CreateAccountScene extends Scene {
 
         window.add(panel);
 
-        panel.add(createButton("Back", 50, 50, 100, 100, Color.cyan));
-        panel.add(createButton("Submit", 600, 600, 200, 150, Color.cyan));
+        panel.add(createButton("Back", 50, 50, 100, 100, CustomColor.CYAN));
+        panel.add(createButton("Submit", 600, 600, 200, 150, CustomColor.CYAN));
     }
 
     @Override
