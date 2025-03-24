@@ -4,9 +4,9 @@ import match_making.Game;
 import match_making.Match;
 import match_making.Player;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseManager extends AbstractNetworkManager{
     // This is DatabaseManager Class
@@ -47,6 +47,37 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         return "Username not found";
+    }
+
+    public void setPlayerPass(String playerUsername, String playerPass){
+        List<String> fileContent = new ArrayList<>();
+        boolean userFound = false;
+        String filename = "player_profile_info.csv";
+        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerUsername)) {
+                    fileContent.add(playerUsername + "," + playerPass);
+                    userFound = true;
+                } else {
+                    fileContent.add(line);
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if (!userFound) {
+            fileContent.add(playerUsername + "," + playerPass);
+        }
+        try (BufferedWriter fileWriter = new BufferedWriter(new FileWriter(filename))) {
+            for (String line : fileContent) {
+                fileWriter.write(line);
+                fileWriter.newLine();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
