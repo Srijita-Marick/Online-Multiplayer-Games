@@ -4,21 +4,25 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class ProfileScene extends Scene{
+public class ProfileScene extends Scene {
     private JPanel panel;
 
     public ProfileScene(Window window) {
-        panel = createPanel(0, 0, 1920, 1080, Color.red);
+        panel = createPanel(0, 0, screenSize.width, screenSize.height, Color.red);
 
         window.add(panel);
 
-        panel.add(createButton("Button 3", 300, 100, 500, 150, Color.green));
+        panel.add(createButton("Back", 900, 50, 100, 100, Color.green));
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        panel.setVisible(false);
-        new LeaderboardScene((Window) panel.getTopLevelAncestor());
+        JButton button = (JButton) e.getSource();
 
+        if (button.getText().equals("Back")) {
+            new GameLibraryScene((Window) panel.getTopLevelAncestor());
+        }
+
+        panel.setVisible(false);
     }
 }
