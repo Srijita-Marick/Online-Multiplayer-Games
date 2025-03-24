@@ -4,6 +4,10 @@ import match_making.Game;
 import match_making.Match;
 import match_making.Player;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
 public class DatabaseManager extends AbstractNetworkManager{
     // This is DatabaseManager Class
 
@@ -28,4 +32,23 @@ public class DatabaseManager extends AbstractNetworkManager{
     public int getPlayerID(String playerUsername){
         return 123456789;
     }
+
+    public String getPlayerPass(String playerUsername) throws Exception {
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length > 1 && values[0].equals(playerUsername)){
+                    return values[1];
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return "Username not found";
+    }
+
+
+
 }
