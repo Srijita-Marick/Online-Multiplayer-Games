@@ -80,6 +80,29 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
     }
 
+    public String getEmail(int playerID){
+        return null;
+    }
+
+    public void setEmail(int playerID){
+
+    }
+
+    public String getBio(int playerID){
+        return null;
+    }
+
+    public void setBio(int playerID){
+
+    }
+
+    public String getPrivacyLevel(int playerID){
+        return null;
+    }
+
+    public void setPrivacyLevel(int playerID){
+
+    }
 
 
 }
