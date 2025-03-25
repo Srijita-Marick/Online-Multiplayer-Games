@@ -81,7 +81,19 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getEmail(int playerID){
-        return null;
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length > 1 && values[0].equals(playerID)){
+                    return values[2];
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return "email not found";
     }
 
     public void setEmail(int playerID, String email){
@@ -89,7 +101,19 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getBio(int playerID){
-        return null;
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length > 1 && values[0].equals(playerID)){
+                    return values[3];
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return "Bio not found";
     }
 
     public void setBio(int playerID, String bio){
@@ -97,7 +121,19 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getPrivacyLevel(int playerID){
-        return null;
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length > 1 && values[0].equals(playerID)){
+                    return values[4];
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return "Privacy level not found";
     }
 
     public void setPrivacyLevel(int playerID, String privacyLevel){
