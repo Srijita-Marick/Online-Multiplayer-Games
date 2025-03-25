@@ -11,7 +11,17 @@ public class MatchMaker {
     Player PLAYER1;
     Player PLAYER2;
 
-    MatchMaker(Player player1,Player player2,Game game) {
+    /**
+     * Basic constructor for MatchMaker
+     *
+     * @param player1
+     *      The player 1 info
+     * @param player2
+     *      The player 2 info
+     * @param game
+     *      The game that they are playing
+     */
+    MatchMaker(Player player1,Player player2,Game game){
         MatchmakerQuery matchmakerQuery = new MatchmakerQuery();
         this.PLAYER1 = player1;
         this.PLAYER2 = player2;
@@ -19,7 +29,15 @@ public class MatchMaker {
 
         //Check if player is solo queueing
         if(this.PLAYER2 == null){
+            findMatch(this.PLAYER1,this.GAME);
+        }else{
+            //Create match for two players
+            String MatchID = matchmakerQuery.createMatch(this.PLAYER1,this.PLAYER2,this.GAME);
+            Match match = matchmakerQuery.getMatch(MatchID);
 
+            //Join the match for those players
+            joinMatch(PLAYER1,match);
+            joinMatch(PLAYER2,match);
         }
     }
 
@@ -31,7 +49,7 @@ public class MatchMaker {
      * @param game
      *      The game type
      */
-    public void findMatch(Player player1, Game game) throws InterruptedException {
+    public void findMatch(Player player1, Game game) {
 
         this.PLAYER1 = player1;
         this.GAME = game;
@@ -61,7 +79,11 @@ public class MatchMaker {
                     ELOdifference = 10000000;
                 }
                 System.out.println("Finding Match");
-                Thread.sleep(5000);
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             }else{
                 this.PLAYER2 = playersList[0];
                 for (int i=0;i<playersList.length;i++){
@@ -80,20 +102,20 @@ public class MatchMaker {
      * Join a match that was already made
      *
      * @param player
+     *      The player that join the match
      * @param match
+     *      The match that was created
      * @return status
      *      return a boolean statement to networking
      */
     public boolean joinMatch(Player player,Match match){
         //TODO: Check if the match is available
-
         //Check if match exist in database
         if(MATCHMAKERQUERY.getMatch(match.MATCHID) == null){
             System.err.println("Match does not exist in database");
             //If not create the match in database
             MATCHMAKERQUERY.createMatch(this.PLAYER1,this.PLAYER2,this.GAME);
         }
-
         //TODO: Check if the match has a player
 
         //TODO: Connect the player to the match via networking

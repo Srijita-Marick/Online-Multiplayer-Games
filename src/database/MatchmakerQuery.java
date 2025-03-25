@@ -28,8 +28,10 @@ public class MatchmakerQuery {
         return match;
     }
 
-    public void createMatch(Player player1,Player player2,Game game){
+    public String createMatch(Player player1,Player player2,Game game){
+        String MatchID = createMatchID();
 
+        return MatchID;
     }
 
     /**
