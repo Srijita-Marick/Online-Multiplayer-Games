@@ -31,17 +31,4 @@ abstract class Scene implements ActionListener {
 
         return button;
     }
-
-    // If you want to set a custom font
-    public JButton createButton(String text, Font font, int x, int y, int width, int height, Color color) {
-        JButton button = new JButton();
-        button.setBounds(x, y, width, height);
-        button.setBackground(color);
-        button.setText(text);
-        button.setFont(font);
-        button.setFocusable(false);
-        button.addActionListener(this);
-
-        return button;
-    }
 }

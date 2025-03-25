@@ -14,6 +14,8 @@ public class Window extends JFrame {
         this.setLayout(null);
         this.setVisible(true);
 
-        new LoginScene(this);
+        new ExampleScene(this); //Comment If not looking at an example
+        //new LoginScene(this); //Uncomment for program to work.
+
     }
 }
