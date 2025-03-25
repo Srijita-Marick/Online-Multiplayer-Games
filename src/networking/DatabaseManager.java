@@ -21,24 +21,10 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null;
     }
 
-    public int getPlayerELO(int playerID){
-        // READ FROM DATABASE MATCHING PLAYER ID WITH AN ELO
-        int elo = 0;
-        return elo;
-    }
-
-    public void updatePlayerElo(int playerID, int elo){
-        // WRITE TO DATABASE
-    }
-
-    public int getPlayerID(String playerUsername){
-        return 123456789;
-    }
-
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     // needs to be completed
     public int createNewProfile(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -73,7 +59,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getPlayerPass(int playerID) throws Exception {
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -89,8 +75,8 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int setPlayerPass(int playerID, String playerPass){
-        String fileName = "player_profile_info_demo.csv";
-        File inputFile = new File("player_profile_info_demo.csv");
+        String fileName = "player_profile_info.csv";
+        File inputFile = new File("player_profile_info.csv");
         File tempFile = new File("temp_profile.csv" );
         boolean playerFound = false;
 
@@ -135,7 +121,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getEmail(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -155,7 +141,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getBio(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -175,7 +161,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getPrivacyLevel(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -195,7 +181,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
     // RETURNS A LIST OF PLAYER IDs
     public int[] getFriendList(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader((new FileReader(filename)))){
             String line;
             while((line = fileReader.readLine()) != null) {
@@ -231,7 +217,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
     public int getAvatar(int playerID){
-        String filename = "player_profile_info_demo.csv";
+        String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -257,7 +243,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int getGameWins(int playerID, Game game){
-        String filename = "player_game_history_demo.csv";
+        String filename = "player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -293,7 +279,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
 
     public int getGamesPlayed(int playerID, Game game){
-        String filename = "player_game_history_demo.csv";
+        String filename = "player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -328,7 +314,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int getTimePlayed(int playerID, Game game){
-        String filename = "player_game_history_demo.csv";
+        String filename = "player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -359,6 +345,37 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     }
     public void addTimePlayed(int playerID, Game game){
+    }
 
+    public int getPlayerELO(int playerID, Game game){
+        String filename = "player_game_history.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                    int index = 0;
+                    switch(game){
+                        case Game.Chess: index = 3; break;
+                        case Game.ConnectFour: index = 6; break;
+                        case Game.TicTacToe: index = 9; break;
+                    }
+                    String timeString = values[index];
+                    try{
+                        int timePlayed = Integer.parseInt(timeString);
+                        return timePlayed;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void updatePlayerElo(int playerID, int elo){
+        // WRITE TO DATABASE
     }
 }
