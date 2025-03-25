@@ -33,13 +33,13 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 123456789;
     }
 
-    public String getPlayerPass(String playerUsername) throws Exception {
+    public String getPlayerPass(int playerID) throws Exception {
         String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerUsername)){
+                if(values.length > 1 && values[0].equals(playerID)){
                     return values[1];
                 }
             }
@@ -49,7 +49,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Username not found";
     }
 
-    public void setPlayerPass(String playerUsername, String playerPass){
+    public void setPlayerPass(int playerID, String playerPass){
         List<String> fileContent = new ArrayList<>();
         boolean userFound = false;
         String filename = "player_profile_info.csv";
@@ -57,8 +57,8 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerUsername)) {
-                    fileContent.add(playerUsername + "," + playerPass);
+                if (values.length > 1 && values[0].equals(playerID)) {
+                    fileContent.add(playerID + "," + playerPass);
                     userFound = true;
                 } else {
                     fileContent.add(line);
@@ -68,7 +68,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         if (!userFound) {
-            fileContent.add(playerUsername + "," + playerPass);
+            fileContent.add(playerID + "," + playerPass);
         }
         try (BufferedWriter fileWriter = new BufferedWriter(new FileWriter(filename))) {
             for (String line : fileContent) {
