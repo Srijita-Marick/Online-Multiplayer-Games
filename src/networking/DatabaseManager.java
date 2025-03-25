@@ -139,6 +139,172 @@ public class DatabaseManager extends AbstractNetworkManager{
     public void setPrivacyLevel(int playerID, String privacyLevel){
 
     }
+    // RETURNS A LIST OF PLAYER IDs
+    public int[] getFriendList(int playerID){
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader((new FileReader(filename)))){
+            String line;
+            while((line = fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerID)){
+                    String friends_list_concat = values[5];
+                    String[] friendListString = friends_list_concat.split("-");
+                    if (friendListString.length > 1) {
+                        int[] friendList = new int[friendListString.length];
+                        for (int i = 0; i < friendListString.length; i++) {
+                            try {
+                                friendList[i] = Integer.parseInt(friendListString[i]);
+                            } catch (NumberFormatException e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
+                        return friendList;
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new int[0];
+    }
+
+    public void setFriendList(int playerID, String[] friends_list){
+
+    }
+    public void addNewFriend(int playerID, int friendID){
+
+    }
+
+    // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
+    public int getAvatar(int playerID){
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerID)) {
+                    String stringId = values[6];
+                    try {
+                        int avatarID = Integer.parseInt(stringId);
+                        return avatarID;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void setAvatar(int playerID, int avatarID){
+
+    }
+
+    public int getGameWins(int playerID, Game game){
+        String filename = "player_game_history.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerID)) {
+                    int index = 0;
+                    switch(game){
+                        case Game.Chess: index = 1; break;
+                        case Game.ConnectFour: index = 4; break;
+                        case Game.TicTacToe: index = 7; break;
+                    }
+                    String winString = values[index];
+                    try{
+                        int wins = Integer.parseInt(winString);
+                        return wins;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void setGameWins(int playerID, int gameWins, Game game){
+
+    }
+    public void addGameWin(int playerID, Game game){
+
+    }
 
 
+    public int getGamesPlayed(int playerID, Game game){
+        String filename = "player_game_history.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerID)) {
+                    int index = 0;
+                    switch(game){
+                        case Game.Chess: index = 2; break;
+                        case Game.ConnectFour: index = 5; break;
+                        case Game.TicTacToe: index = 8; break;
+                    }
+                    String gameString = values[index];
+                    try{
+                        int gamesPlayed = Integer.parseInt(gameString);
+                        return gamesPlayed;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void setGamesPlayed(int playerID, int gamesPlayed, Game game){
+
+    }
+    public void addGamePlayed(int playerID, Game game){
+
+    }
+
+    public int getTimePlayed(int playerID, Game game){
+        String filename = "player_game_history.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length > 1 && values[0].equals(playerID)) {
+                    int index = 0;
+                    switch(game){
+                        case Game.Chess: index = 3; break;
+                        case Game.ConnectFour: index = 6; break;
+                        case Game.TicTacToe: index = 9; break;
+                    }
+                    String timeString = values[index];
+                    try{
+                        int timePlayed = Integer.parseInt(timeString);
+                        return timePlayed;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void setTimePlayed(int playerID, int timePlayed, Game game){
+
+    }
+    public void addTimePlayed(int playerID, Game game){
+
+    }
 }
