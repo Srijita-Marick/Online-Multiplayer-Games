@@ -12,6 +12,7 @@ import java.util.List;
 public class DatabaseManager extends AbstractNetworkManager{
     // This is DatabaseManager Class
     public static final int TOTAL_VALUES_PROFILE = 8;
+    public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
 
     public DatabaseManager() { // Constructor
         super();
@@ -242,18 +243,58 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     }
 
-    public int getGameWins(int playerID, Game game){
-        String filename = "player_game_history.csv";
+
+
+
+    /*
+        FUNCTIONS PRIMARILY FOR MATCHMAKING AND LEADERBOARD
+     */
+
+
+    public int getPlayerELO(int playerID, Game game){
+        String filename = "player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
                         case Game.Chess: index = 1; break;
-                        case Game.ConnectFour: index = 4; break;
-                        case Game.TicTacToe: index = 7; break;
+                        case Game.ConnectFour: index = 5; break;
+                        case Game.TicTacToe: index = 9; break;
+                    }
+                    String ELOString = values[index];
+                    try{
+                        int ELO = Integer.parseInt(ELOString);
+                        return ELO;
+                    } catch (NumberFormatException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+    public void setPlayerElo(int playerID, int elo){
+        // WRITE TO DATABASE
+    }
+
+    public int getGameWins(int playerID, Game game){
+        String filename = "player_game_stats.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                    int index = 0;
+                    switch(game){
+                        case Game.Chess: index = 2; break;
+                        case Game.ConnectFour: index = 6; break;
+                        case Game.TicTacToe: index = 10; break;
                     }
                     String winString = values[index];
                     try{
@@ -279,17 +320,17 @@ public class DatabaseManager extends AbstractNetworkManager{
 
 
     public int getGamesPlayed(int playerID, Game game){
-        String filename = "player_game_history.csv";
+        String filename = "player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
-                        case Game.Chess: index = 2; break;
-                        case Game.ConnectFour: index = 5; break;
-                        case Game.TicTacToe: index = 8; break;
+                        case Game.Chess: index = 3; break;
+                        case Game.ConnectFour: index = 7; break;
+                        case Game.TicTacToe: index = 11; break;
                     }
                     String gameString = values[index];
                     try{
@@ -314,17 +355,17 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int getTimePlayed(int playerID, Game game){
-        String filename = "player_game_history.csv";
+        String filename = "player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
-                        case Game.Chess: index = 3; break;
-                        case Game.ConnectFour: index = 6; break;
-                        case Game.TicTacToe: index = 9; break;
+                        case Game.Chess: index = 4; break;
+                        case Game.ConnectFour: index = 8; break;
+                        case Game.TicTacToe: index = 12; break;
                     }
                     String timeString = values[index];
                     try{
@@ -347,35 +388,4 @@ public class DatabaseManager extends AbstractNetworkManager{
     public void addTimePlayed(int playerID, Game game){
     }
 
-    public int getPlayerELO(int playerID, Game game){
-        String filename = "player_game_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
-                    int index = 0;
-                    switch(game){
-                        case Game.Chess: index = 3; break;
-                        case Game.ConnectFour: index = 6; break;
-                        case Game.TicTacToe: index = 9; break;
-                    }
-                    String timeString = values[index];
-                    try{
-                        int timePlayed = Integer.parseInt(timeString);
-                        return timePlayed;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return -1;
-    }
-
-    public void updatePlayerElo(int playerID, int elo){
-        // WRITE TO DATABASE
-    }
 }
