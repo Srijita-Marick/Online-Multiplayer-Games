@@ -4,5 +4,6 @@ import game.GameController;
 
 public class Match {
     protected String MATCHID;
-    GameController GAMECONTROLLER;
+    Player player1;
+    Player player2;
 }

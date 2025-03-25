@@ -1,39 +1,58 @@
 package match_making;
 
 import database.MatchmakerQuery;
-import game.GameController;
 
-import java.util.Queue;
-import java.util.Random;
-
-public class    MatchMaker {
-    protected String MATCHID = "DEFAULT";
+public class MatchMaker {
     protected Game GAME;
     //Game ENUM needs to move to game package. This is a temporary location
-    MatchmakerQuery matchmakerQuery;
+
+    MatchmakerQuery MATCHMAKERQUERY;
+
+    Player PLAYER1;
+    Player PLAYER2;
+
+    MatchMaker(Player player1,Player player2,Game game) {
+        MatchmakerQuery matchmakerQuery = new MatchmakerQuery();
+        this.PLAYER1 = player1;
+        this.PLAYER2 = player2;
+        this.GAME = game;
+
+        //Check if player is solo queueing
+        if(this.PLAYER2 == null){
+
+        }
+    }
 
     /**
      * Adding the player into the queue appropriate to their ELO and updating it to the database
      *
-     * @param player
+     * @param player1
      *      The player info
      * @param game
      *      The game type
      */
-    public void findMatch(Player player, Game game) throws InterruptedException {
+    public void findMatch(Player player1, Game game) throws InterruptedException {
+
+        this.PLAYER1 = player1;
+        this.GAME = game;
+
         int ELOdifference = 0;
+
         String status = "Looking";
+
         boolean playerFound = false;
-        int MatchMakingAttempts = 0;
+
         while(!playerFound){
-            int minELO = player.ELO - ELOdifference;
-            int maxELO = player.ELO + ELOdifference;
+            int minELO = player1.ELO - ELOdifference;
+            int maxELO = player1.ELO + ELOdifference;
+
             if(minELO < 0){
                 minELO = 0;
             }
-            Player[] playersList = matchmakerQuery.getPlayer(minELO,maxELO,game,status);
+
+            Player[] playersList = MATCHMAKERQUERY.getPlayerList(minELO,maxELO,game,status);
+
             if(playersList == null){
-                MatchMakingAttempts += 1;
                 if (ELOdifference<=300){
                     ELOdifference += 100;
                 }else if(ELOdifference <= 1000){
@@ -41,99 +60,20 @@ public class    MatchMaker {
                 }else{
                     ELOdifference = 10000000;
                 }
+                System.out.println("Finding Match");
                 Thread.sleep(5000);
             }else{
-                
+                this.PLAYER2 = playersList[0];
+                for (int i=0;i<playersList.length;i++){
+                    Player currentPlayer = playersList[i];
+                    if (Math.abs(currentPlayer.ELO-player1.ELO)<Math.abs(PLAYER2.ELO)-player1.ELO)
+                        this.PLAYER2 = currentPlayer;
+                }
+                playerFound = true;
             }
         }
 
-    }
-
-    /**
-     * Auto creating the match from the queue from the database for every elo and game
-     */
-    public void AutoCreateMatch(){
-        //Initializing Rank and Game variable
-        Rank BronzeRank = Rank.BRONZE;
-        Rank SilverRank = Rank.SILVER;
-        Rank GoldRank = Rank.GOLD;
-        Rank PlatinumRank = Rank.PLATINUM;
-        Rank EmeraldRank = Rank.EMERALD;
-        Rank DiamondRank = Rank.DIAMOND;
-
-        Game ChessGame = Game.Chess;
-        Game TicTacToeGame = Game.TicTacToe;
-        Game ConnectFourGame = Game.ConnectFour;
-
-        //Chess Bronze Rank thread
-        Runnable BronzeChessMatchTask = new Runnable() {
-            @Override
-            public void run() {
-                createMatchFromQueue(BronzeRank,ChessGame);
-            }
-        };
-        Thread BronzeChess = new Thread(BronzeChessMatchTask);
-        BronzeChess.start();
-
-        //Chess Silver Rank Thread
-        Runnable SilverChessMatchTask = new Runnable() {
-            @Override
-            public void run() {
-                createMatchFromQueue(SilverRank,ChessGame);
-            }
-        };
-        Thread SilverChess = new Thread(SilverChessMatchTask);
-        SilverChess.start();
-
-        //Chess Gold Rank Thread
-        Runnable GoldChessMatchTask = new Runnable() {
-            @Override
-            public void run() {
-                createMatchFromQueue(GoldRank,ChessGame);
-            }
-        };
-        Thread GoldChess = new Thread(GoldChessMatchTask);
-        GoldChess.start();
-
-    }
-
-    /**
-     *
-     * @param rank
-     *      Rank of the player in the queue
-     * @param game
-     *      Game being play
-     * @return GameController
-     *      return game controller for the game to network
-     */
-    //Currently awaiting game logic to finish GameController
-    public void createMatchFromQueue(Rank rank, Game game){
-        int minimumELO = rank.getMinimumELO();
-        int maximumELO = rank.getMaximumELO();
-        Queue gameQueue = matchmakerQuery.GetMatchQueue(minimumELO,maximumELO,game);
-        Player player1 = (Player) gameQueue.remove();
-        Player player2 = (Player) gameQueue.remove();
-
-    }
-
-    /**
-     * Creating match for players in the same party
-     *
-     * @param player1
-     *      Player 1 info
-     * @param player2
-     *      Player 2 info
-     * @param game
-     *      The game being played
-     * @return GameController
-     *      Return game controller for the game to network
-     */
-    public GameController createMatch(Player player1, Player player2, Game game) {
-        GameController gameController = new GameController() {
-        };
-
-
-        return gameController;
+        MATCHMAKERQUERY.createMatch(this.PLAYER1,this.PLAYER2,game);
     }
 
     /**
@@ -146,6 +86,13 @@ public class    MatchMaker {
      */
     public boolean joinMatch(Player player,Match match){
         //TODO: Check if the match is available
+
+        //Check if match exist in database
+        if(MATCHMAKERQUERY.getMatch(match.MATCHID) == null){
+            System.err.println("Match does not exist in database");
+            //If not create the match in database
+            MATCHMAKERQUERY.createMatch(this.PLAYER1,this.PLAYER2,this.GAME);
+        }
 
         //TODO: Check if the match has a player
 
@@ -161,23 +108,5 @@ public class    MatchMaker {
         }
     }
 
-    /**
-     * Create a random 13 digit match ID
-     * @return MatchID
-     *      The match id of the match
-     */
-    public String createMatchID(){
-        String MatchID;
-        String randomDigit = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        Random random = new Random();
-        StringBuilder MatchIDBuilder = new StringBuilder(13);
 
-        //Generate a 13 digit ID
-        for(int i=0;i<13;i++){
-            int index = random.nextInt(randomDigit.length());
-            MatchIDBuilder.append(randomDigit.charAt(index));
-        }
-        MatchID = MatchIDBuilder.toString();
-        return MatchID;
-    }
 }
