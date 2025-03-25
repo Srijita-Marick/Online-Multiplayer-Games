@@ -6,10 +6,12 @@ import match_making.Player;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class DatabaseManager extends AbstractNetworkManager{
     // This is DatabaseManager Class
+    public static final int TOTAL_VALUES_PROFILE = 8;
 
     public DatabaseManager() { // Constructor
         super();
@@ -70,33 +72,58 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public void setPlayerPass(int playerID, String playerPass){
-        List<String> fileContent = new ArrayList<>();
-        boolean userFound = false;
-        String filename = "player_profile_info.csv";
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+        String fileName = "player_profile_info.csv";
+        File inputFile = new File("player_profile_info.csv");
+        File tempFile = new File("temp_profile.csv" );
+        boolean playerFound = false;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+
             String line;
-            while ((line = fileReader.readLine()) != null) {
+
+            while ((line = reader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)) {
-                    fileContent.add(playerID + "," + playerPass);
-                    userFound = true;
-                } else {
-                    fileContent.add(line);
+
+                // If it's the correct player, update the field
+                if (values.length >= TOTAL_VALUES_PROFILE && values[0].equals(playerID)) {
+                    values[2] = playerPass;
+                    playerFound = true;
                 }
+
+                // Ensure correct CSV format (fill missing fields)
+                if (values.length < TOTAL_VALUES_PROFILE) {
+                    values = Arrays.copyOf(values, TOTAL_VALUES_PROFILE);
+                    for (int i = 0; i < TOTAL_VALUES_PROFILE; i++) {
+                        if (values[i] == null) values[i] = "";
+                    }
+                }
+
+                writer.write(String.join(",", values));
+                writer.newLine();
             }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        if (!userFound) {
-            fileContent.add(playerID + "," + playerPass);
-        }
-        try (BufferedWriter fileWriter = new BufferedWriter(new FileWriter(filename))) {
-            for (String line : fileContent) {
-                fileWriter.write(line);
-                fileWriter.newLine();
+        if (!playerFound) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, true))) { // Append mode
+                String[] newValues = new String[TOTAL_VALUES_PROFILE];
+                Arrays.fill(newValues, "");
+                newValues[0] = String.valueOf(playerID);
+                newValues[2] = playerPass;
+
+                writer.write(String.join(",", newValues));
+                writer.newLine();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        }
+
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+            System.out.println("File updated successfully.");
+        } else {
+            System.out.println("Error updating file.");
         }
     }
 
