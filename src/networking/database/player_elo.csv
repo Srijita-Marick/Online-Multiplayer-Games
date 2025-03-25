@@ -1,8 +1,2 @@
-PLAYER MATCHED WITH ELO I.E: DATA FOR MATCHMAKING INFORMATION
-
-format:
-<PlayerID>,<ChessELO>,<ConnectFourELO>,<TicTacToeELO> // This is if ELO is split between games, if not it saves a single number
-
-example:
 123456789,350,299,013
 987654321,279,167,159

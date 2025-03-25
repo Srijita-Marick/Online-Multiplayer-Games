@@ -1,5 +1,1 @@
-<playerID>,<wins>,<gamesPlayed>,<timePlayed>
-
-POSSIBLE OTHER FORMAT IF ALL 3 GAMES ARE CONSIDERED
-
-<playerID>,<chessWins>,<chessGamesPlayed>,<chessTimePlayed>,<connectFourWins>,<connectFourGamesPlayed>,<connectFourTimePlayed>,<ticTacToeWins>,<ticTacToeGamesPlayed>,<ticTacToeTimePlayed>
+123456789,1,5,10293,2,50,2309,10,11,93212092983
