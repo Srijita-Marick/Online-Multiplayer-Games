@@ -33,7 +33,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 123456789;
     }
 
-    public String getPlayerPass(int playerID) throws Exception {
+    public String getPLayerUsername(int playerID){
         String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -47,6 +47,26 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         return "Username not found";
+    }
+
+    public void setPlayerUsername(int playerID, String username){
+
+    }
+
+    public String getPlayerPass(int playerID) throws Exception {
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length > 1 && values[0].equals(playerID)){
+                    return values[2];
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return "User not found";
     }
 
     public void setPlayerPass(int playerID, String playerPass){
@@ -87,7 +107,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
                 if(values.length > 1 && values[0].equals(playerID)){
-                    return values[2];
+                    return values[3];
                 }
             }
         }catch (IOException e) {
@@ -107,7 +127,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
                 if(values.length > 1 && values[0].equals(playerID)){
-                    return values[3];
+                    return values[4];
                 }
             }
         }catch (IOException e) {
@@ -127,7 +147,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
                 if(values.length > 1 && values[0].equals(playerID)){
-                    return values[4];
+                    return values[5];
                 }
             }
         }catch (IOException e) {
@@ -147,7 +167,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length > 1 && values[0].equals(playerID)){
-                    String friends_list_concat = values[5];
+                    String friends_list_concat = values[6];
                     String[] friendListString = friends_list_concat.split("-");
                     if (friendListString.length > 1) {
                         int[] friendList = new int[friendListString.length];
@@ -183,7 +203,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length > 1 && values[0].equals(playerID)) {
-                    String stringId = values[6];
+                    String stringId = values[7];
                     try {
                         int avatarID = Integer.parseInt(stringId);
                         return avatarID;
