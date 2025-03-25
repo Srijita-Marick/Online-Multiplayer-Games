@@ -34,7 +34,6 @@ public class LeaderboardScene extends Scene {
 
         }
 
-
         panel.setVisible(false);
 
     }
