@@ -35,13 +35,30 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 123456789;
     }
 
-    public String getPLayerUsername(int playerID){
+    // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
+    // needs to be completed
+    public int createNewProfile(int playerID){
         String filename = "player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerID)){
+                if(values.length >= TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
+                    return -1;
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+    public String getPlayerUsername(int playerID){
+        String filename = "player_profile_info.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(","); // Split the string by comma
+                if(values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
                     return values[1];
                 }
             }
@@ -61,7 +78,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerID)){
+                if(values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
                     return values[2];
                 }
             }
@@ -71,7 +88,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "User not found";
     }
 
-    public void setPlayerPass(int playerID, String playerPass){
+    public int setPlayerPass(int playerID, String playerPass){
         String fileName = "player_profile_info.csv";
         File inputFile = new File("player_profile_info.csv");
         File tempFile = new File("temp_profile.csv" );
@@ -86,7 +103,7 @@ public class DatabaseManager extends AbstractNetworkManager{
                 String[] values = line.split(",");
 
                 // If it's the correct player, update the field
-                if (values.length >= TOTAL_VALUES_PROFILE && values[0].equals(playerID)) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     values[2] = playerPass;
                     playerFound = true;
                 }
@@ -95,7 +112,7 @@ public class DatabaseManager extends AbstractNetworkManager{
                 if (values.length < TOTAL_VALUES_PROFILE) {
                     values = Arrays.copyOf(values, TOTAL_VALUES_PROFILE);
                     for (int i = 0; i < TOTAL_VALUES_PROFILE; i++) {
-                        if (values[i] == null) values[i] = "";
+                        if (values[i] == null) values[i] = "null";
                     }
                 }
 
@@ -106,25 +123,15 @@ public class DatabaseManager extends AbstractNetworkManager{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        if (!playerFound) {
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, true))) { // Append mode
-                String[] newValues = new String[TOTAL_VALUES_PROFILE];
-                Arrays.fill(newValues, "");
-                newValues[0] = String.valueOf(playerID);
-                newValues[2] = playerPass;
-
-                writer.write(String.join(",", newValues));
-                writer.newLine();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        if(!playerFound){
+            return -1;
         }
-
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+        if (tempFile.renameTo(inputFile) && inputFile.delete()) {
             System.out.println("File updated successfully.");
         } else {
             System.out.println("Error updating file.");
         }
+        return 1;
     }
 
     public String getEmail(int playerID){
@@ -133,7 +140,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerID)){
+                if(values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     return values[3];
                 }
             }
@@ -153,7 +160,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerID)){
+                if(values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
                     return values[4];
                 }
             }
@@ -173,7 +180,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if(values.length > 1 && values[0].equals(playerID)){
+                if(values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
                     return values[5];
                 }
             }
@@ -193,7 +200,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)){
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
                     String friends_list_concat = values[6];
                     String[] friendListString = friends_list_concat.split("-");
                     if (friendListString.length > 1) {
@@ -229,7 +236,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     String stringId = values[7];
                     try {
                         int avatarID = Integer.parseInt(stringId);
@@ -255,7 +262,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
                         case Game.Chess: index = 1; break;
@@ -291,7 +298,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
                         case Game.Chess: index = 2; break;
@@ -326,7 +333,7 @@ public class DatabaseManager extends AbstractNetworkManager{
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length > 1 && values[0].equals(playerID)) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
                     int index = 0;
                     switch(game){
                         case Game.Chess: index = 3; break;
