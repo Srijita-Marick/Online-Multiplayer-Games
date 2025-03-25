@@ -84,7 +84,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null;
     }
 
-    public void setEmail(int playerID){
+    public void setEmail(int playerID, String email){
 
     }
 
@@ -92,7 +92,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null;
     }
 
-    public void setBio(int playerID){
+    public void setBio(int playerID, String bio){
 
     }
 
@@ -100,7 +100,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null;
     }
 
-    public void setPrivacyLevel(int playerID){
+    public void setPrivacyLevel(int playerID, String privacyLevel){
 
     }
 
