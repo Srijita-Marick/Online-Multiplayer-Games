@@ -11,18 +11,18 @@ abstract class Scene implements ActionListener {
     public Scene() {
     }
 
-    public JPanel createPanel(int x, int y, int width, int height, Color color) {
+    public JPanel createPanel(double x, double y, double width, double height, Color color) {
         JPanel createdPanel = new JPanel();
-        createdPanel.setBounds(x, y, width, height);
+        createdPanel.setBounds((int) x, (int) y, (int) width, (int) height);
         createdPanel.setBackground(color);
         createdPanel.setLayout(null);
 
         return createdPanel;
     }
 
-    public JButton createButton(String text, int x, int y, int width, int height, Color color) {
+    public JButton createButton(String text, double x, double y, double width, double height, Color color) {
         JButton button = new JButton();
-        button.setBounds(x, y, width, height);
+        button.setBounds((int) x, (int) y, (int) width, (int) height);
         button.setBackground(color);
         button.setText(text);
         button.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));

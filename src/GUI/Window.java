@@ -11,11 +11,10 @@ public class Window extends JFrame {
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setBounds(0, 0, screenSize.width, screenSize.height);
         this.setResizable(false);
-        this.setLayout(null);
         this.setVisible(true);
 
-        new ExampleScene(this); //Comment If not looking at an example
-        //new LoginScene(this); //Uncomment for program to work.
+        //new ExampleScene(this); //Comment If not looking at an example
+        new LoginScene(this); //Uncomment for program to work.
 
     }
 }
