@@ -1,13 +1,15 @@
-package match_making;
+package leaderboard;
+
+import match_making.Game;
 
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
  */
 public class MatchInfo {
-    private long gameID;
-    private long player1ID;
-    private long player2ID;
-    private long winnerID;
+    private final Game game;
+    private final int player1ID;
+    private final int player2ID;
+    private int winnerID;
     private boolean completed;
     private int numberMoves;
     private long timePlayed;
@@ -16,19 +18,19 @@ public class MatchInfo {
      * Gets the system-wide ID of a game. For example Chess would have a separate ID from Checkers.
      * @return Globally unique identifier for a game.
      */
-    public long getGameID() {
-        return gameID;
+    public Game getGameID() {
+        return game;
     }
 
-    public long getPlayer1ID() {
+    public int getPlayer1ID() {
         return player1ID;
     }
 
-    public long getPlayer2ID() {
+    public int getPlayer2ID() {
         return player2ID;
     }
 
-    public long getWinnerID() {
+    public int getWinnerID() {
         return winnerID;
     }
 
@@ -44,7 +46,7 @@ public class MatchInfo {
         return timePlayed;
     }
 
-    public void setWinnerID(long winnerID) {
+    public void setWinnerID(int winnerID) {
         this.winnerID = winnerID;
     }
 
@@ -66,10 +68,12 @@ public class MatchInfo {
      * data.
      * @param player1ID Globally unique identifier of player one. Same as account identifier.
      * @param player2ID Globally unique identifier of player two. Same as account identifier.
+     * @param game Game that this info is for.
      */
-    public MatchInfo(long player1ID, long player2ID) {
+    public MatchInfo(int player1ID, int player2ID, Game game) {
         this.player1ID = player1ID;
         this.player2ID = player2ID;
+        this.game = game;
     }
 
 }
