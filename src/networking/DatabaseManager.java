@@ -25,10 +25,101 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null;
     }
 
+    public static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const){
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                    return values;
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new String[0]; // FAILURE
+    }
+
+    public static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value){
+        if (index_of_value > 0) {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            boolean playerFound = false;
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] values = line.split(",");
+
+                    // If it's the correct player, update the field
+                    if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                        values[index_of_value] = value;
+                        playerFound = true;
+                    }
+                    // Ensure correct CSV format (fill missing fields)
+                    //if (values.length < total_values_const) {
+                    //    values = Arrays.copyOf(values, total_values_const);
+                    //    for (int i = 0; i < total_values_const; i++) {
+                    //        if (values[i] == null) values[i] = "null";
+                    //    }
+                    //}
+                    writer.write(String.join(",", values));
+                    writer.newLine();
+                }
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            if (!playerFound) {
+                return -1;
+            }
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
+        }
+        return 1;
+    }
+
+    public static int writeValueToDatabaseFileForMatchID(String filename, String matchID, int total_values_const, String value, int index_of_value){
+        if (index_of_value > 0) {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            boolean playerFound = false;
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] values = line.split(",");
+
+                    // If it's the correct match, update the field
+                    if (values.length == total_values_const && values[0].equals(matchID)) {
+                        values[index_of_value] = value;
+                        playerFound = true;
+                    }
+                    writer.write(String.join(",", values));
+                    writer.newLine();
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            if (!playerFound) {
+                return -1;
+            }
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
+        }
+        return 1;
+    }
+
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     // needs to be completed
-    public int createNewProfile(int playerID){
-        String filename = "player_profile_info.csv";
+    public static int createNewProfile(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -42,8 +133,8 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return -1;
     }
-    public String getPlayerUsername(int playerID){
-        String filename = "player_profile_info.csv";
+    public static String getPlayerUsername(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -58,12 +149,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Username not found";
     }
 
-    public void setPlayerUsername(int playerID, String username){
+    public static void setPlayerUsername(int playerID, String username){
 
     }
 
-    public String getPlayerPass(int playerID) throws Exception {
-        String filename = "player_profile_info.csv";
+    public static String getPlayerPass(int playerID) throws Exception {
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -78,10 +169,10 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "User not found";
     }
 
-    public int setPlayerPass(int playerID, String playerPass){
-        String fileName = "player_profile_info.csv";
-        File inputFile = new File("player_profile_info.csv");
-        File tempFile = new File("temp_profile.csv" );
+    public static int setPlayerPass(int playerID, String playerPass){
+        String fileName = "src/networking/database/player_profile_info.csv";
+        File inputFile = new File("src/networking/database/player_profile_info.csv");
+        File tempFile = new File("src/networking/database/temp_profile.csv" );
         boolean playerFound = false;
 
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
@@ -116,7 +207,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         if(!playerFound){
             return -1;
         }
-        if (tempFile.renameTo(inputFile) && inputFile.delete()) {
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
             System.out.println("File updated successfully.");
         } else {
             System.out.println("Error updating file.");
@@ -124,8 +215,8 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
-    public String getEmail(int playerID){
-        String filename = "player_profile_info.csv";
+    public static String getEmail(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -140,12 +231,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "email not found";
     }
 
-    public void setEmail(int playerID, String email){
+    public static void setEmail(int playerID, String email){
 
     }
 
-    public String getBio(int playerID){
-        String filename = "player_profile_info.csv";
+    public static String getBio(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -160,12 +251,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Bio not found";
     }
 
-    public void setBio(int playerID, String bio){
+    public static void setBio(int playerID, String bio){
 
     }
 
-    public String getPrivacyLevel(int playerID){
-        String filename = "player_profile_info.csv";
+    public static String getPrivacyLevel(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -180,21 +271,25 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Privacy level not found";
     }
 
-    public void setPrivacyLevel(int playerID, String privacyLevel){
+    public static void setPrivacyLevel(int playerID, String privacyLevel){
 
     }
     // RETURNS A LIST OF PLAYER IDs
-    public int[] getFriendList(int playerID){
-        String filename = "player_profile_info.csv";
+    public static int[] getFriendList(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader((new FileReader(filename)))){
             String line;
             while((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
+
                     String friends_list_concat = values[6];
                     String[] friendListString = friends_list_concat.split("-");
-                    if (friendListString.length > 1) {
+
+                    if (!(friendListString.length == 1 && friendListString[0] == "null")) {
+
                         int[] friendList = new int[friendListString.length];
+
                         for (int i = 0; i < friendListString.length; i++) {
                             try {
                                 friendList[i] = Integer.parseInt(friendListString[i]);
@@ -212,19 +307,19 @@ public class DatabaseManager extends AbstractNetworkManager{
         return new int[0];
     }
 
-    public void setFriendList(int playerID, String[] friends_list){
+    public static void setFriendList(int playerID, String[] friends_list){
 
     }
-    public void addFriend(int playerID, int friendID){
+    public static void addFriend(int playerID, int friendID){
 
     }
-    public void removeFriend(int playerID, int friendID){
+    public static void removeFriend(int playerID, int friendID){
 
     }
 
     // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
-    public int getAvatar(int playerID){
-        String filename = "player_profile_info.csv";
+    public static int getAvatar(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -245,11 +340,9 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setAvatar(int playerID, int avatarID){
+    public static void setAvatar(int playerID, int avatarID){
 
     }
-
-
 
 
     /*
@@ -257,14 +350,14 @@ public class DatabaseManager extends AbstractNetworkManager{
      */
 
 
-    public int getPlayerELO(int playerID, Game game){
-        String filename = "player_game_stats.csv";
+    public static int getPlayerELO(int playerID, Game game){
+        String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
-                    int index = 0;
+                    int index = 1;
                     switch(game){
                         case Game.Chess: index = 1; break;
                         case Game.ConnectFour: index = 5; break;
@@ -285,20 +378,54 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setPlayerElo(int playerID, int elo){
-        // WRITE TO DATABASE
+    public static int setPlayerElo(int playerID, Game game, int elo){
+        String fileName = "src/networking/database/player_game_stats.csv";
+        File inputFile = new File("src/networking/database/player_game_stats.csv");
+        File tempFile = new File("src/networking/database/temp_profile.csv" );
+        boolean playerFound = false;
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] values = line.split(",");
+
+                // If it's the correct player, update the field
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                    switch(game){
+                        case Game.Chess: values[1] = String.valueOf(elo); break;
+                        case Game.ConnectFour: values[5] = String.valueOf(elo); break;
+                        case Game.TicTacToe: values[9] = String.valueOf(elo); break;
+                    }
+                    playerFound = true;
+                }
+                writer.write(String.join(",", values));
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if(!playerFound){
+            return -1;
+        }
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+            System.out.println("File updated successfully.");
+        } else {
+            System.out.println("Error updating file.");
+        }
+        return 1;
     }
 
     // Not writing an add elo function as elo fluctuates upwards and downwards
 
-    public int getGameWins(int playerID, Game game){
-        String filename = "player_game_stats.csv";
+    public static int getGameWins(int playerID, Game game){
+        String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
-                    int index = 0;
+                    int index = 2;
                     switch(game){
                         case Game.Chess: index = 2; break;
                         case Game.ConnectFour: index = 6; break;
@@ -319,21 +446,33 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setGameWins(int playerID, int gameWins, Game game){
-
+    public static int setGameWins(int playerID, int gameWins, Game game){
+        int index_of_value = 2;
+        switch (game){
+            case Game.Chess: index_of_value = 2; break;
+            case Game.ConnectFour: index_of_value = 6; break;
+            case Game.TicTacToe: index_of_value = 10; break;
+        }
+        String filename = "src/networking/database/player_game_stats.csv";
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gameWins),index_of_value);
     }
-    public void addGameWin(int playerID, Game game){
-
+    public static int addGameWin(int playerID, Game game){
+        int game_wins = getGameWins(playerID, game);
+        if (game_wins >= 0){
+            game_wins += 1;
+            return setGameWins(playerID, game_wins, game);
+        }
+        return -1;
     }
 
-    public int getGamesPlayed(int playerID, Game game){
-        String filename = "player_game_stats.csv";
+    public static int getGamesPlayed(int playerID, Game game){
+        String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
-                    int index = 0;
+                    int index = 3;
                     switch(game){
                         case Game.Chess: index = 3; break;
                         case Game.ConnectFour: index = 7; break;
@@ -354,21 +493,33 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setGamesPlayed(int playerID, int gamesPlayed, Game game){
-
+    public static int setGamesPlayed(int playerID, int gamesPlayed, Game game){
+        int index_of_value = 3;
+        switch (game){
+            case Game.Chess: index_of_value = 3; break;
+            case Game.ConnectFour: index_of_value = 7; break;
+            case Game.TicTacToe: index_of_value = 11; break;
+        }
+        String filename = "src/networking/database/player_game_stats.csv";
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gamesPlayed),index_of_value);
     }
-    public void addGamePlayed(int playerID, Game game){
-
+    public static int addGamePlayed(int playerID, Game game){
+        int games_played = getGamesPlayed(playerID, game);
+        if (games_played >= 0){
+            games_played += 1;
+            return setGameWins(playerID, games_played, game);
+        }
+        return -1;
     }
 
-    public int getTimePlayed(int playerID, Game game){
-        String filename = "player_game_stats.csv";
+    public static int getTimePlayed(int playerID, Game game){
+        String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
-                    int index = 0;
+                    int index = 4;
                     switch(game){
                         case Game.Chess: index = 4; break;
                         case Game.ConnectFour: index = 8; break;
@@ -389,10 +540,24 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setTimePlayed(int playerID, int timePlayed, Game game){
-
+    public static int setTimePlayed(int playerID, int timePlayed, Game game){
+        int index_of_value = 4;
+        switch (game){
+            case Game.Chess: index_of_value = 4; break;
+            case Game.ConnectFour: index_of_value = 8; break;
+            case Game.TicTacToe: index_of_value = 12; break;
+        }
+        String filename = "src/networking/database/player_game_stats.csv";
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(timePlayed),index_of_value);
     }
-    public void addTimePlayed(int playerID, Game game){
+
+    public static int addTimePlayed(int playerID, Game game, int newTimePlayed){
+        int timePlayed = getTimePlayed(playerID, game);
+        if (timePlayed >= 0){
+            timePlayed += newTimePlayed;
+            return setGameWins(playerID, timePlayed, game);
+        }
+        return -1;
     }
 
 
@@ -400,47 +565,54 @@ public class DatabaseManager extends AbstractNetworkManager{
         ALL FUNCTIONS RELATING TO GAME HISTORY
      */
 
-    public String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const){
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
-                    return values;
-                }
-            }
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return new String[0]; // FAILURE
-    }
-
-
-    public String[] getPlayerMatchHistory(int playerID, Game game) {
-        String[] values = readDatabaseFileForPlayerID("player_match_history.csv", playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY);
+    public static String[] getPlayerMatchHistory(int playerID, Game game) {
+        String[] values = readDatabaseFileForPlayerID("src/networking/database/player_match_history.csv", playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY);
         if (values.length > 0){
-            int index = 0;
+            int index = 1;
             switch(game){
                 case Game.Chess: index = 1; break;
                 case Game.ConnectFour: index = 2; break;
                 case Game.TicTacToe: index = 3; break;
             }
             String[] matchHistory = values[index].split("-");
-            return matchHistory;
+            if (!(matchHistory.length == 1 && matchHistory[0] == "null")) {
+                return matchHistory;
+            }
         }
         return new String[0]; // FAILURE
     }
 
-    public void setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
-
+    public static int setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
+        if (matchIDArray.length > 0) {
+            int index_of_value = 1;
+            switch (game) {
+                case Game.Chess: index_of_value = 1;break;
+                case Game.ConnectFour: index_of_value = 2;break;
+                case Game.TicTacToe: index_of_value = 3;break;
+            }
+            String filename = "src/networking/database/player_game_stats.csv";
+            StringBuilder stringOfMatchHistory = new StringBuilder(matchIDArray[0]);
+            for (int i = 1; i < matchIDArray.length; i++) {
+                stringOfMatchHistory.append("-").append(matchIDArray[i]);
+            }
+            return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_MATCH_HISTORY, stringOfMatchHistory.toString(),index_of_value);
+        }
+        return -1;
     }
+
     // DETERMINE ADDING A MATCH TO DATABASE AFTER IT FINISHES HERE
-    public void addMatchToPlayerMatchHistory(int playerID, String[] matchHistory, Game game){
-
+    public static void addMatchToPlayerMatchHistory(int playerID, String matchID, Game game){
+        String[] currentMatchHistory = getPlayerMatchHistory(playerID, game);
+        String[] newMatchHistory = new String[currentMatchHistory.length + 1];
+        for (int i = 0; i < currentMatchHistory.length; i++) {
+            newMatchHistory[i] = currentMatchHistory[i];
+        }
+        newMatchHistory[newMatchHistory.length - 1] = matchID;
+        setPlayerMatchHistory(playerID, newMatchHistory, game);
     }
 
-    public Game getMatchGameType(String matchID){
-        String filename = "match_history.csv";
+    public static Game getMatchGameType(String matchID){
+        String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -463,9 +635,13 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return null; // FAILURE
     }
+    public static int setMatchGameType(String matchID, Game game){
 
-    public int[] getPlayersOfMatch(String matchID){
-        String filename = "match_history.csv";
+        return -1;
+    }
+
+    public static int[] getPlayersOfMatch(String matchID){
+        String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -481,9 +657,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return null; // FAILURE
     }
+    public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
+        return -1;
+    }
 
-    public String getOutcomeOfMatch(String matchID){
-        String filename = "match_history.csv";
+    public static String getOutcomeOfMatch(String matchID){
+        String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -498,8 +677,8 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
 
-    public int getWinningPlayerOfMatch(String matchID){
-        String filename = "match_history.csv";
+    public static int getWinningPlayerOfMatch(String matchID){
+        String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -520,8 +699,8 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1; // FAILURE
     }
 
-    public int getTotalMovesOfMatch(String matchID){
-        String filename = "match_history.csv";
+    public static int getTotalMovesOfMatch(String matchID){
+        String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
