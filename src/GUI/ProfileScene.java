@@ -1,28 +1,24 @@
 package GUI;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class ProfileScene extends Scene {
-    private JPanel panel;
+
+    private JPanel profilePanel;
+    private JButton backButton;
 
     public ProfileScene(Window window) {
-        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.RED);
+        window.add(profilePanel);
 
-        window.add(panel);
-
-        panel.add(createButton("Back", 900, 50, 100, 100, CustomColor.GREEN));
+        backButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                profilePanel.setVisible(false);
+                new GameLibraryScene(window);
+            }
+        });
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        JButton button = (JButton) e.getSource();
-
-        if (button.getText().equals("Back")) {
-            new GameLibraryScene((Window) panel.getTopLevelAncestor());
-        }
-
-        panel.setVisible(false);
-    }
 }

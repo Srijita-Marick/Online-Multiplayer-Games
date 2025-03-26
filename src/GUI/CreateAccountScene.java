@@ -1,34 +1,33 @@
 package GUI;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class CreateAccountScene extends Scene {
-    private JPanel panel;
+
+    private JPanel createAccountPanel;
+    private JButton backButton;
+    private JButton submitButton;
 
     public CreateAccountScene(Window window) {
-        panel = createPanel(0, 0, screenSize.width, screenSize.height, CustomColor.ORANGE);
+        window.add(createAccountPanel);
 
-        window.add(panel);
+        backButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new LoginScene(window);
+                createAccountPanel.setVisible(false);
+            }
+        });
 
-        panel.add(createButton("Back", 50, 50, 100, 100, CustomColor.CYAN));
-        panel.add(createButton("Submit", 600, 600, 200, 150, CustomColor.CYAN));
+        submitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new GameLibraryScene(window);
+                createAccountPanel.setVisible(false);
+            }
+        });
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        JButton button = (JButton) e.getSource();
-
-        if (button.getText().equals("Back")) {
-            new LoginScene((Window) panel.getTopLevelAncestor());
-
-        } else if (button.getText().equals("Submit")) {
-            new GameLibraryScene((Window) panel.getTopLevelAncestor());
-
-        }
-
-        panel.setVisible(false);
-
-    }
 }
