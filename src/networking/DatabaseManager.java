@@ -27,7 +27,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     // needs to be completed
-    public int createNewProfile(int playerID){
+    public static int createNewProfile(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -42,7 +42,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return -1;
     }
-    public String getPlayerUsername(int playerID){
+    public static String getPlayerUsername(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -58,11 +58,11 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Username not found";
     }
 
-    public void setPlayerUsername(int playerID, String username){
+    public static void setPlayerUsername(int playerID, String username){
 
     }
 
-    public String getPlayerPass(int playerID) throws Exception {
+    public static String getPlayerPass(int playerID) throws Exception {
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -78,7 +78,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "User not found";
     }
 
-    public int setPlayerPass(int playerID, String playerPass){
+    public static int setPlayerPass(int playerID, String playerPass){
         String fileName = "src/networking/database/player_profile_info.csv";
         File inputFile = new File("src/networking/database/player_profile_info.csv");
         File tempFile = new File("src/networking/database/temp_profile.csv" );
@@ -124,7 +124,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
-    public String getEmail(int playerID){
+    public static String getEmail(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -140,11 +140,11 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "email not found";
     }
 
-    public void setEmail(int playerID, String email){
+    public static void setEmail(int playerID, String email){
 
     }
 
-    public String getBio(int playerID){
+    public static String getBio(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -160,11 +160,11 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Bio not found";
     }
 
-    public void setBio(int playerID, String bio){
+    public static void setBio(int playerID, String bio){
 
     }
 
-    public String getPrivacyLevel(int playerID){
+    public static String getPrivacyLevel(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
@@ -180,11 +180,11 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Privacy level not found";
     }
 
-    public void setPrivacyLevel(int playerID, String privacyLevel){
+    public static void setPrivacyLevel(int playerID, String privacyLevel){
 
     }
     // RETURNS A LIST OF PLAYER IDs
-    public int[] getFriendList(int playerID){
+    public static int[] getFriendList(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader((new FileReader(filename)))){
             String line;
@@ -212,18 +212,18 @@ public class DatabaseManager extends AbstractNetworkManager{
         return new int[0];
     }
 
-    public void setFriendList(int playerID, String[] friends_list){
+    public static void setFriendList(int playerID, String[] friends_list){
 
     }
-    public void addFriend(int playerID, int friendID){
+    public static void addFriend(int playerID, int friendID){
 
     }
-    public void removeFriend(int playerID, int friendID){
+    public static void removeFriend(int playerID, int friendID){
 
     }
 
     // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
-    public int getAvatar(int playerID){
+    public static int getAvatar(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -245,7 +245,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setAvatar(int playerID, int avatarID){
+    public static void setAvatar(int playerID, int avatarID){
 
     }
 
@@ -257,7 +257,7 @@ public class DatabaseManager extends AbstractNetworkManager{
      */
 
 
-    public int getPlayerELO(int playerID, Game game){
+    public static int getPlayerELO(int playerID, Game game){
         String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -285,13 +285,13 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setPlayerElo(int playerID, int elo){
+    public static void setPlayerElo(int playerID, int elo){
         // WRITE TO DATABASE
     }
 
     // Not writing an add elo function as elo fluctuates upwards and downwards
 
-    public int getGameWins(int playerID, Game game){
+    public static int getGameWins(int playerID, Game game){
         String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -319,14 +319,14 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setGameWins(int playerID, int gameWins, Game game){
+    public static void setGameWins(int playerID, int gameWins, Game game){
 
     }
-    public void addGameWin(int playerID, Game game){
+    public static void addGameWin(int playerID, Game game){
 
     }
 
-    public int getGamesPlayed(int playerID, Game game){
+    public static int getGamesPlayed(int playerID, Game game){
         String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -354,14 +354,14 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setGamesPlayed(int playerID, int gamesPlayed, Game game){
+    public static void setGamesPlayed(int playerID, int gamesPlayed, Game game){
 
     }
-    public void addGamePlayed(int playerID, Game game){
+    public static void addGamePlayed(int playerID, Game game){
 
     }
 
-    public int getTimePlayed(int playerID, Game game){
+    public static int getTimePlayed(int playerID, Game game){
         String filename = "src/networking/database/player_game_stats.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -389,10 +389,10 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public void setTimePlayed(int playerID, int timePlayed, Game game){
+    public static void setTimePlayed(int playerID, int timePlayed, Game game){
 
     }
-    public void addTimePlayed(int playerID, Game game){
+    public static void addTimePlayed(int playerID, Game game){
     }
 
 
@@ -400,7 +400,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         ALL FUNCTIONS RELATING TO GAME HISTORY
      */
 
-    public String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const){
+    public static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const){
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -416,7 +416,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
 
-    public String[] getPlayerMatchHistory(int playerID, Game game) {
+    public static String[] getPlayerMatchHistory(int playerID, Game game) {
         String[] values = readDatabaseFileForPlayerID("src/networking/database/player_match_history.csv", playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY);
         if (values.length > 0){
             int index = 0;
@@ -431,15 +431,15 @@ public class DatabaseManager extends AbstractNetworkManager{
         return new String[0]; // FAILURE
     }
 
-    public void setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
+    public static void setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
 
     }
     // DETERMINE ADDING A MATCH TO DATABASE AFTER IT FINISHES HERE
-    public void addMatchToPlayerMatchHistory(int playerID, String[] matchHistory, Game game){
+    public static void addMatchToPlayerMatchHistory(int playerID, String[] matchHistory, Game game){
 
     }
 
-    public Game getMatchGameType(String matchID){
+    public static Game getMatchGameType(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -464,7 +464,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
 
-    public int[] getPlayersOfMatch(String matchID){
+    public static int[] getPlayersOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -482,7 +482,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
 
-    public String getOutcomeOfMatch(String matchID){
+    public static String getOutcomeOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -498,7 +498,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
 
-    public int getWinningPlayerOfMatch(String matchID){
+    public static int getWinningPlayerOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
@@ -520,7 +520,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1; // FAILURE
     }
 
-    public int getTotalMovesOfMatch(String matchID){
+    public static int getTotalMovesOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
