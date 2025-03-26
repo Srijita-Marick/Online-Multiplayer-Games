@@ -10,6 +10,7 @@ public class Window extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setBounds(0, 0, screenSize.width, screenSize.height);
+        this.setTitle("OMG!");
         this.setResizable(false);
         this.setVisible(true);
 
