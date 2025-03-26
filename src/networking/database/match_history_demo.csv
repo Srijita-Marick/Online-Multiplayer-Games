@@ -4,4 +4,4 @@ format:
 <MatchID>,<GameType>,<Player1ID>,<Player2ID>,<matchOutcome>,<IDofWinningPlayer>,<numberOfMoves>
 
 example:
-A2f9pUGm417Qt,Chess,123456789,987654321,Winner,123456789,<numberOfMoves>
+A2f9pUGm417Qt,Chess,123456789,987654321,Winner,123456789,37

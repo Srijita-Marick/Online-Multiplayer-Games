@@ -15,6 +15,8 @@ public class DatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
     public static final int TOTAL_VALUES_PLAYER_MATCH_HISTORY = 4;
     public static final int TOTAL_VALUES_MATCH_HISTORY = 7;
+    public static final int MATCH_ID_LENGTH = 13; // Size TBD but we can immediately rule out any calls with an incorrect size.
+    public static final int PLAYER_ID_LENGTH = 9; // Size TBD
 
 
     public DatabaseManager() { // Constructor
@@ -636,7 +638,16 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
     public static int setMatchGameType(String matchID, Game game){
-
+        if (matchID.length() == MATCH_ID_LENGTH){
+            String filename = "src/networking/database/match_history.csv";
+            String gameType = "Chess";
+            switch (game){
+                case Chess: gameType = "Chess"; break;
+                case ConnectFour: gameType = "ConnectFour"; break;
+                case TicTacToe: gameType = "TicTacToe"; break;
+            }
+            writeValueToDatabaseFileForMatchID(filename, matchID, TOTAL_VALUES_MATCH_HISTORY,gameType,1);
+        }
         return -1;
     }
 
@@ -658,7 +669,13 @@ public class DatabaseManager extends AbstractNetworkManager{
         return null; // FAILURE
     }
     public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
+        if (matchID.length() == MATCH_ID_LENGTH && player1ID != player2ID){
+            String filename = "src/networking/database/match_history.csv";
+            writeValueToDatabaseFileForMatchID(filename, matchID, TOTAL_VALUES_MATCH_HISTORY,String.valueOf(player1ID),2);
+            writeValueToDatabaseFileForMatchID(filename, matchID, TOTAL_VALUES_MATCH_HISTORY,String.valueOf(player2ID),3);
+        }
         return -1;
+
     }
 
     public static String getOutcomeOfMatch(String matchID){
