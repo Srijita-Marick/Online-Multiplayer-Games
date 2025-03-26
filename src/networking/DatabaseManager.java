@@ -41,43 +41,77 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value){
-        File inputFile = new File(filename);
-        File tempFile = new File("src/networking/database/temp.csv" );
-        boolean playerFound = false;
-        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] values = line.split(",");
+        if (index_of_value > 0) {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            boolean playerFound = false;
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] values = line.split(",");
 
-                // If it's the correct player, update the field
-                if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
-                    values[index_of_value] = value;
-                    playerFound = true;
-                }
-
-                // Ensure correct CSV format (fill missing fields)
-                if (values.length < total_values_const) {
-                    values = Arrays.copyOf(values, total_values_const);
-                    for (int i = 0; i < total_values_const; i++) {
-                        if (values[i] == null) values[i] = "null";
+                    // If it's the correct player, update the field
+                    if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                        values[index_of_value] = value;
+                        playerFound = true;
                     }
+                    // Ensure correct CSV format (fill missing fields)
+                    //if (values.length < total_values_const) {
+                    //    values = Arrays.copyOf(values, total_values_const);
+                    //    for (int i = 0; i < total_values_const; i++) {
+                    //        if (values[i] == null) values[i] = "null";
+                    //    }
+                    //}
+                    writer.write(String.join(",", values));
+                    writer.newLine();
                 }
 
-                writer.write(String.join(",", values));
-                writer.newLine();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
+            if (!playerFound) {
+                return -1;
+            }
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
+        }
+        return 1;
+    }
 
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        if(!playerFound){
-            return -1;
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
+    public static int writeValueToDatabaseFileForMatchID(String filename, String matchID, int total_values_const, String value, int index_of_value){
+        if (index_of_value > 0) {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            boolean playerFound = false;
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] values = line.split(",");
+
+                    // If it's the correct match, update the field
+                    if (values.length == total_values_const && values[0].equals(matchID)) {
+                        values[index_of_value] = value;
+                        playerFound = true;
+                    }
+                    writer.write(String.join(",", values));
+                    writer.newLine();
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            if (!playerFound) {
+                return -1;
+            }
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
         }
         return 1;
     }
@@ -601,6 +635,10 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return null; // FAILURE
     }
+    public static int setMatchGameType(String matchID, Game game){
+
+        return -1;
+    }
 
     public static int[] getPlayersOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
@@ -618,6 +656,9 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         return null; // FAILURE
+    }
+    public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
+        return -1;
     }
 
     public static String getOutcomeOfMatch(String matchID){
