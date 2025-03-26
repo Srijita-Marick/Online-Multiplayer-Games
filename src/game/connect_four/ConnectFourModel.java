@@ -4,7 +4,8 @@ import game.GameModel;
 import game.Piece;
 
 public class ConnectFourModel extends GameModel {
-    //Recommended might change
+    // Close game, for forfeit or win
+    // Recommended might change
     public ConnectFourModel(int totalRows, int totalCols, Class<?> allowedPieceClass) {
         super( totalRows, totalCols, allowedPieceClass);
     }

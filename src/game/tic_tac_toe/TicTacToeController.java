@@ -28,5 +28,6 @@ public class TicTacToeController extends GameController {
         }
         model.setPiece(x, y, piece);
         players.next();
+        //return the updated board maybe for networking
     }
 }
