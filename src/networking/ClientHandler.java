@@ -2,10 +2,10 @@ package networking;
 
 import match_making.Match;
 
-public class MatchSynchronizer extends GameServerManager{
-    // This is MatchSynchronizer Class
+public class ClientHandler{
+    // This is Client Handler Class
 
-    public MatchSynchronizer() { // Constructor
+    public ClientHandler() { // Constructor
         super();
     }
 

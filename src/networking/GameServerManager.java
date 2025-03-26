@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class GameServerManager extends AbstractNetworkManager{
     // This is ServerManager Class
     private ArrayList<GameController> currentMatches;
-    private MatchSynchronizer matchSynchronizer;
+    private ClientHandler matchSynchronizer;
 
     public GameServerManager() {  // Constructor
         super();
