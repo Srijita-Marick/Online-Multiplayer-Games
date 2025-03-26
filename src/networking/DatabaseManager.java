@@ -248,10 +248,14 @@ public class DatabaseManager extends AbstractNetworkManager{
             while((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID){
+
                     String friends_list_concat = values[6];
                     String[] friendListString = friends_list_concat.split("-");
-                    if (friendListString.length > 1) {
+
+                    if (!(friendListString.length == 1 && friendListString[0] == "null")) {
+
                         int[] friendList = new int[friendListString.length];
+
                         for (int i = 0; i < friendListString.length; i++) {
                             try {
                                 friendList[i] = Integer.parseInt(friendListString[i]);
@@ -408,7 +412,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public static void setGameWins(int playerID, int gameWins, Game game){
+    public static int setGameWins(int playerID, int gameWins, Game game){
         int index_of_value = 2;
         switch (game){
             case Game.Chess: index_of_value = 2; break;
@@ -416,14 +420,15 @@ public class DatabaseManager extends AbstractNetworkManager{
             case Game.TicTacToe: index_of_value = 10; break;
         }
         String filename = "src/networking/database/player_game_stats.csv";
-        writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gameWins),index_of_value);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gameWins),index_of_value);
     }
-    public static void addGameWin(int playerID, Game game){
+    public static int addGameWin(int playerID, Game game){
         int game_wins = getGameWins(playerID, game);
         if (game_wins >= 0){
             game_wins += 1;
-            setGameWins(playerID, game_wins, game);
+            return setGameWins(playerID, game_wins, game);
         }
+        return -1;
     }
 
     public static int getGamesPlayed(int playerID, Game game){
@@ -454,7 +459,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public static void setGamesPlayed(int playerID, int gamesPlayed, Game game){
+    public static int setGamesPlayed(int playerID, int gamesPlayed, Game game){
         int index_of_value = 3;
         switch (game){
             case Game.Chess: index_of_value = 3; break;
@@ -462,14 +467,15 @@ public class DatabaseManager extends AbstractNetworkManager{
             case Game.TicTacToe: index_of_value = 11; break;
         }
         String filename = "src/networking/database/player_game_stats.csv";
-        writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gamesPlayed),index_of_value);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(gamesPlayed),index_of_value);
     }
-    public static void addGamePlayed(int playerID, Game game){
+    public static int addGamePlayed(int playerID, Game game){
         int games_played = getGamesPlayed(playerID, game);
         if (games_played >= 0){
             games_played += 1;
-            setGameWins(playerID, games_played, game);
+            return setGameWins(playerID, games_played, game);
         }
+        return -1;
     }
 
     public static int getTimePlayed(int playerID, Game game){
@@ -500,7 +506,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public static void setTimePlayed(int playerID, int timePlayed, Game game){
+    public static int setTimePlayed(int playerID, int timePlayed, Game game){
         int index_of_value = 4;
         switch (game){
             case Game.Chess: index_of_value = 4; break;
@@ -508,15 +514,16 @@ public class DatabaseManager extends AbstractNetworkManager{
             case Game.TicTacToe: index_of_value = 12; break;
         }
         String filename = "src/networking/database/player_game_stats.csv";
-        writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(timePlayed),index_of_value);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(timePlayed),index_of_value);
     }
 
-    public static void addTimePlayed(int playerID, Game game, int newTimePlayed){
+    public static int addTimePlayed(int playerID, Game game, int newTimePlayed){
         int timePlayed = getTimePlayed(playerID, game);
         if (timePlayed >= 0){
             timePlayed += newTimePlayed;
-            setGameWins(playerID, timePlayed, game);
+            return setGameWins(playerID, timePlayed, game);
         }
+        return -1;
     }
 
 
@@ -534,26 +541,40 @@ public class DatabaseManager extends AbstractNetworkManager{
                 case Game.TicTacToe: index = 3; break;
             }
             String[] matchHistory = values[index].split("-");
-            return matchHistory;
+            if (!(matchHistory.length == 1 && matchHistory[0] == "null")) {
+                return matchHistory;
+            }
         }
         return new String[0]; // FAILURE
     }
 
-    public static void setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
-        int index_of_value = 1;
-        switch (game){
-            case Game.Chess: index_of_value = 1; break;
-            case Game.ConnectFour: index_of_value = 2; break;
-            case Game.TicTacToe: index_of_value = 3; break;
+    public static int setPlayerMatchHistory(int playerID, String[] matchIDArray, Game game){
+        if (matchIDArray.length > 0) {
+            int index_of_value = 1;
+            switch (game) {
+                case Game.Chess: index_of_value = 1;break;
+                case Game.ConnectFour: index_of_value = 2;break;
+                case Game.TicTacToe: index_of_value = 3;break;
+            }
+            String filename = "src/networking/database/player_game_stats.csv";
+            StringBuilder stringOfMatchHistory = new StringBuilder(matchIDArray[0]);
+            for (int i = 1; i < matchIDArray.length; i++) {
+                stringOfMatchHistory.append("-").append(matchIDArray[i]);
+            }
+            return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_MATCH_HISTORY, stringOfMatchHistory.toString(),index_of_value);
         }
-        String filename = "src/networking/database/player_game_stats.csv";
-
-        //writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_MATCH_HISTORY,,index_of_value);
+        return -1;
     }
 
     // DETERMINE ADDING A MATCH TO DATABASE AFTER IT FINISHES HERE
-    public static void addMatchToPlayerMatchHistory(int playerID, String[] matchHistory, Game game){
-
+    public static void addMatchToPlayerMatchHistory(int playerID, String matchID, Game game){
+        String[] currentMatchHistory = getPlayerMatchHistory(playerID, game);
+        String[] newMatchHistory = new String[currentMatchHistory.length + 1];
+        for (int i = 0; i < currentMatchHistory.length; i++) {
+            newMatchHistory[i] = currentMatchHistory[i];
+        }
+        newMatchHistory[newMatchHistory.length - 1] = matchID;
+        setPlayerMatchHistory(playerID, newMatchHistory, game);
     }
 
     public static Game getMatchGameType(String matchID){
