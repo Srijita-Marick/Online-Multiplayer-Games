@@ -21,7 +21,7 @@ public class TicTacToeModel extends GameModel {
      * @return True, iff a winning line length was found.
      */
     public boolean isWin(int fromX, int fromY) {
-        Class<?> piece = getPiece(fromX, fromY).getClass();
+        Class<?> piece = getPieceAt(fromX, fromY).getClass();
         return (
                 getHorizontalLineLength(fromX, fromY, piece) >= 3
                 ||

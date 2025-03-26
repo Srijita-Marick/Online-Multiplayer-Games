@@ -26,7 +26,7 @@ public class TicTacToeController extends GameController {
         } else {
             throw new Exception("Undefined player error???");
         }
-        model.setPiece(x, y, piece);
+        model.setPieceAt(x, y, piece);
         players.next();
         //return the updated board maybe for networking
     }

@@ -54,7 +54,7 @@ public class ConnectFourModel extends GameModel {
         StringBuilder printout = new StringBuilder( "/n CONNECT4 GAME BOARD\n" );
         for (int i = 0; i < getTotalRows(); i++) {
             for (int j = 0; j < getTotalCols(); j++) {
-                printout.append( "[" ).append( getPiece( i, j ) ).append( "]" );
+                printout.append( "[" ).append( getPieceAt( i, j ) ).append( "]" );
             }
             printout.append( "\n" );
         }
