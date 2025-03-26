@@ -76,3 +76,17 @@ public class ClientHandler implements Runnable {
         }
     }
 }
+
+
+/*
+work to be done
+
+1) override run
+    we dont broadcast anything
+    algorithm for getting message from client 
+    translate from json to real data and transfer
+    transfer it into the necessary data for the client requests
+
+the process is
+
+*/

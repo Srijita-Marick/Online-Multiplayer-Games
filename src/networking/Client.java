@@ -82,7 +82,7 @@ public class Client {
         String username = scanner.nextLine();
         Socket socket = new Socket("localhost", 12345);
         Client client = new Client(socket, username);
-        client.listenForMessages();
+        client.listenForMessages();  //
         client.sendMessage();
     }
 }
