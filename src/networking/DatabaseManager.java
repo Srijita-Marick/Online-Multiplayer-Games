@@ -38,7 +38,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     // needs to be completed
     public int createNewProfile(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -53,7 +53,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
     public String getPlayerUsername(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -73,7 +73,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getPlayerPass(int playerID) throws Exception {
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -89,9 +89,9 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int setPlayerPass(int playerID, String playerPass){
-        String fileName = "player_profile_info.csv";
-        File inputFile = new File("player_profile_info.csv");
-        File tempFile = new File("temp_profile.csv" );
+        String fileName = "src/networking/database/player_profile_info.csv";
+        File inputFile = new File("src/networking/database/player_profile_info.csv");
+        File tempFile = new File("src/networking/database/temp_profile.csv" );
         boolean playerFound = false;
 
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
@@ -126,7 +126,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         if(!playerFound){
             return -1;
         }
-        if (tempFile.renameTo(inputFile) && inputFile.delete()) {
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
             System.out.println("File updated successfully.");
         } else {
             System.out.println("Error updating file.");
@@ -135,7 +135,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getEmail(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -155,7 +155,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getBio(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -175,7 +175,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public String getPrivacyLevel(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){ // Read the file
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -195,7 +195,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
     // RETURNS A LIST OF PLAYER IDs
     public int[] getFriendList(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader((new FileReader(filename)))){
             String line;
             while((line = fileReader.readLine()) != null) {
@@ -231,7 +231,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
     public int getAvatar(int playerID){
-        String filename = "player_profile_info.csv";
+        String filename = "src/networking/database/player_profile_info.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -257,7 +257,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int getGameWins(int playerID, Game game){
-        String filename = "player_game_history.csv";
+        String filename = "src/networking/database/player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -293,7 +293,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
 
     public int getGamesPlayed(int playerID, Game game){
-        String filename = "player_game_history.csv";
+        String filename = "src/networking/database/player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
@@ -328,7 +328,7 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public int getTimePlayed(int playerID, Game game){
-        String filename = "player_game_history.csv";
+        String filename = "src/networking/database/player_game_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
             String line;
             while((line= fileReader.readLine()) != null) {
