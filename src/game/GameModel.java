@@ -19,7 +19,7 @@ public abstract class GameModel {
     /**
      * A two-dimensional array of pieces which represents the game board
      */
-    private final Piece[][] board;
+    protected final Piece[][] board;
     /**
      * The type of pieces that are allowed in this game.
      */
