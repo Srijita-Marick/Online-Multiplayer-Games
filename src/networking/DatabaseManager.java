@@ -123,7 +123,6 @@ public class DatabaseManager extends AbstractNetworkManager{
     public static int addLineToFile(String filename, String newLine){
         File inputFile = new File(filename);
         File tempFile = new File("src/networking/database/temp.csv");
-        boolean playerFound = false;
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
              BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
             String line;
@@ -134,9 +133,6 @@ public class DatabaseManager extends AbstractNetworkManager{
             writer.write(newLine);
         } catch (IOException e) {
             throw new RuntimeException(e);
-        }
-        if (!playerFound) {
-            return -1;
         }
         if (inputFile.delete() && tempFile.renameTo(inputFile)) {
             System.out.println("File updated successfully.");
@@ -1031,6 +1027,11 @@ public class DatabaseManager extends AbstractNetworkManager{
     // IF OUTCOME IS ANYTHING OTHER THAN WINNER
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves){
         return -1;
+    }
+
+    // DO NOT USE OUTSIDE OF THIS CLASS
+    public static int createNewMatch(String matchID){
+        if ()
     }
 
 
