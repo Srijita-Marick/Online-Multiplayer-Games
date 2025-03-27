@@ -897,7 +897,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return null; // FAILURE
+        return new int[0]; // FAILURE
     }
     public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
         if (matchID.length() == MATCH_ID_LENGTH && player1ID != player2ID){
@@ -906,7 +906,6 @@ public class DatabaseManager extends AbstractNetworkManager{
             writeValueToDatabaseFileForMatchID(filename, matchID, TOTAL_VALUES_MATCH_HISTORY,String.valueOf(player2ID),3);
         }
         return -1;
-
     }
 
     public static String getOutcomeOfMatch(String matchID){
@@ -923,6 +922,17 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         return null; // FAILURE
+    }
+    public static int setOutcomeOfMatch(String matchID, String outcome){
+        if (matchID.length() == MATCH_ID_LENGTH) {
+            if (!(outcome.equals("Winner") || outcome.equals("Draw"))) {
+                outcome = "Undefined";
+            }
+            String filename = "src/networking/database/match_history.csv";
+            return writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,outcome,4);
+        }
+        return -1;
+
     }
 
     public static int getWinningPlayerOfMatch(String matchID){
@@ -947,6 +957,22 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1; // FAILURE
     }
 
+    /**
+     * WARNING: PLAYER FIELDS AND OUTCOME FIELDS MUST BE FILLED OUT FIRST IN ORDER TO SET A WINNING PLAYER
+     */
+    public static int setWinningPlayerOfMatch(String matchID, int playerID){
+        if (matchID.length() == MATCH_ID_LENGTH) {
+            int[] players = getPlayersOfMatch(matchID);
+            if (players.length == 2){
+                if (players[0] == playerID || players[1] == playerID && getOutcomeOfMatch(matchID).equals("Winner")){
+                    String filename = "src/networking/database/match_history.csv";
+                    writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(playerID),5);
+                }
+            }
+        }
+        return -1; //Failure
+    }
+
     public static int getTotalMovesOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
@@ -961,6 +987,23 @@ public class DatabaseManager extends AbstractNetworkManager{
             throw new RuntimeException(e);
         }
         return -1; // FAILURE
+    }
+    public static int setTotalMovesOfMatch(String matchID, int totalMoves){
+        if (matchID.length() == MATCH_ID_LENGTH && totalMoves >= 0) {
+            String filename = "src/networking/database/match_history.csv";
+            writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(totalMoves),6);
+        }
+        return -1; // FAILURE
+    }
+
+    // IF OUTCOME IS A WINNER
+    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves){
+        return -1;
+    }
+
+    // IF OUTCOME IS ANYTHING OTHER THAN WINNER
+    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves){
+        return -1;
     }
 
 
