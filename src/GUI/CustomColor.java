@@ -17,4 +17,14 @@ public class CustomColor {
     public static final Color GRAY = new Color(191, 191, 191);
     public static final Color RED = new Color(255, 98, 98);
 
+    // Ocean Palette, same order as palette on discord
+    public static final Color WHITE_1 = new Color(224, 234, 215);
+    public static final Color WHITE_2 = new Color(193, 214, 172);
+    public static final Color GREEN_1 = new Color(148, 186, 153);
+    public static final Color GREEN_2 = new Color(103, 158, 133);
+    public static final Color BLUE_1 = new Color(54, 119, 131);
+    public static final Color BLUE_2 = new Color(30, 75, 93);
+    public static final Color DARK_BLUE_1 = new Color(6, 30, 55);
+    public static final Color DARK_BLUE_2 = new Color(12, 20, 29);
+
 }
