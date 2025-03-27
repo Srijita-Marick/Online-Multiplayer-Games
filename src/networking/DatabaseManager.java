@@ -142,6 +142,13 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
+    public static boolean playerExists(int playerID) {
+        if (readDatabaseFileForPlayerID("src/networking/database/player_profile_info.csv",playerID,TOTAL_VALUES_PROFILE).length > 0){
+            return true;
+        }
+        return false;
+    }
+
     /*
     FUNCTIONS FOR PROFILE AND AUTHENTICATION
      */
@@ -1021,6 +1028,9 @@ public class DatabaseManager extends AbstractNetworkManager{
     // IF OUTCOME IS A WINNER
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves){
 
+        addLineToFile("src/networking/database/match_history.csv",String.format("%s,null,-1,-1,null,-1,-1"));
+        setMatchGameType(matchID,game);
+
         return -1;
     }
 
@@ -1028,11 +1038,5 @@ public class DatabaseManager extends AbstractNetworkManager{
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves){
         return -1;
     }
-
-    // DO NOT USE OUTSIDE OF THIS CLASS
-    public static int createNewMatch(String matchID){
-        if ()
-    }
-
 
 }
