@@ -1,12 +1,19 @@
 package match_making;
 
 import database.MatchmakerQuery;
+import networking.GameServerManager;
+import networking.DatabaseManager;
+
+import java.util.Arrays;
+import java.util.Comparator;
 
 public class MatchMaker {
     protected Game GAME;
     //Game ENUM needs to move to game package. This is a temporary location
 
     MatchmakerQuery MATCHMAKERQUERY;
+    GameServerManager GAMESERVER;
+    DatabaseManager DATABASE;
 
     Player PLAYER1;
     Player PLAYER2;
@@ -50,13 +57,13 @@ public class MatchMaker {
      *      The game type
      */
     public void findMatch(Player player1, Game game) {
-
-        this.PLAYER1 = player1;
-        this.GAME = game;
-
         int ELOdifference = 0;
 
         String status = "Looking";
+
+        //Updating the player status in database
+        GAMESERVER.updateGameState(player1,game);
+
 
         boolean playerFound = false;
 
@@ -68,7 +75,10 @@ public class MatchMaker {
                 minELO = 0;
             }
 
-            Player[] playersList = MATCHMAKERQUERY.getPlayerList(minELO,maxELO,game,status);
+            Player[] EntirePlayersList = DATABASE.getPlayersInQueue();
+            //Sort player in queue for their elo
+            Arrays.sort(EntirePlayersList, Comparator.comparing(Player -> Player.ELO));
+            //Add 
 
             if(playersList == null){
                 if (ELOdifference<=300){
