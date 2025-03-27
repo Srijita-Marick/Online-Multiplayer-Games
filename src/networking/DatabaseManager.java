@@ -119,6 +119,32 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return 1;
     }
+    // ONLY FOR IN CLASS METHODS
+    public static int addLineToFile(String filename, String newLine){
+        File inputFile = new File(filename);
+        File tempFile = new File("src/networking/database/temp.csv");
+        boolean playerFound = false;
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                writer.write(line);
+                writer.newLine();
+            }
+            writer.write(newLine);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if (!playerFound) {
+            return -1;
+        }
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+            System.out.println("File updated successfully.");
+        } else {
+            System.out.println("Error updating file.");
+        }
+        return 1;
+    }
 
     /*
     FUNCTIONS FOR PROFILE AND AUTHENTICATION
@@ -998,6 +1024,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // IF OUTCOME IS A WINNER
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves){
+
         return -1;
     }
 
