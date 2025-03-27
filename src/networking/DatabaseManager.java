@@ -346,7 +346,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return new int[0];
     }
 
-    public static int setFriendList(int playerID, String[] friendsList) {
+    public static int setFriendList(int playerID, int[] friendsList) {
         if (friendsList.length > 0) {
             int index_of_value = 6;
             String filename = "src/networking/database/player_profile_info.csv";
@@ -363,51 +363,66 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public static int addFriend(int playerID, int friendID) {
-        String updatedFriends = null;
-        boolean playerFound = false;
-        String filename = "src/networking/database/player_profile_info.csv";
-        try (BufferedReader fileReader = new BufferedReader((new FileReader(filename)))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
-                    playerFound = true;
-                    String friendsList = values[6];
-                    String[] friendsListString;
-                    if (friendsList.equals("null") || friendsList.isEmpty()) {
-                        return -1;
-                    } else {
-                        friendsListString = friendsList.split("-");
-                    }
-                    String[] newFriendsList = new String[friendsListString.length + 1];
-                    if (!(friendsListString.length == 1 && friendsListString[0].equals("null"))) {
-                        for (int i = 0; i < friendsListString.length; i++) {
-                            newFriendsList[i] = friendsListString[i];
-                            if (Integer.parseInt(friendsListString[i]) == friendID || Integer.parseInt(friendsListString[i]) == playerID) {
-                                return -1;
-                            }
-                        }
-                    }
-                    newFriendsList[newFriendsList.length - 1] = String.valueOf(friendID);
-                    StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < newFriendsList.length; i++) {
-                        if (i > 0) {
-                            sb.append("-");  // Add hyphen only between elements
-                        }
-                        sb.append(newFriendsList[i]);
-                    }
-                    updatedFriends = sb.toString();
-                    break;
-                }
+//    public static int addFriend(int playerID, int friendID) {
+//        String updatedFriends = null;
+//        boolean playerFound = false;
+//        String filename = "src/networking/database/player_profile_info.csv";
+//        try (BufferedReader fileReader = new BufferedReader((new FileReader(filename)))) {
+//            String line;
+//            while ((line = fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+//                    playerFound = true;
+//                    String friendsList = values[6];
+//                    String[] friendsListString;
+//                    if (friendsList.equals("null") || friendsList.isEmpty()) {
+//                        return -1;
+//                    } else {
+//                        friendsListString = friendsList.split("-");
+//                    }
+//                    String[] newFriendsList = new String[friendsListString.length + 1];
+//                    if (!(friendsListString.length == 1 && friendsListString[0].equals("null"))) {
+//                        for (int i = 0; i < friendsListString.length; i++) {
+//                            newFriendsList[i] = friendsListString[i];
+//                            if (Integer.parseInt(friendsListString[i]) == friendID || Integer.parseInt(friendsListString[i]) == playerID) {
+//                                return -1;
+//                            }
+//                        }
+//                    }
+//                    newFriendsList[newFriendsList.length - 1] = String.valueOf(friendID);
+//                    StringBuilder sb = new StringBuilder();
+//                    for (int i = 0; i < newFriendsList.length; i++) {
+//                        if (i > 0) {
+//                            sb.append("-");  // Add hyphen only between elements
+//                        }
+//                        sb.append(newFriendsList[i]);
+//                    }
+//                    updatedFriends = sb.toString();
+//                    break;
+//                }
+//            }
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        if (!playerFound) {
+//            return -1;
+//        }
+//        return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, updatedFriends, 6);
+//    }
+
+    public static int addFriend2(int playerID, int friendID) {
+        int[] currentFriendsList = getFriendList(playerID);
+        int[] newFriendsList = new int[currentFriendsList.length + 1];
+        if (currentFriendsList.length > 0) {
+            for (int i = 0; i < currentFriendsList.length; i++) {
+                newFriendsList[i] = currentFriendsList[i];
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            newFriendsList[newFriendsList.length - 1] = friendID;
+        }else{
+            newFriendsList[0] = friendID;
         }
-        if (!playerFound) {
-            return -1;
-        }
-        return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, updatedFriends, 6);
+        setFriendList(playerID,newFriendsList);
+        return 1;
     }
 
     public static int removeFriend(int playerID, int friendID) {
