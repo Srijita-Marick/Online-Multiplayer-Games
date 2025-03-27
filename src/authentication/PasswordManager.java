@@ -9,10 +9,13 @@ import javax.crypto.SecretKeyFactorySpi;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 import javax.management.RuntimeErrorException;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 public class PasswordManager {
     /*
     * Class PasswordManagement has methods to manage user passwords
+    * Store hashed password + salt (need salt plaintext to verify passwords)
     */
 
     // PBKDF2 Password hashing algorithm used
@@ -20,10 +23,9 @@ public class PasswordManager {
     private static final int KEY_LENGTH = 512; // 512 bit key
     private static final int ITERATIONS = 70000; // 70 000 iterations of PBKDF2 algorithm
 
-    // Store hashed password + salt (need salt plaintext to verify passwords)
-    public PasswordManagement(String password) {
-        // unnecessary constructor?
-    }
+    // Regex used to check password strength
+    // 8+ characters, at least 1 uppercase and lowercase, and at least 1 number or special char
+    private static final String PASSWORD_REGEX = "";
 
     /*
      * Arguments:
@@ -78,11 +80,29 @@ public class PasswordManager {
 
     /*
      * Arguments:
+     * String password - plaintext password compared with regex to ensure
+     * it follows safety/security guidelines
+     * 
+     * Returns:
+     * boolean - if password is strong enough, return true. False otherwise
+     */
+    public static boolean checkPassword(String password) {
+        Pattern pattern = Pattern.compile(PASSWORD_REGEX);
+        Matcher matcher = pattern.matcher(password);
+        return matcher.matches();
+    }
+
+    /*
+     * Arguments:
      * String user - username of user to be stored in database
      * String hashedPass - hashed password to be stored in database
      * String salt - accompanying salt used in password hashing to be stored in database
      */
     public static void storePassword(String user, String hashedPass, String salt) {
         // Connect to database to store user, hashed password and salt
+    }
+
+    public static String getPassword(String user) {
+        // Returns password of user from the database
     }
 }
