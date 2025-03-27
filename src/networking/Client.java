@@ -1,4 +1,7 @@
 package networking;
+
+import org.json.JSONObject;
+
 import java.io.*;
 import java.net.Socket;
 import java.util.Scanner;
@@ -23,14 +26,20 @@ public class Client {
 
     public void sendMessage() {
         try {
-            bufferedWriter.write(username);
+            JSONObject json = new JSONObject();
+            json.put("username", username)
+            bufferedWriter.write(json.toString());
             bufferedWriter.newLine();
             bufferedWriter.flush();
 
             Scanner scanner = new Scanner(System.in);
             while (socket.isConnected()) {
                 String messageToSend = scanner.nextLine();
-                bufferedWriter.write(username + " : " + messageToSend);
+                json = new JSONObject();
+                json.put("username", username);
+                json.put("message", messageToSend);
+
+                bufferedWriter.write(json.toString());
                 bufferedWriter.newLine();
                 bufferedWriter.flush();
             }
@@ -48,7 +57,9 @@ public class Client {
                     try{
                         String message;
                         while ((message = bufferedReader.readLine()) != null) {
-                            System.out.println(message);
+                            JSONObject json = new JSONObject(message);
+                            System.out.println(json.getString("username") + " : " + json.getString("message"));
+
                         }
                     }
                     catch (IOException e) {
@@ -82,7 +93,7 @@ public class Client {
         String username = scanner.nextLine();
         Socket socket = new Socket("localhost", 12345);
         Client client = new Client(socket, username);
-        client.listenForMessages();  //
+        client.listenForMessages();
         client.sendMessage();
     }
 }
