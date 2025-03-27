@@ -1,6 +1,7 @@
 package game.tic_tac_toe;
 
 import game.GameModel;
+import game.Piece;
 
 /**
  * A game data model for Tic-Tac-Toe.
@@ -11,7 +12,7 @@ public class TicTacToeModel extends GameModel {
     public static final Class<?> PIECE_CLASS = TicTacToePiece.class;
 
     public TicTacToeModel() {
-        super(ROWS, COLUMNS, PIECE_CLASS);
+        super(new TicTacToePiece[ROWS][COLUMNS]);
     }
 
     /**

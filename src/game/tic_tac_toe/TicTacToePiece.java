@@ -12,12 +12,12 @@ public abstract class TicTacToePiece extends Piece {
 
     /**
      * TicTacToe pieces cannot be moved, thus this method will always return false.
-     * @param toX N/A
-     * @param toY N/A
+     * @param toRow N/A
+     * @param toCol N/A
      * @return false boolean value.
      */
     @Override
-    public boolean isValidMovementPattern(int toX, int toY) {
+    public boolean isValidMovementPattern(int toRow, int toCol) {
         return false;
     }
 }

@@ -6,6 +6,8 @@ import game.Piece;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 
+import static game.connect_four.ConnectFourPiece.TEAM_1;
+
 
 public class ConnectFourController extends GameController {
     //This is recommended might change
@@ -55,12 +57,11 @@ public class ConnectFourController extends GameController {
     }
     private void placePiece(int row, int col){
         // Somehow needs to get what class of pieces this player has
-        getCurrentPlayer();
-        if(model.getAllowedPieceClass() == RedCircle.class){
-            RedCircle piece = new RedCircle(row,col, 'R', getCurrentPlayer().getPlayerID() );
+        if(getCurrentPlayer().getOwnerID() == TEAM_1){
+            RedCircle piece = new RedCircle(row,col);
         }
         else{
-            BlueCircle piece = new BlueCircle(row,col, 'B', getCurrentPlayer().getPlayerID() );
+            BlueCircle piece = new BlueCircle(row,col);
         }
 
     }

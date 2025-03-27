@@ -5,13 +5,17 @@ package game;
  */
 public abstract class Piece {
     /**
-     * The current x-coordinate of the piece.
+     * The current row position of the piece.
+     * <p></p>
+     * -1 may be used to indicate that the piece is not currently on the board but still in the game somehow.
      */
-    private int x;
+    private int row;
     /**
-     * The current y-coordinate of the piece.
+     * The current column position of the piece.
+     * <p></p>
+     * -1 may be used to indicate that the piece is not currently on the board but still in the game somehow.
      */
-    private int y;
+    private int col;
     /**
      * The piece's character symbol.
      */
@@ -21,27 +25,27 @@ public abstract class Piece {
      */
     private final long ownerID;
 
-    public Piece(int x, int y, char symbol, long ownerID) {
-        this.x = x;
-        this.y = y;
+    public Piece(int row, int col, char symbol, long ownerID) {
+        this.row = row;
+        this.col = col;
         this.symbol = symbol;
         this.ownerID = ownerID;
     }
 
-    public int getX() {
-        return x;
+    public int getRow() {
+        return row;
     }
 
-    public void setX(int x) {
-        this.x = x;
+    public void setRow(int row) {
+        this.row = row;
     }
 
-    public int getY() {
-        return y;
+    public int getCol() {
+        return col;
     }
 
-    public void setY(int y) {
-        this.y = y;
+    public void setCol(int col) {
+        this.col = col;
     }
 
     public char getSymbol() {
@@ -54,9 +58,9 @@ public abstract class Piece {
 
     /**
      * A method for validating if a piece is capable of moving in a particular way.
-     * @param toX The x-coordinate of the desired location for the piece.
-     * @param toY The y-coordinate of the desired location for the piece.
+     * @param toRow The row position of the desired location for the piece.
+     * @param toCol The column position of the desired location for the piece.
      * @return True, iff the piece's change in position would adhere to its defined movement.
      */
-    public abstract boolean isValidMovementPattern(int toX, int toY);
+    public abstract boolean isValidMovementPattern(int toRow, int toCol);
 }
