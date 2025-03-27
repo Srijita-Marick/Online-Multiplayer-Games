@@ -8,6 +8,6 @@ public class ChessModel extends GameModel {
     public static final Class<?> PIECE_CLASS = ChessPiece.class;
 
     public ChessModel() {
-        super(ROWS, COLUMNS, PIECE_CLASS);
+        super(new ChessPiece[ROWS][COLUMNS]);
     }
 }

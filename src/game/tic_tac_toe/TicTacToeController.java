@@ -5,6 +5,9 @@ import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
 
+import static game.tic_tac_toe.TicTacToePiece.TEAM_1;
+import static game.tic_tac_toe.TicTacToePiece.TEAM_2;
+
 public class TicTacToeController extends GameController {
     public static final int MAX_PLAYERS = 2;
 
@@ -14,19 +17,16 @@ public class TicTacToeController extends GameController {
         addPlayer(p2);
     }
 
-    public void placePiece(int x, int y) throws Exception {
-        if (!model.isValidCoordinate(x, y)) {
-            throw new IllegalArgumentException("(" + x + ", " + y + ") is not a valid coordinate.");
+    public void placePiece(int row, int col) throws Exception {
+        if (!model.isValidCoordinate(row, col)) {
+            throw new IllegalArgumentException("(" + row + ", " + col + ") is not a valid coordinate.");
         }
-        TicTacToePiece piece;
-        if (getCurrentPlayer() == players.get(0)) {
-            piece = new X(x, y, 0);
-        } else if (getCurrentPlayer() == players.get(1)) {
-            piece = new O(x, y, 1);
-        } else {
-            throw new Exception("Undefined player error???");
-        }
-        model.setPieceAt(x, y, piece);
+        TicTacToePiece piece = switch ((int) getCurrentPlayer().getOwnerID()) {
+            case (int) TEAM_1 -> new X(row, col);
+            case (int) TEAM_2 -> new O(row, col);
+            default -> throw new Exception("Player " + getCurrentPlayer().getPlayerID() + " does not have a valid owner ID: " + getCurrentPlayer().getOwnerID());
+        };
+        model.setPieceAt(row, col, piece);
         players.next();
         //return the updated board maybe for networking
     }

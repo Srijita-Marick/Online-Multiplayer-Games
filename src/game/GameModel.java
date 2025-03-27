@@ -11,11 +11,15 @@ public abstract class GameModel {
     /**
      * The total rows of the game board.
      */
+    /*
     private final int totalRows;
+     */
     /**
      * The total columns of the game board.
      */
+    /*
     private final int totalCols;
+     */
     /**
      * A two-dimensional array of pieces which represents the game board
      */
@@ -27,12 +31,17 @@ public abstract class GameModel {
     private final Class<?> allowedPieceClass;
      */
 
+    /**
+     * Abstract game model constructor.
+     * @param board the 2D array of pieces that this game model should work with.
+     */
     public GameModel(Piece[][] board) {
         this.board = board;
-        this.totalRows = this.board.length;
-        this.totalCols = this.board[0].length;
+//        this.totalRows = this.board.length;
+//        this.totalCols = this.board[0].length;
     }
 
+    /*
     public int getTotalRows() {
         return this.totalRows;
     }
@@ -40,6 +49,7 @@ public abstract class GameModel {
     public int getTotalCols() {
         return this.totalCols;
     }
+     */
 
     public Piece[][] getBoard() {
         return board.clone();
@@ -52,13 +62,13 @@ public abstract class GameModel {
      */
 
     /**
-     * Validates whether a pair of integers represent valid coordinates on the game board.
-     * @param x x-coordinate
-     * @param y y-coordinate
+     * Validates whether a pair of integers represent a valid position on the game board.
+     * @param row row position
+     * @param col column position
      * @return True, iff the coordinates are valid.
      */
-    public boolean isValidCoordinate(int x, int y) {
-        return (0 <= x && x < this.totalRows && 0 <= y && y < this.totalCols);
+    public boolean isValidCoordinate(int row, int col) {
+        return (0 <= row && row < this.board.length && 0 <= col && col < this.board[row].length);
     }
 
     /**
@@ -74,58 +84,71 @@ public abstract class GameModel {
 
     /**
      * Gets the piece located at a position on the board.
-     * @param atX x-coordinate
-     * @param atY y-coordinate
+     * @param atRow row position
+     * @param atCol column position
      * @return The piece located at (x, y).
      */
-    public Piece getPieceAt(int atX, int atY) {
-        if (!isValidCoordinate(atX, atY)) {
-            throw new IllegalArgumentException("Invalid coordinates: " + atX + ", " + atY);
+    public Piece getPieceAt(int atRow, int atCol) {
+        if (!isValidCoordinate(atRow, atCol)) {
+            throw new IllegalArgumentException("Invalid coordinates: " + atRow + ", " + atCol);
         }
-        return board[atX][atY];
+        return board[atRow][atCol];
     }
 
     /**
      * Sets a piece to some location on the board.
-     * @param atX x-coordinate
-     * @param atY y-coordinate
+     * @param atRow row position
+     * @param atCol column position
      * @param piece the piece to set at the given location.
      */
-    public void setPieceAt(int atX, int atY, Piece piece) {
-        if (!isValidCoordinate(atX, atY)) {
-            throw new IllegalArgumentException("Invalid coordinates: " + atX + ", " + atY);
+    public void setPieceAt(int atRow, int atCol, Piece piece) {
+        if (!isValidCoordinate(atRow, atCol)) {
+            throw new IllegalArgumentException("Invalid position: " + atRow + ", " + atCol);
         }
-        board[atX][atY] = piece;
-        piece.setX(atX);
-        piece.setY(atY);
+        board[atRow][atCol] = piece;
+        piece.setRow(atRow);
+        piece.setCol(atCol);
     }
 
     /**
-     * Moves a piece from one location on the board to another. The piece's previous location will be set to empty.
-     * @param toX x-coordinate
-     * @param toY y-coordinate
+     * Places a piece at some position on the board.
+     * <p></p>
+     * This is just a wrapper for the setPieceAt() method.
+     * @param atRow row position
+     * @param atCol column position
+     * @param piece the piece to set at the given location.
+     */
+    public void placePiece(int atRow, int atCol, Piece piece) {
+        setPieceAt(atRow, atCol, piece);
+    }
+
+    /**
+     * Moves a piece from one location on the board to another.
+     * @post The piece's previous location will be set to empty.
+     * @param toRow row position
+     * @param toCol column position
      * @param piece the piece to move
      */
-    public void movePiece(int toX, int toY, Piece piece) {
-        int oldX = piece.getX();
-        int oldY = piece.getY();
-        setPieceAt(toX, toY, piece);
-        if (isValidCoordinate(oldX, oldY)) {
-            board[oldX][oldY] = NO_PIECE;
+    public void movePiece(int toRow, int toCol, Piece piece) {
+        int oldRow = piece.getRow();
+        int oldCol = piece.getCol();
+        setPieceAt(toRow, toCol, piece);
+        if (isValidCoordinate(oldRow, oldCol)) {
+            board[oldRow][oldCol] = NO_PIECE;
         }
     }
 
     /**
      * Calculates the amount of consecutive pieces in a line, following the '—' pattern.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @return The length of the line.
      */
-    public int getHorizontalLineLength(int row, int column, Class<?> piece) {
+    public int getHorizontalLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
-                return getHorizontalLineLength(row-1, column, piece, true) + 1 + getHorizontalLineLength(row+1, column, piece, false);
+            if (getPieceAt(row, col).getClass() == piece) {
+                return getHorizontalLineLength(row-1, col, piece, true) + 1 + getHorizontalLineLength(row+1, col, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -137,19 +160,19 @@ public abstract class GameModel {
      * This a helper method for the version of the method without parameter 'left'.
      * This version of the method only recursively calls in one direction; 'left' or 'right'.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @param left recursively call left?
      * @return The length of the line, left or right from the search origin.
      */
-    public int getHorizontalLineLength(int row, int column, Class<?> piece, boolean left) {
+    public int getHorizontalLineLength(int row, int col, Class<?> piece, boolean left) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
+            if (getPieceAt(row, col).getClass() == piece) {
                 if (left) {
-                    return getHorizontalLineLength(row-1, column, piece, true) + 1;
+                    return getHorizontalLineLength(row-1, col, piece, true) + 1;
                 }
                 else {
-                    return 1 + getHorizontalLineLength(row+1, column, piece, false);
+                    return 1 + getHorizontalLineLength(row+1, col, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -161,14 +184,14 @@ public abstract class GameModel {
     /**
      * Calculates the amount of consecutive pieces in a line, following the '|' pattern.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @return The length of the line.
      */
-    public int getVerticalLineLength(int row, int column, Class<?> piece) {
+    public int getVerticalLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
-                return getVerticalLineLength(row, column-1, piece, true) + 1 + getVerticalLineLength(row, column+1, piece, false);
+            if (getPieceAt(row, col).getClass() == piece) {
+                return getVerticalLineLength(row, col-1, piece, true) + 1 + getVerticalLineLength(row, col+1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -180,19 +203,19 @@ public abstract class GameModel {
      * This is a helper method for the version of the method without parameter 'up'.
      * This version of the method only recursively calls in one direction; 'up' or 'down'.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @param up recursively call up?
      * @return The length of the line, up or down from the search origin
      */
-    public int getVerticalLineLength(int row, int column, Class<?> piece, boolean up) {
+    public int getVerticalLineLength(int row, int col, Class<?> piece, boolean up) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
+            if (getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getVerticalLineLength(row, column-1, piece, true) + 1;
+                    return getVerticalLineLength(row, col-1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getVerticalLineLength(row, column+1, piece, false);
+                    return 1 + getVerticalLineLength(row, col+1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -204,14 +227,14 @@ public abstract class GameModel {
     /**
      * Calculates the amount of consecutive pieces in a line, following the '\' pattern.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @return The length of the line.
      */
-    public int getForwardSlashLineLength(int row, int column, Class<?> piece) {
+    public int getForwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
-                return getForwardSlashLineLength(row-1, column-1, piece, true) + 1 + getForwardSlashLineLength(row+1, column+1, piece, false);
+            if (getPieceAt(row, col).getClass() == piece) {
+                return getForwardSlashLineLength(row-1, col-1, piece, true) + 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -223,19 +246,19 @@ public abstract class GameModel {
      * This is a helper method for the version of this method without parameter 'up'.
      * This version of the method only recursively  calls in one direction; 'up' or 'down'.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @param up recursively call up?
      * @return The length of the line, up or down from the search origin.
      */
-    public int getForwardSlashLineLength(int row, int column, Class<?> piece, boolean up) {
+    public int getForwardSlashLineLength(int row, int col, Class<?> piece, boolean up) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
+            if (getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getForwardSlashLineLength(row-1, column-1, piece, true) + 1;
+                    return getForwardSlashLineLength(row-1, col-1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getForwardSlashLineLength(row+1, column+1, piece, false);
+                    return 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -247,14 +270,14 @@ public abstract class GameModel {
     /**
      * Calculates the amount of consecutive pieces in a line, following the '/' pattern.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @return The length of the line.
      */
-    public int getBackwardSlashLineLength(int row, int column, Class<?> piece) {
+    public int getBackwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
-                return getBackwardSlashLineLength(row-1, column+1, piece, true) + 1 + getBackwardSlashLineLength(row+1, column-1, piece, false);
+            if (getPieceAt(row, col).getClass() == piece) {
+                return getBackwardSlashLineLength(row-1, col+1, piece, true) + 1 + getBackwardSlashLineLength(row+1, col-1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -266,19 +289,19 @@ public abstract class GameModel {
      * This is a helper method for the version of this method without parameter 'down'.
      * This version of the method only recursively calls in one direction; 'down' or 'up'.
      * @param row row being checked
-     * @param column column being checked
+     * @param col column being checked
      * @param piece piece type that is being checked
      * @param down recursively call down?
      * @return The length of the line, down or up from the search origin.
      */
-    public int getBackwardSlashLineLength(int row, int column, Class<?> piece, boolean down) {
+    public int getBackwardSlashLineLength(int row, int col, Class<?> piece, boolean down) {
         try {
-            if (getPieceAt(row, column).getClass() == piece) {
+            if (getPieceAt(row, col).getClass() == piece) {
                 if (down) {
-                    return getBackwardSlashLineLength(row-1, column+1, piece, true) + 1;
+                    return getBackwardSlashLineLength(row-1, col+1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getBackwardSlashLineLength(row+1, column-1, piece, false);
+                    return 1 + getBackwardSlashLineLength(row+1, col-1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
