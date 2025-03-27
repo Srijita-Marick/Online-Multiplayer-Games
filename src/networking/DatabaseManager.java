@@ -119,6 +119,10 @@ public class DatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
+    /*
+    FUNCTIONS FOR PROFILE AND AUTHENTICATION
+     */
+
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     public static int createNewProfile(int playerID) {
         File inputFile = new File("src/networking/database/player_profile_info.csv");
@@ -252,10 +256,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "email not found";
     }
 
-    public static void setEmail(int playerID, String email) {
+    public static int setEmail(int playerID, String email) {
         String filename = "src/networking/database/player_profile_info.csv";
-        writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, email, 3);
-
+        if(email != null) {
+            writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, email, 3);
+        }
+        return -1;
     }
 
     public static String getBio(int playerID) {
@@ -274,9 +280,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Bio not found";
     }
 
-    public static void setBio(int playerID, String bio) {
+    public static int setBio(int playerID, String bio) {
         String filename = "src/networking/database/player_profile_info.csv";
-        writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, bio, 4);
+        if(bio == null) {
+            writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, bio, 4);
+        }
+        return -1;
     }
 
     // WE ARE ASSUMING THE PRIVACY LEVEL WILL BE A STRING AS "LOW" "HIGH"... , MESSAGE NETWORKING IF WRONG
@@ -296,10 +305,12 @@ public class DatabaseManager extends AbstractNetworkManager{
         return "Privacy level not found";
     }
 
-    public static void setPrivacyLevel(int playerID, String privacyLevel) {
+    public static int setPrivacyLevel(int playerID, String privacyLevel) {
         String filename = "src/networking/database/player_profile_info.csv";
-        writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 4);
-
+        if (privacyLevel != null) {
+            writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 4);
+        }
+        return -1;
     }
 
     // RETURNS A LIST OF PLAYER IDs
@@ -342,6 +353,10 @@ public class DatabaseManager extends AbstractNetworkManager{
             StringBuilder stringOfFriendsList = new StringBuilder(friendsList[0]);
             for (int i = 1; i < friendsList.length; i++) {
                 stringOfFriendsList.append("-").append(friendsList[i]);
+//                if (i > 0) {
+//                    sb.append("-");  // Add hyphen only between elements
+//                }
+//                sb.append(newFriendsList[i]);
             }
             return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfFriendsList.toString(), index_of_value);
         }
@@ -473,9 +488,44 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     public static void setAvatar(int playerID, int avatarID) {
         String filename = "src/networking/database/player_profile_info.csv";
-
         writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, String.valueOf(avatarID), 7);
     }
+
+    // NAMES ARE A BIT CONFUSING
+    // THESE METHODS ARE FOR GETTING A SETTING THE IDS THAT SPECIFIC ID HAS BLOCKED THEM
+    public static int getHasBlocked(int playerID){
+        return 1;
+    }
+
+    public static int setHasBlocked(int playerID, String[] blockedUsers){
+        return -1;
+    }
+
+    public static int addHasBlocked(int playerID, int blockedID){
+        return 1;
+    }
+
+    public static int removeHasBlocked(int playerID, int blockedID){
+        return 1;
+    }
+
+    // THESE FUNCTIONS ARE FOR GETTING AND SETTING THE IDS THAT SPECIFIC USER IS BLOCKED BY THEM
+    public static int getBlockedBy(int playerID){
+        return 1;
+    }
+
+    public static int setBlockedBy(int playerID, String[] blockers){
+        return -1;
+    }
+
+    public static int addBlockedBy(int playerID, int blocker){
+        return -1;
+    }
+
+    public static int removeBlockedBy(int playerID, int blocker){
+        return -1;
+    }
+
 
 
     /*
