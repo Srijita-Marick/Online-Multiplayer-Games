@@ -9,10 +9,12 @@ import java.awt.*;
 import java.awt.Window;
 import java.awt.event.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class GameLibraryScene extends Scene {
 
     private JPanel gameLibraryPanel;
+    private ArrayList<JButton> gameSelectButtons = new ArrayList<>();
 
     public GameLibraryScene(Window window) {
         // With the thought of making it easy to add future games I decided to not edit the .form file
@@ -27,6 +29,7 @@ public class GameLibraryScene extends Scene {
         gameNames.add("TicTacToe");
         gameNames.add("ConnectFour");
         gameNames.add("ComingSoon");
+
 
         // JPanel containing buttons to take you to games
         JPanel gamesPanel = new JPanel();
@@ -48,19 +51,63 @@ public class GameLibraryScene extends Scene {
         addSelectGameButtons(gamesPanel, scrollPane, gameNames); // add buttons to the game select area
 
         gameLibraryPanel.add(scrollPane);
-        gameLibraryPanel.add(createButton("Profile", window.getWidth() * 0.92, window.getWidth() * 0.01, window.getWidth() * 0.06, window.getWidth() * 0.06, CustomColor.LIGHTGREEN));
+
+        ////ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + "GamePreview.png");
+        ////ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
+        JButton profileButton = new JButton(/*resizedImage*/);
+        profileButton.setBounds((int) (window.getWidth() * 0.92), (int) (window.getWidth() * 0.01), (int) (window.getWidth() * 0.06), (int) (window.getWidth() * 0.06));
+        profileButton.setFocusable(false);
+        profileButton.setName("Profile");
+
+        profileButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println(profileButton.getName());
+            }
+        });
+
+        gameLibraryPanel.add(profileButton);
+
+        //gameLibraryPanel.add(createGameButtons("Profile", window.getWidth() * 0.92, window.getWidth() * 0.01, window.getWidth() * 0.06, window.getWidth() * 0.06, CustomColor.LIGHTGREEN));
 
         TextField gameSearchArea = new TextField();
         gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
-        gameSearchArea.setFont(new Font("8-bit", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.9)));
+        gameSearchArea.setBackground(CustomColor.LIGHTGREEN);
+        gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
         gameSearchArea.setText("search");
 
         gameSearchArea.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
-                gameSearchArea.setText("");
+                if (gameSearchArea.getText().equals("search")) {
+                    gameSearchArea.setText("");
+                }
             }
         });
+
+        gameSearchArea.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                // Check if the pressed key is the Enter key
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    String enteredText = gameSearchArea.getText();
+                    System.out.println("Entered text: " + enteredText);
+
+                    ArrayList<JButton> visibleButtons = new ArrayList<>();
+
+                    for (int i = 0; i < gameSelectButtons.size(); i++) {
+                        if (!gameSelectButtons.get(i).getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                            gameSelectButtons.get(i).setVisible(false);
+                        } else {
+                            visibleButtons.add(gameSelectButtons.get(i));
+                        }
+                    }
+
+                    displayButtons(gamesPanel, scrollPane, visibleButtons);
+                }
+            }
+        });
+
         gameLibraryPanel.add(gameSearchArea);
 
         window.add(gameLibraryPanel);
@@ -68,7 +115,37 @@ public class GameLibraryScene extends Scene {
 
 
 
-    private  void addSelectGameButtons(JPanel gamesPanel, JScrollPane scrollPane, ArrayList<String> gameNames) {
+
+
+
+
+
+
+
+
+    private void displayButtons(JPanel gamesPanel, JScrollPane scrollPane, ArrayList<JButton> buttons) {
+        double positionOffsetX = 0.025;
+        double positionOffsetY = 0.025;
+        double x = (double) scrollPane.getWidth() * positionOffsetX;
+        double y = (double) scrollPane.getWidth() * positionOffsetY;
+
+        for (int i = 0; i < buttons.size(); i++) {
+            if (i % 3 == 0 && i > 0) {
+                positionOffsetX = 0.025;
+                x = (double) scrollPane.getWidth() * positionOffsetX;
+                positionOffsetY += 0.325;
+                y = (double) scrollPane.getWidth() * positionOffsetY;
+            }
+
+            buttons.get(i).setLocation((int) x, (int) y);
+            buttons.get(i).setVisible(true);
+
+            positionOffsetX += 0.325;
+            x = (double) scrollPane.getWidth() * positionOffsetX;
+        }
+    }
+
+    private void addSelectGameButtons(JPanel gamesPanel, JScrollPane scrollPane, ArrayList<String> gameNames) {
         double positionOffsetX = 0.025;
         double positionOffsetY = 0.025;
         double x = (double) scrollPane.getWidth() * positionOffsetX;
@@ -83,18 +160,28 @@ public class GameLibraryScene extends Scene {
                 y = (double) scrollPane.getWidth() * positionOffsetY;
             }
 
-            gamesPanel.add(createButton(gameNames.get(i), x, y, dimension, dimension, CustomColor.LIGHTGREEN));
+            gamesPanel.add(createGameButtons(gameNames.get(i), x, y, dimension, dimension, CustomColor.LIGHTGREEN));
             positionOffsetX += 0.325;
             x = (double) scrollPane.getWidth() * positionOffsetX;
         }
     }
 
-    public JButton createButton(String name, double x, double y, double width, double height, Color color) {
+    public JButton createGameButtons(String name, double x, double y, double width, double height, Color color) {
         ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + "GamePreview.png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
         JButton button = new JButton(resizedImage);
         button.setBounds((int) x, (int) y, (int) width, (int) height);
         button.setFocusable(false);
+        button.setName(name);
+
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println(button.getName());
+            }
+        });
+
+        gameSelectButtons.add(button);
 
         return button;
     }
