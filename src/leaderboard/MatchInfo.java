@@ -1,6 +1,7 @@
 package leaderboard;
 
 import match_making.Game;
+import networking.DatabaseManager;
 
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
@@ -74,6 +75,11 @@ public class MatchInfo {
         this.player1ID = player1ID;
         this.player2ID = player2ID;
         this.game = game;
+    }
+    public MatchData(int player1ID, int player2ID, Game game, DatabaseManager db){
+        var players = db.getPlayersOfMatch(matchID);
+        var winner = db.getWinningPlayerOfMatch(matchID);
+
     }
 
 }
