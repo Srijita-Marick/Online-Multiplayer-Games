@@ -14,7 +14,7 @@ public class DatabaseManager extends AbstractNetworkManager {
     public static final int TOTAL_VALUES_PROFILE = 8;
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
     public static final int TOTAL_VALUES_PLAYER_MATCH_HISTORY = 4;
-    public static final int TOTAL_VALUES_MATCH_HISTORY = 7;
+    public static final int TOTAL_VALUES_MATCH_HISTORY = 8;
     public static final int MATCH_ID_LENGTH = 13; // Size TBD but we can immediately rule out any calls with an incorrect size.
     public static final int PLAYER_ID_LENGTH = 9; // Size TBD
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
@@ -1188,6 +1188,30 @@ public class DatabaseManager extends AbstractNetworkManager {
         if (matchID.length() == MATCH_ID_LENGTH && totalMoves >= 0) {
             String filename = "src/networking/database/match_history.csv";
             writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(totalMoves),6);
+        }
+        return -1; // FAILURE
+    }
+
+    public static int getMatchTimeOfMatch(String matchID){
+        String filename = "src/networking/database/match_history.csv";
+        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+            String line;
+            while((line= fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+                    return Integer.valueOf(values[7]);
+                }
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return -1; // FAILURE
+    }
+
+    public static int setMatchTimeOfMatch(String matchID, int matchTime){
+        if (matchID.length() == MATCH_ID_LENGTH && matchTime >= 0) {
+            String filename = "src/networking/database/match_history.csv";
+            writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(matchTime),7);
         }
         return -1; // FAILURE
     }
