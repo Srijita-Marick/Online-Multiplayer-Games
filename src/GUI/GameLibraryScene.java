@@ -52,12 +52,17 @@ public class GameLibraryScene extends Scene {
 
         gameLibraryPanel.add(scrollPane);
 
-        ////ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + "GamePreview.png");
-        ////ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
-        JButton profileButton = new JButton(/*resizedImage*/);
+        JScrollBar scrollbar = scrollPane.getVerticalScrollBar();
+        scrollbar.setUnitIncrement(16); // Increase unit scroll speed
+        scrollbar.setBlockIncrement(32); // Increase block scroll speed
+
+        JButton profileButton = new JButton();
         profileButton.setBounds((int) (window.getWidth() * 0.92), (int) (window.getWidth() * 0.01), (int) (window.getWidth() * 0.06), (int) (window.getWidth() * 0.06));
         profileButton.setFocusable(false);
         profileButton.setName("Profile");
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/toProfileButton.png");
+        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
+        profileButton.setIcon(resizedImage);
 
         profileButton.addActionListener(new ActionListener() {
             @Override
@@ -67,8 +72,6 @@ public class GameLibraryScene extends Scene {
         });
 
         gameLibraryPanel.add(profileButton);
-
-        //gameLibraryPanel.add(createGameButtons("Profile", window.getWidth() * 0.92, window.getWidth() * 0.01, window.getWidth() * 0.06, window.getWidth() * 0.06, CustomColor.LIGHTGREEN));
 
         TextField gameSearchArea = new TextField();
         gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
@@ -91,7 +94,6 @@ public class GameLibraryScene extends Scene {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     String enteredText = gameSearchArea.getText();
-                    System.out.println("Entered text: " + enteredText);
 
                     ArrayList<JButton> visibleButtons = new ArrayList<>();
 
