@@ -8,37 +8,39 @@ import java.awt.event.*;
 import java.util.ArrayList;
 
 public class GameLibraryScene extends Scene {
-
-    // TODO simplify and optimize code as I did a very bad job of doing that. My apologies for the spaghetti code everyone
-
     // TODO apply proper color design and pixel art where applicable
+
+    // TODO add proper comments
 
     private JPanel gameLibraryPanel;
     private ArrayList<JButton> gameSelectButtons = new ArrayList<>();
     private JPanel gamesPanel;
     private JScrollPane scrollPane;
+    private JButton profileButton;
+    private TextField gameSearchArea;
+    private ArrayList<String> gameNames = new ArrayList<>();
 
     public GameLibraryScene(Window window) {
-
-        gameLibraryPanel = new JPanel();
-        gameLibraryPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
-        gameLibraryPanel.setBackground(CustomColor.LIGHTORANGE);
-        gameLibraryPanel.setLayout(null);
-
-        ArrayList<String> gameNames = new ArrayList<>();
-
         gameNames.add("Chess");
         gameNames.add("TicTacToe");
         gameNames.add("ConnectFour");
         gameNames.add("ComingSoon");
 
-        // JPanel containing buttons to take you to games
+        initializeComponents(window);
+        setupListeners(window);
+    }
+
+    private void initializeComponents(Window window) {
+        gameLibraryPanel = new JPanel();
+        gameLibraryPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        gameLibraryPanel.setBackground(CustomColor.LIGHTORANGE);
+        gameLibraryPanel.setLayout(null);
+
+        // Games Panel Height = (scroll panel height) * ( top/bot padding + (button height and padding + (number of rows of containing at most 3 buttons)))
+        double gamesPanelHeight = (window.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
         gamesPanel = new JPanel();
         gamesPanel.setBackground(CustomColor.ORANGE);
         gamesPanel.setLayout(null);
-
-        // gamesPanelHeight = (scroll panel height) * ( top/bot padding + (button height and padding + (number of rows of containing at most 3 buttons)))
-        double gamesPanelHeight = (window.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
         gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
 
         // Allows the JPanel to scroll
@@ -46,44 +48,41 @@ public class GameLibraryScene extends Scene {
         scrollPane.setBorder(null);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.setBounds((int) (window.getWidth() * 0.125), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.75), (int) (window.getHeight() * 0.75)); // Fill the container
+        createUIComponents(); // Changes scroll bar to have a custom look
 
-        changeScrollBarUI(); // Changes scroll bar to have a custom look
+        gameSearchArea = new TextField();
+        gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
+        gameSearchArea.setBackground(CustomColor.BLUE_1);
+        // TODO choose and set the font
+        gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
+        gameSearchArea.setForeground(CustomColor.GRAY);
+        gameSearchArea.setText("search");
 
-        addGameSelectButtons(gameNames); // add buttons to the game select area
+        profileButton = createButton("profileButton", window.getWidth() * 0.92, window.getWidth() * 0.01, window.getWidth() * 0.06, window.getWidth() * 0.06);
 
+        gameLibraryPanel.add(gameSearchArea);
+        gameLibraryPanel.add(profileButton);
         gameLibraryPanel.add(scrollPane);
+        addGameSelectButtons(gameNames);
 
+        window.add(gameLibraryPanel);
+    }
 
-        // TODO replace with a create button function call, probably redo the existing one.
-        JButton profileButton = new JButton();
-        profileButton.setBounds((int) (window.getWidth() * 0.92), (int) (window.getWidth() * 0.01), (int) (window.getWidth() * 0.06), (int) (window.getWidth() * 0.06));
-        profileButton.setFocusable(false);
-        profileButton.setName("Profile");
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/toProfileButton.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
-        profileButton.setIcon(resizedImage);
-
+    private void setupListeners(Window window) {
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 System.out.println(profileButton.getName());
+                // TODO switch between panels
             }
         });
-
-        gameLibraryPanel.add(profileButton);
-
-        // TODO give TextFields it's own function.
-        TextField gameSearchArea = new TextField();
-        gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
-        gameSearchArea.setBackground(CustomColor.LIGHTGREEN);
-        gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
-        gameSearchArea.setText("search");
 
         gameSearchArea.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
                 if (gameSearchArea.getText().equals("search")) {
                     gameSearchArea.setText("");
+                    gameSearchArea.setForeground(Color.BLACK);
                 }
             }
         });
@@ -93,43 +92,47 @@ public class GameLibraryScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    String enteredText = gameSearchArea.getText();
-
-                    ArrayList<JButton> visibleButtons = new ArrayList<>();
-
-                    // TODO bug where gamesPanel does not resize to fit the number of currently displayed buttons
-
-                    for (JButton gameSelectButton : gameSelectButtons) {
-                        if (!gameSelectButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                            gameSelectButton.setVisible(false);
-                        } else {
-                            visibleButtons.add(gameSelectButton);
-                        }
-                    }
-
-                    displayGameSelectButtons(visibleButtons);
+                    displayGameSearchResults(window);
                 }
             }
         });
+    }
 
-        gameLibraryPanel.add(gameSearchArea);
 
-        window.add(gameLibraryPanel);
+    private void displayGameSearchResults(Window window) {
+        String enteredText = gameSearchArea.getText();
+
+        ArrayList<JButton> visibleButtons = new ArrayList<>();
+
+        // TODO bug where gamesPanel does not resize to fit the number of currently displayed buttons vertically.
+
+        for (JButton gameSelectButton : gameSelectButtons) {
+            if (!gameSelectButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                gameSelectButton.setVisible(false);
+            } else {
+                visibleButtons.add(gameSelectButton);
+            }
+        }
+        //
+        double gamesPanelHeight = (window.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) visibleButtons.size() / 3))));
+        gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
+        displayGameSelectButtons(visibleButtons);
     }
 
 
     private void addGameSelectButtons(ArrayList<String> gameNames) {
         double dimension = (double) scrollPane.getWidth() * 0.3;
-        ArrayList<JButton> gameSelectButtons = new ArrayList<>();
 
         for (String gameName : gameNames) {
-            JButton gameSelectButton = createGameButtons(gameName, dimension, dimension);
+            JButton gameSelectButton = createButton(gameName + "GamePreview",0.0, 0.0, dimension, dimension);
             gameSelectButtons.add(gameSelectButton);
             gamesPanel.add(gameSelectButton);
+
         }
 
         displayGameSelectButtons(gameSelectButtons);
     }
+
 
     private void displayGameSelectButtons(ArrayList<JButton> buttons) {
         double positionOffsetX = 0.025;
@@ -153,11 +156,12 @@ public class GameLibraryScene extends Scene {
         }
     }
 
-    public JButton createGameButtons(String name, double width, double height) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + "GamePreview.png");
+
+    public JButton createButton(String name, double x, double y, double width, double height) {
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + ".png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
         JButton button = new JButton(resizedImage);
-        button.setSize((int) width, (int) height);
+        button.setBounds((int) x, (int)y, (int) width, (int) height);
         button.setFocusable(false);
         button.setName(name);
 
@@ -169,13 +173,11 @@ public class GameLibraryScene extends Scene {
             }
         });
 
-        gameSelectButtons.add(button);
-
         return button;
     }
 
 
-    private void changeScrollBarUI() {
+    private void createUIComponents() {
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
@@ -206,5 +208,4 @@ public class GameLibraryScene extends Scene {
             }
         });
     }
-
 }
