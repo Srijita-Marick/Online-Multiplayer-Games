@@ -1,5 +1,7 @@
 package GUI;
 
+import game.chess.Chess;
+
 import javax.swing.*;
 import java.awt.*;
 
