@@ -20,3 +20,4 @@ public class AuthHandler {
         return users.containsKey(username) && users.get(username).equals(password);
     }
 }
+//commit
