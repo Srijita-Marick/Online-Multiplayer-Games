@@ -62,13 +62,6 @@ public class DatabaseManager extends AbstractNetworkManager {
                         values[index_of_value] = value;
                         playerFound = true;
                     }
-                    // Ensure correct CSV format (fill missing fields)
-                    //if (values.length < total_values_const) {
-                    //    values = Arrays.copyOf(values, total_values_const);
-                    //    for (int i = 0; i < total_values_const; i++) {
-                    //        if (values[i] == null) values[i] = "null";
-                    //    }
-                    //}
                     writer.write(String.join(",", values));
                     writer.newLine();
                 }
@@ -1238,12 +1231,7 @@ public class DatabaseManager extends AbstractNetworkManager {
     // ALL FUNCTIONS RELATING TO ACCESSING AND ALTERING A QUEUE
 
     public static int[] getAllPlayersInQueue(Game game){
-        String filename = "src/networking/database/game_queues/chess_queue.csv";
-        switch (game) {
-            case Chess: filename = "src/networking/database/game_queues/chess_queue.csv"; break;
-            case ConnectFour: filename = "src/networking/database/game_queues/connect_four_queue.csv"; break;
-            case TicTacToe: filename = "src/networking/database/game_queues/tic_tac_toe_queue.csv"; break;
-        }
+        String filename = queueFileRequired(game);
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
             String line = fileReader.readLine();
             if (line != null) {
@@ -1264,10 +1252,56 @@ public class DatabaseManager extends AbstractNetworkManager {
     }
 
     public static int addPlayerToQueue(int playerID, Game game){
-        return -1;
+        String filename = queueFileRequired(game);
+        int[] currentQueue = getAllPlayersInQueue(game);
+        for (int i = 0; i < currentQueue.length; i++) {
+            if (currentQueue[i] == playerID) {
+                return -1;
+            }
+        }
+        addLineToFile(filename, String.valueOf(playerID));
+        return 1;
     }
     public static int removePlayerFromQueue(int playerID, Game game){
-        return -1;
+        String filename = queueFileRequired(game);
+        File inputFile = new File(filename);
+        File tempFile = new File("src/networking/database/temp.csv");
+        boolean playerFound = false;
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // If it's the correct player, update the field
+                if (Integer.parseInt(line) == playerID) {
+                    playerFound = true;
+                }else {
+                    writer.write(String.join(line));
+                    writer.newLine();
+                }
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if (!playerFound) {
+            return -1;
+        }
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+            System.out.println("File updated successfully.");
+        } else {
+            System.out.println("Error updating file.");
+        }
+        return 1;
+    }
+
+    public static String queueFileRequired(Game game){
+        String filename = "src/networking/database/game_queues/chess_queue.csv";
+        switch (game) {
+            case Chess: filename = "src/networking/database/game_queues/chess_queue.csv"; break;
+            case ConnectFour: filename = "src/networking/database/game_queues/connect_four_queue.csv"; break;
+            case TicTacToe: filename = "src/networking/database/game_queues/tic_tac_toe_queue.csv"; break;
+        }
+        return filename;
     }
 
 }
