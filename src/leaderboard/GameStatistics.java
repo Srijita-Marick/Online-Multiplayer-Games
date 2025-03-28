@@ -53,8 +53,12 @@ public class GameStatistics {
 
     public void setELO(Integer newElo) {
         // updates a players elo
-        if (newElo == null || newElo < 0 || db == null) {
-            return;  // check if the ELO is invalid or db is not initialized
+        if (newElo == null || newElo < 0) {
+            throw new IllegalArgumentException("ELO must be a non-negative.");
+        }
+
+        if (db == null) {
+            throw new IllegalStateException("Database is not initialized.");
         }
 
         db.updatePlayerElo(accountID, newElo);
