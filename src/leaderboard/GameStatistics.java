@@ -6,10 +6,12 @@ import java.util.Arrays;
 
 public class GameStatistics {
     private final Integer accountID;
-    private final Game game;
     private Integer wins;
     private Integer elo;
     private final DatabaseManager db;
+    private Integer gamesPlayed;
+    private Integer timePlayed;
+    private float winRate;
 
     /**
      * Construct based on account ID and game. This should only be used on the server side since
@@ -19,17 +21,21 @@ public class GameStatistics {
      */
     public GameStatistics(Integer accountID, Game game, DatabaseManager db) {
         this.accountID = accountID;
-        this.game = game;
         this.db = db;
-        this.wins = 0;
-        this.elo = 1000;
+        if (db != null) {
+            wins = db.getGameWins(accountID, game);
+            elo = db.getPlayerELO(accountID);
+            gamesPlayed =  db.getGamesPlayed(accountID, game);
+            timePlayed = db.getTimePlayed(accountID,game);
+            if (gamesPlayed > 0 ){
+                winRate = ((float)wins) / ((float)gamesPlayed);
+            }
+        }
+
     }
 
     public Integer getWins() {
         // Get the win count for player
-        if (db != null) {
-            wins = db.getGameWins(accountID, game);
-        }
         return wins;
     }
 
@@ -43,11 +49,23 @@ public class GameStatistics {
         return false;
     }
 
+    public Integer getGamesPlayed() {
+        // Get the win count for player
+        return gamesPlayed;
+    }
+
+    public Integer getTimePlayed() {
+        // Get the win count for player
+        return timePlayed;
+    }
+
+    public float getWinRate(){
+        // get winRate
+        return winRate;
+    }
+
     public Integer getELO() {
         // get the players elo
-        if (db != null) {
-            elo = db.getPlayerELO(accountID);
-        }
         return elo;
     }
 
