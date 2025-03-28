@@ -143,7 +143,10 @@ public class DatabaseManager extends AbstractNetworkManager{
     }
 
     public static boolean playerExists(int playerID) {
-        if (readDatabaseFileForPlayerID("src/networking/database/player_profile_info.csv",playerID,TOTAL_VALUES_PROFILE).length > 0){
+        String fileProfile = "src/networking/database/player_profile_info.csv";
+        String fileStats = "src/networking/database/player_game_stats.csv";
+        String fileMatchHistory = "src/networking/database/player_match_history.csv";
+        if (readDatabaseFileForPlayerID(fileProfile,playerID,TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats,playerID,TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory,playerID,TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0){
             return true;
         }
         return false;
@@ -1027,15 +1030,37 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // IF OUTCOME IS A WINNER
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves){
-
-        addLineToFile("src/networking/database/match_history.csv",String.format("%s,null,-1,-1,null,-1,-1"));
-        setMatchGameType(matchID,game);
+        if (playerExists(player1ID) && playerExists(player2ID)) {
+            String gameString = "Chess";
+            switch (game) {
+                case Chess: gameString = "Chess"; break;
+                case ConnectFour: gameString = "ConnectFour"; break;
+                case TicTacToe: gameString = "TicTacToe"; break;
+            }
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,%d,%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves));
+            addMatchToPlayerMatchHistory(player1ID,matchID,game);
+            addMatchToPlayerMatchHistory(player2ID,matchID,game);
+            return 1;
+        }
 
         return -1;
     }
 
     // IF OUTCOME IS ANYTHING OTHER THAN WINNER
     public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves){
+        if (playerExists(player1ID) && playerExists(player2ID)) {
+            String gameString = "Chess";
+            switch (game) {
+                case Chess: gameString = "Chess"; break;
+                case ConnectFour: gameString = "ConnectFour"; break;
+                case TicTacToe: gameString = "TicTacToe"; break;
+            }
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,-1,%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves));
+            addMatchToPlayerMatchHistory(player1ID,matchID,game);
+            addMatchToPlayerMatchHistory(player2ID,matchID,game);
+            return 1;
+        }
+
         return -1;
     }
 
