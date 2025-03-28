@@ -1,8 +1,8 @@
 package match_making;
 
-import game.GameController;
+import game.GameServerController;
 
 public class Match {
     protected String MATCHID;
-    GameController GAMECONTROLLER;
+    GameServerController GAMECONTROLLER;
 }
