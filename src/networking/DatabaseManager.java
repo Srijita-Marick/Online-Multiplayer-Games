@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class DatabaseManager extends AbstractNetworkManager{
+public class DatabaseManager extends AbstractNetworkManager {
     // This is DatabaseManager Class
     public static final int TOTAL_VALUES_PROFILE = 8;
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
@@ -18,6 +18,8 @@ public class DatabaseManager extends AbstractNetworkManager{
     public static final int MATCH_ID_LENGTH = 13; // Size TBD but we can immediately rule out any calls with an incorrect size.
     public static final int PLAYER_ID_LENGTH = 9; // Size TBD
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
+    public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
+
 
 
     public DatabaseManager() { // Constructor
@@ -119,8 +121,9 @@ public class DatabaseManager extends AbstractNetworkManager{
         }
         return 1;
     }
+
     // ONLY FOR IN CLASS METHODS
-    public static int addLineToFile(String filename, String newLine){
+    public static int addLineToFile(String filename, String newLine) {
         File inputFile = new File(filename);
         File tempFile = new File("src/networking/database/temp.csv");
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
@@ -146,7 +149,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         String fileProfile = "src/networking/database/player_profile_info.csv";
         String fileStats = "src/networking/database/player_game_stats.csv";
         String fileMatchHistory = "src/networking/database/player_match_history.csv";
-        if (readDatabaseFileForPlayerID(fileProfile,playerID,TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats,playerID,TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory,playerID,TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0){
+        if (readDatabaseFileForPlayerID(fileProfile, playerID, TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats, playerID, TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory, playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0) {
             return true;
         }
         return false;
@@ -291,7 +294,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     public static int setEmail(int playerID, String email) {
         String filename = "src/networking/database/player_profile_info.csv";
-        if(email != null) {
+        if (email != null) {
             writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, email, 3);
         }
         return -1;
@@ -315,7 +318,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     public static int setBio(int playerID, String bio) {
         String filename = "src/networking/database/player_profile_info.csv";
-        if(bio == null) {
+        if (bio == null) {
             writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, bio, 4);
         }
         return -1;
@@ -447,10 +450,10 @@ public class DatabaseManager extends AbstractNetworkManager{
                 newFriendsList[i] = currentFriendsList[i];
             }
             newFriendsList[newFriendsList.length - 1] = friendID;
-        }else{
+        } else {
             newFriendsList[0] = friendID;
         }
-        setFriendList(playerID,newFriendsList);
+        setFriendList(playerID, newFriendsList);
         return 1;
     }
 
@@ -472,24 +475,24 @@ public class DatabaseManager extends AbstractNetworkManager{
 //                    } else {
 //                        friendsListString = friendsList.split("-");
 //                    }
-                    int[] friendsList = getFriendList(playerID);
-                    int[] newFriendsList = new int[friendsList.length];
-                    int newIndex = 0;
-                    if(friendsList.length > 0) {
-                        for (int i = 0; i < friendsList.length; i++) {
-                            if (friendsList[i] == friendID) {
-                                friendFound = true;
-                                continue;
-                            }
-                            newFriendsList[newIndex++] = friendsList[i];
-                        }
-                        if (!friendFound) {
-                            return -1;
-                        }
-                        newFriendsList = Arrays.copyOf(newFriendsList, newIndex);
-                    }else{
-                        return -1;
-                    }
+        int[] friendsList = getFriendList(playerID);
+        int[] newFriendsList = new int[friendsList.length];
+        int newIndex = 0;
+        if (friendsList.length > 0) {
+            for (int i = 0; i < friendsList.length; i++) {
+                if (friendsList[i] == friendID) {
+                    friendFound = true;
+                    continue;
+                }
+                newFriendsList[newIndex++] = friendsList[i];
+            }
+            if (!friendFound) {
+                return -1;
+            }
+            newFriendsList = Arrays.copyOf(newFriendsList, newIndex);
+        } else {
+            return -1;
+        }
 //                    StringBuilder sb = new StringBuilder();
 //                    for (int i = 0; i < newFriendsList.length; i++) {
 //                        if (i > 0) {
@@ -508,7 +511,7 @@ public class DatabaseManager extends AbstractNetworkManager{
 //            return -1;
 //        }
         //return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, updatedFriends, 6);
-        setFriendList(playerID,newFriendsList);
+        setFriendList(playerID, newFriendsList);
         return 1;
     }
 
@@ -542,9 +545,9 @@ public class DatabaseManager extends AbstractNetworkManager{
 
     // NAMES ARE A BIT CONFUSING
     // THESE METHODS ARE FOR GETTING A SETTING THE IDS THAT SPECIFIC ID HAS BLOCKED THEM
-    public static int[] getHasBlocked(int playerID){
+    public static int[] getHasBlocked(int playerID) {
         String filename = "src/networking/database/block_history.csv";
-        String values[] = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_BLOCK_HISTORY);
+        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
         String has_blocked_list = values[1];
         String[] hasBlockedString = has_blocked_list.split("-");
         if (!(hasBlockedString.length == 1 && hasBlockedString[0] == "null")) {
@@ -561,7 +564,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return new int[0];
     }
 
-    public static int setHasBlocked(int playerID, int[] blockedUsers){
+    public static int setHasBlocked(int playerID, int[] blockedUsers) {
         if (blockedUsers.length > 0) {
             String filename = "src/networking/database/block_history.csv";
             StringBuilder stringOfBlockedList = new StringBuilder(blockedUsers[0]);
@@ -573,7 +576,7 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
-    public static int addHasBlocked(int playerID, int blockedID){
+    public static int addHasBlocked(int playerID, int blockedID) {
         int[] currentBlockedList = getHasBlocked(playerID);
         int[] newBlockedList = new int[currentBlockedList.length + 1];
         if (currentBlockedList.length > 0) {
@@ -581,32 +584,178 @@ public class DatabaseManager extends AbstractNetworkManager{
                 newBlockedList[i] = currentBlockedList[i];
             }
             newBlockedList[newBlockedList.length - 1] = blockedID;
-        }else{
+        } else {
             newBlockedList[0] = blockedID;
         }
-        setFriendList(playerID,newBlockedList);
+        setFriendList(playerID, newBlockedList);
         return 1;
     }
 
-    public static int removeHasBlocked(int playerID, int blockedID){
+    public static int removeHasBlocked(int playerID, int blockedID) {
+        boolean userFound = false;
+        int[] blockedList = getHasBlocked(playerID);
+        int[] newBlockedList = new int[blockedList.length];
+        int newIndex = 0;
+        if (blockedList.length > 0) {
+            for (int i = 0; i < blockedList.length; i++) {
+                if (blockedList[i] == blockedID) {
+                    userFound = true;
+                    continue;
+                }
+                newBlockedList[newIndex++] = blockedList[i];
+            }
+            if (!userFound) {
+                return -1;
+            }
+            newBlockedList = Arrays.copyOf(newBlockedList, newIndex);
+        } else {
+            return -1;
+        }
+        setHasBlocked(playerID, newBlockedList);
         return 1;
     }
 
     // THESE FUNCTIONS ARE FOR GETTING AND SETTING THE IDS THAT SPECIFIC USER IS BLOCKED BY THEM
-    public static int getBlockedBy(int playerID){
+    public static int[] getBlockedBy(int playerID){
+        String filename = "src/networking/database/block_history.csv";
+        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
+        String blocked_by_list = values[2];
+        String[] blockedByString = blocked_by_list.split("-");
+        if (!(blockedByString.length == 1 && blockedByString[0] == "null")) {
+            int[] blockedBy = new int[blockedByString.length];
+            for (int i = 0; i < blockedByString.length; i++) {
+                try {
+                    blockedBy[i] = Integer.parseInt(blockedByString[i]);
+                } catch (NumberFormatException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            return blockedBy;
+        }
+        return new int[0];
+    }
+
+    public static int setBlockedBy(int playerID, int[] blockers){
+        if (blockers.length > 0) {
+            String filename = "src/networking/database/block_history.csv";
+            StringBuilder stringOfBlockersList = new StringBuilder(blockers[0]);
+            for (int i = 1; i < blockers.length; i++) {
+                stringOfBlockersList.append("-").append(blockers[i]);
+            }
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfBlockersList.toString(), 2);
+        }
+        return -1;
+    }
+
+    public static int addBlockedBy(int playerID, int blockerID){
+        int[] currentBlockersList = getBlockedBy(playerID);
+        int[] newBlockersList = new int[currentBlockersList.length + 1];
+        if (currentBlockersList.length > 0) {
+            for (int i = 0; i < currentBlockersList.length; i++) {
+                newBlockersList[i] = currentBlockersList[i];
+            }
+            newBlockersList[newBlockersList.length - 1] = blockerID;
+        } else {
+            newBlockersList[0] = blockerID;
+        }
+        setBlockedBy(playerID, newBlockersList);
         return 1;
     }
 
-    public static int setBlockedBy(int playerID, String[] blockers){
+    public static int removeBlockedBy(int playerID, int blockerID){
+        boolean userFound = false;
+        int[] blockersList = getBlockedBy(playerID);
+        int[] newBlockersList = new int[blockersList.length];
+        int newIndex = 0;
+        if (blockersList.length > 0) {
+            for (int i = 0; i < blockersList.length; i++) {
+                if (blockersList[i] == blockerID) {
+                    userFound = true;
+                    continue;
+                }
+                newBlockersList[newIndex++] = blockersList[i];
+            }
+            if (!userFound) {
+                return -1;
+            }
+            newBlockersList = Arrays.copyOf(newBlockersList, newIndex);
+        } else {
+            return -1;
+        }
+        setBlockedBy(playerID, newBlockersList);
+        return 1;
+    }
+
+    // FUNCTIONS FOR FRIEND REQUEST FEATURE
+    public static int[] getFriendsRequests(int playerID){
+        String filename = "src/networking/database/friend_requests.csv";
+        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_FRIEND_REQUESTS);
+        String friend_requests = values[1];
+        String[] friendRequestsString = friend_requests.split("-");
+        if (!(friendRequestsString.length == 1 && friendRequestsString[0] == "null")) {
+            int[] friendRequests = new int[friendRequestsString.length];
+            for (int i = 0; i < friendRequestsString.length; i++) {
+                try {
+                    friendRequests[i] = Integer.parseInt(friendRequestsString[i]);
+                } catch (NumberFormatException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            return friendRequests;
+        }
+        return new int[0];
+    }
+
+    public static int setFriendsRequests(int playerID, int[] senderIDs){
+        if (senderIDs.length > 0) {
+            String filename = "src/networking/database/friend_requests.csv";
+            StringBuilder stringOfRequests = new StringBuilder(senderIDs[0]);
+            for (int i = 1; i < senderIDs.length; i++) {
+                stringOfRequests.append("-").append(senderIDs[i]);
+            }
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfRequests.toString(), 1);
+        }
         return -1;
     }
 
-    public static int addBlockedBy(int playerID, int blocker){
-        return -1;
+    public static int addRequest(int playerID1, int playerID2) {
+        int[] currentRequestsList = getFriendsRequests(playerID1);
+        int[] newRequestsList = new int[currentRequestsList.length + 1];
+        if (currentRequestsList.length > 0) {
+            for (int i = 0; i < currentRequestsList.length; i++) {
+                newRequestsList[i] = currentRequestsList[i];
+            }
+            newRequestsList[newRequestsList.length - 1] = playerID2;
+        } else {
+            newRequestsList[0] = playerID2;
+        }
+        setFriendsRequests(playerID1, newRequestsList);
+        return 1;
     }
 
-    public static int removeBlockedBy(int playerID, int blocker){
-        return -1;
+    // THIS FUNCTION MEAN THAT THE FRIEND REQUEST HAS BEEN ACCEPTED OR DENIED-WHATEVER HAPPENS THE SENDER IS NOT IN THE LIST ANYMORE
+    public static int removeFriendRequest(int playerID1, int playerID2){
+        boolean userFound = false;
+        int[] requestsList = getFriendsRequests(playerID1);
+        int[] newRequestsList = new int[requestsList.length];
+        int newIndex = 0;
+        if (requestsList.length > 0) {
+            for (int i = 0; i < requestsList.length; i++) {
+                if (requestsList[i] == playerID2) {
+                    userFound = true;
+                    continue;
+                }
+                newRequestsList[newIndex++] = requestsList[i];
+            }
+            if (!userFound) {
+                return -1;
+            }
+            newRequestsList = Arrays.copyOf(newRequestsList, newIndex);
+        } else {
+            return -1;
+        }
+        setFriendsRequests(playerID1, newRequestsList);
+        return 1;
     }
 
 
