@@ -161,8 +161,8 @@ public class DatabaseManager extends AbstractNetworkManager {
 
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
     public static int createNewProfile(int playerID) {
-        File inputFile = new File("src/networking/database/player_profile_info.csv");
         String filename = "src/networking/database/player_profile_info.csv";
+        File inputFile = new File("src/networking/database/player_profile_info.csv");
         File tempFile = new File("src/networking/database/temp_profile.csv");
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
             String line;
@@ -190,6 +190,28 @@ public class DatabaseManager extends AbstractNetworkManager {
         } else {
             System.out.println("Error updating file.");
         }
+        return 1;
+    }
+
+    public static int createNewProfile2(int playerID) {
+        if (playerExists(playerID)) {
+            return -1;
+        }
+        String blockHistoryFile = "src/networking/database/block_history.csv";
+        addLineToFile(blockHistoryFile, String.format("%d,null,null", playerID));
+
+        String friendRequestsFile = "src/networking/database/friend_requests.csv";
+        addLineToFile(friendRequestsFile, String.format("%d,null",playerID));
+
+        String playerGameStatsFile = "src/networking/database/player_game_stats.csv";
+        addLineToFile(playerGameStatsFile, String.format("%d,1000,0,0,0,1000,0,0,0,1000,0,0,0",playerID));
+
+        String playerMatchHistoryFile = "src/networking/database/player_match_history.csv";
+        addLineToFile(playerMatchHistoryFile, String.format("%d,null,null,null",playerID));
+
+        String playerProfileInfoFile = "src/networking/database/player_profile_info.csv";
+        addLineToFile(playerProfileInfoFile, String.format("%d,null,null,null,null,null,null,-1",playerID));
+
         return 1;
     }
 
