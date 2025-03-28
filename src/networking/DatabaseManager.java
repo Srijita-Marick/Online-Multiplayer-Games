@@ -1,13 +1,10 @@
 package networking;
 
 import match_making.Game;
-import match_making.Match;
 import match_making.Player;
 
 import java.io.*;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class DatabaseManager extends AbstractNetworkManager {
     // This is DatabaseManager Class
@@ -15,7 +12,7 @@ public class DatabaseManager extends AbstractNetworkManager {
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
     public static final int TOTAL_VALUES_PLAYER_MATCH_HISTORY = 4;
     public static final int TOTAL_VALUES_MATCH_HISTORY = 8;
-    public static final int MATCH_ID_LENGTH = 13; // Size TBD but we can immediately rule out any calls with an incorrect size.
+    public static final int MATCH_ID_LENGTH = 13; // Size TBD, we can immediately rule out any calls with an incorrect size.
     public static final int PLAYER_ID_LENGTH = 9; // Size TBD
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
     public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
@@ -116,7 +113,7 @@ public class DatabaseManager extends AbstractNetworkManager {
     }
 
     // ONLY FOR IN CLASS METHODS
-    public static int addLineToFile(String filename, String newLine) {
+    public static void addLineToFile(String filename, String newLine) {
         File inputFile = new File(filename);
         File tempFile = new File("src/networking/database/temp.csv");
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
@@ -135,7 +132,6 @@ public class DatabaseManager extends AbstractNetworkManager {
         } else {
             System.out.println("Error updating file.");
         }
-        return 1;
     }
 
     public static boolean playerExists(int playerID) {
