@@ -86,7 +86,7 @@ public class ClientHandler implements Runnable {
 
         switch(requestType.toLowerCase()){
             case "authentication":
-                // Expect authentication details: username, password (and optionally email)
+                // Expect authentication details: username, password
                 if(data.containsKey("username") && data.containsKey("password")) {
                     json.put("username", data.get("username"));
                     json.put("password", data.get("password"));
@@ -98,7 +98,36 @@ public class ClientHandler implements Runnable {
                 }
                 break;
 
-            
+            case "leaderboard":
+                // For leaderboard requests, expect like get top players and possibly additional parameters.
+                if(data.containsKey("action")) {
+                    json.put("action", data.get("action"));
+                    // Optionally include parameters like a limit for number of players to display.
+                    if(data.containsKey("limit")){
+                        json.put("limit", data.get("limit"));
+                    }
+                } else {
+                    json.put("error", "Missing leaderboard action");
+                }
+                break;
+
+            case "game_logic":
+                // For game logic, expect details such as gameId and move data.
+                if(data.containsKey("gameId") && data.containsKey("move")) {
+                    json.put("gameId", data.get("gameId"));
+                    json.put("move", data.get("move"));
+                } else {
+                    json.put("error", "Missing game logic fields");
+                }
+                break;
+
+            default:
+                // If the request type is unknown, include an error message.
+                json.put("error", "Unknown request type: " + requestType);
+                break;
+        }
+        return json.toString();
+    }
 }
 
 
