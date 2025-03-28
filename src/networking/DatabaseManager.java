@@ -1064,4 +1064,39 @@ public class DatabaseManager extends AbstractNetworkManager{
         return -1;
     }
 
+    // ALL FUNCTIONS RELATING TO ACCESSING AND ALTERING A QUEUE
+
+    public static int[] getAllPlayersInQueue(Game game){
+        String filename = "src/networking/database/game_queues/chess_queue.csv";
+        switch (game) {
+            case Chess: filename = "src/networking/database/game_queues/chess_queue.csv"; break;
+            case ConnectFour: filename = "src/networking/database/game_queues/connect_four_queue.csv"; break;
+            case TicTacToe: filename = "src/networking/database/game_queues/tic_tac_toe_queue.csv"; break;
+        }
+        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+            String line = fileReader.readLine();
+            if (line != null) {
+                String[] playerIDStrings = line.split(",");
+                int[] playerIDs = new int[playerIDStrings.length];
+                for (int i = 0; i < playerIDStrings.length; i++) {
+                    try{
+                        playerIDs[i] = Integer.parseInt(playerIDStrings[i]);
+                    }catch (NumberFormatException e){
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new int[0]; // FAILURE
+    }
+
+    public static int addPlayerToQueue(int playerID, Game game){
+        return -1;
+    }
+    public static int removePlayerFromQueue(int playerID, Game game){
+        return -1;
+    }
+
 }

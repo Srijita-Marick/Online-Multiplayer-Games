@@ -10,7 +10,7 @@ public abstract class AbstractNetworkManager {
 
     /**
      *
-     * Handle transission of data bettwen client and server
+     * Handle transition of data between client and server
      * Send info over sockets in JSON
      * GameServerManager: Sends over a socket to a client.
      * DatabaseManager: Simulates sending by writing to a file
