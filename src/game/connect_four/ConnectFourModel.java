@@ -31,14 +31,14 @@ public class ConnectFourModel extends GameModel {
      * @return
      */
     protected boolean winforwardDiagonal(Piece piece) {
-        if (getHorizontalLineLength(piece.getRow()-1, piece.getCol()+1, piece.getClass())==4){
+        if (getForwardSlashLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
         }
         return false;
     }
     // stay in the same column and keep moving up to check for a win
     protected boolean winColumn(Piece piece) {
-        if (getHorizontalLineLength(piece.getRow()+1, piece.getCol(), piece.getClass())==4){
+        if (getVerticalLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
         }
         return false;
