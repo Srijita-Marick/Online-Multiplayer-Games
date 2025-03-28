@@ -82,6 +82,23 @@ public class ClientHandler implements Runnable {
         // Create a new JSON object and record the type of request.
         JSONObject json = new JSONObject();
         json.put("type", requestType);
+
+
+        switch(requestType.toLowerCase()){
+            case "authentication":
+                // Expect authentication details: username, password (and optionally email)
+                if(data.containsKey("username") && data.containsKey("password")) {
+                    json.put("username", data.get("username"));
+                    json.put("password", data.get("password"));
+                    if(data.containsKey("email")){
+                        json.put("email", data.get("email"));
+                    }
+                } else {
+                    json.put("error", "Missing authentication fields");
+                }
+                break;
+
+            
 }
 
 
