@@ -7,7 +7,8 @@ public class ConnectFourScene extends GameScene {
     private JPanel connectFourPanel;
 
     public ConnectFourScene(Window window) {
-        window.add(connectFourPanel);
+        //window.add(connectFourPanel);
+        super(window);
     }
 
 }

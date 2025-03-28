@@ -9,7 +9,7 @@ public class TicTacToeScene extends GameScene {
     private JTextField textField1;
 
     public TicTacToeScene(Window window) {
-
+        super(window);
     }
 
 }

@@ -26,5 +26,4 @@ public class CustomColor {
     public static final Color BLUE_2 = new Color(30, 75, 93);
     public static final Color DARK_BLUE_1 = new Color(6, 30, 55);
     public static final Color DARK_BLUE_2 = new Color(12, 20, 29);
-
 }
