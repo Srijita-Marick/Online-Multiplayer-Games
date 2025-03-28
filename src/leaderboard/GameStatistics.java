@@ -1,9 +1,15 @@
 package leaderboard;
 
 import match_making.Game; // This isn't where I'd like it to be, perhaps we move this enum to networking?
+import networking.DatabaseManager;
+import java.util.Arrays;
 
 public class GameStatistics {
-    private Integer accountID;
+    private final Integer accountID;
+    private final Game game;
+    private Integer wins;
+    private Integer elo;
+    private final DatabaseManager db;
 
     /**
      * Construct based on account ID and game. This should only be used on the server side since
@@ -11,23 +17,48 @@ public class GameStatistics {
      * @param accountID Globally unique identifier of a user's account.
      * @param game Identifier of a game.
      */
-    public GameStatistics(Integer accountID, Game game) {
-
+    public GameStatistics(Integer accountID, Game game, DatabaseManager db) {
+        this.accountID = accountID;
+        this.game = game;
+        this.db = db;
+        this.wins = 0;
+        this.elo = 1000;
     }
 
     public Integer getWins() {
-        return 0;
+        // Get the win count for player
+        if (db != null) {
+            wins = db.getGameWins(accountID, game);
+        }
+        return wins;
     }
 
     public boolean isFriend(int otherUserID) {
+        if (db != null) {
+            int[] friends = db.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
+            if (friends != null) {
+                return Arrays.stream(friends).anyMatch(id -> id == otherUserID);
+            }
+        }
         return false;
     }
 
     public Integer getELO() {
-        return 0;
+        // get the players elo
+        if (db != null) {
+            elo = db.getPlayerELO(accountID);
+        }
+        return elo;
     }
 
     public void setELO(Integer newElo) {
+        // updates a players elo
+        if (newElo == null || newElo < 0 || db == null) {
+            return;  // check if the ELO is invalid or db is not initialized
+        }
+
+        db.updatePlayerElo(accountID, newElo);
+        this.elo = newElo;  // Update the local field
     }
 
     protected Integer getAccountID() {
