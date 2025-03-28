@@ -1,6 +1,6 @@
 package game.tic_tac_toe;
 
-import game.GameController;
+import game.GameServerController;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
@@ -8,13 +8,11 @@ import game.tic_tac_toe.pieces.X;
 import static game.tic_tac_toe.TicTacToePiece.TEAM_1;
 import static game.tic_tac_toe.TicTacToePiece.TEAM_2;
 
-public class TicTacToeController extends GameController {
+public class TicTacToeServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
 
-    public TicTacToeController(PlayerController p1, PlayerController p2) {
+    public TicTacToeServerController() {
         super(new TicTacToeModel(), MAX_PLAYERS);
-        addPlayer(p1);
-        addPlayer(p2);
     }
 
     public void placePiece(int row, int col) throws Exception {
@@ -29,5 +27,30 @@ public class TicTacToeController extends GameController {
         model.setPieceAt(row, col, piece);
         players.next();
         //return the updated board maybe for networking
+    }
+
+    @Override
+    public void addPlayer(long playerID) {
+
+    }
+
+    @Override
+    public void removePlayer(long playerID) {
+
+    }
+
+    @Override
+    public void startGame() {
+
+    }
+
+    @Override
+    public void endGame() {
+
+    }
+
+    @Override
+    public void handleInput() {
+
     }
 }

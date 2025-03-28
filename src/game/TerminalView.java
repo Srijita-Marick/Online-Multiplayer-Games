@@ -18,9 +18,9 @@ public abstract class TerminalView {
     public static final char UP_HORIZONTAL = '┴';
     public static final char VERTICAL_HORIZONTAL = '┼';
 
-    protected final GameController game;
+    protected final GameServerController game;
 
-    public TerminalView(GameController game) {
+    public TerminalView(GameServerController game) {
         this.game = game;
     }
 

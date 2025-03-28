@@ -3,7 +3,7 @@ package game;
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.
  */
-public abstract class GameController {
+public abstract class GameServerController {
     /**
      * The data model of the game being played.
      */
@@ -25,9 +25,17 @@ public abstract class GameController {
      */
     private long timePlayed;
 
-    public GameController(GameModel model, int maxPlayers) {
+    public GameServerController(GameModel model, int maxPlayers) {
         this.model = model;
         this.players = new PlayerControllerList(maxPlayers);
+    }
+
+    public void run() {
+        startGame();
+        while (playing) {
+            handleInput();
+        }
+        endGame();
     }
 
     public boolean isPlaying() {
@@ -42,29 +50,17 @@ public abstract class GameController {
         return model.getBoard();
     }
 
-    public void addPlayer(PlayerController player) {
-        /*
-        Code to handle a player joining the game and being added to the player controller list.
-         */
-        players.add(player);
-    }
+    public abstract void addPlayer(long playerID);
 
-    public void removePlayer(PlayerController player) {
-        /*
-        Code to handle a player leaving the game and being removed from the player controller list.
-         */
-        players.remove(player);
-    }
+    public abstract void removePlayer(long playerID);
 
     public PlayerController getCurrentPlayer() {
         return players.current();
     }
 
-    //-------------------------------------------------------------------------------------------------
-    // Interact | Move | wtv we calling it (Piece we are checking rules of, Where we want to place it)
-    // ^ This will then check is valid(piece we are checking)
-    // update board method()
-    // Then Return this board to Controller/Server
+    public abstract void startGame();
 
-    //!!!!!!!!!!!!!!!!! HEY NETWORKING YOU ARE GETTING YOUR STUFF FROM HERE !!!!!!!!!!!!!!!!!!!!!!
+    public abstract void endGame();
+
+    public abstract void handleInput();
 }

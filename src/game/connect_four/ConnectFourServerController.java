@@ -1,7 +1,6 @@
 package game.connect_four;
 
-import game.GameController;
-import game.GameModel;
+import game.GameServerController;
 import game.Piece;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
@@ -9,10 +8,10 @@ import game.connect_four.pieces.RedCircle;
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 
 
-public class ConnectFourController extends GameController {
+public class ConnectFourServerController extends GameServerController {
     //This is recommended might change
-    public ConnectFourController(ConnectFourModel model) {
-        super( model, 2 );
+    public ConnectFourServerController() {
+        super(new ConnectFourModel(), 2);
     }
     // Maybe rethink this implementation
     public void receivePacket(int[] input, long playerID){
@@ -70,6 +69,31 @@ public class ConnectFourController extends GameController {
         getCurrentPlayer().setGameOutcome( 0 );
         // other players id
         return 0;
+    }
+
+    @Override
+    public void addPlayer(long playerID) {
+
+    }
+
+    @Override
+    public void removePlayer(long playerID) {
+
+    }
+
+    @Override
+    public void startGame() {
+
+    }
+
+    @Override
+    public void endGame() {
+
+    }
+
+    @Override
+    public void handleInput() {
+
     }
 
     //ConnectFourModel model = new ConnectFourModel(7,6, Piece.class );

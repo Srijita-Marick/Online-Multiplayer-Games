@@ -2,14 +2,13 @@ package game.tic_tac_toe;
 
 import game.PlayerController;
 import game.TerminalView;
-import game.tic_tac_toe.pieces.X;
 
 import java.util.Scanner;
 
 public class TicTacToeView extends TerminalView {
     PlayerController player;
 
-    TicTacToeView(TicTacToeController game, PlayerController player) {
+    TicTacToeView(TicTacToeServerController game, PlayerController player) {
         super(game);
         this.player = player;
     }
@@ -27,7 +26,7 @@ public class TicTacToeView extends TerminalView {
                     x = scanner.nextInt();
                     y = scanner.nextInt();
                     try {
-                        TicTacToeController thisGame = (TicTacToeController) this.game;
+                        TicTacToeServerController thisGame = (TicTacToeServerController) this.game;
                         thisGame.placePiece(x, y);
                         trying = false;
                         System.out.println("You placed the piece at (" + x + ", " + y + "). Waiting for next player...");
