@@ -3,6 +3,8 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+import org.json.JSONObject;
+import java.util.Map;
 
 public class ClientHandler implements Runnable {
 
@@ -75,6 +77,11 @@ public class ClientHandler implements Runnable {
             }
         }
     }
+
+    public static String convertDataToJson(String requestType, Map<String, Object> data) {
+        // Create a new JSON object and record the type of request.
+        JSONObject json = new JSONObject();
+        json.put("type", requestType);
 }
 
 
