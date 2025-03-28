@@ -71,15 +71,20 @@ public class MatchInfo {
      * @param player2ID Globally unique identifier of player two. Same as account identifier.
      * @param game Game that this info is for.
      */
+
+    //
     public MatchInfo(int player1ID, int player2ID, Game game) {
         this.player1ID = player1ID;
         this.player2ID = player2ID;
         this.game = game;
     }
-    public MatchData(int player1ID, int player2ID, Game game, DatabaseManager db){
-        var players = db.getPlayersOfMatch(matchID);
-        var winner = db.getWinningPlayerOfMatch(matchID);
-
+    public MatchInfo(String matchID, Game game, DatabaseManager db){
+        //do after leaderbaord
+        int winnerID = db.getWinningPlayerOfMatch(matchID);
+        var OutComeOfGame = db.getOutcomeOfMatch(matchID);
+        real type var    rename to real names = db.getPlayersOfMatch(matchID);
+        var TypeOfGame = db.getMatchGameType(matchID);
     }
+
 
 }

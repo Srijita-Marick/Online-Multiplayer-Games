@@ -3,8 +3,11 @@ package leaderboard;
 import match_making.Game;
 import networking.DatabaseManager;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.concurrent.Executors;
+import java.util.function.ToIntFunction;
 
 public class Leaderboard {
     private final int accountID;
@@ -39,21 +42,36 @@ public class Leaderboard {
 
     /**
      * Gets underlying list, sorted by wins.
-     * @return The underlying list, sorted by wins.
+     * @return A leaderboard to allow chaining.
      */
-    public ArrayList<GameStatistics> getSortedByWins(boolean greatestToLeast) {
-        if (greatestToLeast) playerStats.sort(Comparator.comparingInt(GameStatistics::getWins));
-        else playerStats.sort(Comparator.comparingInt(GameStatistics::getWins).reversed());
-        return playerStats;
+    public Leaderboard getSortedBy(boolean greatestToLeast, ToIntFunction<GameStatistics> sortBy) {
+        if (greatestToLeast) {
+            playerStats.sort(Comparator.comparingInt(sortBy));
+        }else {
+            playerStats.sort(Comparator.comparingInt(sortBy).reversed());
+        }
+        return new Leaderboard(accountID, playerStats);
+    }
+
+    //ask sriji what should leaderboard be doing
+    /**
+     * Gets a copy of the leaderboard to filter so it only include friends of the user.
+     * @return A leaderboard so you can chain like,
+     * "l.getSortedBy().getSortedByFriends().getData()"
+     * to just return an ArrayList of the players that fit the sort and filter.
+     */
+    public Leaderboard getFilteredByFriends() {
+        var output = new ArrayList<>(playerStats);
+        output.removeIf((stats) -> !stats.isFriend(accountID));
+        return new Leaderboard(accountID, output);
     }
 
     /**
-     * Gets a copy of the underlying list filtered to only include friends of the user.
-     * @return A copy of the underlying list filtered to only include friends of the user.
+     *
+     * @return A copy of the ArrayList of players that fit the sort and filters applied.
      */
-    public ArrayList<GameStatistics> getFilteredByFriends() {
-        var output = new ArrayList<>(playerStats);
-        output.removeIf((stats) -> !stats.isFriend(accountID));
-        return output;
+    public ArrayList<GameStatistics> getDate(){
+        return playerStats;
     }
+
 }
