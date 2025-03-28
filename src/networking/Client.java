@@ -1,37 +1,32 @@
 package networking;
 import java.io.*;
 import java.net.Socket;
-import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Client {
     private Socket socket;
-    private BufferedReader bufferedReader;
-    private BufferedWriter bufferedWriter;
-    private String username;
+    private ObjectInputStream bufferedReader;
+    private ObjectOutputStream bufferedWriter;
+    private final Object lock = new Object();
+    private Object lastMessage;
 
-    public Client(Socket socket, String username) {
+    public Client(Socket socket) {
         try{
             this.socket = socket;
-            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
-            this.username = username;
+            this.bufferedReader = new ObjectInputStream(socket.getInputStream());
+            this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
         }
         catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
 
-    public void sendMessage() {
+    public void sendMessage(Object messageToSend) {
         try {
-            bufferedWriter.write(username);
-            bufferedWriter.newLine();
-            bufferedWriter.flush();
-
-            Scanner scanner = new Scanner(System.in);
-            while (socket.isConnected()) {
-                String messageToSend = scanner.nextLine();
-                bufferedWriter.write(username + " : " + messageToSend);
-                bufferedWriter.newLine();
+            if (socket.isConnected()) {
+                bufferedWriter.writeObject(messageToSend);
                 bufferedWriter.flush();
             }
         }
@@ -46,20 +41,24 @@ public class Client {
             public void run() {
                 while (socket.isConnected()) {
                     try{
-                        String message;
-                        while ((message = bufferedReader.readLine()) != null) {
-                            System.out.println(message);
+                        Object message;
+                        while ((message = bufferedReader.readObject()) != null) {
+                            synchronized (lock) {
+                                lastMessage = message;
+                            }
                         }
                     }
                     catch (IOException e) {
                         closeEverything(socket, bufferedReader, bufferedWriter);
+                    } catch (ClassNotFoundException e) {
+                        throw new RuntimeException(e);
                     }
                 }
             }
         }).start();
     }
 
-    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
+    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         try {
             if(bufferedWriter != null) {
                 bufferedWriter.close();
@@ -76,14 +75,14 @@ public class Client {
         }
     }
 
-    public static void main(String[] args) throws IOException {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Please enter your username: ");
-        String username = scanner.nextLine();
-        Socket socket = new Socket("localhost", 12345);
-        Client client = new Client(socket, username);
-        client.listenForMessages();  //
-        client.sendMessage();
+    // Format the data into Map to be sent via socket
+    private Map<String, Object> formatData(String string, ArrayList<Object> arrayList) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("type", string);
+        for (int i = 0; i < arrayList.size(); i++) {
+            map.put("data" + i+1, arrayList.get(i));
+        }
+        return map;
     }
 }
 
