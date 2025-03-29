@@ -148,6 +148,11 @@ public class ClientHandler implements Runnable {
         }
         return json.toString();
     }
+
+    public static Map<String, Object> parseJsonToData(String jsonString) {
+        JSONObject json = new JSONObject(jsonString);
+        return json.toMap();
+    }
 }
 
 
