@@ -5,6 +5,7 @@ import java.net.Socket;
 import java.util.ArrayList;
 import org.json.JSONObject;
 import java.util.Map;
+import match_making.Game;
 
 public class ClientHandler implements Runnable {
 
@@ -13,6 +14,8 @@ public class ClientHandler implements Runnable {
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String clientName;
+    private DatabaseManager dbManager;
+
 
     public ClientHandler(Socket socket) {
         try {
@@ -20,8 +23,19 @@ public class ClientHandler implements Runnable {
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.clientName = bufferedReader.readLine();
+            this.dbManager = new DatabaseManager();
             clientList.add(this);
             broadcastMessage("SERVER: " + clientName + " has joined the chat!");
+        } catch (IOException e) {
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
+    }
+
+    private void sendMessage(String message) {
+        try {
+            bufferedWriter.write(message);
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
@@ -40,6 +54,8 @@ public class ClientHandler implements Runnable {
             }
         }
     }
+
+
 
     public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
         removeClientHandler();
@@ -75,6 +91,7 @@ public class ClientHandler implements Runnable {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
             }
+
         }
     }
 
