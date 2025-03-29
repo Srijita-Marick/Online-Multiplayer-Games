@@ -9,6 +9,9 @@ public class King extends ChessPiece {
 
     @Override
     public boolean isValidMovementPattern(int toRow, int toCol) {
-        return false;
+        int deltaRow = toRow - getRow();
+        int deltaCol = toCol - getCol();
+        int sum = Math.abs(deltaRow) + Math.abs(deltaCol);
+        return (0 < sum && sum < 3);
     }
 }
