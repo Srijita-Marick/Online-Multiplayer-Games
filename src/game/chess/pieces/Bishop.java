@@ -9,6 +9,8 @@ public class Bishop extends ChessPiece {
 
     @Override
     public boolean isValidMovementPattern(int toRow, int toCol) {
-        return false;
+        int deltaRow = toRow - getRow();
+        int deltaCol = toCol - getCol();
+        return (Math.abs(deltaRow) == Math.abs(deltaCol) && deltaRow*deltaCol != 0);
     }
 }
