@@ -1,7 +1,5 @@
 package match_making;
 
-import database.MatchmakerQuery;
-import networking.DatabaseManager;
 import game.GameServerController;
 import game.chess.ChessServerController;
 import game.connect_four.ConnectFourServerController;
@@ -27,22 +25,22 @@ public class MatchMaker {
     }
 
     /**
-     * Adds the
+     * Adds the requesting player to the queue and searches for a match. Returns immediately if
+     * no match is found. Leaves it up to the client to wait and ask for a match again later.
      *
      * @param player1
      *      The player info
+     * @return
+     *      The GameServerController with both player1 and an opponent. Null if no reasonable
+     *      opponent could be found.
      */
     public GameServerController findMatch(Player player1) {
-        int ELOdifference = 0;
+        int ELODifference = 0;
         int matchingAttempts = 0;
         //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
 
-        boolean playerFound = false;
-
-        int minELO = Math.max(player1.getELO() - ELOdifference, 0);
-        int maxELO = player1.getELO() + ELOdifference;
-
         Player[] playersList = getPlayersInQueue();
+        //TODO: Use something like DatabaseManager.addToQueue(player1.getID());
 
         if (playersList == null)
             return null;
@@ -51,37 +49,45 @@ public class MatchMaker {
 
         System.out.println("Finding Match");
         if (matchingAttempts <= 5) {
-            ELOdifference = 50;
+            ELODifference = 50 * matchingAttempts;
         }
         else if (matchingAttempts <= 10) {
-            ELOdifference = 100;
+            ELODifference = 100 * matchingAttempts;
         }
         else {
-            ELOdifference = 10000;
+            ELODifference = 1000 * matchingAttempts;
         }
 
         GameServerController controller = null;
+
+        Player opponent = getOpponent(player1, playersList, ELODifference);
+        if (opponent == null)
+            return null;
+
+        switch (game) {
+            case Chess -> controller = new ChessServerController();
+            case ConnectFour -> controller = new ConnectFourServerController();
+            case TicTacToe -> controller = new TicTacToeServerController();
+        }
+        controller.addPlayer(player1.getID());
+        controller.addPlayer(opponent.getID());
+
+        //TODO: Use something like DatabaseManager.removeFromQueue(player1.getID());
+        //TODO: Use something like DatabaseManager.removeFromQueue(opponent.getID());
+
+        return controller;
+    }
+
+    private Player getOpponent(Player player1, Player[] playersList, int ELODifference) {
         if (playersList[0].getID() != player1.getID()
-                && Math.abs(playersList[0].getELO() - player1.getELO()) <= ELOdifference) {
-            switch (game) {
-                case Chess -> controller = new ChessServerController();
-                case ConnectFour -> controller = new ConnectFourServerController();
-                case TicTacToe -> controller = new TicTacToeServerController();
-            }
-            controller.addPlayer(player1.getID());
-            controller.addPlayer(playersList[0].getID());
+                && Math.abs(playersList[0].getELO() - player1.getELO()) <= ELODifference) {
+            return playersList[0];
         }
         else if (playersList[1].getID() != player1.getID()
-                && Math.abs(playersList[1].getELO() - player1.getELO()) <= ELOdifference) {
-            switch (game) {
-                case Chess -> controller = new ChessServerController();
-                case ConnectFour -> controller = new ConnectFourServerController();
-                case TicTacToe -> controller = new TicTacToeServerController();
-            }
-            controller.addPlayer(player1.getID());
-            controller.addPlayer(playersList[1].getID());
+                && Math.abs(playersList[1].getELO() - player1.getELO()) <= ELODifference) {
+            return playersList[1];
         }
-        return controller;
+        return null;
     }
 
     /**
