@@ -30,9 +30,11 @@ public class ChessScene extends GameScene {
     private JPanel chessPanel;
     private JPanel chessBoard;
     private final int BOARD_LENGTH = 8;
-    private final int SQUARE_SIZE = 80;
+    private final int SQUARE_SIZE = 150;
     private JButton[][] grid = new JButton[BOARD_LENGTH][BOARD_LENGTH];
-    private JLabel[] sprites = initSprites();
+    private ImageIcon[] sprites = initSprites();
+    private Boolean pieceSelected = false;
+    private int[] selectedXY;
     private final int[][] START_BOARD = {
             {7, 8, 9, 0, 0, 9, 8, 7},
             {6, 6, 6, 6, 6, 6, 6, 6},
@@ -47,60 +49,96 @@ public class ChessScene extends GameScene {
     ChessScene(Window window) {
         super(window);
 
-        //chessPanel.setLayout(new GridLayout(1, 1));
         chessPanel.setLayout(new GridBagLayout());
 
-        //chessPanel.setBackground(CustomColor.BLUE_2);
         chessBoard.setLayout(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
         Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH, SQUARE_SIZE*BOARD_LENGTH);
         chessBoard.setMinimumSize(gridSize);
         chessBoard.setMaximumSize(gridSize);
+        chessBoard.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 10));
 
-        for (int i = 0; i < BOARD_LENGTH; i++) {
-            for (int j = 0; j < BOARD_LENGTH; j++) {
-                grid[i][j] = new JButton();
-                grid[i][j].setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
-                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_1);
-                else grid[i][j].setBackground(CustomColor.BLUE_2);
-                int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
-                chessBoard.add(grid[i][j]);
-            }
-        }
-
+        initGrid();
         makeBoard();
 
         game.add(chessPanel);
     }
 
-    private void pieceClick(int i, int j) {
-
+    /**
+     * Initialize grid of buttons
+     */
+    private void initGrid() {
+        for (int i = 0; i < BOARD_LENGTH; i++) {
+            for (int j = 0; j < BOARD_LENGTH; j++) {
+                grid[i][j] = new JButton();
+                grid[i][j].setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
+                grid[i][j].setFocusable(false);
+                grid[i][j].setRolloverEnabled(false);
+                grid[i][j].setFocusPainted(false);
+                grid[i][j].setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 2));
+                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_1);
+                else grid[i][j].setBackground(CustomColor.BLUE_1);
+                int finalI = i; int finalJ = j;
+                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                chessBoard.add(grid[i][j]);
+            }
+        }
     }
 
-    private JLabel[] initSprites() {
+    /**
+     * moves pieces
+     * @param i
+     * @param j
+     */
+    private void pieceClick(int i, int j) {
+        if (pieceSelected) {
+            if (i != selectedXY[0] || j != selectedXY[1]) {
+                // TODO add legal move logic
+                grid[i][j].setIcon(grid[selectedXY[0]][selectedXY[1]].getIcon());
+                grid[selectedXY[0]][selectedXY[1]].setIcon(null);
+            }
+
+            if ((selectedXY[0] + selectedXY[1]) % 2 == 0) grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.WHITE_1);
+            else grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.BLUE_1);
+            pieceSelected = false;
+        } else {
+            selectedXY = new int[]{i, j};
+
+            if (grid[i][j].getIcon() != null) {
+                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
+                else grid[i][j].setBackground(CustomColor.BLUE_2);
+                pieceSelected = true;
+            }
+        }
+    }
+
+    /**
+     * Initialize sprites
+     * @return
+     */
+    private ImageIcon[] initSprites() {
         String[] fileNames = {
                 "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","WhiteQueen",
                 "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","BlackQueen"
         };
         ImageIcon[] sprites = new ImageIcon[12];
-        ImageIcon[] sizedSprites = new ImageIcon[12];
-        JLabel[] spriteLabels = new JLabel[12];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon("resources/chess/" + fileNames[i] + ".png");
-            sizedSprites[i] = new ImageIcon(sprites[i].getImage().getScaledInstance(SQUARE_SIZE - 10, SQUARE_SIZE - 10, Image.SCALE_SMOOTH));
-            spriteLabels[i] = new JLabel(sizedSprites[i]);
+            sprites[i] = new ImageIcon(new ImageIcon("resources/chess/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 10, SQUARE_SIZE - 10, Image.SCALE_SMOOTH));
         }
-        return spriteLabels;
+        return sprites;
     }
 
+    /**
+     * Makes Board bassed off START_BOARD
+     * Can be made to work with an input board
+     */
     private void makeBoard() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 if (START_BOARD[i][j] >= 0) {
-                    // TODO might need a better copy, more instances of sprites, or a different method
-                    grid[i][j].add(new JLabel(sprites[START_BOARD[i][j]].getIcon()));
+                    grid[i][j].setIcon((sprites[START_BOARD[i][j]]));
+                } else {
+                    grid[i][j].setIcon(null);
                 }
-                // TODO clear if empty?
             }
         }
     }

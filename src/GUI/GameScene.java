@@ -76,13 +76,6 @@ abstract class GameScene extends Scene {
         chatMessages.setBackground(CustomColor.WHITE_1);
         chatMessages.setFocusable(false);
         chatMessages.setFont(new Font("Comic Sans", 0, 12));
-        addTestMessages(100);
-    }
-
-    private void addTestMessages(int amount) {
-        for (int i = 0; i < amount; i++) {
-            addMessage("test message " + i, "Opponent");
-        }
     }
 
     /**
@@ -95,7 +88,6 @@ abstract class GameScene extends Scene {
         // TODO make opponent appear of different side of player
         try {
             StyledDocument doc = chatMessages.getStyledDocument();
-
             // Bolds player name
             Style boldStyle = chatMessages.addStyle("Bold", null);
             StyleConstants.setBold(boldStyle, true);
