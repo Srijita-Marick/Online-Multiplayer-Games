@@ -59,6 +59,4 @@ public class LoginScene extends Scene{
         });
     }
 
-    }
-
 }
