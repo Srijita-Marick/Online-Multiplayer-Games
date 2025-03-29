@@ -53,23 +53,35 @@ public class MatchMaker {
         if (matchingAttempts <= 5) {
             ELOdifference = 50;
         }
-        else if(matchingAttempts <= 10) {
+        else if (matchingAttempts <= 10) {
             ELOdifference = 100;
         }
         else {
             ELOdifference = 10000;
         }
 
-
-        if (Math.abs(playersList[0].getELO() - player1.getELO()) <= ELOdifference) {
-            return switch (game) {
-                case Chess -> new ChessServerController();
-                case ConnectFour -> new ConnectFourServerController();
-                case TicTacToe -> new TicTacToeServerController();
-                default -> null;
-            };
+        GameServerController controller = null;
+        if (playersList[0].getID() != player1.getID()
+                && Math.abs(playersList[0].getELO() - player1.getELO()) <= ELOdifference) {
+            switch (game) {
+                case Chess -> controller = new ChessServerController();
+                case ConnectFour -> controller = new ConnectFourServerController();
+                case TicTacToe -> controller = new TicTacToeServerController();
+            }
+            controller.addPlayer(player1.getID());
+            controller.addPlayer(playersList[0].getID());
         }
-        return null;
+        else if (playersList[1].getID() != player1.getID()
+                && Math.abs(playersList[1].getELO() - player1.getELO()) <= ELOdifference) {
+            switch (game) {
+                case Chess -> controller = new ChessServerController();
+                case ConnectFour -> controller = new ConnectFourServerController();
+                case TicTacToe -> controller = new TicTacToeServerController();
+            }
+            controller.addPlayer(player1.getID());
+            controller.addPlayer(playersList[1].getID());
+        }
+        return controller;
     }
 
     /**
@@ -103,25 +115,5 @@ public class MatchMaker {
         else {
             return false;
         }
-    }
-
-    /**
-     * Create a random 13 digit match ID
-     * @return MatchID
-     *      The match id of the match
-     */
-    public String createMatchID(){
-        String MatchID;
-        String randomDigit = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        Random random = new Random();
-        StringBuilder MatchIDBuilder = new StringBuilder(13);
-
-        //Generate a 13 digit ID
-        for(int i=0;i<13;i++){
-            int index = random.nextInt(randomDigit.length());
-            MatchIDBuilder.append(randomDigit.charAt(index));
-        }
-        MatchID = MatchIDBuilder.toString();
-        return MatchID;
     }
 }
