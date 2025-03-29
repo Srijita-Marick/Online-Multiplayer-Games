@@ -222,4 +222,24 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         }
     }
 
+    public static int deletePlayerProfile(int playerID) {
+        return -1;
+    }
+
+    public static int backupDatabase(){
+        return -1;
+    }
+
+    public static int clearDatabase(){
+        return -1;
+    }
+
+    public static int backupAndClearDatabase() {
+        return -1;
+    }
+
+    public static int restoreDatabaseAndOverrideCurrent(){
+        return -1;
+    }
+
 }
