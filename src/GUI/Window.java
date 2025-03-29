@@ -16,7 +16,7 @@ public class Window extends JFrame {
             this.setTitle("OMG!");
             this.setVisible(true);
 
-            new ChessScene(this);
+            new LoginScene(this);
         });
     }
 }
