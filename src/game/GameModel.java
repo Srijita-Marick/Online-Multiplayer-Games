@@ -148,7 +148,7 @@ public abstract class GameModel {
     public int getHorizontalLineLength(int row, int col, Class<?> piece) {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
-                return getHorizontalLineLength(row-1, col, piece, true) + 1 + getHorizontalLineLength(row+1, col, piece, false);
+                return getHorizontalLineLength(row, col-1, piece, true) + 1 + getHorizontalLineLength(row, col+1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -169,10 +169,10 @@ public abstract class GameModel {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
                 if (left) {
-                    return getHorizontalLineLength(row-1, col, piece, true) + 1;
+                    return getHorizontalLineLength(row, col-1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getHorizontalLineLength(row+1, col, piece, false);
+                    return 1 + getHorizontalLineLength(row, col+1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -191,7 +191,7 @@ public abstract class GameModel {
     public int getVerticalLineLength(int row, int col, Class<?> piece) {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
-                return getVerticalLineLength(row, col-1, piece, true) + 1 + getVerticalLineLength(row, col+1, piece, false);
+                return getVerticalLineLength(row-1, col, piece, true) + 1 + getVerticalLineLength(row+1, col, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -212,10 +212,10 @@ public abstract class GameModel {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getVerticalLineLength(row, col-1, piece, true) + 1;
+                    return getVerticalLineLength(row-1, col, piece, true) + 1;
                 }
                 else {
-                    return 1 + getVerticalLineLength(row, col+1, piece, false);
+                    return 1 + getVerticalLineLength(row+1, col, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -277,7 +277,7 @@ public abstract class GameModel {
     public int getBackwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
-                return getBackwardSlashLineLength(row-1, col+1, piece, true) + 1 + getBackwardSlashLineLength(row+1, col-1, piece, false);
+                return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -298,10 +298,10 @@ public abstract class GameModel {
         try {
             if (getPieceAt(row, col).getClass() == piece) {
                 if (down) {
-                    return getBackwardSlashLineLength(row-1, col+1, piece, true) + 1;
+                    return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getBackwardSlashLineLength(row+1, col-1, piece, false);
+                    return 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
