@@ -359,7 +359,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // THESE METHODS ARE FOR GETTING A SETTING THE IDS THAT SPECIFIC ID HAS BLOCKED THEM
     public static int[] getHasBlocked(int playerID) {
         String filename = "src/networking/database/block_history.csv";
-        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
+        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
         String has_blocked_list = values[1];
         String[] hasBlockedString = has_blocked_list.split("-");
         if (!(hasBlockedString.length == 1 && hasBlockedString[0] == "null")) {
@@ -430,7 +430,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // THESE FUNCTIONS ARE FOR GETTING AND SETTING THE IDS THAT SPECIFIC USER IS BLOCKED BY THEM
     public static int[] getBlockedBy(int playerID){
         String filename = "src/networking/database/block_history.csv";
-        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
+        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
         String blocked_by_list = values[2];
         String[] blockedByString = blocked_by_list.split("-");
         if (!(blockedByString.length == 1 && blockedByString[0] == "null")) {
@@ -501,7 +501,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // FUNCTIONS FOR FRIEND REQUEST FEATURE
     public static int[] getFriendsRequests(int playerID){
         String filename = "src/networking/database/friend_requests.csv";
-        String values[] = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_FRIEND_REQUESTS);
+        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_FRIEND_REQUESTS);
         String friend_requests = values[1];
         String[] friendRequestsString = friend_requests.split("-");
         if (!(friendRequestsString.length == 1 && friendRequestsString[0] == "null")) {
