@@ -1,12 +1,18 @@
 package networking;
 
 import match_making.Game;
-import match_making.Player;
 
 import java.io.*;
 import java.util.Arrays;
 
-public class DatabaseManager extends AbstractNetworkManager {
+public class UnusedDatabaseManager extends AbstractNetworkManager {
+
+
+    /**
+     * THIS CLASS IS NOT IN USE AND SIMPLY CONTAINS ALL THE DATABASE FUNCTIONS DO NOT CALL THIS CLASS
+     */
+
+
     // This is DatabaseManager Class
     public static final int TOTAL_VALUES_PROFILE = 8;
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
@@ -19,13 +25,8 @@ public class DatabaseManager extends AbstractNetworkManager {
 
 
 
-    public DatabaseManager() { // Constructor
+    public UnusedDatabaseManager() { // Constructor
         super();
-    }
-
-    public Player[] getPlayersInQueue() {
-        // READ FROM DATABASE FOR ALL PLAYER IDs CURRENTLY QUEUED
-        return null;
     }
 
     public static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
@@ -149,7 +150,7 @@ public class DatabaseManager extends AbstractNetworkManager {
      */
 
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
-    public static int createNewProfile(int playerID) {
+    public static int createNewProfile2(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         File inputFile = new File("src/networking/database/player_profile_info.csv");
         File tempFile = new File("src/networking/database/temp_profile.csv");
@@ -182,7 +183,7 @@ public class DatabaseManager extends AbstractNetworkManager {
         return 1;
     }
 
-    public static int createNewProfile2(int playerID) {
+    public static int createNewProfile(int playerID) {
         if (playerExists(playerID)) {
             return -1;
         }
