@@ -5,7 +5,6 @@ import java.net.Socket;
 import java.util.ArrayList;
 import org.json.JSONObject;
 import java.util.Map;
-import match_making.Game;
 
 public class ClientHandler implements Runnable {
 
@@ -14,7 +13,9 @@ public class ClientHandler implements Runnable {
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private String clientName;
-    private DatabaseManager dbManager;
+    private ProfileDatabaseManager profileDbManager;
+    private MatchDatabaseManager matchDbManager;
+    private QueueDatabaseManager queueDbManager;
 
 
     public ClientHandler(Socket socket) {
@@ -23,7 +24,9 @@ public class ClientHandler implements Runnable {
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.clientName = bufferedReader.readLine();
-            this.dbManager = new DatabaseManager();
+            this.profileDbManager = new ProfileDatabaseManager();
+            this.matchDbManager = new MatchDatabaseManager();
+            this.queueDbManager = new QueueDatabaseManager();
             clientList.add(this);
             broadcastMessage("SERVER: " + clientName + " has joined the chat!");
         } catch (IOException e) {
