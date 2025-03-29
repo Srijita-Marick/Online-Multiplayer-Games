@@ -22,12 +22,6 @@ public class LeaderboardScene extends Scene {
     }
 
     private void initializeComponents(Window window, String selectedGame) {
-        leaderboardPanel = new JPanel();
-        startGameButton = new JButton("Start " + selectedGame);
-        backButton = new JButton("Back");
-        usersArea = new JScrollPane();
-        gameNameLabel = new JLabel(selectedGame);
-
         // Customize game name label appearance
         gameNameLabel.setFont(new Font("Serif", Font.ITALIC, 40));
 
