@@ -31,4 +31,8 @@ bin/
 .DS_Store
 
 ### Extra ###
-notes/Pages.md
+*.bkp
+*.dtmp
+*_peer_*
+*_worklog_*
+planning/Lo-Fi*.md
