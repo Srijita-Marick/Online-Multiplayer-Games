@@ -442,17 +442,22 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     }
 
     // IF OUTCOME IS A WINNER
-    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves){
-        if (playerExists(player1ID) && playerExists(player2ID)) {
+    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int winningPlayerID, int totalMoves,int matchTime){
+        if (playerExists(player1ID) && playerExists(player2ID) && outcome.equals("Winner")) {
             String gameString = "Chess";
             switch (game) {
                 case Chess: gameString = "Chess"; break;
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,%d,%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,%d,%d,%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves,matchTime));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
+            addGamePlayed(player1ID,game);
+            addGamePlayed(player2ID,game);
+            addTimePlayed(player1ID,game,matchTime);
+            addTimePlayed(player2ID,game,matchTime);
+            addGameWin(winningPlayerID,game);
             return 1;
         }
 
@@ -460,7 +465,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     }
 
     // IF OUTCOME IS ANYTHING OTHER THAN WINNER
-    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves){
+    public static int matchComplete(String matchID, Game game, int player1ID, int player2ID, String outcome, int totalMoves,int matchTime){
         if (playerExists(player1ID) && playerExists(player2ID)) {
             String gameString = "Chess";
             switch (game) {
@@ -468,9 +473,13 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,-1,%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,-1,%d,%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves,matchTime));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
+            addGamePlayed(player1ID,game);
+            addGamePlayed(player2ID,game);
+            addTimePlayed(player1ID,game,matchTime);
+            addTimePlayed(player2ID,game,matchTime);
             return 1;
         }
 

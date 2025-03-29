@@ -1,6 +1,7 @@
 package networking;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
@@ -135,7 +136,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
      */
 
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
-    public static int createNewProfile(int playerID) {
+    public static int createNewProfile2(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         File inputFile = new File("src/networking/database/player_profile_info.csv");
         File tempFile = new File("src/networking/database/temp_profile.csv");
@@ -168,7 +169,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
-    public static int createNewProfile2(int playerID) {
+    public static int createNewProfile(int playerID) {
         if (playerExists(playerID)) {
             return -1;
         }
@@ -189,4 +190,28 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
 
         return 1;
     }
+
+    public static int[] getAllPlayerIDs() {
+        ArrayList<Integer> playerIDsArrayList = new ArrayList<Integer>();
+        try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
+            String line;
+            while ((line = fileReader.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length == TOTAL_VALUES_PROFILE) {
+                   playerIDsArrayList.add(Integer.valueOf(values[0]));
+                }
+            }
+            if (playerIDsArrayList.size() > 0) {
+                int[] playerIDs = new int[playerIDsArrayList.size()];
+                for (int i = 0; i < playerIDsArrayList.size(); i++) {
+                    playerIDs[i] = playerIDsArrayList.get(i);
+                }
+                return playerIDs;
+            }
+            return new int[0];
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
