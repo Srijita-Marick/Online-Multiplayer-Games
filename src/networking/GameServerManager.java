@@ -1,20 +1,20 @@
 package networking;
 
-import game.GameController;
+import game.GameServerController;
 import match_making.*;
 
 import java.util.ArrayList;
 
 public class GameServerManager extends AbstractNetworkManager{
     // This is ServerManager Class
-    private ArrayList<GameController> currentMatches;
+    private ArrayList<GameServerController> currentMatches;
     private MatchSynchronizer matchSynchronizer;
 
     public GameServerManager() {  // Constructor
         super();
     }
 
-    public ArrayList<GameController> getCurrentMatches() { // Getter for currentMatches
+    public ArrayList<GameServerController> getCurrentMatches() { // Getter for currentMatches
         return currentMatches;
     }
 

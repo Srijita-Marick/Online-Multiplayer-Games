@@ -1,8 +1,11 @@
 package match_making;
 
 import database.MatchmakerQuery;
-import game.GameController;
 import networking.DatabaseManager;
+import game.GameServerController;
+import game.chess.ChessServerController;
+import game.connect_four.ConnectFourServerController;
+import game.tic_tac_toe.TicTacToeServerController;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -29,7 +32,7 @@ public class MatchMaker {
      * @param player1
      *      The player info
      */
-    public GameController findMatch(Player player1) {
+    public GameServerController findMatch(Player player1) {
         int ELOdifference = 0;
         int matchingAttempts = 0;
         //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
@@ -59,7 +62,12 @@ public class MatchMaker {
 
 
         if (Math.abs(playersList[0].getELO() - player1.getELO()) <= ELOdifference) {
-            //TODO: Create new game controller
+            return switch (game) {
+                case Chess -> new ChessServerController();
+                case ConnectFour -> new ConnectFourServerController();
+                case TicTacToe -> new TicTacToeServerController();
+                default -> null;
+            };
         }
         return null;
     }
@@ -97,5 +105,23 @@ public class MatchMaker {
         }
     }
 
+    /**
+     * Create a random 13 digit match ID
+     * @return MatchID
+     *      The match id of the match
+     */
+    public String createMatchID(){
+        String MatchID;
+        String randomDigit = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        Random random = new Random();
+        StringBuilder MatchIDBuilder = new StringBuilder(13);
 
+        //Generate a 13 digit ID
+        for(int i=0;i<13;i++){
+            int index = random.nextInt(randomDigit.length());
+            MatchIDBuilder.append(randomDigit.charAt(index));
+        }
+        MatchID = MatchIDBuilder.toString();
+        return MatchID;
+    }
 }
