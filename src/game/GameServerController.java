@@ -15,15 +15,19 @@ public abstract class GameServerController {
     /**
      * Boolean that is true while the game is in play.
      */
-    private boolean playing;
+    protected boolean playing;
     /**
      * The amount of turns played in this game.
      */
-    private int turnsPlayed;
+    protected int turnsPlayed;
     /**
-     * The amount of time played in this game.
+     * When the game being run by this game server controller started.
      */
-    private long timePlayed;
+    protected long timeStart;
+    /**
+     * When the game being run by this game server controller ended.
+     */
+    protected long timeEnd;
 
     public GameServerController(GameModel model, int maxPlayers) {
         this.model = model;
@@ -31,11 +35,13 @@ public abstract class GameServerController {
     }
 
     public void run() {
-        startGame();
+        gameInit();
+        timeStart = System.currentTimeMillis();
         while (playing) {
-            handleInput();
+            gameLoop();
         }
-        endGame();
+        gameEnd();
+        timeEnd = System.currentTimeMillis();
     }
 
     public boolean isPlaying() {
@@ -58,9 +64,9 @@ public abstract class GameServerController {
         return players.current();
     }
 
-    public abstract void startGame();
+    public abstract void gameInit();
 
-    public abstract void endGame();
+    public abstract void gameEnd();
 
-    public abstract void handleInput();
+    public abstract void gameLoop();
 }

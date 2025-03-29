@@ -82,17 +82,17 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void startGame() {
+    public void gameInit() {
 
     }
 
     @Override
-    public void endGame() {
+    public void gameEnd() {
 
     }
 
     @Override
-    public void handleInput() {
+    public void gameLoop() {
 
     }
 
