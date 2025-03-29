@@ -11,10 +11,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+                    fileReader.close();
                     return values[1];
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -32,10 +34,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+                    fileReader.close();
                     return values[2];
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -57,7 +61,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
                 String[] values = line.split(",");
 
                 // If it's the correct player, update the field
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
                     values[2] = playerPass;
                     playerFound = true;
                 }
@@ -73,6 +77,8 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
                 writer.write(String.join(",", values));
                 writer.newLine();
             }
+            reader.close();
+            writer.close();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -94,10 +100,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+                    fileReader.close();
                     return values[3];
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -118,10 +126,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+                    fileReader.close();
                     return values[4];
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -143,10 +153,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+                    fileReader.close();
                     return values[5];
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -168,7 +180,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
 
                     String friends_list_concat = values[6];
                     String[] friendListString = friends_list_concat.split("-");
@@ -184,10 +196,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
                                 throw new RuntimeException(e);
                             }
                         }
+                        fileReader.close();
                         return friendList;
                     }
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -334,16 +348,18 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
                     String stringId = values[7];
                     try {
                         int avatarID = Integer.parseInt(stringId);
+                        fileReader.close();
                         return avatarID;
                     } catch (NumberFormatException e) {
                         throw new RuntimeException(e);
                     }
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -545,7 +561,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return 1;
     }
 
-    // THIS FUNCTION MEAN THAT THE FRIEND REQUEST HAS BEEN ACCEPTED OR DENIED-WHATEVER HAPPENS THE SENDER IS NOT IN THE LIST ANYMORE
+    // THIS FUNCTION MEANS THAT THE FRIEND REQUEST HAS BEEN ACCEPTED OR DENIED-WHATEVER HAPPENS THE SENDER IS NOT IN THE LIST ANYMORE
     public static int removeFriendRequest(int playerID1, int playerID2){
         boolean userFound = false;
         int[] requestsList = getFriendsRequests(playerID1);

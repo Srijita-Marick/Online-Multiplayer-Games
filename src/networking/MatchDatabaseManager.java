@@ -11,7 +11,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
                     int index = 1;
                     switch(game){
                         case Game.Chess: index = 1; break;
@@ -21,12 +21,14 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                     String ELOString = values[index];
                     try {
                         int ELO = Integer.parseInt(ELOString);
+                        fileReader.close();
                         return ELO;
                     } catch (NumberFormatException e) {
                         throw new RuntimeException(e);
                     }
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -45,7 +47,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 String[] values = line.split(",");
 
                 // If it's the correct player, update the field
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
                     switch(game){
                         case Game.Chess: values[1] = String.valueOf(elo); break;
                         case Game.ConnectFour: values[5] = String.valueOf(elo); break;
@@ -56,6 +58,8 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 writer.write(String.join(",", values));
                 writer.newLine();
             }
+            reader.close();
+            writer.close();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -79,7 +83,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             String line;
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
                     int index = 2;
                     switch(game){
                         case Game.Chess: index = 2; break;
@@ -89,12 +93,14 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                     String winString = values[index];
                     try{
                         int wins = Integer.parseInt(winString);
+                        fileReader.close();
                         return wins;
                     } catch (NumberFormatException e) {
                         throw new RuntimeException(e);
                     }
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -126,7 +132,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
                     int index = 3;
                     switch(game){
                         case Game.Chess: index = 3; break;
@@ -136,12 +142,14 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                     String gameString = values[index];
                     try{
                         int gamesPlayed = Integer.parseInt(gameString);
+                        fileReader.close();
                         return gamesPlayed;
                     } catch (NumberFormatException e) {
                         throw new RuntimeException(e);
                     }
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -173,7 +181,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             String line;
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.valueOf(values[0]) == playerID) {
+                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
                     int index = 4;
                     switch(game){
                         case Game.Chess: index = 4; break;
@@ -183,12 +191,14 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                     String timeString = values[index];
                     try{
                         int timePlayed = Integer.parseInt(timeString);
+                        fileReader.close();
                         return timePlayed;
                     } catch (NumberFormatException e) {
                         throw new RuntimeException(e);
                     }
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -230,7 +240,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case Game.TicTacToe: index = 3; break;
             }
             String[] matchHistory = values[index].split("-");
-            if (!(matchHistory.length == 1 && matchHistory[0] == "null")) {
+            if (!(matchHistory.length == 1 && matchHistory[0].equals("null"))) {
                 return matchHistory;
             }
         }
@@ -274,16 +284,20 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
                     String typeStringValue = values[1];
                     if (typeStringValue.equals("Chess")){
+                        fileReader.close();
                         return Game.Chess;
                     }
                     else if (typeStringValue.equals("ConnectFour")){
+                        fileReader.close();
                         return Game.ConnectFour;
                     }
                     else if (typeStringValue.equals("TicTacToe")){
+                        fileReader.close();
                         return Game.TicTacToe;
                     }
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -310,11 +324,13 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    int playerID1 = Integer.valueOf(values[2]);
-                    int playerID2 = Integer.valueOf(values[3]);
+                    int playerID1 = Integer.parseInt(values[2]);
+                    int playerID2 = Integer.parseInt(values[3]);
+                    fileReader.close();
                     return new int[]{playerID1, playerID2};
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -336,9 +352,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+                    fileReader.close();
                     return values[4];
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -364,7 +382,8 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
                     if (values[4].equals("Winner")){
-                        int winningPlayerID = Integer.valueOf(values[5]);
+                        int winningPlayerID = Integer.parseInt(values[5]);
+                        fileReader.close();
                         return winningPlayerID;
                     }
                     else{
@@ -372,6 +391,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                     }
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -401,9 +421,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    return Integer.valueOf(values[6]);
+                    fileReader.close();
+                    return Integer.parseInt(values[6]);
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -424,9 +446,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             while((line= fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    return Integer.valueOf(values[7]);
+                    fileReader.close();
+                    return Integer.parseInt(values[7]);
                 }
             }
+            fileReader.close();
         }catch (IOException e) {
             throw new RuntimeException(e);
         }

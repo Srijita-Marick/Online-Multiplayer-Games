@@ -21,9 +21,11 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             while ((line = fileReader.readLine()) != null) {
                 String[] values = line.split(",");
                 if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                    fileReader.close();
                     return values;
                 }
             }
+            fileReader.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -49,7 +51,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                     writer.write(String.join(",", values));
                     writer.newLine();
                 }
-
+                reader.close();
+                writer.close();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -84,6 +87,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                     writer.write(String.join(",", values));
                     writer.newLine();
                 }
+                reader.close();
+                writer.close();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -111,6 +116,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 writer.newLine();
             }
             writer.write(newLine);
+            reader.close();
+            writer.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -136,38 +143,38 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
      */
 
     // CALL THIS FUNCTION FOR ACCOUNT CREATION BEFORE CHANGING THE INFO FOR PROFILE
-    public static int createNewProfile2(int playerID) {
-        String filename = "src/networking/database/player_profile_info.csv";
-        File inputFile = new File("src/networking/database/player_profile_info.csv");
-        File tempFile = new File("src/networking/database/temp_profile.csv");
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
-                    return -1;
-                }
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, true))) { // Append mode
-            String[] newValues = new String[TOTAL_VALUES_PROFILE];
-            Arrays.fill(newValues, "");
-            newValues[0] = String.valueOf(playerID);
-
-            writer.write(String.join(",", newValues));
-            writer.newLine();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
-        }
-        return 1;
-    }
+    //public static int createNewProfile2(int playerID) {
+    //    String filename = "src/networking/database/player_profile_info.csv";
+    //    File inputFile = new File("src/networking/database/player_profile_info.csv");
+    //    File tempFile = new File("src/networking/database/temp_profile.csv");
+    //    try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
+    //        String line;
+    //        while ((line = fileReader.readLine()) != null) {
+    //            String[] values = line.split(","); // Split the string by comma
+    //            if (values.length == TOTAL_VALUES_PROFILE && Integer.valueOf(values[0]) == playerID) {
+    //                return -1;
+    //            }
+    //        }
+    //    } catch (IOException e) {
+    //        throw new RuntimeException(e);
+    //    }
+//        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, true))) { // Append mode
+//            String[] newValues = new String[TOTAL_VALUES_PROFILE];
+//            Arrays.fill(newValues, "");
+//            newValues[0] = String.valueOf(playerID);
+//
+//            writer.write(String.join(",", newValues));
+//            writer.newLine();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+//            System.out.println("File updated successfully.");
+//        } else {
+//            System.out.println("Error updating file.");
+//        }
+//        return 1;
+//    }
 
     public static int createNewProfile(int playerID) {
         if (playerExists(playerID)) {
@@ -201,7 +208,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                    playerIDsArrayList.add(Integer.valueOf(values[0]));
                 }
             }
-            if (playerIDsArrayList.size() > 0) {
+            fileReader.close();
+            if (!playerIDsArrayList.isEmpty()) {
                 int[] playerIDs = new int[playerIDsArrayList.size()];
                 for (int i = 0; i < playerIDsArrayList.size(); i++) {
                     playerIDs[i] = playerIDsArrayList.get(i);

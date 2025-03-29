@@ -20,6 +20,8 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
                         throw new RuntimeException(e);
                     }
                 }
+                fileReader.close();
+                return playerIDs;
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -55,7 +57,8 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
                     writer.newLine();
                 }
             }
-
+            reader.close();
+            writer.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
