@@ -12,6 +12,6 @@ public class King extends ChessPiece {
         int deltaRow = toRow - getRow();
         int deltaCol = toCol - getCol();
         int sum = Math.abs(deltaRow) + Math.abs(deltaCol);
-        return (0 < sum && sum < 3);
+        return (sum == 1 || (sum == 2 && deltaRow*deltaCol == 0));
     }
 }
