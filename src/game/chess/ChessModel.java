@@ -1,6 +1,7 @@
 package game.chess;
 
 import game.GameModel;
+import game.Piece;
 
 public class ChessModel extends GameModel {
     /**
@@ -21,6 +22,19 @@ public class ChessModel extends GameModel {
         super(new ChessPiece[ROWS][COLUMNS]);
     }
 
+    @Override
+    public void movePiece(int toRow, int toCol, Piece piece) {
+        /*
+        TODO: Handle movement validation depending on piece type.
+        The Knight does not need an unobstructed path.
+        The Pawn has a separate attack pattern from its regular movement pattern.
+        Make sure to use the Pawn's isValidMovementPattern() vs isValidAttackPattern() appropriately.
+        The King should not be able to make moves that will force it into check.
+        We should make a separate helper method for determining if a piece can be attacked from some position.
+         */
+        super.movePiece(toRow, toCol, piece);
+    }
+
     /**
      * Checks if there is a clear path between two positions
      * if they form a horizontal, vertical, or 45 degree diagonal line.
@@ -36,4 +50,13 @@ public class ChessModel extends GameModel {
         // TODO: fill in algorithm for checking if there is a clear path
         return false;
     }
+
+    /*
+    TODO: Helper method for determining if a piece can be attacked if it were at some position.
+    This could probably be made as a recursive algorithm that disperses from an origin.
+    It should search vertically, horizontally, and diagonally for the first pieces that can be found in those directions:
+    check if those pieces are on the opposing team and could attack the origin position, return true if yes
+    Check the locations where a Knight that could attack the origin may be:
+    return true if there is a knight on the opposing team at one of those locations
+     */
 }
