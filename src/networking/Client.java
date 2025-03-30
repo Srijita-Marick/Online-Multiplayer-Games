@@ -28,12 +28,21 @@ public class Client {
             if (socket.isConnected()) {
                 bufferedWriter.writeObject(messageToSend);
                 bufferedWriter.flush();
+            } else {
+                System.err.println("Failed to send message: Socket is not connected.");
             }
-        }
-        catch (IOException e){
+        } catch (IOException e) {
+            System.err.println("Error sending message: " + e.getMessage());
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
+
+    public Object getLastMessage() {
+        synchronized (lock) {
+            return lastMessage;
+        }
+    }
+
 
     public void listenForMessages() {
         new Thread(new Runnable() {
