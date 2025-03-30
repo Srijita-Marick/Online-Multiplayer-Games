@@ -104,5 +104,6 @@ public class PasswordManager {
 
     public static String getPassword(String user) {
         // Returns password of user from the database
+        return "";
     }
 }
