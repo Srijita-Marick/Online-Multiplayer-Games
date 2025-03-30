@@ -2,6 +2,7 @@ package game.connect_four;
 
 import game.GameServerController;
 import game.Piece;
+import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 
@@ -15,8 +16,8 @@ public class ConnectFourServerController extends GameServerController {
     }
     // Maybe rethink this implementation
     public void receivePacket(int[] input, long playerID){
-        // This function deals with the information that will be sent,
-        // TODO so NETWORKING this is where you send the information from client
+        // This function deals with the information that will be received,
+        // TODO so NETWORKING this is where you send the information to us from client
         int action = input[0];
         int row = input[1];
         int col = input[2];
@@ -28,7 +29,6 @@ public class ConnectFourServerController extends GameServerController {
         else if(action == 1){
             //place piece and check for win
             placePiece( row, col );
-            long id = returnWinner();
             //return board and if player id of winner
         }
 
@@ -56,13 +56,27 @@ public class ConnectFourServerController extends GameServerController {
     }
     private void placePiece(int row, int col){
         // Somehow needs to get what class of pieces this player has
+        ConnectFourModel model = (ConnectFourModel) this.model;
         if(getCurrentPlayer().getOwnerID() == TEAM_1){
-            RedCircle piece = new RedCircle(row,col);
+            if(!model.checkFull(col)) {
+                RedCircle piece = new RedCircle( row, col );
+            }else{
+                //send back error
+                //This row column is full
+            }
         }
         else{
-            BlueCircle piece = new BlueCircle(row,col);
-        }
+            if(!model.checkFull(col)) {
+                BlueCircle piece = new BlueCircle(row,col);
+            }else{
+                //send back error
 
+            }
+        }
+    }
+    private int dropPiece(){
+        //The logic of playing a piece
+        return 0; //for now
     }
     private long forfeit(){
         //whatever the lose outcome int is
@@ -73,12 +87,24 @@ public class ConnectFourServerController extends GameServerController {
 
     @Override
     public void addPlayer(long playerID) {
+        if(players.isEmpty()) {
+            PlayerController player = new PlayerController( playerID, 1 );
+            this.players.add(player);
+        }
+        else if(!players.isFull()){
+            PlayerController player = new PlayerController( playerID, 2 );
+            this.players.add(player);
+        }
 
     }
 
     @Override
     public void removePlayer(long playerID) {
-
+        for (int i = 0; i < players.size() ; i++) {
+            if(players.get(i).getPlayerID() == playerID){
+                players.remove(i);
+            }
+        }
     }
 
     @Override
@@ -88,12 +114,11 @@ public class ConnectFourServerController extends GameServerController {
 
     @Override
     public void gameEnd() {
-
     }
 
     @Override
     public void gameLoop() {
-
+        // Call all the game functions,
     }
 
     //ConnectFourModel model = new ConnectFourModel(7,6, Piece.class );

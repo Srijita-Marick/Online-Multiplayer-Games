@@ -44,7 +44,7 @@ public class ConnectFourModel extends GameModel {
         return false;
     }
     // check the top row of that specific column. as long as it is null, the board is not full yet
-    public boolean checkFull( int column) {
+    protected boolean checkFull( int column) {
         if(board[0][column]==null){
             return false;
         }else{
