@@ -31,11 +31,11 @@ public class Profile {
      * Constructor for new users. This is for authentication. Checks the database and assigns a unique userid.
      * Likely, the bio and avatar will be null since they might not have selected those yet.
      */
-    Profile(String username, String password, String email, int avatar){
+    Profile(int userid, String username, String password, String email){
         //assign a user id by checking database
         //int userID = DatabaseManager.getNextUserID();
         //should be set; talk to network
-        int userID = 1; //placeholder
+        int userID = userid;
         this.username = username;
         this.password = password;
         this.email = email;
@@ -44,6 +44,110 @@ public class Profile {
         DatabaseManager.setPlayerUsername(userID, username);
         DatabaseManager.setPlayerPass(userID, password);
         DatabaseManager.setEmail(userID, email);
-        DatabaseManager.setAvatar(userID, avatar);
+    }
+
+    public int getID(){
+        return userid;
+    }
+    public void setID(int userid) {
+        this.userid = userid;
+        ProfileManager.updateProfile(this);
+    }
+
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+        ProfileManager.updateProfile(this);
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+        ProfileManager.updateProfile(this);
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+        ProfileManager.updateProfile(this);
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public int[] getFriendIDs() {
+        return friendIDs;
+    }
+
+    public void setFriendIDs(int[] friendIDs) {
+        this.friendIDs = friendIDs;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public int getElo() {
+        return elo;
+    }
+
+    public void setElo(int elo) {
+        this.elo = elo;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public int getGameWins() {
+        return gameWins;
+    }
+
+    public void setGameWins(int gameWins) {
+        this.gameWins = gameWins;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public String getPrivacyLevel() {
+        return privacyLevel;
+    }
+
+    public void setPrivacyLevel(String privacyLevel) {
+        this.privacyLevel = privacyLevel;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public int getGamesPlayed() {
+        return gamesPlayed;
+    }
+
+    public void setGamesPlayed(int gamesPlayed) {
+        this.gamesPlayed = gamesPlayed;
+        ProfileManager.updateProfile(this);
+
+    }
+
+    public int getTimePlayed() {
+        return timePlayed;
+    }
+
+    public void setTimePlayed(int timePlayed) {
+        this.timePlayed = timePlayed;
+        ProfileManager.updateProfile(this);
     }
 }
