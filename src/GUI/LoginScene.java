@@ -14,8 +14,8 @@ public class LoginScene extends Scene {
     private JPasswordField passwordField;
     private JTextField usernameField;
 
-    private int width = 600;
-    private int height = 800;
+    private int width = 800;
+    private int height = 2000;
     private JLabel usernameLabel;
     private JLabel passwordLabel;
 
@@ -29,8 +29,12 @@ public class LoginScene extends Scene {
         passwordField = new JPasswordField();
         createAccountButton = new JButton("Create Account");
         submitButton = new JButton("Submit");
-        width = loginPanel.getWidth();
-        height = loginPanel.getHeight();
+
+
+        width = Math.min(loginPanel.getWidth(), window.getWidth());
+        height = Math.min(loginPanel.getHeight(), window.getHeight());
+
+
 
         int divWidth = width /2;
         int divHeight = height/2;
@@ -38,7 +42,7 @@ public class LoginScene extends Scene {
         int centreX = width /2;
         int centreY = height /2;
 
-        divLoginPanel.setBounds(centreX - (divHeight/2), centreY - (divWidth/2), divWidth, divHeight); // Fixed position and size
+        divLoginPanel.setBounds(centreX - divWidth/2, centreY - divHeight/2, divWidth, divHeight); // Fixed position and size
         divLoginPanel.setBackground(CustomColor.BLUE_2);
 
         divLoginPanel.add(usernameField);
@@ -67,10 +71,9 @@ public class LoginScene extends Scene {
                 new GameLibraryScene(window);
             }
         });
-        loginPanel.add(divLoginPanel, BorderLayout.CENTER);
-        window.setSize(800, 600);  // Set a fixed size
+        loginPanel.add(divLoginPanel);
+        window.setSize(width, height);  // Set a fixed size
         window.setResizable(false); // Optional: Prevent resizing
-        window.setLocationRelativeTo(null);
         window.add(loginPanel);
         window.setVisible(true);
         loginPanel.revalidate();
