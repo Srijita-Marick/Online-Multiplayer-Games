@@ -91,7 +91,7 @@ public class ChessScene extends GameScene {
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(_ -> pieceClick(finalI, finalJ));
+                grid[i][j].addActionListener(event -> pieceClick(finalI, finalJ));
                 chessBoard.add(grid[i][j]);
             }
         }
