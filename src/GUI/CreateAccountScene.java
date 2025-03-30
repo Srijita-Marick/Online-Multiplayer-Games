@@ -83,7 +83,7 @@ public class CreateAccountScene extends Scene {
         createAccountButton = new JButton("CREATE ACCOUNT");
         createAccountButton.setBounds((window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         createAccountButton.setBackground(MEDIUM_TEAL);
-        createAccountButton.setForeground(Color.BLACK);
+        createAccountButton.setForeground(Color.WHITE);
         createAccountButton.setFont(new Font("Arial", Font.BOLD, 18));
         createAccountButton.setFocusable(false);
         createAccountButton.setBorder(BorderFactory.createLineBorder(DARK_TEAL, 2));
@@ -261,22 +261,13 @@ public class CreateAccountScene extends Scene {
         JOptionPane.showMessageDialog(createAccountPanel, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // TEMPORARY TEST METHOD (put at bottom of class)
-    public static void main(String[] args) {
-        JFrame testFrame = new JFrame();
-        testFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        testFrame.setSize(800, 600);
 
-        // Create a dummy Window adapter
-        Window testWindow = new Window(testFrame) {
-            @Override public void add(Component comp) {
-                testFrame.getContentPane().add(comp);
-            }
-            @Override public int getWidth() { return testFrame.getWidth(); }
-            @Override public int getHeight() { return testFrame.getHeight(); }
-        };
+    public static void main(String[] args) {
+        // Replace with your actual Window class initialization
+        Window testWindow = new Window(); // Your custom Window class
+        testWindow.setSize(800, 600);
 
         new CreateAccountScene(testWindow);
-        testFrame.setVisible(true);
+        testWindow.setVisible(true);
     }
 }
