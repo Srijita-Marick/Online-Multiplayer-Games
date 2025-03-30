@@ -61,7 +61,7 @@ public class ProfileScene extends Scene {
 
 
 
-        double friendsPanelHeight = (int) (window.getHeight() * 0.40 * 0.1288 * friendCount); // 0.13 to account for each row doesn't work properly idk why but 0.1288 does.
+        double friendsPanelHeight = (int) (window.getHeight() * 0.40 * 0.13 * friendCount); // 0.13 to account for each row doesn't work properly idk why but 0.1288 does.
         friendsPanel = new JPanel();
         friendsPanel.setBackground(CustomColor.BLUE_1);
         friendsPanel.setLayout(null);
