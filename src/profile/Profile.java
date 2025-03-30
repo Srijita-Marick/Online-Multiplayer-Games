@@ -1,6 +1,8 @@
 package profile;
 
-public class ProfileManager {
+import networking.DatabaseManager;
+
+public class Profile {
     private int userid;
     private String username;
     private String password;
@@ -17,7 +19,7 @@ public class ProfileManager {
     /**
      * This is the default constructor for users with all the standard information pre-determined
      */
-    ProfileManager(int userid, String username, String email, String bio, int avatar){
+    Profile(int userid, String username, String email, String bio, int avatar){
         this.userid = userid;
         this.username = username;
         this.email = email;
@@ -26,15 +28,22 @@ public class ProfileManager {
     }
 
     /**
-     * Constructor for new users. Checks the database and assigns a unique userid.
+     * Constructor for new users. This is for authentication. Checks the database and assigns a unique userid.
      * Likely, the bio and avatar will be null since they might not have selected those yet.
      */
-    ProfileManager(String username, String email, String bio, int avatar){
+    Profile(String username, String password, String email, int avatar){
+        //assign a user id by checking database
+        //int userID = DatabaseManager.getNextUserID();
+        //should be set; talk to network
+        int userID = 1; //placeholder
         this.username = username;
+        this.password = password;
         this.email = email;
-        this.bio = bio;
         this.avatar = avatar;
-
         // magically determine next available userid...
+        DatabaseManager.setPlayerUsername(userID, username);
+        DatabaseManager.setPlayerPass(userID, password);
+        DatabaseManager.setEmail(userID, email);
+        DatabaseManager.setAvatar(userID, avatar);
     }
 }

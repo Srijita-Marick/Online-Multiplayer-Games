@@ -7,8 +7,8 @@ package profile;
  * requests, blocking users, and viewing the leaderboard.
  */
 public class ProfileCommunityTab {
-    // View friends
     // Add friends
+    // View friends
     // Remove friends
     // Block user
     // View blocked users
