@@ -82,6 +82,17 @@ public class MatchMaker {
         return controller;
     }
 
+    /**
+     * Get the most suitable opponent from the list of potential player
+     *
+     * @param player1
+     *      The player class for the searching player
+     * @param playersIDList
+     *      The list of ID of player in the Queue
+     * @param ELODifference
+     *      The allowed ELO difference between the opponent and the searching player
+     * @return Player Class
+     */
     private Player getOpponent(Player player1, int[] playersIDList, int ELODifference) {
         if (playersIDList.length == 0){
             return null;
@@ -89,8 +100,9 @@ public class MatchMaker {
             int mostSuitableOpponentID = playersIDList[0];
             for (int i = 0; i < playersIDList.length; i++) {
                 int currentOpponentID = playersIDList[i];
-                if (Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game))
-                        <= Math.abs(getPlayerELO(mostSuitableOpponentID, this.game) - player1.getELO(this.game))) {
+                if (Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <= ELODifference &&
+                    Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <=
+                    Math.abs(getPlayerELO(mostSuitableOpponentID, this.game) - player1.getELO(this.game))) {
                     mostSuitableOpponentID = currentOpponentID;
                 }
             }
