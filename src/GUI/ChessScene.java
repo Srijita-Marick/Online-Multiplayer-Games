@@ -1,6 +1,9 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.basic.BasicRadioButtonMenuItemUI;
+import javax.swing.plaf.synth.SynthToggleButtonUI;
 import java.awt.*;
 
 public class ChessScene extends GameScene {
@@ -29,10 +32,11 @@ public class ChessScene extends GameScene {
 
     private JPanel chessPanel;
     private JPanel chessBoard;
+    private JPanel roundBorder;
     private final int BOARD_LENGTH = 8;
-    private final int SQUARE_SIZE = 150;
+    private final int SQUARE_SIZE;
     private JButton[][] grid = new JButton[BOARD_LENGTH][BOARD_LENGTH];
-    private ImageIcon[] sprites = initSprites();
+    private final ImageIcon[] SPRITES;
     private Boolean pieceSelected = false;
     private int[] selectedXY;
     private final int[][] START_BOARD = {
@@ -48,14 +52,22 @@ public class ChessScene extends GameScene {
 
     ChessScene(Window window) {
         super(window);
+        SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
+        SPRITES = initSprites();
+        Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
         chessPanel.setLayout(new GridBagLayout());
+        chessPanel.setBackground(CustomColor.BLUE_2);
+        chessPanel.setMaximumSize(gridSize);
+        chessPanel.setBorder(BorderFactory.createLineBorder(chessPanel.getBackground(), SIDE_BORDER));
 
         chessBoard.setLayout(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
-        Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH, SQUARE_SIZE*BOARD_LENGTH);
-        chessBoard.setMinimumSize(gridSize);
-        chessBoard.setMaximumSize(gridSize);
-        chessBoard.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 10));
+        chessBoard.setBackground(CustomColor.DARK_BLUE_1);
+
+        roundBorder.setMinimumSize(gridSize);
+        roundBorder.setMaximumSize(gridSize);
+        roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
+        roundBorder.setBackground(chessPanel.getBackground());
 
         initGrid();
         makeBoard();
@@ -69,16 +81,17 @@ public class ChessScene extends GameScene {
     private void initGrid() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
+                // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new JButton();
                 grid[i][j].setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 grid[i][j].setFocusable(false);
                 grid[i][j].setRolloverEnabled(false);
                 grid[i][j].setFocusPainted(false);
-                grid[i][j].setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 2));
-                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_1);
-                else grid[i][j].setBackground(CustomColor.BLUE_1);
+                grid[i][j].setBorder(null);
+                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
+                else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                grid[i][j].addActionListener(_ -> pieceClick(finalI, finalJ));
                 chessBoard.add(grid[i][j]);
             }
         }
@@ -86,8 +99,8 @@ public class ChessScene extends GameScene {
 
     /**
      * moves pieces
-     * @param i
-     * @param j
+     * @param i Y location of click
+     * @param j X location of click
      */
     private void pieceClick(int i, int j) {
         if (pieceSelected) {
@@ -113,7 +126,7 @@ public class ChessScene extends GameScene {
 
     /**
      * Initialize sprites
-     * @return
+     * @return all the chess sprites
      */
     private ImageIcon[] initSprites() {
         String[] fileNames = {
@@ -122,7 +135,7 @@ public class ChessScene extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/chess/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 10, SQUARE_SIZE - 10, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/chess/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }
@@ -135,7 +148,7 @@ public class ChessScene extends GameScene {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 if (START_BOARD[i][j] >= 0) {
-                    grid[i][j].setIcon((sprites[START_BOARD[i][j]]));
+                    grid[i][j].setIcon((SPRITES[START_BOARD[i][j]]));
                 } else {
                     grid[i][j].setIcon(null);
                 }
