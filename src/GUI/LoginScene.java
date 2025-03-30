@@ -12,7 +12,7 @@ public class LoginScene extends Scene {
     private JPasswordField passwordField;
     private JTextField usernameField;
 
-    private JLabel usernameLabel;
+    private JLabel usernameLabel;   // username label
     private JLabel passwordLabel;
 
     public LoginScene(Window window) {
