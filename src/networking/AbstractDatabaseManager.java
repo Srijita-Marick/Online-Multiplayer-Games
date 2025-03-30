@@ -14,7 +14,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
     public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
 
-    public static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
+    protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
             String line;
             while ((line = fileReader.readLine()) != null) {
@@ -31,7 +31,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         return new String[0]; // FAILURE
     }
 
-    public static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value) {
+    protected static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value) {
         if (index_of_value > 0) {
             File inputFile = new File(filename);
             File tempFile = new File("src/networking/database/temp.csv");
@@ -67,7 +67,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         return 1;
     }
 
-    public static int writeValueToDatabaseFileForMatchID(String filename, String matchID, int total_values_const, String value, int index_of_value) {
+    protected static int writeValueToDatabaseFileForMatchID(String filename, String matchID, int total_values_const, String value, int index_of_value) {
         if (index_of_value > 0) {
             File inputFile = new File(filename);
             File tempFile = new File("src/networking/database/temp.csv");
@@ -104,7 +104,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     }
 
     // ONLY FOR IN CLASS METHODS
-    public static void addLineToFile(String filename, String newLine) {
+    protected static void addLineToFile(String filename, String newLine) {
         File inputFile = new File(filename);
         File tempFile = new File("src/networking/database/temp.csv");
         try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
@@ -229,7 +229,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         removePlayerFromFile("src/networking/database/block_history.csv", playerID);
     }
 
-    public static void removePlayerFromFile(String filename, int playerID) {
+    private static void removePlayerFromFile(String filename, int playerID) {
         File inputFile = new File(filename);
         File tempFile = new File("src/networking/database/temp.csv");
         boolean playerFound = false;
@@ -257,20 +257,37 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     }
 
     public static void backupDatabase(){
-
+        backupDatabaseFile("src/networking/database/player_profile_info.csv", "src/networking/database_backup/player_profile_info_backup.csv");
+        backupDatabaseFile("src/networking/database/player_match_history.csv", "src/networking/database_backup/player_match_history_backup.csv");
+        backupDatabaseFile("src/networking/database/player_game_stats.csv", "src/networking/database_backup/player_game_stats_backup.csv");
+        backupDatabaseFile("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
+        backupDatabaseFile("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
+        backupDatabaseFile("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
     }
 
     private static void backupDatabaseFile(String filename, String fileBackupName){
-        File fileToBackup = new File(filename);
-        File backupFile = new File(fileBackupName);
-        if (backupFile.exists()) {
-            backupFile.delete();
-        }
-        if (fileToBackup.exists()) {
-            // UNFINISHED
-        }
-        else{
-            throw new RuntimeException("File does not exist.");
+        if (!filename.equals(fileBackupName)) {
+            File fileToBackup = new File(filename);
+            File backupFile = new File(fileBackupName);
+            if (backupFile.exists()) {
+                backupFile.delete();
+            }
+            if (fileToBackup.exists()) {
+                try (BufferedReader reader = new BufferedReader(new FileReader(fileToBackup));
+                     BufferedWriter writer = new BufferedWriter(new FileWriter(backupFile))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        writer.write(line);
+                        writer.newLine();
+                    }
+                    reader.close();
+                    writer.close();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            } else {
+                throw new RuntimeException("File does not exist.");
+            }
         }
     }
 
@@ -309,7 +326,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         backupAndClearDatabaseFile("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
     }
 
-    public static void backupAndClearDatabaseFile(String filename, String fileBackupName) {
+    private static void backupAndClearDatabaseFile(String filename, String fileBackupName) {
         File fileToBackup = new File(filename);
         File backupFile = new File(fileBackupName);
         if (backupFile.exists()) {
@@ -330,8 +347,27 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         }
     }
 
-    public static void restoreDatabaseAndOverrideCurrent(){
+    public static void restoreDatabaseBackupAndOverrideCurrent(){
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/player_profile_info.csv", "src/networking/database_backup/player_profile_info_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/player_match_history.csv", "src/networking/database_backup/player_match_history_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/player_game_stats.csv", "src/networking/database_backup/player_game_stats_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
+    }
 
+    private static void restoreDatabaseFileBackupAndOverrideCurrent(String filename, String backupFileName) {
+        File fileToRestore = new File(filename);
+        File backupFile = new File(backupFileName);
+        if (fileToRestore.exists()) {
+            fileToRestore.delete();
+        }
+        if (backupFile.exists()) {
+            backupFile.renameTo(fileToRestore);
+        }
+        else{
+            throw new RuntimeException("File does not exist.");
+        }
     }
 
 }
