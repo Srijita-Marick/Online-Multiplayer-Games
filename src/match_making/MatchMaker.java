@@ -48,6 +48,8 @@ public class MatchMaker {
         Arrays.sort(playersList, Comparator.comparingInt(Player::getELO));
 
         System.out.println("Finding Match");
+
+        // There is no loop here, the match making attempts will always stay at 0 when you recall the class
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
         }
