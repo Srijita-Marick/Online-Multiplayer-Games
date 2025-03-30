@@ -6,11 +6,11 @@ import java.util.Arrays;
 
 public class GameStatistics {
     private final Integer accountID;
-    private Integer wins;
+    private final Integer wins;
     private Integer elo;
     private final DatabaseManager db;
-    private Integer gamesPlayed;
-    private Integer timePlayed;
+    private final Integer gamesPlayed;
+    private final Integer timePlayed;
     private float winRate;
 
     /**
@@ -23,13 +23,17 @@ public class GameStatistics {
         this.accountID = accountID;
         this.db = db;
         if (db != null) {
-            wins = db.getGameWins(accountID, game);
-            elo = db.getPlayerELO(accountID);
-            gamesPlayed =  db.getGamesPlayed(accountID, game);
-            timePlayed = db.getTimePlayed(accountID,game);
-            if (gamesPlayed > 0 ){
-                winRate = ((float)wins) / ((float)gamesPlayed);
-            }
+            this.wins = db.getGameWins(accountID, game);
+            this.elo = db.getPlayerELO(accountID);
+            this.gamesPlayed = db.getGamesPlayed(accountID, game);
+            this.timePlayed = db.getTimePlayed(accountID, game);
+        }
+        else{
+            // defaults if the db is null
+            this.wins = 0;
+            this.elo = 1000;
+            this.gamesPlayed = 0;
+            this.timePlayed = 0;
         }
 
     }
@@ -60,9 +64,19 @@ public class GameStatistics {
     }
 
     public float getWinRate(){
-        // get winRate
+        if (gamesPlayed > 0 ){
+            winRate = ((float)wins) / ((float)gamesPlayed);
+        }
+        else{
+            winRate = 0;
+        }
         return winRate;
     }
+
+    public float getLossRate(){
+        return 1 - winRate;
+    }
+
 
     public Integer getELO() {
         // get the players elo
