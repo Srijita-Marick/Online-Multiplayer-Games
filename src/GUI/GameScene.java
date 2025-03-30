@@ -127,6 +127,7 @@ abstract class GameScene extends Scene {
         sendMessageButton.addActionListener(e -> sendMessage());
 
         chatMessages.setFocusable(false);
+        // TODO make text bigger
     }
 
     /**
