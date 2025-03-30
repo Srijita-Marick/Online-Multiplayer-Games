@@ -73,6 +73,24 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         return 1;
     }
 
+    public static void clearQueue(Game game){
+        String filename = queueFileRequired(game);
+        File fileToClear = new File(filename);
+        File newFile = new File("src/networking/database/game_queues/temp.csv");
+        try {
+            newFile.createNewFile();
+            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
+                System.out.println("File cleared.");
+            }
+            else{
+                System.out.println("Error clearing file.");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
     public static String queueFileRequired(Game game){
         String filename = "src/networking/database/game_queues/chess_queue.csv";
         switch (game) {
@@ -82,4 +100,5 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         }
         return filename;
     }
+
 }

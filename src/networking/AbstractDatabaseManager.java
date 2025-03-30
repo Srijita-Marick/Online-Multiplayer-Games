@@ -2,7 +2,6 @@ package networking;
 
 import java.io.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
 
@@ -222,24 +221,117 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         }
     }
 
-    public static int deletePlayerProfile(int playerID) {
-        return -1;
+    public static void removePlayerProfile(int playerID) {
+        removePlayerFromFile("src/networking/database/player_profile_info.csv", playerID);
+        removePlayerFromFile("src/networking/database/player_game_stats.csv", playerID);
+        removePlayerFromFile("src/networking/database/player_match_history.csv", playerID);
+        removePlayerFromFile("src/networking/database/friend_requests.csv", playerID);
+        removePlayerFromFile("src/networking/database/block_history.csv", playerID);
     }
 
-    public static int backupDatabase(){
-        return -1;
+    public static void removePlayerFromFile(String filename, int playerID) {
+        File inputFile = new File(filename);
+        File tempFile = new File("src/networking/database/temp.csv");
+        boolean playerFound = false;
+        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] values = line.split(",");
+                // If it's the correct player, update the field
+                if (!(Integer.parseInt(values[0]) == playerID)) {
+                    writer.write(String.join(line));
+                    writer.newLine();
+                }
+            }
+            reader.close();
+            writer.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+            System.out.println("File updated successfully.");
+        } else {
+            System.out.println("Error updating file.");
+        }
     }
 
-    public static int clearDatabase(){
-        return -1;
+    public static void backupDatabase(){
+
     }
 
-    public static int backupAndClearDatabase() {
-        return -1;
+    private static void backupDatabaseFile(String filename, String fileBackupName){
+        File fileToBackup = new File(filename);
+        File backupFile = new File(fileBackupName);
+        if (backupFile.exists()) {
+            backupFile.delete();
+        }
+        if (fileToBackup.exists()) {
+            // UNFINISHED
+        }
+        else{
+            throw new RuntimeException("File does not exist.");
+        }
     }
 
-    public static int restoreDatabaseAndOverrideCurrent(){
-        return -1;
+
+    public static void clearDatabase(){
+        clearDatabaseFile("src/networking/database/player_profile_info.csv");
+        clearDatabaseFile("src/networking/database/player_game_stats.csv");
+        clearDatabaseFile("src/networking/database/player_match_history.csv");
+        clearDatabaseFile("src/networking/database/friend_requests.csv");
+        clearDatabaseFile("src/networking/database/block_history.csv");
+        clearDatabaseFile("src/networking/database/match_history.csv");
+    }
+
+    private static void clearDatabaseFile(String filename) {
+        File fileToClear = new File(filename);
+        File newFile = new File("src/networking/database/temp.csv");
+        try {
+            newFile.createNewFile();
+            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
+                System.out.println("File cleared.");
+            }
+            else{
+                System.out.println("Error clearing file.");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void backupAndClearDatabase() {
+        backupAndClearDatabaseFile("src/networking/database/player_profile_info.csv", "src/networking/database_backup/player_profile_info_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/player_match_history.csv", "src/networking/database_backup/player_match_history_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/player_game_stats.csv", "src/networking/database_backup/player_game_stats_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
+    }
+
+    public static void backupAndClearDatabaseFile(String filename, String fileBackupName) {
+        File fileToBackup = new File(filename);
+        File backupFile = new File(fileBackupName);
+        if (backupFile.exists()) {
+            backupFile.delete();
+        }
+        if (fileToBackup.exists()) {
+            if (fileToBackup.renameTo(new File(fileBackupName))){
+                File newBlankFile = new File(filename);
+                try {
+                    newBlankFile.createNewFile();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        else{
+            throw new RuntimeException("File does not exist.");
+        }
+    }
+
+    public static void restoreDatabaseAndOverrideCurrent(){
+
     }
 
 }
