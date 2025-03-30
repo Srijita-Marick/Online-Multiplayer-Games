@@ -5,10 +5,12 @@ import game.chess.ChessServerController;
 import game.connect_four.ConnectFourServerController;
 import game.tic_tac_toe.TicTacToeServerController;
 
-import java.util.Arrays;
-import java.util.Comparator;
+import java.util.*;
 
-import static networking.DatabaseManager.getPlayersInQueue;
+import static networking.QueueDatabaseManager.getAllPlayersInQueue;
+import static networking.QueueDatabaseManager.addPlayerToQueue;
+import static networking.MatchDatabaseManager.getPlayerELO;
+import static networking.QueueDatabaseManager.removePlayerFromQueue;
 
 public class MatchMaker {
     protected Game game;
@@ -39,17 +41,15 @@ public class MatchMaker {
         int matchingAttempts = 0;
         //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
 
-        Player[] playersList = getPlayersInQueue();
+        int[] playersIDList = getAllPlayersInQueue(this.game);
         //TODO: Use something like DatabaseManager.addToQueue(player1.getID());
+        addPlayerToQueue(player1.getID(),this.game);
 
-        if (playersList == null)
+        if (playersIDList == null)
             return null;
-
-        Arrays.sort(playersList, Comparator.comparingInt(Player::getELO));
 
         System.out.println("Finding Match");
 
-        // There is no loop here, the match making attempts will always stay at 0 when you recall the class
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
         }
@@ -62,7 +62,7 @@ public class MatchMaker {
 
         GameServerController controller = null;
 
-        Player opponent = getOpponent(player1, playersList, ELODifference);
+        Player opponent = getOpponent(player1, playersIDList, ELODifference);
         if (opponent == null)
             return null;
 
@@ -75,21 +75,27 @@ public class MatchMaker {
         controller.addPlayer(opponent.getID());
 
         //TODO: Use something like DatabaseManager.removeFromQueue(player1.getID());
+        removePlayerFromQueue(player1.getID(),this.game);
         //TODO: Use something like DatabaseManager.removeFromQueue(opponent.getID());
+        removePlayerFromQueue(opponent.getID(),this.game);
 
         return controller;
     }
 
-    private Player getOpponent(Player player1, Player[] playersList, int ELODifference) {
-        if (playersList[0].getID() != player1.getID()
-                && Math.abs(playersList[0].getELO() - player1.getELO()) <= ELODifference) {
-            return playersList[0];
+    private Player getOpponent(Player player1, int[] playersIDList, int ELODifference) {
+        if (playersIDList.length == 0){
+            return null;
+        }else {
+            int mostSuitableOpponentID = playersIDList[0];
+            for (int i = 0; i < playersIDList.length; i++) {
+                int currentOpponentID = playersIDList[i];
+                if (Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game))
+                        <= Math.abs(getPlayerELO(mostSuitableOpponentID, this.game) - player1.getELO(this.game))) {
+                    mostSuitableOpponentID = currentOpponentID;
+                }
+            }
+            return new Player(mostSuitableOpponentID);
         }
-        else if (playersList[1].getID() != player1.getID()
-                && Math.abs(playersList[1].getELO() - player1.getELO()) <= ELODifference) {
-            return playersList[1];
-        }
-        return null;
     }
 
     /**
