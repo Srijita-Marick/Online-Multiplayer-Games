@@ -21,6 +21,8 @@ public class MatchMaker {
     private MatchDatabaseManager matchDB;
     private QueueDatabaseManager queueDB;
     private ProfileDatabaseManager profileDB;
+    private ArrayList<Integer> hosts;
+    private Map<Integer,Integer> challenges;
     //TODO: Game ENUM needs to move to game package. This is a temporary location
 
     /**
@@ -70,19 +72,11 @@ public class MatchMaker {
             ELODifference = 1000 * matchingAttempts;
         }
 
-        GameServerController controller = null;
-
         int opponentID = getOpponent(player1, playersIDList, ELODifference);
         if (opponentID == -1)
             return null;
 
-        switch (game) {
-            case Chess -> controller = new ChessServerController();
-            case ConnectFour -> controller = new ConnectFourServerController();
-            case TicTacToe -> controller = new TicTacToeServerController();
-        }
-        controller.addPlayer(player1ID);
-        controller.addPlayer(opponentID);
+        GameServerController controller = getGameController(player1ID, opponentID);
 
         removePlayerFromQueue(player1ID,this.game);
         removePlayerFromQueue(opponentID,this.game);
@@ -121,36 +115,80 @@ public class MatchMaker {
         }
     }
 
+    private GameServerController getGameController(int player1ID, int player2ID) {
+        GameServerController controller;
+        switch (game) {
+            case Chess -> controller = new ChessServerController();
+            case ConnectFour -> controller = new ConnectFourServerController();
+            case TicTacToe -> controller = new TicTacToeServerController();
+            default -> {
+                return null;
+            }
+        }
+        controller.addPlayer(player1ID);
+        controller.addPlayer(player2ID);
+        return controller;
+    }
+
+    public void hostMatch(int playerID) {
+        hosts.add(playerID);
+    }
+
+    public void unhostMatch(int playerID) {
+        hosts.remove(playerID);
+    }
+
     /**
-     * Join a match that was already made
+     * Join a match that was already made. When we refer to "hosting" a match this does not mean
+     * it is running on the client's device. Rather, it means the client initiated the match.
+     * This method does not ask the host whether they want the other player to join.
      *
      * @param playerID
      *      The ID of the player that is joining the match
-     * @param match
-     *      The match that was created
+     * @param hostID
+     *      The ID of the player hosting the match.
      * @return status
      *      return a boolean statement to networking
      */
-    public boolean joinMatch(int playerID,Match match){
-        //TODO: Check if the match is available
-        //Check if match exist in database
-        if(MATCHMAKERQUERY.getMatch(match.MATCHID) == null){
-            System.out.println("Match does not exist in database");
-            //If not create the match in database
-            // TODO: Create match
+    public GameServerController joinMatch(int playerID, int hostID){
+        if (!hosts.contains(hostID)) {
+            System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
+            return null; // TODO: Perhaps this should throw an exception?
         }
-        //TODO: Check if the match has a player
 
-        //TODO: Connect the player to the match via networking
+        GameServerController controller = getGameController(hostID, playerID);
+        if (controller == null) {
+            return null; //TODO: Possibly also throw an exception here?
+        }
+        hosts.remove(hostID);
+        return controller;
+    }
 
-        //TODO: Check if the player has joined the match
-        //This is temporary until we can figure out a way to check if we join the match
-        boolean MatchJoin = true;
-        if (MatchJoin) {
-            return true;
+    public void registerChallenge(int challengerID, int challengedID) {
+        challenges.put(challengerID, challengedID);
+    }
+
+    public void deregisterChallenge(int challengerID, int challengedID) {
+        challenges.remove(challengerID, challengedID);
+    }
+
+    /**
+     * Creates the GameServerController to host the match between two players.
+     * @param challengerID The ID of the player challenging another.
+     * @param challengedID The ID of the player being challenged.
+     * @return A GameServerController that hosts the match for the two players.
+     */
+    public GameServerController acceptChallenge(int challengerID, int challengedID) {
+        if (challenges.get(challengerID) != challengedID) {
+            return null;
         }
-        else {
-            return false;
+
+        GameServerController controller = getGameController(challengerID, challengedID);
+        if (controller == null) {
+            return null;
         }
+
+        challenges.remove(challengerID, challengedID);
+        return controller;
     }
 }
