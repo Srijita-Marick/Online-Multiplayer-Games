@@ -1,20 +1,23 @@
 package game.chess;
 
 public abstract class Move {
+    private final GameModel game;
     protected int startRow, startCol, endRow, endCol;
     protected ChessPiece piece;
 
-    public Move(int startRow, int startCol, int endRow, int endCol, ChessPiece piece) {
+    public Move(int startRow, int startCol, int endRow, int endCol, ChessPiece piece, GameModel game) {
         this.startRow = startRow;
         this.startCol = startCol;
         this.endRow = endRow;
         this.endCol = endCol;
         this.piece = piece;
+        this.game = game;
     }
 
-    public boolean isValid() {
-        return startRow >= 0 && startCol >= 0 && endRow >= 0 && endCol >= 0;
-    }
+    public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game );
 
-    public abstract boolean toMove(int toRow, int toCol, GameModel game);
+    public abstract boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game);
+
+    public abstract boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game);
+
 }

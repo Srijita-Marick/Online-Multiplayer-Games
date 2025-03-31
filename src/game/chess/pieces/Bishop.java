@@ -4,29 +4,40 @@ import game.chess.ChessPiece;
 import game.GameModel;
 
 public class Bishop extends ChessPiece {
+
     public Bishop(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
     }
 
     @Override
-    public boolean isValid(int toRow, int toCol) {
-        int deltaRow = toRow - getRow();
-        int deltaCol = toCol - getCol();
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        int deltaRow = endRow - startRow;
+        int deltaCol = endCol - startCol;
         return Math.abs(deltaRow) == Math.abs(deltaCol);
     }
 
     @Override
-    public boolean toMove(int toRow, int toCol, GameModel game) {
-        if (!isValid(toRow, toCol) || !game.isValidCoordinate(toRow, toCol)) {
+    public boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
 
-        int rowStep = (toRow > getRow()) ? 1 : -1;
-        int colStep = (toCol > getCol()) ? 1 : -1;
-        int row = getRow() + rowStep;
-        int col = getCol() + colStep;
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
+    }
 
-        while (row != toRow && col != toCol) {
+    @Override
+    public boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        if (!isValid(startRow, startCol, endRow, endCol, game)) {
+            return false;
+        }
+
+        int rowStep = (endRow > startRow) ? 1 : -1;
+        int colStep = (endCol > startCol) ? 1 : -1;
+        int row = startRow + rowStep;
+        int col = startCol + colStep;
+
+        while (row != endRow || col != endCol) {
             if (game.getPieceAt(row, col) != null) {
                 return false;
             }
@@ -34,7 +45,7 @@ public class Bishop extends ChessPiece {
             col += colStep;
         }
 
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(toRow, toCol);
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         return targetPiece == null || targetPiece.getOwnerID() != this.getOwnerID();
     }
 }

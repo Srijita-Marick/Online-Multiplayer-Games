@@ -1,6 +1,7 @@
 package game.chess.pieces;
 
 import game.chess.ChessPiece;
+import game.GameModel;
 
 public class Pawn extends ChessPiece {
     private boolean firstMove;
@@ -19,54 +20,80 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean isValid(int toRow, int toCol) {
-        int deltaRow = toRow - getRow();
-        int deltaCol = toCol - getCol();
-        // make sure piece does not change file
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        int deltaRow = endRow - startRow;
+        int deltaCol = endCol - startCol;
+
         if (deltaCol != 0) {
             return false;
         }
+
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
+
         if (firstMove) {
             return (rankAdvancingDisplacement == 1 || rankAdvancingDisplacement == 2);
         }
         return (rankAdvancingDisplacement == 1);
     }
 
-    /**
-     * Should be used if a pawn is attempting to capture a piece.
-     * @param toRow The row position of the desired location for the piece.
-     * @param toCol The column position of the desired location for the piece.
-     * @return True, iff the change in position would adhere to the pawn's attack pattern.
-     */
-    public boolean isValidAttackPattern(int toRow, int toCol) {
-        int deltaRow = toRow - getRow();
-        int deltaCol = toCol - getCol();
+    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol) {
+        int deltaRow = endRow - startRow;
+        int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int fileChangingDistance = Math.abs(deltaCol);
+
         return (rankAdvancingDisplacement == 1 && fileChangingDistance == 1);
     }
 
-    /**
-     * Get the rank advancing direction of the pawn.
-     * @return An integer that may be multiplied with a rank displacement
-     * to get the displacement relative to the piece's advancing direction.
-     * <p></p>
-     * Example:
-     * <pre>
-     *     if advancing direction * rank displacement > 0, then the piece is moving "forwards".
-     * </pre>
-     * <pre>
-     *     if advancing direction * rank displacement < 0, then the piece is moving "backwards".
-     * </pre>
-     */
     public int getRankAdvancingDirection() {
         return switch ((int) getOwnerID()) {
             case (int) ChessPiece.TEAM_1 -> -1;
             case (int) ChessPiece.TEAM_2 -> 1;
             default -> 0;
         };
+    }
+
+    @Override
+    public boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        if (!game.isValidCoordinate(endRow, endCol)) {
+            return false;
+        }
+
+        int deltaRow = endRow - startRow;
+        int deltaCol = endCol - startCol;
+        int rankAdvancingDirection = getRankAdvancingDirection();
+        int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
+        int fileChangingDistance = Math.abs(deltaCol);
+
+        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+
+        if (fileChangingDistance == 0) {
+            if (rankAdvancingDisplacement == 1 && targetPiece == null) {
+                return true;
+            }
+            if (rankAdvancingDisplacement == 2 && isFirstMove() && targetPiece == null &&
+                    game.getPieceAt(startRow + rankAdvancingDirection, startCol) == null) {
+                return true;
+            }
+        }
+
+        if (rankAdvancingDisplacement == 1 && fileChangingDistance == 1 && targetPiece != null &&
+                targetPiece.getOwnerID() != this.getOwnerID()) {
+            return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+        if (!isValidAttackPattern(startRow, startCol, endRow, endCol)) {
+            return false;
+        }
+
+        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+        return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
     }
 }
