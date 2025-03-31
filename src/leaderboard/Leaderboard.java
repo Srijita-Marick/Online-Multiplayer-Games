@@ -47,16 +47,15 @@ public class Leaderboard {
     public Leaderboard getSortedBy(boolean greatestToLeast, ToIntFunction<GameStatistics> sortBy) {
         if (greatestToLeast) {
             playerStats.sort(Comparator.comparingInt(sortBy));
-        }else {
+        } else {
             playerStats.sort(Comparator.comparingInt(sortBy).reversed());
         }
         return new Leaderboard(accountID, playerStats);
     }
-
-    //ask sriji what should leaderboard be doing
     /**
      * Gets a copy of the leaderboard to filter so it only include friends of the user.
      * @return A leaderboard so you can chain like,
+     *
      * "l.getSortedBy().getSortedByFriends().getData()"
      * to just return an ArrayList of the players that fit the sort and filter.
      */
