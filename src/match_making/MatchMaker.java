@@ -42,7 +42,6 @@ public class MatchMaker {
         //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
 
         int[] playersIDList = getAllPlayersInQueue(this.game);
-        //TODO: Use something like DatabaseManager.addToQueue(player1.getID());
         addPlayerToQueue(player1.getID(),this.game);
 
         if (playersIDList == null)
@@ -74,16 +73,14 @@ public class MatchMaker {
         controller.addPlayer(player1.getID());
         controller.addPlayer(opponent.getID());
 
-        //TODO: Use something like DatabaseManager.removeFromQueue(player1.getID());
         removePlayerFromQueue(player1.getID(),this.game);
-        //TODO: Use something like DatabaseManager.removeFromQueue(opponent.getID());
         removePlayerFromQueue(opponent.getID(),this.game);
 
         return controller;
     }
 
     /**
-     * Get the most suitable opponent from the list of potential player
+     * Get the first suitable opponent from the list of potential player
      *
      * @param player1
      *      The player class for the searching player
@@ -91,22 +88,25 @@ public class MatchMaker {
      *      The list of ID of player in the Queue
      * @param ELODifference
      *      The allowed ELO difference between the opponent and the searching player
-     * @return Player Class
+     * @return The player who will serve as the opponent. Null if no suitable player found.
      */
     private Player getOpponent(Player player1, int[] playersIDList, int ELODifference) {
-        if (playersIDList.length == 0){
+        if (playersIDList.length == 0) {
             return null;
-        }else {
-            int mostSuitableOpponentID = playersIDList[0];
-            for (int i = 0; i < playersIDList.length; i++) {
+        }
+        else {
+            int opponentID = playersIDList[0];
+            boolean opponentFound = false;
+            for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
                 int currentOpponentID = playersIDList[i];
-                if (Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <= ELODifference &&
-                    Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <=
-                    Math.abs(getPlayerELO(mostSuitableOpponentID, this.game) - player1.getELO(this.game))) {
-                    mostSuitableOpponentID = currentOpponentID;
-                }
+                opponentID = currentOpponentID;
+                opponentFound = Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <= ELODifference;
             }
-            return new Player(mostSuitableOpponentID);
+
+            if (opponentFound)
+                return new Player(opponentID);
+            else
+                return null;
         }
     }
 
