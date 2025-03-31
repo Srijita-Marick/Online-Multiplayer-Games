@@ -2,55 +2,78 @@ package game.tic_tac_toe;
 
 import game.GameServerController;
 import game.PlayerController;
-import game.tic_tac_toe.pieces.O;
-import game.tic_tac_toe.pieces.X;
 
-import static game.tic_tac_toe.TicTacToePiece.TEAM_1;
-import static game.tic_tac_toe.TicTacToePiece.TEAM_2;
+import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
+import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 
 public class TicTacToeServerController extends GameServerController {
-    public static final int MAX_PLAYERS = 2;
+    private static final int MAX_PLAYERS = 2;
 
     public TicTacToeServerController() {
         super(new TicTacToeModel(), MAX_PLAYERS);
     }
 
-    public void placePiece(int row, int col) throws Exception {
-        if (!model.isValidCoordinate(row, col)) {
-            throw new IllegalArgumentException("(" + row + ", " + col + ") is not a valid coordinate.");
-        }
-        TicTacToePiece piece = switch ((int) getCurrentPlayer().getOwnerID()) {
-            case (int) TEAM_1 -> new X(row, col);
-            case (int) TEAM_2 -> new O(row, col);
-            default -> throw new Exception("Player " + getCurrentPlayer().getPlayerID() + " does not have a valid owner ID: " + getCurrentPlayer().getOwnerID());
-        };
-        model.setPieceAt(row, col, piece);
-        players.next();
-        //return the updated board maybe for networking
-    }
-
     @Override
     public void addPlayer(long playerID) {
-
+        if (players.size() >= MAX_PLAYERS) {
+            throw new IllegalStateException("No more players may join the game.");
+        }
+        long team;
+        if (players.size() % 2 == 0) {
+            team = TEAM_1;
+        } else {
+            team = TEAM_2;
+        }
+        PlayerController player = new PlayerController(playerID, team);
+        if (players.contains(player)) {
+            throw new IllegalStateException("Player already joined.");
+        }
+        players.add(player);
     }
 
     @Override
     public void removePlayer(long playerID) {
-
+        players.removeIf(player -> player.playerID() == playerID);
     }
 
     @Override
     public void gameInit() {
-
+        /*
+        Network code to initialize server
+         */
+        /*
+        Wait for players to join
+         */
     }
 
     @Override
     public void gameEnd() {
-
+        /*
+        Communicate to players that the game is over.
+         */
+        /*
+        Upload game statistics.
+         */
+        /*
+        Shutdown server.
+         */
     }
 
     @Override
     public void gameLoop() {
-
+        /*
+        Send game state to players.
+         */
+        /*
+        Decides whose turn it is.
+        Communicate to that player that it is their turn and await response.
+        Should also handle a disconnection/timeout scenario.
+         */
+        /*
+        Handle player input. (action, forfeit, et cetera).
+         */
+        /*
+        Check for win conditions. (this may be handled alongside the previous step)
+         */
     }
 }
