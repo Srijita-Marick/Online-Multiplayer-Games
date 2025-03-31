@@ -15,4 +15,6 @@ public abstract class Move {
     public boolean isValid() {
         return startRow >= 0 && startCol >= 0 && endRow >= 0 && endCol >= 0;
     }
+
+    public abstract boolean toMove(int toRow, int toCol, GameModel game);
 }
