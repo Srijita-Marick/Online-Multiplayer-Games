@@ -55,7 +55,7 @@ public class ConnectFourServerController extends GameServerController {
         return false;
     }
     private long returnWinner(){
-        return getCurrentPlayer().getPlayerID();
+        return getCurrentPlayer().playerID();
     }
     private int placePiece(int row, int col){
         //When passing back information through the server the last piece of data is the game state,
@@ -67,7 +67,7 @@ public class ConnectFourServerController extends GameServerController {
 
         // Somehow needs to get what class of pieces this player has
         ConnectFourModel model = (ConnectFourModel) this.model;
-        if(getCurrentPlayer().getOwnerID() == TEAM_1){
+        if(getCurrentPlayer().ownerID() == TEAM_1){
             if(!model.checkFull(col)) {
                 int newRow = dropPiece(col);
                 RedCircle piece = new RedCircle( newRow, col );
@@ -110,13 +110,13 @@ public class ConnectFourServerController extends GameServerController {
         //whatever the lose outcome int is
         int count = -1; //initiate this value
         for (int i = 0; i < players.size() ; i++) {
-            if (players.get( i ).getPlayerID() != getCurrentPlayer().getPlayerID()) {
+            if (players.get( i ).playerID() != getCurrentPlayer().playerID()) {
                 players.get( i ).setGameOutcome( 1 ); //lose
                 count = i; // get correct ID of winner
             }
         }
         getCurrentPlayer().setGameOutcome( 0 );
-        return players.get(count).getPlayerID();
+        return players.get(count).playerID();
         // other players id
     }
 
@@ -136,7 +136,7 @@ public class ConnectFourServerController extends GameServerController {
     @Override
     public void removePlayer(long playerID) {
         for (int i = 0; i < players.size() ; i++) {
-            if(players.get(i).getPlayerID() == playerID){
+            if(players.get(i).playerID() == playerID){
                 players.remove(i);
             }
         }
