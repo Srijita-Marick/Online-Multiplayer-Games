@@ -43,7 +43,12 @@ public class UserAuthentication {
 
         // Check to see user entered password follows security guidelines
         if (!PasswordManager.checkPasswordStrength(password)) {
-            System.err.println("Password strength weak: Must follow guidelines"); // Expand on this
+            System.err.println("Password strength weak: Must contain at least:");
+            System.err.println("- 8+ characters");
+            System.err.println("- Include 1 uppercase letter");
+            System.err.println("- Include 1 lowercase letter");
+            System.err.println("- Include 1 number (0-9)");
+            System.err.println("- Include 1 special character (!@#$%^&*...)");
             return false;
         }
 
