@@ -18,12 +18,13 @@ public class ConnectFourServerController extends GameServerController {
     public int receivePacket(int[] input, long playerID){
         // This function deals with the information that will be received,
         // TODO so NETWORKING this is where you send the information to us from client,
+        //perhaps we return a hashmap???
         int action = input[0];
         int row = input[1];
         int col = input[2];
         if (action == 0){
             //forfeit game
-            //forfeit();
+            forfeit();
             //same board but player id for winner
             return 1; //TODO how to fix this cuz right now this is a win but this is for if someone forfeited
         }
@@ -52,7 +53,6 @@ public class ConnectFourServerController extends GameServerController {
             return true;
         }
         return false;
-        //call returnWinner to get player Id
     }
     private long returnWinner(){
         return getCurrentPlayer().getPlayerID();
@@ -108,10 +108,16 @@ public class ConnectFourServerController extends GameServerController {
     }
     private long forfeit(){
         //whatever the lose outcome int is
+        int count = -1; //initiate this value
+        for (int i = 0; i < players.size() ; i++) {
+            if (players.get( i ).getPlayerID() != getCurrentPlayer().getPlayerID()) {
+                players.get( i ).setGameOutcome( 1 ); //lose
+                count = i; // get correct ID of winner
+            }
+        }
         getCurrentPlayer().setGameOutcome( 0 );
-
+        return players.get(count).getPlayerID();
         // other players id
-        return 0;
     }
 
     @Override
@@ -152,5 +158,5 @@ public class ConnectFourServerController extends GameServerController {
 
     //ConnectFourModel model = new ConnectFourModel(7,6, Piece.class );
     //Take input, add piece and call check functions, return board//print string??
-
+    //TODO CHECKTURN
 }
