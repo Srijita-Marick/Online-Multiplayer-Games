@@ -1,13 +1,16 @@
 package game.tic_tac_toe;
 
 import game.GameServerController;
+import game.Piece;
 import game.PlayerController;
 
 import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TicTacToeServerController extends GameServerController {
-    private static final int MAX_PLAYERS = 2;
+    public static final int MAX_PLAYERS = 2;
 
     public TicTacToeServerController() {
         super(new TicTacToeModel(), MAX_PLAYERS);
@@ -74,6 +77,19 @@ public class TicTacToeServerController extends GameServerController {
          */
         /*
         Check for win conditions. (this may be handled alongside the previous step)
+         */
+        //This is for Networking
+        Map<long[], Piece[][]> dictionary = new HashMap<>();
+        int action = 0; // Default action to send back
+        long playerID = 0; // whichever ID we want at the end
+        //Make the array with the gamestate and playerID;
+        long[] array = {action, playerID};
+        //initialize it;
+        dictionary.put( array, model.getBoard() );
+//        return dictionary;
+        /*
+        "return dictionary" should likely be some kind of network code
+        to send the dictionary to the clients?
          */
     }
 }

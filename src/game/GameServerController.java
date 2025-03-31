@@ -1,5 +1,7 @@
 package game;
 
+import java.util.Map;
+
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.
  */
@@ -68,5 +70,5 @@ public abstract class GameServerController {
 
     public abstract void gameEnd();
 
-    public abstract void gameLoop();
+    public abstract Map<long[], Piece[][]> gameLoop();
 }
