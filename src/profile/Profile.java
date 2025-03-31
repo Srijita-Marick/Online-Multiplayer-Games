@@ -19,6 +19,7 @@ public class Profile {
     private int gameWins;
     private int gamesPlayed;
     private int timePlayed;
+    private NotificationCentre notificationCentre;
 
 
     /**

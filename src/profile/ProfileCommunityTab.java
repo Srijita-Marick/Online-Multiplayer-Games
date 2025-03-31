@@ -13,5 +13,4 @@ public class ProfileCommunityTab {
     // Block user
     // View blocked users
     // View leaderboard
-    // Accept friend request
 }
