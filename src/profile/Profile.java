@@ -1,6 +1,6 @@
 package profile;
 
-import networking.DatabaseManager;
+import networking.ProfileDatabaseManager;
 
 public class Profile {
     private int userid;
@@ -41,9 +41,9 @@ public class Profile {
         this.email = email;
         this.avatar = avatar;
         // magically determine next available userid...
-        DatabaseManager.setPlayerUsername(userID, username);
-        DatabaseManager.setPlayerPass(userID, password);
-        DatabaseManager.setEmail(userID, email);
-        DatabaseManager.setAvatar(userID, avatar);
+        ProfileDatabaseManager.setPlayerUsername(userID, username);
+        ProfileDatabaseManager.setPlayerPass(userID, password);
+        ProfileDatabaseManager.setEmail(userID, email);
+        ProfileDatabaseManager.setAvatar(userID, avatar);
     }
 }
