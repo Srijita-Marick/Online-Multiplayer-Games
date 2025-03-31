@@ -19,7 +19,7 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean isValidMovementPattern(int toRow, int toCol) {
+    public boolean isValid(int toRow, int toCol) {
         int deltaRow = toRow - getRow();
         int deltaCol = toCol - getCol();
         // make sure piece does not change file
