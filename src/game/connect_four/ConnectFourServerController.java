@@ -90,11 +90,11 @@ public class ConnectFourServerController extends GameServerController {
                 int newRow = dropPiece(col);
                 BlueCircle piece = new BlueCircle(newRow,col);
                 if( checkWin(piece)){
-                    return 1;
+                    return 1; //And ID of checkWinner
                 } else if (draw()) {
-                    return 3;
+                    return 3; // -1 no winner
                 } else{
-                    return 0;
+                    return 0; //ID of new turn
                 }
             }else{
                 //send back error
