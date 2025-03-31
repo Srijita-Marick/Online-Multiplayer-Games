@@ -2,7 +2,7 @@ package match_making;
 
 import static networking.MatchDatabaseManager.getPlayerELO;
 
-public class Player {
+class Player {
     private final int ID;
     private final int CHESS_ELO;
     private final int TICTACTOE_ELO;

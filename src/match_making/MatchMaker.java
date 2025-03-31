@@ -4,6 +4,10 @@ import game.GameServerController;
 import game.chess.ChessServerController;
 import game.connect_four.ConnectFourServerController;
 import game.tic_tac_toe.TicTacToeServerController;
+import leaderboard.GameStatistics;
+import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
+import networking.QueueDatabaseManager;
 
 import java.util.*;
 
@@ -14,6 +18,9 @@ import static networking.QueueDatabaseManager.removePlayerFromQueue;
 
 public class MatchMaker {
     protected Game game;
+    private MatchDatabaseManager matchDB;
+    private QueueDatabaseManager queueDB;
+    private ProfileDatabaseManager profileDB;
     //TODO: Game ENUM needs to move to game package. This is a temporary location
 
     /**
@@ -22,29 +29,33 @@ public class MatchMaker {
      * @param game
      *      The game that they are playing
      */
-    MatchMaker(Game game){
+    MatchMaker(Game game, MatchDatabaseManager matchDB, QueueDatabaseManager queueDB, ProfileDatabaseManager profileDB){
         this.game = game;
+        this.matchDB = matchDB;
+        this.queueDB = queueDB;
+        this.profileDB = profileDB;
     }
 
     /**
      * Adds the requesting player to the queue and searches for a match. Returns immediately if
      * no match is found. Leaves it up to the client to wait and ask for a match again later.
      *
-     * @param player1
-     *      The player info
+     * @param player1ID
+     *      The ID of the player requesting a match.
      * @return
      *      The GameServerController with both player1 and an opponent. Null if no reasonable
      *      opponent could be found.
      */
-    public GameServerController findMatch(Player player1) {
+    public GameServerController findMatch(int player1ID) {
         int ELODifference = 0;
         int matchingAttempts = 0;
         //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
+        GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
 
         int[] playersIDList = getAllPlayersInQueue(this.game);
-        addPlayerToQueue(player1.getID(),this.game);
+        addPlayerToQueue(player1ID,this.game);
 
-        if (playersIDList == null)
+        if (playersIDList.length == 0)
             return null;
 
         System.out.println("Finding Match");
@@ -61,8 +72,8 @@ public class MatchMaker {
 
         GameServerController controller = null;
 
-        Player opponent = getOpponent(player1, playersIDList, ELODifference);
-        if (opponent == null)
+        int opponentID = getOpponent(player1, playersIDList, ELODifference);
+        if (opponentID == -1)
             return null;
 
         switch (game) {
@@ -70,11 +81,11 @@ public class MatchMaker {
             case ConnectFour -> controller = new ConnectFourServerController();
             case TicTacToe -> controller = new TicTacToeServerController();
         }
-        controller.addPlayer(player1.getID());
-        controller.addPlayer(opponent.getID());
+        controller.addPlayer(player1ID);
+        controller.addPlayer(opponentID);
 
-        removePlayerFromQueue(player1.getID(),this.game);
-        removePlayerFromQueue(opponent.getID(),this.game);
+        removePlayerFromQueue(player1ID,this.game);
+        removePlayerFromQueue(opponentID,this.game);
 
         return controller;
     }
@@ -90,9 +101,9 @@ public class MatchMaker {
      *      The allowed ELO difference between the opponent and the searching player
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
-    private Player getOpponent(Player player1, int[] playersIDList, int ELODifference) {
+    private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference) {
         if (playersIDList.length == 0) {
-            return null;
+            return -1;
         }
         else {
             int opponentID = playersIDList[0];
@@ -100,27 +111,27 @@ public class MatchMaker {
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
                 int currentOpponentID = playersIDList[i];
                 opponentID = currentOpponentID;
-                opponentFound = Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO(this.game)) <= ELODifference;
+                opponentFound = Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO()) <= ELODifference;
             }
 
             if (opponentFound)
-                return new Player(opponentID);
+                return opponentID;
             else
-                return null;
+                return -1;
         }
     }
 
     /**
      * Join a match that was already made
      *
-     * @param player
-     *      The player that join the match
+     * @param playerID
+     *      The ID of the player that is joining the match
      * @param match
      *      The match that was created
      * @return status
      *      return a boolean statement to networking
      */
-    public boolean joinMatch(Player player,Match match){
+    public boolean joinMatch(int playerID,Match match){
         //TODO: Check if the match is available
         //Check if match exist in database
         if(MATCHMAKERQUERY.getMatch(match.MATCHID) == null){
