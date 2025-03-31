@@ -9,8 +9,29 @@ public class UserAuthentication {
     // User login and signup process
 
     public static boolean login(String username, String password) {
-        //User user = Database.get(username)
-        return false;
+        Profile user = ProfileManager.get(username);
+        // Check to see user exists in database
+        if (user == null) {
+            System.err.println("User does not exist");
+            return false;
+        }
+
+        try {
+            // Verify entered password with password/salt in database
+            String databaseUserPass = user.getPassword();
+            String databaseUserSalt = user.getSalt();
+            boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
+            if (validPass) {
+                System.out.println("Welcome back " + user.getUsername + "!");
+                return true;
+            }
+            else {
+                System.err.println("Username or Password is incorrect");
+                return false;
+            }
+        } catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
+            return false;
+        }
     }
 
     public static boolean signup(String email, String password, String user, String confirmPass) {
