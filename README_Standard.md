@@ -1,6 +1,4 @@
 # Profile (package name here)
-
-## Overview
 State what the package is for in like 2 or 3 sentences. No bullet points please.
 
 ## File Descriptions
