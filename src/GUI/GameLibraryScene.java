@@ -18,7 +18,7 @@ public class GameLibraryScene extends Scene {
     private JPanel gamesPanel;
     private JScrollPane scrollPane;
     private JButton profileButton;
-    private TextField gameSearchArea;
+    private JTextField gameSearchArea;
     private ArrayList<String> gameNames = new ArrayList<>();
 
     /**
@@ -61,7 +61,7 @@ public class GameLibraryScene extends Scene {
         scrollPane.setBounds((int) (window.getWidth() * 0.125), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.75), (int) (window.getHeight() * 0.75)); // Fill the container
         createUIComponents(); // Changes scroll bar to have a custom look
 
-        gameSearchArea = new TextField();
+        gameSearchArea = new JTextField();
         gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
         gameSearchArea.setBackground(CustomColor.WHITE_1);
         // TODO choose and set the font
