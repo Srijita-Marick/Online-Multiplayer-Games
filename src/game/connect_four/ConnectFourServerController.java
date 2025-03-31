@@ -6,6 +6,9 @@ import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 
 
@@ -15,27 +18,6 @@ public class ConnectFourServerController extends GameServerController {
         super(new ConnectFourModel(), 2);
     }
     // Maybe rethink this implementation
-    public int receivePacket(int[] input, long playerID){
-        // This function deals with the information that will be received,
-        // TODO so NETWORKING this is where you send the information to us from client,
-        //perhaps we return a hashmap???
-        int action = input[0];
-        int row = input[1];
-        int col = input[2];
-        if (action == 0){
-            //forfeit game
-            forfeit();
-            //same board but player id for winner
-            return 1; //TODO how to fix this cuz right now this is a win but this is for if someone forfeited
-        }
-        else //(action == 1)
-        {
-            //place piece and check for win
-            return placePiece( row, col );
-            //return board and if player id of winner
-        }
-
-    }
     //TODO if you guys just want to call our other functions instead that would work better
     //TODO NETWORKING these are what we would like to pass back to ClientServer but we do not need this function
     //TODO Piece[][] board, long playerID, int gameOver)
@@ -57,7 +39,7 @@ public class ConnectFourServerController extends GameServerController {
     private long returnWinner(){
         return getCurrentPlayer().getPlayerID();
     }
-    private int placePiece(int row, int col){
+    private  Map<long[], Piece[][]> placePiece(int row, int col){
         //When passing back information through the server the last piece of data is the game state,
         // 0 is continue playing
         // 1 is game has been won
@@ -67,21 +49,43 @@ public class ConnectFourServerController extends GameServerController {
 
         // Somehow needs to get what class of pieces this player has
         ConnectFourModel model = (ConnectFourModel) this.model;
+        //Set up dictionary to return
+        Map<long[], Piece[][]> dictionary = new HashMap<>();
+        int action = 0; // Default action to send back
+        long playerID = 0; // whichever ID we want at the end
+        //Make the array with the gamestate and playerID;
+        long[] array = {action, playerID};
+        //initialize it;
+        dictionary.put( array, model.getBoard() );
         if(getCurrentPlayer().getOwnerID() == TEAM_1){
             if(!model.checkFull(col)) {
                 int newRow = dropPiece(col);
                 RedCircle piece = new RedCircle( newRow, col );
+                model.placePiece(newRow, col, piece  );
                 if( checkWin(piece)){
-                    return 1;
+                    array[0] = 1;
+                    array[1] = getCurrentPlayer().getPlayerID();
+                    dictionary.put(array, model.getBoard());
+                    return dictionary;
                 } else if (draw()) {
-                    return 3;
+                    array[0] = 3;
+                    array[1] = 0;
+                    dictionary.put(array, model.getBoard());
+                    return dictionary;
                 } else{
-                    return 0;
+
+                    array[0] = 0;
+                    array[1] = 0; //wrong
+                    dictionary.put(array, model.getBoard());
+                    return dictionary;
                 }
             }else{
                 //Send back error
                 //This row column is full
-                return 2;
+                array[0] = 2;
+                array[1] = turnId();
+                dictionary.put(array, model.getBoard());
+                return dictionary;
             }
         }
 
