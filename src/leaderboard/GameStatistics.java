@@ -39,10 +39,14 @@ public class GameStatistics {
     }
 
     public Integer getWins() {
-        // Get the win count for player
         return wins;
     }
 
+    /**
+     * Check if the player with whom these statistics are associated is a friend of the other user.
+     * @param otherUserID ID of the other user.
+     * @return Whether the other user is the friend of the owner of this GameStatistics object.
+     */
     public boolean isFriend(int otherUserID) {
         if (db != null) {
             int[] friends = db.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
@@ -54,12 +58,10 @@ public class GameStatistics {
     }
 
     public Integer getGamesPlayed() {
-        // Get the win count for player
         return gamesPlayed;
     }
 
     public Integer getTimePlayed() {
-        // Get the win count for player
         return timePlayed;
     }
 
