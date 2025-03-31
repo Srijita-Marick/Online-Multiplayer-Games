@@ -1,4 +1,3 @@
-import game.connect_four.ConnectFour;
 import game.tic_tac_toe.TicTacToe_Prototype;
 
 public class Main {

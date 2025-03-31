@@ -1,7 +1,10 @@
 package match_making;
 
 import database.MatchmakerQuery;
-import game.GameController;
+import game.GameServerController;
+import game.chess.ChessServerController;
+import game.connect_four.ConnectFourServerController;
+import game.tic_tac_toe.TicTacToeServerController;
 
 import java.util.Queue;
 import java.util.Random;
@@ -128,12 +131,23 @@ public class    MatchMaker {
      * @return GameController
      *      Return game controller for the game to network
      */
-    public GameController createMatch(Player player1, Player player2, Game game) {
-        GameController gameController = new GameController() {
-        };
-
-
-        return gameController;
+    public GameServerController createMatch(Player player1, Player player2, Game game) {
+        GameServerController gsc;
+        switch (game) {
+            case Chess:
+                gsc = new ChessServerController();
+                break;
+            case ConnectFour:
+                gsc = new ConnectFourServerController();
+                break;
+            case TicTacToe:
+                gsc = new TicTacToeServerController();
+                break;
+            default:
+                gsc = null;
+                break;
+        }
+        return gsc;
     }
 
     /**
