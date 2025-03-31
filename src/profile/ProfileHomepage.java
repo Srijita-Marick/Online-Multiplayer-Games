@@ -1,6 +1,5 @@
 package profile;
 
-import networking.DatabaseManager;
 
 /**
  * This class represents the user's profile page in the Online Multiplayer

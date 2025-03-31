@@ -1,6 +1,6 @@
 package profile;
 
-import networking.DatabaseManager;
+import networking.ProfileDatabaseManager;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -32,7 +32,7 @@ public class ProfileSettings {
             return false;
         }
 
-        String currentBio = DatabaseManager.getBio(playerID);
+        String currentBio = ProfileDatabaseManager.getBio(playerID);
         gui.showNotification("Current bio: " + currentBio);
 
         boolean updateSuccess = updateBioInDatabase(playerID, newBio);
@@ -55,7 +55,7 @@ public class ProfileSettings {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] fields = line.split(",");
-                if (fields.length == DatabaseManager.TOTAL_VALUES_PROFILE) {
+                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
                     if (Integer.valueOf(fields[0]) == playerID) {
                         fields[4] = newBio;
                         playerFound = true;

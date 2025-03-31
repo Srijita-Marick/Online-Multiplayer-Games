@@ -12,14 +12,13 @@ public class Profile {
     private int[] friendIDs;
     private int elo;
     private int gameWins;
-    private String privacyLevel;
     private int gamesPlayed;
     private int timePlayed;
     
     /**
      * This is the default constructor for users with all the standard information pre-determined
      */
-    Profile(int userid, String username, String email, String bio, int avatar){
+    Profile(int userid, String username, String email, String bio){
         this.userid = userid;
         this.username = username;
         this.email = email;
@@ -45,5 +44,85 @@ public class Profile {
         ProfileDatabaseManager.setPlayerPass(userID, password);
         ProfileDatabaseManager.setEmail(userID, email);
         ProfileDatabaseManager.setAvatar(userID, avatar);
+    }
+
+    public int getID() {
+        return userid;
+    }
+
+    public void setID(int userid) {
+        this.userid = userid;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public int[] getFriendIDs() {
+        return friendIDs;
+    }
+
+    public void setFriendIDs(int[] friendIDs) {
+        this.friendIDs = friendIDs;
+    }
+
+    public int getElo() {
+        return elo;
+    }
+
+    public void setElo(int elo) {
+        this.elo = elo;
+    }
+
+    public int getGameWins() {
+        return gameWins;
+    }
+
+    public void setGameWins(int gameWins) {
+        this.gameWins = gameWins;
+    }
+
+    public int getGamesPlayed() {
+        return gamesPlayed;
+    }
+
+    public void setGamesPlayed(int gamesPlayed) {
+        this.gamesPlayed = gamesPlayed;
+    }
+
+    public int getTimePlayed() {
+        return timePlayed;
+    }
+
+    public void setTimePlayed(int timePlayed) {
+        this.timePlayed = timePlayed;
     }
 }

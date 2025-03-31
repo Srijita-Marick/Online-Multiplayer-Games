@@ -1,6 +1,6 @@
 package profile;
 
-import networking.DatabaseManager;
+import networking.ProfileDatabaseManager;
 
 import java.util.ArrayList;
 import java.util.Dictionary;
