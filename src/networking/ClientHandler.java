@@ -94,7 +94,6 @@ public class ClientHandler implements Runnable {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
             }
-
         }
     }
 
@@ -102,7 +101,6 @@ public class ClientHandler implements Runnable {
         // Create a new JSON object and record the type of request.
         JSONObject json = new JSONObject();
         json.put("type", requestType);
-
 
         switch(requestType.toLowerCase()){
             case "authentication":
