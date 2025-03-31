@@ -156,7 +156,7 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void gameLoop() {
+    public  Map<long[], Piece[][]>gameLoop() {
         // Call all the game functions, (Maybe)
     }
 
