@@ -91,19 +91,4 @@ public class PasswordManager {
         Matcher matcher = pattern.matcher(password);
         return matcher.matches();
     }
-
-    /*
-     * Arguments:
-     * String user - username of user to be stored in database
-     * String hashedPass - hashed password to be stored in database
-     * String salt - accompanying salt used in password hashing to be stored in database
-     */
-    public static void storePassword(String user, String hashedPass, String salt) {
-        // Connect to database to store user, hashed password and salt
-    }
-
-    public static String getPassword(String user) {
-        // Returns password of user from the database
-        return "";
-    }
 }
