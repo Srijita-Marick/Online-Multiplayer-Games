@@ -1,9 +1,8 @@
 package networking;
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import org.json.JSONObject;
 
 public class Client {
     private Socket socket;
@@ -83,6 +82,38 @@ public class Client {
             map.put("data" + i+1, arrayList.get(i));
         }
         return map;
+    }
+
+    public static String convertToJSON(String type, Map<String, Object> data) {
+        JSONObject json = new JSONObject();
+        json.put("type", type);  // First parameter (request type)
+
+        // Add all other parameters dynamically with generic object support
+        int counter = 1;  // Counter for naming keys like "data1", "data2"
+        for (Map.Entry<String, Object> entry : data.entrySet()) {
+            json.put("data" + counter, entry.getValue());  // Change key format
+            counter++;
+        }
+
+        return json.toString();  // Convert JSONObject to JSON String
+    }
+
+    // FROM JSON TO DATA
+    public static Map<String, Object> convertToData(String jsonString) {
+        JSONObject json = new JSONObject(jsonString);
+        Map<String, Object> data = new HashMap<>();
+
+        String type = json.getString("type");  // Extract type
+
+        Iterator<String> keys = json.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (key.startsWith("data")) {  // Extract dynamic keys
+                data.put(key, json.get(key));
+            }
+        }
+
+        return data;
     }
 }
 
