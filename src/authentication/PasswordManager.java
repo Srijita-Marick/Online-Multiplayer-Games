@@ -25,7 +25,7 @@ public class PasswordManager {
 
     // Regex used to check password strength
     // 8+ characters, at least 1 uppercase and lowercase, and at least 1 number or special char
-    private static final String PASSWORD_REGEX = "";
+    private static final String PASSWORD_REGEX = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>?/]).{8,32}$";
 
     /*
      * Arguments:
@@ -86,7 +86,7 @@ public class PasswordManager {
      * Returns:
      * boolean - if password is strong enough, return true. False otherwise
      */
-    public static boolean checkPassword(String password) {
+    public static boolean checkPasswordStrength(String password) {
         Pattern pattern = Pattern.compile(PASSWORD_REGEX);
         Matcher matcher = pattern.matcher(password);
         return matcher.matches();
