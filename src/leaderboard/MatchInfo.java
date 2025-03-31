@@ -76,10 +76,17 @@ public class MatchInfo {
         this.player2ID = player2ID;
         this.game = game;
     }
-    public MatchData(int player1ID, int player2ID, Game game, DatabaseManager db){
-        var players = db.getPlayersOfMatch(matchID);
-        var winner = db.getWinningPlayerOfMatch(matchID);
 
+    /**
+     * Unimplemented stub currently.
+     * @param matchID The ID the match being retrieved from the database.
+     * @param game The game which was played in the match.
+     * @param db The database manager object to retrieve the data from.
+     */
+    public MatchInfo(int matchID, Game game, DatabaseManager db){
+        this.player1ID = 1;
+        this.player2ID = 2;
+        this.game = Game.Chess;
     }
 
 }
