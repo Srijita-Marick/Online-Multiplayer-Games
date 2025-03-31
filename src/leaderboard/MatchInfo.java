@@ -3,6 +3,8 @@ package leaderboard;
 import match_making.Game;
 import networking.DatabaseManager;
 
+import java.util.ArrayList;
+
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
  */
@@ -78,13 +80,11 @@ public class MatchInfo {
         this.player2ID = player2ID;
         this.game = game;
     }
-    public MatchInfo(String matchID, Game game, DatabaseManager db){
-        //do after leaderbaord
+    //fix cal
+    public MatchInfo(String matchID, DatabaseManager db) {
         int winnerID = db.getWinningPlayerOfMatch(matchID);
-        var OutComeOfGame = db.getOutcomeOfMatch(matchID);
-        real type var    rename to real names = db.getPlayersOfMatch(matchID);
-        var TypeOfGame = db.getMatchGameType(matchID);
+        var outComeOfGame = db.getOutcomeOfMatch(matchID);
+        int[] playersOfMatch = db.getPlayersOfMatch(matchID);
+        var typeOfGame = db.getMatchGameType(matchID);
     }
-
-
 }
