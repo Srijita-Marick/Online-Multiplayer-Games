@@ -3,6 +3,7 @@ package networking;
 import game.GameController;
 import game.tic_tac_toe.TicTacToe;
 import match_making.*;
+import java.util.*;
 
 public class ServerStub {
     // THIS FILE IS TEMPORARY FOR TESTING
@@ -17,6 +18,9 @@ public class ServerStub {
         MatchMaker ticTacToeMatchMaker = new MatchMaker(TicTacToe, matchDB, queueDB, profileDB);
         MatchMaker chessMatchMaker = new MatchMaker(Chess, matchDB, queueDB, profileDB);
         MatchMaker connect4MatchMaker = new MatchMaker(ConnectFour, matchDB, queueDB, profileDB);
+        TicTacToeServerController ticTacToeServerController = new TicTacToeServerController();
+        ChessServerController chessServerController = new ChessServerController();
+        ServerController ticTacToeServerController = new TicTacToeServerController();
     }*/
 
     public boolean userLogin(String username, String password) {
@@ -109,6 +113,21 @@ public class ServerStub {
         };
     }*/
 
+    /*public Map<String, Object> movePiece(String gameName, int x, int y) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeServerController.placePiece(x, y);
+            case "chess" -> chessMatchMaker.placePiece(x, y);
+            case "connect4" -> connect4MatchMaker.placePiece(x, y);
+            default -> null;
+        };
+    }*/
 
+    /*public void ticTacToeAddPlayer(long playerID) {
+        ticTacToeServerController.addPlayer(playerID);
+    }*/
+
+    /*public void ticTacToeRemovePlayer(long playerID) {
+        ticTacToeServerController.removePlayer(playerID);
+    }*/
 }
 //commit
