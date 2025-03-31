@@ -9,7 +9,7 @@ import game.tic_tac_toe.TicTacToeServerController;
 import java.util.Queue;
 import java.util.Random;
 
-public class MatchMaker {
+public class    MatchMaker {
     protected String MATCHID = "DEFAULT";
     protected Game GAME;
     //Game ENUM needs to move to game package. This is a temporary location
@@ -23,11 +23,33 @@ public class MatchMaker {
      * @param game
      *      The game type
      */
-    public void findMatch(Player player, Game game){
-        int minimumELORange = player.ELO/100*100;
-        int maxELORange = player.ELO/100*100+99;
-        Queue matchQueue = matchmakerQuery.GetMatchQueue(minimumELORange,maxELORange,game);
-        matchmakerQuery.UpdateMatchQueue(matchQueue);
+    public void findMatch(Player player, Game game) throws InterruptedException {
+        int ELOdifference = 0;
+        String status = "Looking";
+        boolean playerFound = false;
+        int MatchMakingAttempts = 0;
+        while(!playerFound){
+            int minELO = player.ELO - ELOdifference;
+            int maxELO = player.ELO + ELOdifference;
+            if(minELO < 0){
+                minELO = 0;
+            }
+            Player[] playersList = matchmakerQuery.getPlayer(minELO,maxELO,game,status);
+            if(playersList == null){
+                MatchMakingAttempts += 1;
+                if (ELOdifference<=300){
+                    ELOdifference += 100;
+                }else if(ELOdifference <= 1000){
+                    ELOdifference += 50;
+                }else{
+                    ELOdifference = 10000000;
+                }
+                Thread.sleep(5000);
+            }else{
+                
+            }
+        }
+
     }
 
     /**
