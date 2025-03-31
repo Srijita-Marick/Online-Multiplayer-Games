@@ -40,8 +40,8 @@ public abstract class GameServerController {
         while (playing) {
             gameLoop();
         }
-        gameEnd();
         timeEnd = System.currentTimeMillis();
+        gameEnd();
     }
 
     public boolean isPlaying() {
