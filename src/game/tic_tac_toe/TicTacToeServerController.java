@@ -63,7 +63,7 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public void gameLoop() {
+    public Map<long[], Piece[][]> gameLoop() {
         /*
         Send game state to players.
          */
@@ -78,6 +78,8 @@ public class TicTacToeServerController extends GameServerController {
         /*
         Check for win conditions. (this may be handled alongside the previous step)
          */
+
+
         //This is for Networking
         Map<long[], Piece[][]> dictionary = new HashMap<>();
         int action = 0; // Default action to send back
@@ -86,10 +88,10 @@ public class TicTacToeServerController extends GameServerController {
         long[] array = {action, playerID};
         //initialize it;
         dictionary.put( array, model.getBoard() );
-//        return dictionary;
         /*
-        "return dictionary" should likely be some kind of network code
+        should "return dictionary" be replaced with some kind of network code
         to send the dictionary to the clients?
          */
+        return dictionary;
     }
 }
