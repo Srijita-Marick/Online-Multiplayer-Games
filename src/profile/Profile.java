@@ -1,16 +1,20 @@
 package profile;
 
+import match_making.Game;
+import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.ArrayList;
+
 public class Profile {
-    private int userid;
+    private int userID;
     private String username;
     private String password;
     private int salt;
     private String email;
     private String bio;
     private int avatar;
-    private int[] friendIDs;
+    private ArrayList<Integer> friendIDs;
     private int elo;
     private int gameWins;
     private int gamesPlayed;
@@ -19,16 +23,21 @@ public class Profile {
 
     /**
      * Constructor for new users. This is for authentication. Checks the database and assigns a unique userid.
-     * Likely, the bio and avatar will be null since they might not have selected those yet.
+     * Likely, the avatar will be null since they might not have selected those yet.
      */
     Profile(String username, String password, String email, int avatar){
-        int userID = ProfileDatabaseManager.getNextID();
+
+        // assigning a unique userID (not yet in data base)
+        userID = ProfileDatabaseManager.getNextID();
         ProfileDatabaseManager.setNextID(userID+1);
+
+        // adding values to the profile object
         this.username = username;
         this.password = password;
         this.email = email;
         this.avatar = avatar;
 
+        // storing information in the database
         ProfileDatabaseManager.createNewProfile(userID);
         ProfileDatabaseManager.setPlayerUsername(userID, username);
         ProfileDatabaseManager.setPlayerPass(userID, password);
@@ -37,11 +46,7 @@ public class Profile {
     }
 
     public int getID() {
-        return userid;
-    }
-
-    public void setID(int userid) {
-        this.userid = userid;
+        return userID;
     }
 
     public String getUsername() {
@@ -50,6 +55,7 @@ public class Profile {
 
     public void setUsername(String username) {
         this.username = username;
+        ProfileDatabaseManager.setPlayerUsername(userID, username);
     }
 
     public String getPassword() {
@@ -58,6 +64,7 @@ public class Profile {
 
     public void setPassword(String password) {
         this.password = password;
+        ProfileDatabaseManager.setPlayerPass(userID, password);
     }
 
     public String getEmail() {
@@ -74,22 +81,25 @@ public class Profile {
 
     public void setBio(String bio) {
         this.bio = bio;
+        ProfileDatabaseManager.setBio(userID, bio);
     }
 
-    public int[] getFriendIDs() {
+    public ArrayList<Integer> getFriendIDs() {
         return friendIDs;
     }
 
-    public void setFriendIDs(int[] friendIDs) {
-        this.friendIDs = friendIDs;
+    public void addFriendByID(int friendID) {
+        friendIDs.add(friendID);
+        ProfileDatabaseManager.addFriend(userID, friendID);
     }
 
     public int getElo() {
         return elo;
     }
 
-    public void setElo(int elo) {
+    public void setElo(int elo, Game game) {
         this.elo = elo;
+        MatchDatabaseManager.setPlayerElo(userID, game, elo);
     }
 
     public int getGameWins() {
@@ -104,16 +114,18 @@ public class Profile {
         return gamesPlayed;
     }
 
-    public void setGamesPlayed(int gamesPlayed) {
+    public void setGamesPlayed(int gamesPlayed, Game game) {
         this.gamesPlayed = gamesPlayed;
+        MatchDatabaseManager.setGamesPlayed(userID, gamesPlayed, game);
     }
 
     public int getTimePlayed() {
         return timePlayed;
     }
 
-    public void setTimePlayed(int timePlayed) {
+    public void setTimePlayed(int timePlayed, Game game) {
         this.timePlayed = timePlayed;
+        MatchDatabaseManager.setTimePlayed(userID, timePlayed, game);
     }
 
     public int getSalt() {
@@ -122,5 +134,15 @@ public class Profile {
 
     public void setSalt(int salt) {
         this.salt = salt;
+        ProfileDatabaseManager.setSalt(userID, salt);   // salt is not yet added to database
+    }
+
+    public int getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(int avatar) {
+        this.avatar = avatar;
+        ProfileDatabaseManager.setAvatar(userID, avatar);
     }
 }
