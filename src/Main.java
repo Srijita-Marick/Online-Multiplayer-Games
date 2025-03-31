@@ -1,3 +1,4 @@
+import GUI.LeaderboardScene;
 import GUI.Window;
 
 public class Main {

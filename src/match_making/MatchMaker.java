@@ -10,6 +10,7 @@ import networking.ProfileDatabaseManager;
 import networking.QueueDatabaseManager;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static networking.QueueDatabaseManager.getAllPlayersInQueue;
 import static networking.QueueDatabaseManager.addPlayerToQueue;
@@ -22,8 +23,7 @@ public class MatchMaker {
     private QueueDatabaseManager queueDB;
     private ProfileDatabaseManager profileDB;
     private ArrayList<Integer> hosts;
-    private Map<Integer,Integer> challenges;
-    //TODO: Game ENUM needs to move to game package. This is a temporary location
+    private ArrayList<MatchChallenge> challenges;
 
     /**
      * Basic constructor for MatchMaker
@@ -138,6 +138,12 @@ public class MatchMaker {
         hosts.remove(playerID);
     }
 
+    // Ideally this would be accessed via another class that builds itself
+    // by accessing the database
+    public List<Integer> getHosts() {
+        return hosts;
+    }
+
     /**
      * Join a match that was already made. When we refer to "hosting" a match this does not mean
      * it is running on the client's device. Rather, it means the client initiated the match.
@@ -164,31 +170,48 @@ public class MatchMaker {
         return controller;
     }
 
+    /**
+     * Registers that one player wants to challenge another. Does not restrict how many
+     * challenges a user can make or how many times a user can be challenged.
+     * @param challengerID ID of the challenging player.
+     * @param challengedID ID of the player being challenged.
+     */
     public void registerChallenge(int challengerID, int challengedID) {
-        challenges.put(challengerID, challengedID);
+        challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
     public void deregisterChallenge(int challengerID, int challengedID) {
-        challenges.remove(challengerID, challengedID);
+        challenges.removeIf(c
+                -> c.getChallengerID() == challengerID && c.getChallengedID() == challengedID);
+    }
+
+    public ArrayList<MatchChallenge> getChallengesFor(int challengedID) {
+        return (ArrayList<MatchChallenge>) challenges.stream()
+                .filter(c -> c.getChallengedID() == challengedID)
+                .collect(Collectors.toList());
+    }
+
+    public ArrayList<MatchChallenge> getMatchChallengesFrom(int challengerID) {
+        return (ArrayList<MatchChallenge>) challenges.stream()
+                .filter(c -> c.getChallengerID() == challengerID)
+                .collect(Collectors.toList());
     }
 
     /**
      * Creates the GameServerController to host the match between two players.
-     * @param challengerID The ID of the player challenging another.
-     * @param challengedID The ID of the player being challenged.
+     * @param challenge The challenge being accepted.
      * @return A GameServerController that hosts the match for the two players.
      */
-    public GameServerController acceptChallenge(int challengerID, int challengedID) {
-        if (challenges.get(challengerID) != challengedID) {
+    public GameServerController acceptChallenge(MatchChallenge challenge) {
+        if (!challenges.contains(challenge))
             return null;
-        }
 
-        GameServerController controller = getGameController(challengerID, challengedID);
+        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID());
         if (controller == null) {
             return null;
         }
 
-        challenges.remove(challengerID, challengedID);
+        challenges.remove(challenge);
         return controller;
     }
 }
