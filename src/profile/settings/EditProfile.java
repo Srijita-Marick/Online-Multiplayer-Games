@@ -1,4 +1,4 @@
-package settings;
+package profile.settings;
 
 protected boolean editUsername(String userId, String newUsername) {
     // Step 1: Validate the new username

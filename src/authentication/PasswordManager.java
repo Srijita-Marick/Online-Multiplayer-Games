@@ -25,7 +25,7 @@ public class PasswordManager {
 
     // Regex used to check password strength
     // 8+ characters, at least 1 uppercase and lowercase, and at least 1 number or special char
-    private static final String PASSWORD_REGEX = "";
+    private static final String PASSWORD_REGEX = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>?/]).{8,32}$";
 
     /*
      * Arguments:
@@ -86,24 +86,9 @@ public class PasswordManager {
      * Returns:
      * boolean - if password is strong enough, return true. False otherwise
      */
-    public static boolean checkPassword(String password) {
+    public static boolean checkPasswordStrength(String password) {
         Pattern pattern = Pattern.compile(PASSWORD_REGEX);
         Matcher matcher = pattern.matcher(password);
         return matcher.matches();
-    }
-
-    /*
-     * Arguments:
-     * String user - username of user to be stored in database
-     * String hashedPass - hashed password to be stored in database
-     * String salt - accompanying salt used in password hashing to be stored in database
-     */
-    public static void storePassword(String user, String hashedPass, String salt) {
-        // Connect to database to store user, hashed password and salt
-    }
-
-    public static String getPassword(String user) {
-        // Returns password of user from the database
-        return "";
     }
 }
