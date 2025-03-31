@@ -42,7 +42,7 @@ public class UserAuthentication {
         }
 
         // Check to see user entered password follows security guidelines
-        if (!PasswordManager.checkPassword(password)) {
+        if (!PasswordManager.checkPasswordStrength(password)) {
             System.err.println("Password strength weak: Must follow guidelines"); // Expand on this
             return false;
         }
