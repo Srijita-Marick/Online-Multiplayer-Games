@@ -15,6 +15,13 @@ public class TicTacToeView extends TerminalView {
 
     @Override
     public void run() {
+        return;
+    }
+
+    /*
+
+    @Override
+    public void run() {
         while (game.isPlaying()) {
             if (game.getCurrentPlayer() == player) {
                 printBoard(game.getBoard());
@@ -38,4 +45,6 @@ public class TicTacToeView extends TerminalView {
             }
         }
     }
+
+     */
 }
