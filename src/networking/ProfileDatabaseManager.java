@@ -118,31 +118,32 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     }
 
     // WE ARE ASSUMING THE PRIVACY LEVEL WILL BE A STRING AS "LOW" "HIGH"... , MESSAGE NETWORKING IF WRONG
-    public static String getPrivacyLevel(int playerID) {
-        String filename = "src/networking/database/player_profile_info.csv";
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(","); // Split the string by comma
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
-                    fileReader.close();
-                    return values[5];
-                }
-            }
-            fileReader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return "Privacy level not found";
-    }
-
-    public static int setPrivacyLevel(int playerID, String privacyLevel) {
-        String filename = "src/networking/database/player_profile_info.csv";
-        if (privacyLevel != null) {
-            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 4);
-        }
-        return -1;
-    }
+    // COMMENTS FOR NOW IF WE EVER WANTED TO USE THEM.
+//    public static String getPrivacyLevel(int playerID) {
+//        String filename = "src/networking/database/player_profile_info.csv";
+//        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
+//            String line;
+//            while ((line = fileReader.readLine()) != null) {
+//                String[] values = line.split(","); // Split the string by comma
+//                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
+//                    fileReader.close();
+//                    return values[5];
+//                }
+//            }
+//            fileReader.close();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return "Privacy level not found";
+//    }
+//
+//    public static int setPrivacyLevel(int playerID, String privacyLevel) {
+//        String filename = "src/networking/database/player_profile_info.csv";
+//        if (privacyLevel != null) {
+//            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 4);
+//        }
+//        return -1;
+//    }
 
     // RETURNS A LIST OF PLAYER IDs
     public static int[] getFriendList(int playerID) {
@@ -323,6 +324,19 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     public static int setAvatar(int playerID, int avatarID) {
         String filename = "src/networking/database/player_profile_info.csv";
         return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, String.valueOf(avatarID), 7);
+    }
+
+    public static String getPlayerSalt(int playerID){
+        String filename = "src/networking/database/player_profile_info.csv";
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
+        if (!values[8].equals("null")) {
+            return values[8];
+        }return null;
+    }
+
+    public static int setPlayerSalt(int playerID, String salt) {
+        String filename = "src/networking/database/player_profile_info.csv";
+        return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, salt, 8);
     }
 
     // NAMES ARE A BIT CONFUSING
