@@ -152,6 +152,75 @@ public class ClientHandler implements Runnable {
         return json.toMap();
     }
 
+    private void handleRequest(String jsonData) {
+        try {
+            JSONObject request = new JSONObject(jsonData);
+
+            // Ensure the request has an action field
+            if (!request.has("action")) {
+                sendResponse("Invalid request: Missing action");
+                return;
+            }
+
+            String action = request.getString("action");
+
+            switch (action) {
+                case "login":
+                    if (request.has("username") && request.has("password")) {
+                        String username = request.getString("username");
+                        String password = request.getString("password");
+
+                        if (username instanceof String && password instanceof String) {
+                            boolean loginSuccess = userLogin(username, password);
+                            sendResponse(loginSuccess ? "Login successful" : "Login failed");
+                        } else {
+                            sendResponse("Invalid data types for login");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for login");
+                    }
+                    break;
+
+                case "register":
+                    if (request.has("email") && request.has("password") && request.has("username") && request.has("confirmPassword")) {
+                        String email = request.getString("email");
+                        String user = request.getString("username");
+                        String pass = request.getString("password");
+                        String confirmPass = request.getString("confirmPassword");
+
+                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                            boolean registerSuccess = userRegister(email, pass, user, confirmPass);
+                            sendResponse(registerSuccess ? "Registration successful" : "Registration failed");
+                        } else {
+                            sendResponse("Invalid data types for registration");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for registration");
+                    }
+                    break;
+
+                default:
+                    sendResponse("Invalid action");
+            }
+        } catch (Exception e) {
+            sendResponse("Error processing request: " + e.getMessage());
+        }
+    }
+
+    public boolean userLogin(String username, String password) {
+        // Calls authentication methods for login
+        //return UserAuthentication.login(username, password);
+    }
+
+    public boolean userRegister(String email, String password, String user, String confirmPass) {
+        // Calls authentication methods for registering
+        //return UserAuthentication.signup(email, password, user, confirmPass);
+    }
+
+    private void sendResponse(String response) {
+        out.println(response);
+    }
+
     public static void main(String[] args) {
         // Test case for authentication conversion.
         Map<String, Object> authData = Map.of(
