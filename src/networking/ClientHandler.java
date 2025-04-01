@@ -49,8 +49,6 @@ public class ClientHandler implements Runnable {
         }
     }
 
-
-
     public static String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
         JSONObject json = new JSONObject();
@@ -171,6 +169,20 @@ public class ClientHandler implements Runnable {
                         sendResponse("Missing required fields for updateProfile");
                     }
                     break;
+
+                case "requestMatch":
+                    // For requesting a match, we need a game name and a player ID
+                    if (request.has("gameName") && request.has("playerID")) {
+                        String gameName = request.getString("gameName");
+                        int playerID = request.getInt("playerID");
+
+                        boolean matchFound = requestMatch(playerID, gameName);
+                        sendResponse(matchFound ? "Match request successful" : "Match request failed");
+                    } else {
+                        sendResponse("Missing required fields for requestMatch");
+                    }
+                    break;
+
 
                 default:
                     sendResponse("Invalid action");
