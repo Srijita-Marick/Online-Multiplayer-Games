@@ -166,6 +166,28 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "JOINMATCH":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID") && dataMap.containsKey("hostID")) {
+                        String gameName = (String) dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        Object hostIDObj = dataMap.get("hostID");
+                        if (gameName instanceof String && playerIDObj instanceof Number && hostIDObj instanceof Number) {
+                            int playerID = ((Number) playerIDObj).intValue();
+                            int hostID = ((Number) hostIDObj).intValue();
+                            gameName = gameName.toLowerCase();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean joinSuccess = joinMatch(playerID, hostID, gameName);
+                            sendResponseToRequester(joinSuccess ? "Join match successful" : "Join match failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for JOINMATCH");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for JOINMATCH");
+                    }
+                    break;
+
                 case "REGISTERCHALLENGE":
                 case "DEREGISTERCHALLENGE":
                 case "ACCEPTCHALLENGE":
@@ -220,6 +242,13 @@ public class ClientHandler implements Runnable {
         // This stub returns true to indicate success.
         return true;
     }
+
+    public boolean joinMatch(int playerID, int hostID, String gameName) {
+        // Integrate with your actual match joining logic here.
+        // This stub returns true to indicate success.
+        return true;
+    }
+
 
     // Send response to the requester only
     private void sendResponseToRequester(String jsonString) {
