@@ -39,7 +39,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
-    public static int setPlayerElo(int playerID, Game game, int elo) {
+    public static int setPlayerELO(int playerID, Game game, int elo) {
         String fileName = "src/networking/database/player_game_stats.csv";
         File inputFile = new File("src/networking/database/player_game_stats.csv");
         File tempFile = new File("src/networking/database/temp_profile.csv");
@@ -174,7 +174,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         int games_played = getGamesPlayed(playerID, game);
         if (games_played >= 0){
             games_played += 1;
-            return setGameWins(playerID, games_played, game);
+            return setGamesPlayed(playerID, games_played, game);
         }
         return -1;
     }
@@ -224,7 +224,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         int timePlayed = getTimePlayed(playerID, game);
         if (timePlayed >= 0){
             timePlayed += newTimePlayed;
-            return setGameWins(playerID, timePlayed, game);
+            return setTimePlayed(playerID, timePlayed, game);
         }
         return -1;
     }
