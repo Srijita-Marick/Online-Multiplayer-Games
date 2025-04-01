@@ -251,27 +251,40 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean hostMatch(int playerID, String gameName) {
-        // Integrate with the ServerStub or game matchmaking logic here.
-        // For now, this is a stub that returns true.
-        return true;
+    public void hostMatch(String gameName,int playerID) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.hostMatch(playerID);
+            case "chess" -> chessMatchMaker.hostMatch(playerID);
+            case "connect4" -> connect4MatchMaker.hostMatch(playerID);
+            default -> null;
+        };
     }
 
-    public boolean unhostMatch(int playerID, String gameName) {
-        // Integrate with your actual match cancellation logic here.
-        // This stub returns true to indicate success.
-        return true;
+    public void unhostMatch(String gameName,int playerID) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.unhostMatch(playerID);
+            case "chess" -> chessMatchMaker.unhostMatch(playerID);
+            case "connect4" -> connect4MatchMaker.unhostMatch(playerID);
+            default -> null;
+        };
     }
 
-    public boolean joinMatch(int playerID, int hostID, String gameName) {
-        // Integrate with your actual match joining logic here.
-        // This stub returns true to indicate success.
-        return true;
+    public GameServerController joinMatch(String gameName,int playerID, int hostID) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.joinMatch(playerID, hostID);
+            case "chess" -> chessMatchMaker.joinMatch(playerID, hostID);
+            case "connect4" -> connect4MatchMaker.joinMatch(playerID, hostID);
+            default -> null;
+        };
     }
 
-    public boolean findGame(int playerID, String gameName) {
-        // Stub: Replace with actual game finding logic.
-        return true;
+    public GameServerController findGame(int playerID, String gameName) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.findMatch(playerID);
+            case "chess" -> chessMatchMaker.findMatch(playerID);
+            case "connect4" -> connect4MatchMaker.findMatch(playerID);
+            default -> null;
+        };
     }
 
 
