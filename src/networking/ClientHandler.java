@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import org.json.JSONObject;
 import java.util.Map;
 
+import static java.lang.System.out;
+
 public class ClientHandler implements Runnable {
 
     public static ArrayList<ClientHandler> clientList = new ArrayList<>();
@@ -48,13 +50,12 @@ public class ClientHandler implements Runnable {
 
     public String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
-        try{
+        try {
             JSONObject json = new JSONObject();
             json.put("type", requestType);
             json.put("data", new JSONObject(data));
             return json.toString();
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return null;
@@ -77,7 +78,41 @@ public class ClientHandler implements Runnable {
             switch (type) {
                 // TO DO : REWRITE THE ALGORITHM
                 case "LOGIN":
+                    if (dataMap.containsKey("username") && dataMap.containsKey("password")) {
+                        String username = (String) dataMap.get("username");
+                        String password = (String) dataMap.get("password");
+
+                        if (username instanceof String && password instanceof String) {
+                            boolean loginSuccess = userLogin(username, password);
+                            sendResponseToRequester(loginSuccess ? "Login successful" : "Login failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for login");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for login");
+                    }
+                    break;
+
                 case "REGISTER":
+                    if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
+                        String email = (String) dataMap.get("email");
+                        String user = (String) dataMap.get("username");
+                        String pass = (String) dataMap.get("password");
+                        String confirmPass = (String) dataMap.get("confirmPass");
+
+                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                            boolean registerSuccess = userRegister(email, pass, user, confirmPass);
+                            sendResponseToRequester(registerSuccess ? "Registration successful" : "Registration failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for registration");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for registration");
+                    }
+                    break;
+
+
+
                 case "UPDATEPROFILE":
                 case "LBBYFRIENDS":
                 case "LBBYWIN":
@@ -106,6 +141,9 @@ public class ClientHandler implements Runnable {
             sendResponseToRequester(errorResponse.toString());
         }
     }
+
+
+
 
     public boolean userLogin(String username, String password) {
         // Calls authentication methods for login
