@@ -190,6 +190,11 @@ public class ClientHandler implements Runnable {
         //return UserAuthentication.signup(email, password, user, confirmPass);
     }
 
+    public boolean updateProfile(String username, String newBio) {
+        // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);
+        //return true; // Stub: assume profile update is successful
+    }
+
     private void sendResponse(String response) {
         out.println(response);
     }
