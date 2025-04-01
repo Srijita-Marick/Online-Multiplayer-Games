@@ -94,7 +94,6 @@ public class ClientHandler implements Runnable {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
             }
-
         }
     }
 
@@ -102,7 +101,6 @@ public class ClientHandler implements Runnable {
         // Create a new JSON object and record the type of request.
         JSONObject json = new JSONObject();
         json.put("type", requestType);
-
 
         switch(requestType.toLowerCase()){
             case "authentication":
@@ -181,17 +179,3 @@ public class ClientHandler implements Runnable {
         System.out.println("Game Logic JSON: " + gameLogicJson);
     }
 }
-
-
-/*
-work to be done
-
-1) override run
-    we dont broadcast anything
-    algorithm for getting message from client 
-    translate from json to real data and transfer
-    transfer it into the necessary data for the client requests
-
-the process is
-
-*/
