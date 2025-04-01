@@ -20,8 +20,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_QUEUE = 2;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
-//        readLock.lock();
-//        try {
+        readLock.lock();
+        try {
             try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
                 String line;
                 while ((line = fileReader.readLine()) != null) {
@@ -36,9 +36,9 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 throw new RuntimeException(e);
             }
             return new String[0]; // FAILURE
-//        }finally {
-//            readLock.unlock(); // Always unlock after reading
-//        }
+        }finally {
+            readLock.unlock(); // Always unlock after reading
+        }
     }
 
     protected static String[] readDatabaseFileForMatchID(String filename, String matchID, int total_values_const) {

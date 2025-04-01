@@ -135,6 +135,20 @@ public class ProfileDatabaseManagerTest {
         assertEquals(122334455, ProfileDatabaseManager.getFriendList(testPlayerId1)[0]);
     }
 
+    @Test
+    public void getAndSetSalt() throws Exception {
+        ProfileDatabaseManager.setPlayerSalt(testPlayerId1,"bc12");
+        assertEquals("bc12", ProfileDatabaseManager.getPlayerSalt(testPlayerId1));
+    }
+    @Test
+    public void defaultSalt() throws Exception {
+        assertNull(ProfileDatabaseManager.getPlayerSalt(testPlayerId1));
+    }
+    @Test
+    public void setSaltWithNoPlayer() {
+        assertEquals(-1, ProfileDatabaseManager.setPlayerSalt(fakePlayerID, "ac23"));
+    }
+
 
 }
 
