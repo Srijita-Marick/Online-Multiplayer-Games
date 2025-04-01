@@ -14,11 +14,12 @@ public class MatchmakerQuery {
     public Match[] GetMatchQuery(){
         return this.matches;
     }
-    public Queue GetMatchQueue(int minimumELO, int maximumELO, Game game){
-        Queue matchQueue = null;
-        return matchQueue;
-    }
+
     public void UpdateMatchQueue(Queue matchQueue){
 
+    }
+
+    public Player[] getPlayer(int minELO,int maxELO,Game game, String status){
+        return playerInQueue;
     }
 }
