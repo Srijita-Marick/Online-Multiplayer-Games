@@ -291,11 +291,8 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
 
     public static int addTimePlayed(int playerID, Game game, int newTimePlayed){
         int timePlayed = getTimePlayed(playerID, game);
-        System.out.println(timePlayed);
-        System.out.println(newTimePlayed);
         if (timePlayed >= 0){
             timePlayed += newTimePlayed;
-            System.out.println((timePlayed));
             return setTimePlayed(playerID, timePlayed, game);
         }
         return -1;
