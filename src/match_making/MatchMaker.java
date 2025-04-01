@@ -12,10 +12,8 @@ import networking.QueueDatabaseManager;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static networking.QueueDatabaseManager.getAllPlayersInQueue;
-import static networking.QueueDatabaseManager.addPlayerToQueue;
 import static networking.MatchDatabaseManager.getPlayerELO;
-import static networking.QueueDatabaseManager.removePlayerFromQueue;
+import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
     protected Game game;
@@ -41,6 +39,7 @@ public class MatchMaker {
     /**
      * Adds the requesting player to the queue and searches for a match. Returns immediately if
      * no match is found. Leaves it up to the client to wait and ask for a match again later.
+     * Does not check if a player is already queued for another game.
      *
      * @param player1ID
      *      The ID of the player requesting a match.
@@ -49,19 +48,20 @@ public class MatchMaker {
      *      opponent could be found.
      */
     public GameServerController findMatch(int player1ID) {
-        int ELODifference = 0;
-        int matchingAttempts = 0;
-        //TODO: Ideally it would be int matchingAttempts = DatabaseManager.getMatchingAttempts(player1.ID);
+        int matchingAttempts = getPlayerMatchmakingAttempts(player1ID, game);
         GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
 
         int[] playersIDList = getAllPlayersInQueue(this.game);
         addPlayerToQueue(player1ID,this.game);
 
-        if (playersIDList.length == 0)
+        if (playersIDList.length == 0) {
+            addPlayerMatchmakingAttempt(player1ID, game);
             return null;
+        }
 
         System.out.println("Finding Match");
 
+        int ELODifference;
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
         }
@@ -73,15 +73,22 @@ public class MatchMaker {
         }
 
         int opponentID = getOpponent(player1, playersIDList, ELODifference);
-        if (opponentID == -1)
+        if (opponentID == -1) {
+            addPlayerMatchmakingAttempt(player1ID, game);
             return null;
+        }
 
-        GameServerController controller = getGameController(player1ID, opponentID);
+        removePlayerFromQueue(player1ID, game);
+        removePlayerFromQueue(opponentID, game);
+        setPlayerMatchmakingAttempts(player1ID, game, 0);
+        setPlayerMatchmakingAttempts(opponentID, game, 0);
 
-        removePlayerFromQueue(player1ID,this.game);
-        removePlayerFromQueue(opponentID,this.game);
+        return getGameController(player1ID, opponentID);
+    }
 
-        return controller;
+    public void leaveQueue(int playerID) {
+        removePlayerFromQueue(playerID, game);
+        setPlayerMatchmakingAttempts(playerID, game, 0);
     }
 
     /**
