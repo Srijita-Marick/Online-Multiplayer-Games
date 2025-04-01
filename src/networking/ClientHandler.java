@@ -34,54 +34,6 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void sendMessage(String message) {
-        try {
-            bufferedWriter.write(message);
-            bufferedWriter.newLine();
-            bufferedWriter.flush();
-        } catch (IOException e) {
-            closeEverything(socket, bufferedReader, bufferedWriter);
-        }
-    }
-
-    private void broadcastMessage(String message) {
-        for (ClientHandler clientHandler : clientList) {
-            try {
-                if (!clientHandler.clientName.equals(this.clientName)) {
-                    clientHandler.bufferedWriter.write(message);
-                    clientHandler.bufferedWriter.newLine();
-                    clientHandler.bufferedWriter.flush();
-                }
-            } catch (IOException e) {
-                closeEverything(socket, bufferedReader, bufferedWriter);
-            }
-        }
-    }
-
-
-
-    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
-        removeClientHandler();
-        try {
-            if (bufferedReader != null) {
-                bufferedReader.close();
-            }
-            if (bufferedWriter != null) {
-                bufferedWriter.close();
-            }
-            if (socket != null) {
-                socket.close();
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void removeClientHandler() {
-        clientList.remove(this);
-        broadcastMessage("SERVER: " + clientName + "has left the chat!");
-    }
-
     @Override
     public void run() {
         String messageFromClient;
@@ -96,6 +48,8 @@ public class ClientHandler implements Runnable {
             }
         }
     }
+
+
 
     public static String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
@@ -151,6 +105,8 @@ public class ClientHandler implements Runnable {
         JSONObject json = new JSONObject(jsonString);
         return json.toMap();
     }
+
+
 
     private void handleRequest(String jsonData) {
         try {
@@ -247,4 +203,54 @@ public class ClientHandler implements Runnable {
         String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
         System.out.println("Game Logic JSON: " + gameLogicJson);
     }
+
+
+    private void sendMessage(String message) {
+        try {
+            bufferedWriter.write(message);
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
+        } catch (IOException e) {
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
+    }
+
+    private void broadcastMessage(String message) {
+        for (ClientHandler clientHandler : clientList) {
+            try {
+                if (!clientHandler.clientName.equals(this.clientName)) {
+                    clientHandler.bufferedWriter.write(message);
+                    clientHandler.bufferedWriter.newLine();
+                    clientHandler.bufferedWriter.flush();
+                }
+            } catch (IOException e) {
+                closeEverything(socket, bufferedReader, bufferedWriter);
+            }
+        }
+    }
+
+
+
+    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
+        removeClientHandler();
+        try {
+            if (bufferedReader != null) {
+                bufferedReader.close();
+            }
+            if (bufferedWriter != null) {
+                bufferedWriter.close();
+            }
+            if (socket != null) {
+                socket.close();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void removeClientHandler() {
+        clientList.remove(this);
+        broadcastMessage("SERVER: " + clientName + "has left the chat!");
+    }
+
 }
