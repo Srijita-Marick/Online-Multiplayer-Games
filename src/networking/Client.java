@@ -2,13 +2,15 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 import java.util.*;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import org.json.JSONObject;
 
 public class Client {
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
-    private final Object lock = new Object();
+    private BlockingQueue<String> responseQueue = new LinkedBlockingQueue<>();
 
     public Client(Socket socket) {
         try{
@@ -69,16 +71,6 @@ public class Client {
         }
     }
 
-    // Format the data into Map to be sent via socket
-    private Map<String, Object> formatData(String string, ArrayList<Object> arrayList) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("type", string);
-        for (int i = 0; i < arrayList.size(); i++) {
-            map.put("data" + i+1, arrayList.get(i));
-        }
-        return map;
-    }
-
     public static String convertToJSON(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
         try{
@@ -112,7 +104,28 @@ public class Client {
             case "UPDATEGAMESTATE":
                 // Call GUI code to update game states in all parties
             default:
+                responseQueue.offer(jsonString);
         }
+    }
+
+    public boolean userLogin(String username, String password) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("username", username);
+        data.put("password", password);
+        String jsonString = convertToJSON("LOGIN", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
+        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
+        return (boolean) dataMap.get("result");
+    }
+
+    public static void main(String[] args) throws IOException {
+        Socket socket = new Socket("localhost", 12345);
+        Client client = new Client(socket);
+        client.listenForMessages();
     }
 }
 
