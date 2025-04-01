@@ -1,5 +1,4 @@
 package profile;
-
 import profile.EmailValidator;
 import profile.PasswordManager;
 import profile.Profile;
@@ -7,6 +6,11 @@ import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Random;
+
+import javax.mail.*;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
+import java.util.Properties;
 
 public class UserAuthentication {
 
@@ -18,20 +22,23 @@ public class UserAuthentication {
 
     // User login and signup process
     public static boolean login(String username, String password) {
-        // Check if account is timed out
-        if (isAccountTimedOut(username)) {
-            System.err.println("Account temporarily locked due to too many failed attempts. Please try again later.");
-            return false;
-        }
 
         Profile user = ProfileManager.get(username);
+
+        // Check to see user exists in database
         if (user == null) {
             System.err.println("User does not exist");
             updateLoginAttempts(username);
             return false;
         }
 
+        // Check if account is timed out
+        if (isAccountTimedOut(username)) {
+            System.err.println("Account temporarily locked due to too many failed attempts. Please try again later.");
+            return false;
+        }
         try {
+            // Verify entered password with password/salt in database
             String databaseUserPass = user.getPassword();
             String databaseUserSalt = user.getSalt();
             boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
@@ -45,6 +52,7 @@ public class UserAuthentication {
                 // Reset login attempts on successful password
                 loginAttempts.remove(username);
                 System.out.println("Please check your email for verification code");
+
                 return true;
             } else {
                 System.err.println("Username or Password is incorrect");
@@ -69,11 +77,13 @@ public class UserAuthentication {
     }
 
     public static boolean signup(String email, String password, String user, String confirmPass) {
+        // Check to see user email is a valid email address
         if (!EmailValidator.validateEmail(email)) {
             System.err.println("Invalid email entered");
             return false;
         }
 
+        // Check to see user entered password follows security guidelines
         if (!PasswordManager.checkPasswordStrength(password)) {
             System.err.println("Password strength weak: Must contain at least:");
             System.err.println("- 8+ characters");
@@ -84,6 +94,7 @@ public class UserAuthentication {
             return false;
         }
 
+        // Check to see if email or username is already taken
         if (ProfileManager.emailExists(email) || ProfileManager.usernameExists(user)) {
             System.err.println("Username or email already exists!");
             return false;
@@ -101,22 +112,22 @@ public class UserAuthentication {
         return true;
     }
 
-    public static boolean forgotPassword(String email) {
-        Profile user = ProfileManager.getByEmail(email);
+    public static boolean forgotPassword(String username) {
+        Profile user = ProfileManager.get(username);
         if (user == null) {
-            System.err.println("No account found with this email");
+            System.err.println("User does not exist");
             return false;
         }
 
         String resetCode = generateVerificationCode();
         verificationCodes.put(user.getUsername(), resetCode);
-        sendResetPasswordEmail(email, resetCode);
+        sendResetPasswordEmail(user.getEmail(), resetCode);
         System.out.println("Password reset code sent to your email");
         return true;
     }
 
-    public static boolean resetPassword(String email, String resetCode, String newPassword) {
-        Profile user = ProfileManager.getByEmail(email);
+    public static boolean resetPassword(String username, String resetCode, String newPassword) {
+        Profile user = ProfileManager.get(username);
         if (user == null || !verificationCodes.containsKey(user.getUsername()) ||
                 !verificationCodes.get(user.getUsername()).equals(resetCode)) {
             System.err.println("Invalid reset code or email");
@@ -163,15 +174,52 @@ public class UserAuthentication {
         return String.format("%06d", random.nextInt(999999));
     }
 
+
+    // Email configuration (replace with our app credentials - could be set as environment variable instead of hardcode for professionalism :})
+    private static final String SMTP_HOST = "smtp.gmail.com";
+    private static final String SMTP_PORT = "587"; // TLS port
+    private static final String SMTP_USER = "[email protected]"; // App Gmail address
+    private static final String SMTP_PASSWORD = "app-password"; // App Password
+
     private static void sendVerificationEmail(String email, String code) {
-        // Implement email sending logic here
-        // This is a placeholder - you'd need an email service integration
-        System.out.println("Email sent to " + email + " with code: " + code);
+        sendEmail(email, "Verification Code",
+                "Please use the following code to verify your login: " + code);
     }
 
     private static void sendResetPasswordEmail(String email, String code) {
-        // Implement email sending logic here
-        // This is a placeholder - you'd need an email service integration
-        System.out.println("Password reset email sent to " + email + " with code: " + code);
+        sendEmail(email, "Password Reset Code",
+                "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
+    }
+
+    private static void sendEmail(String toEmail, String subject, String body) {
+        // Set up mail server properties
+        Properties properties = new Properties();
+        properties.put("mail.smtp.auth", "true");
+        properties.put("mail.smtp.starttls.enable", "true");
+        properties.put("mail.smtp.host", SMTP_HOST);
+        properties.put("mail.smtp.port", SMTP_PORT);
+
+        // Create a session with authentication
+        Session session = Session.getInstance(properties, new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(SMTP_USER, SMTP_PASSWORD);
+            }
+        });
+
+        try {
+            // Create a new email message
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(SMTP_USER));
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(toEmail));
+            message.setSubject(subject);
+            message.setText(body);
+
+            // Send the email
+            Transport.send(message);
+            System.out.println("Email sent successfully to " + toEmail);
+        } catch (MessagingException e) {
+            System.err.println("Failed to send email: " + e.getMessage());
+        }
     }
 }
