@@ -164,7 +164,7 @@ public class ClientHandler implements Runnable {
                     sendResponseToRequester(hostSuccess ? "Host match successful" : "Host match failed");
                     break;
 
-                case "UNHOSTMATCH":
+                case "UNHOSTMATCH": {
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
                         String gameName = (String) dataMap.get("gameName");
                         Object playerIDObj = dataMap.get("playerID");
@@ -184,8 +184,9 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for UNHOSTMATCH");
                     }
                     break;
+                }
 
-                case "JOINMATCH":
+                case "JOINMATCH": {
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID") && dataMap.containsKey("hostID")) {
                         String gameName = (String) dataMap.get("gameName");
                         Object playerIDObj = dataMap.get("playerID");
@@ -207,8 +208,9 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for JOINMATCH");
                     }
                     break;
+                }
 
-                case "REGISTERCHALLENGE":
+                case "REGISTERCHALLENGE": {
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
                         Object gameNameObj = dataMap.get("gameName");
                         Object challengerIDObj = dataMap.get("challengerID");
@@ -230,8 +232,9 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for REGISTERCHALLENGE");
                     }
                     break;
+                }
 
-                case "DEREGISTERCHALLENGE":
+                case "DEREGISTERCHALLENGE": {
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
                         Object gameNameObj = dataMap.get("gameName");
                         Object challengerIDObj = dataMap.get("challengerID");
@@ -253,6 +256,7 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for DEREGISTERCHALLENGE");
                     }
                     break;
+                }
 
                 case "ACCEPTCHALLENGE":
                 case "MOVEPIECE":
