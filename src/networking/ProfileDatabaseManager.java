@@ -327,19 +327,15 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // THESE METHODS ARE FOR GETTING A SETTING THE IDS THAT SPECIFIC ID HAS BLOCKED THEM
     public static int[] getHasBlocked(int playerID) {
         String filename = "src/networking/database/block_history.csv";
-        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
-        String has_blocked_list = values[1];
-        String[] hasBlockedString = has_blocked_list.split("-");
-        if (!(hasBlockedString.length == 1 && hasBlockedString[0] == "null")) {
-            int[] hasBlocked = new int[hasBlockedString.length];
-            for (int i = 0; i < hasBlockedString.length; i++) {
-                try {
-                    hasBlocked[i] = Integer.parseInt(hasBlockedString[i]);
-                } catch (NumberFormatException e) {
-                    throw new RuntimeException(e);
-                }
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_BLOCK_HISTORY);
+        String[] hasBlockedListString = values[1].split("-");
+        if (hasBlockedListString.length > 0) {
+            if (!hasBlockedListString[0].equals("0") && !hasBlockedListString[0].equals("null")) {
+                int[] blockedList = new int[hasBlockedListString.length];
+                for (int i = 0; i < hasBlockedListString.length; i++){
+                    blockedList[i] = Integer.parseInt(hasBlockedListString[i]);
+                }return blockedList;
             }
-            return hasBlocked;
         }
         return new int[0];
     }
@@ -347,7 +343,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     public static int setHasBlocked(int playerID, int[] blockedUsers) {
         if (blockedUsers.length > 0) {
             String filename = "src/networking/database/block_history.csv";
-            StringBuilder stringOfBlockedList = new StringBuilder(blockedUsers[0]);
+            StringBuilder stringOfBlockedList = new StringBuilder(String.valueOf(blockedUsers[0]));
             for (int i = 1; i < blockedUsers.length; i++) {
                 stringOfBlockedList.append("-").append(blockedUsers[i]);
             }
@@ -367,7 +363,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         } else {
             newBlockedList[0] = blockedID;
         }
-        setFriendList(playerID, newBlockedList);
+        setHasBlocked(playerID, newBlockedList);
         return 1;
     }
 
@@ -398,19 +394,15 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // THESE FUNCTIONS ARE FOR GETTING AND SETTING THE IDS THAT SPECIFIC USER IS BLOCKED BY THEM
     public static int[] getBlockedBy(int playerID){
         String filename = "src/networking/database/block_history.csv";
-        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY);
-        String blocked_by_list = values[2];
-        String[] blockedByString = blocked_by_list.split("-");
-        if (!(blockedByString.length == 1 && blockedByString[0] == "null")) {
-            int[] blockedBy = new int[blockedByString.length];
-            for (int i = 0; i < blockedByString.length; i++) {
-                try {
-                    blockedBy[i] = Integer.parseInt(blockedByString[i]);
-                } catch (NumberFormatException e) {
-                    throw new RuntimeException(e);
-                }
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_BLOCK_HISTORY);
+        String[] blockedByListString = values[2].split("-");
+        if (blockedByListString.length > 0) {
+            if (!blockedByListString[0].equals("0") && !blockedByListString[0].equals("null")) {
+                int[] blockedByList = new int[blockedByListString.length];
+                for (int i = 0; i < blockedByListString.length; i++){
+                    blockedByList[i] = Integer.parseInt(blockedByListString[i]);
+                }return blockedByList;
             }
-            return blockedBy;
         }
         return new int[0];
     }
@@ -418,7 +410,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     public static int setBlockedBy(int playerID, int[] blockers){
         if (blockers.length > 0) {
             String filename = "src/networking/database/block_history.csv";
-            StringBuilder stringOfBlockersList = new StringBuilder(blockers[0]);
+            StringBuilder stringOfBlockersList = new StringBuilder(String.valueOf(blockers[0]));
             for (int i = 1; i < blockers.length; i++) {
                 stringOfBlockersList.append("-").append(blockers[i]);
             }

@@ -187,6 +187,82 @@ public class ProfileDatabaseManagerTest {
     }
 
 
+    @Test
+    public void getAndSetHasBlocked() throws Exception {
+        ProfileDatabaseManager.setHasBlocked(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, ProfileDatabaseManager.getHasBlocked(testPlayerId1)[0]);
+        assertEquals(988776655, ProfileDatabaseManager.getHasBlocked(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultHasBlocked() throws Exception {
+        assertEquals(0,ProfileDatabaseManager.getHasBlocked(testPlayerId1).length);
+    }
+
+    @Test
+    public void setHasBlockedWithNoPlayer() {
+        assertEquals(-1,ProfileDatabaseManager.setHasBlocked(fakePlayerID, new int[]{}));
+    }
+
+    @Test
+    public void addToHasBlocked() {
+        ProfileDatabaseManager.setHasBlocked(testPlayerId1, new int[]{122334455});
+        assertEquals(1, ProfileDatabaseManager.getHasBlocked(testPlayerId1).length);
+
+        ProfileDatabaseManager.addHasBlocked(testPlayerId1, 988776655);
+        assertEquals(2, ProfileDatabaseManager.getHasBlocked(testPlayerId1).length);
+        assertEquals(988776655, ProfileDatabaseManager.getHasBlocked(testPlayerId1)[1]);
+        assertEquals(122334455, ProfileDatabaseManager.getHasBlocked(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeFromHasBlocked() {
+        ProfileDatabaseManager.setHasBlocked(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, ProfileDatabaseManager.getHasBlocked(testPlayerId1).length);
+        ProfileDatabaseManager.removeHasBlocked(testPlayerId1, 988776655);
+        assertEquals(1, ProfileDatabaseManager.getHasBlocked(testPlayerId1).length);
+        assertEquals(122334455, ProfileDatabaseManager.getHasBlocked(testPlayerId1)[0]);
+    }
+
+
+
+
+    @Test
+    public void getAndSetBlockedBy() throws Exception {
+        ProfileDatabaseManager.setBlockedBy(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, ProfileDatabaseManager.getBlockedBy(testPlayerId1)[0]);
+        assertEquals(988776655, ProfileDatabaseManager.getBlockedBy(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultBlockedBy() throws Exception {
+        assertEquals(0,ProfileDatabaseManager.getBlockedBy(testPlayerId1).length);
+    }
+
+    @Test
+    public void setBlockedByWithNoPlayer() {
+        assertEquals(-1,ProfileDatabaseManager.setBlockedBy(fakePlayerID, new int[]{}));
+    }
+
+    @Test
+    public void addToBlockedBy() {
+        ProfileDatabaseManager.setBlockedBy(testPlayerId1, new int[]{122334455});
+        assertEquals(1, ProfileDatabaseManager.getBlockedBy(testPlayerId1).length);
+
+        ProfileDatabaseManager.addBlockedBy(testPlayerId1, 988776655);
+        assertEquals(2, ProfileDatabaseManager.getBlockedBy(testPlayerId1).length);
+        assertEquals(988776655, ProfileDatabaseManager.getBlockedBy(testPlayerId1)[1]);
+        assertEquals(122334455, ProfileDatabaseManager.getBlockedBy(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeFromBlockedBy() {
+        ProfileDatabaseManager.setBlockedBy(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, ProfileDatabaseManager.getBlockedBy(testPlayerId1).length);
+        ProfileDatabaseManager.removeBlockedBy(testPlayerId1, 988776655);
+        assertEquals(1, ProfileDatabaseManager.getBlockedBy(testPlayerId1).length);
+        assertEquals(122334455, ProfileDatabaseManager.getBlockedBy(testPlayerId1)[0]);
+    }
 
 
 }
