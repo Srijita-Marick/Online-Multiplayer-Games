@@ -20,13 +20,13 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_QUEUE = 2;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
-        readLock.lock();
-        try {
+//        readLock.lock();
+//        try {
             try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
                 String line;
                 while ((line = fileReader.readLine()) != null) {
                     String[] values = line.split("~");
-                    if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                    if (values.length == total_values_const && Integer.parseInt(values[0]) == playerID) {
                         fileReader.close();
                         return values;
                     }
@@ -36,9 +36,9 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 throw new RuntimeException(e);
             }
             return new String[0]; // FAILURE
-        }finally {
-            readLock.unlock(); // Always unlock after reading
-        }
+//        }finally {
+//            readLock.unlock(); // Always unlock after reading
+//        }
     }
 
     protected static String[] readDatabaseFileForMatchID(String filename, String matchID, int total_values_const) {
@@ -230,19 +230,19 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             return -1;
         }
         String blockHistoryFile = "src/networking/database/block_history.csv";
-        addLineToFile(blockHistoryFile, String.format("%d,null,null", playerID));
+        addLineToFile(blockHistoryFile, String.format("%d~null~null", playerID));
 
         String friendRequestsFile = "src/networking/database/friend_requests.csv";
-        addLineToFile(friendRequestsFile, String.format("%d,null",playerID));
+        addLineToFile(friendRequestsFile, String.format("%d~null",playerID));
 
         String playerGameStatsFile = "src/networking/database/player_game_stats.csv";
-        addLineToFile(playerGameStatsFile, String.format("%d,1000,0,0,0,1000,0,0,0,1000,0,0,0",playerID));
+        addLineToFile(playerGameStatsFile, String.format("%d~1000~0~0~0~1000~0~0~0~1000~0~0~0",playerID));
 
         String playerMatchHistoryFile = "src/networking/database/player_match_history.csv";
-        addLineToFile(playerMatchHistoryFile, String.format("%d,null,null,null",playerID));
+        addLineToFile(playerMatchHistoryFile, String.format("%d~null~null~null",playerID));
 
         String playerProfileInfoFile = "src/networking/database/player_profile_info.csv";
-        addLineToFile(playerProfileInfoFile, String.format("%d,null,null,null,null,null,0,-1",playerID));
+        addLineToFile(playerProfileInfoFile, String.format("%d~null~null~null~null~null~0~-1",playerID));
 
         return 1;
     }
