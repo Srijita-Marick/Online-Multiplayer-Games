@@ -9,106 +9,138 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public MatchDatabaseManager() {
     }
 
+//    public static int getPlayerELO(int playerID, Game game) {
+//        String filename = "src/networking/database/player_game_stats.csv";
+//        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+//            String line;
+//            while ((line = fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
+//                    int index = 1;
+//                    switch(game){
+//                        case Game.Chess: index = 1; break;
+//                        case Game.ConnectFour: index = 5; break;
+//                        case Game.TicTacToe: index = 9; break;
+//                    }
+//                    String ELOString = values[index];
+//                    try {
+//                        int ELO = Integer.parseInt(ELOString);
+//                        fileReader.close();
+//                        return ELO;
+//                    } catch (NumberFormatException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1;
+//    }
+
     public static int getPlayerELO(int playerID, Game game) {
         String filename = "src/networking/database/player_game_stats.csv";
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
-                    int index = 1;
-                    switch(game){
-                        case Game.Chess: index = 1; break;
-                        case Game.ConnectFour: index = 5; break;
-                        case Game.TicTacToe: index = 9; break;
-                    }
-                    String ELOString = values[index];
-                    try {
-                        int ELO = Integer.parseInt(ELOString);
-                        fileReader.close();
-                        return ELO;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-            fileReader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        int index = 1;
+        switch(game){
+            case Game.Chess: index = 1; break;
+            case Game.ConnectFour: index = 5; break;
+            case Game.TicTacToe: index = 9; break;
         }
-        return -1;
+        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
     }
 
-    public static int setPlayerELO(int playerID, Game game, int elo) {
-        String fileName = "src/networking/database/player_game_stats.csv";
-        File inputFile = new File("src/networking/database/player_game_stats.csv");
-        File tempFile = new File("src/networking/database/temp_profile.csv");
-        boolean playerFound = false;
-        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] values = line.split(",");
+//    public static int setPlayerELO(int playerID, Game game, int elo) {
+//        String fileName = "src/networking/database/player_game_stats.csv";
+//        File inputFile = new File("src/networking/database/player_game_stats.csv");
+//        File tempFile = new File("src/networking/database/temp_profile.csv");
+//        boolean playerFound = false;
+//        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+//             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+//            String line;
+//            while ((line = reader.readLine()) != null) {
+//                String[] values = line.split(",");
+//
+//                // If it's the correct player, update the field
+//                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
+//                    switch(game){
+//                        case Game.Chess: values[1] = String.valueOf(elo); break;
+//                        case Game.ConnectFour: values[5] = String.valueOf(elo); break;
+//                        case Game.TicTacToe: values[9] = String.valueOf(elo); break;
+//                    }
+//                    playerFound = true;
+//                }
+//                writer.write(String.join(",", values));
+//                writer.newLine();
+//            }
+//            reader.close();
+//            writer.close();
+//
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        if (!playerFound) {
+//            return -1;
+//        }
+//        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+//            System.out.println("File updated successfully.");
+//        } else {
+//            System.out.println("Error updating file.");
+//        }
+//        return 1;
+//    }
 
-                // If it's the correct player, update the field
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
-                    switch(game){
-                        case Game.Chess: values[1] = String.valueOf(elo); break;
-                        case Game.ConnectFour: values[5] = String.valueOf(elo); break;
-                        case Game.TicTacToe: values[9] = String.valueOf(elo); break;
-                    }
-                    playerFound = true;
-                }
-                writer.write(String.join(",", values));
-                writer.newLine();
-            }
-            reader.close();
-            writer.close();
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    public static int setPlayerELO(int playerID, Game game, int elo){
+        String filename = "src/networking/database/player_game_stats.csv";
+        int index = 1;
+        switch(game){
+            case Game.Chess: index = 1; break;
+            case Game.ConnectFour: index = 5; break;
+            case Game.TicTacToe: index = 9; break;
         }
-        if (!playerFound) {
-            return -1;
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
-        }
-        return 1;
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(elo),index);
     }
 
     // Not writing an add elo function as elo fluctuates upwards and downwards
 
+//    public static int getGameWins(int playerID, Game game) {
+//        String filename = "src/networking/database/player_game_stats.csv";
+//        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+//            String line;
+//            while ((line = fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
+//                    int index = 2;
+//                    switch(game){
+//                        case Game.Chess: index = 2; break;
+//                        case Game.ConnectFour: index = 6; break;
+//                        case Game.TicTacToe: index = 10; break;
+//                    }
+//                    String winString = values[index];
+//                    try{
+//                        int wins = Integer.parseInt(winString);
+//                        fileReader.close();
+//                        return wins;
+//                    } catch (NumberFormatException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1;
+//    }
     public static int getGameWins(int playerID, Game game) {
         String filename = "src/networking/database/player_game_stats.csv";
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
-                    int index = 2;
-                    switch(game){
-                        case Game.Chess: index = 2; break;
-                        case Game.ConnectFour: index = 6; break;
-                        case Game.TicTacToe: index = 10; break;
-                    }
-                    String winString = values[index];
-                    try{
-                        int wins = Integer.parseInt(winString);
-                        fileReader.close();
-                        return wins;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+        int index = 2;
+        switch(game){
+            case Game.Chess: index = 2; break;
+            case Game.ConnectFour: index = 6; break;
+            case Game.TicTacToe: index = 10; break;
         }
-        return -1;
+        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
     }
 
     public static int setGameWins(int playerID, int gameWins, Game game){
@@ -130,34 +162,45 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
-    public static int getGamesPlayed(int playerID, Game game){
+//    public static int getGamesPlayed(int playerID, Game game){
+//        String filename = "src/networking/database/player_game_stats.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
+//                    int index = 3;
+//                    switch(game){
+//                        case Game.Chess: index = 3; break;
+//                        case Game.ConnectFour: index = 7; break;
+//                        case Game.TicTacToe: index = 11; break;
+//                    }
+//                    String gameString = values[index];
+//                    try{
+//                        int gamesPlayed = Integer.parseInt(gameString);
+//                        fileReader.close();
+//                        return gamesPlayed;
+//                    } catch (NumberFormatException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1;
+//    }
+
+    public static int getGamesPlayed(int playerID, Game game) {
         String filename = "src/networking/database/player_game_stats.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
-                    int index = 3;
-                    switch(game){
-                        case Game.Chess: index = 3; break;
-                        case Game.ConnectFour: index = 7; break;
-                        case Game.TicTacToe: index = 11; break;
-                    }
-                    String gameString = values[index];
-                    try{
-                        int gamesPlayed = Integer.parseInt(gameString);
-                        fileReader.close();
-                        return gamesPlayed;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+        int index = 3;
+        switch(game){
+            case Game.Chess: index = 3; break;
+            case Game.ConnectFour: index = 7; break;
+            case Game.TicTacToe: index = 11; break;
         }
-        return -1;
+        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
     }
 
     public static int setGamesPlayed(int playerID, int gamesPlayed, Game game){
@@ -179,34 +222,44 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
-    public static int getTimePlayed(int playerID, Game game){
+//    public static int getTimePlayed(int playerID, Game game){
+//        String filename = "src/networking/database/player_game_stats.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
+//                    int index = 4;
+//                    switch(game){
+//                        case Game.Chess: index = 4; break;
+//                        case Game.ConnectFour: index = 8; break;
+//                        case Game.TicTacToe: index = 12; break;
+//                    }
+//                    String timeString = values[index];
+//                    try{
+//                        int timePlayed = Integer.parseInt(timeString);
+//                        fileReader.close();
+//                        return timePlayed;
+//                    } catch (NumberFormatException e) {
+//                        throw new RuntimeException(e);
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1;
+//    }
+    public static int getTimePlayed(int playerID, Game game) {
         String filename = "src/networking/database/player_game_stats.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PLAYER_GAME_STATS && Integer.parseInt(values[0]) == playerID) {
-                    int index = 4;
-                    switch(game){
-                        case Game.Chess: index = 4; break;
-                        case Game.ConnectFour: index = 8; break;
-                        case Game.TicTacToe: index = 12; break;
-                    }
-                    String timeString = values[index];
-                    try{
-                        int timePlayed = Integer.parseInt(timeString);
-                        fileReader.close();
-                        return timePlayed;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+        int index = 4;
+        switch(game){
+            case Game.Chess: index = 4; break;
+            case Game.ConnectFour: index = 8; break;
+            case Game.TicTacToe: index = 12; break;
         }
-        return -1;
+        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
     }
 
     public static int setTimePlayed(int playerID, int timePlayed, Game game){
@@ -279,34 +332,51 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         setPlayerMatchHistory(playerID, newMatchHistory, game);
     }
 
-    public static Game getMatchGameType(String matchID){
+//    public static Game getMatchGameType(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    String typeStringValue = values[1];
+//                    if (typeStringValue.equals("Chess")){
+//                        fileReader.close();
+//                        return Game.Chess;
+//                    }
+//                    else if (typeStringValue.equals("ConnectFour")){
+//                        fileReader.close();
+//                        return Game.ConnectFour;
+//                    }
+//                    else if (typeStringValue.equals("TicTacToe")){
+//                        fileReader.close();
+//                        return Game.TicTacToe;
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return null; // FAILURE
+//    }
+
+    public static Game getMatchGameType(String matchID) {
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    String typeStringValue = values[1];
-                    if (typeStringValue.equals("Chess")){
-                        fileReader.close();
-                        return Game.Chess;
-                    }
-                    else if (typeStringValue.equals("ConnectFour")){
-                        fileReader.close();
-                        return Game.ConnectFour;
-                    }
-                    else if (typeStringValue.equals("TicTacToe")){
-                        fileReader.close();
-                        return Game.TicTacToe;
-                    }
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+        String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+        String typeStringValue = values[1];
+        if (typeStringValue.equals("Chess")){
+            return Game.Chess;
         }
-        return null; // FAILURE
+        else if (typeStringValue.equals("ConnectFour")){
+            return Game.ConnectFour;
+        }
+        else if (typeStringValue.equals("TicTacToe")){
+            return Game.TicTacToe;
+        }
+        return null;
     }
+
     public static int setMatchGameType(String matchID, Game game){
         if (matchID.length() == MATCH_ID_LENGTH){
             String filename = "src/networking/database/match_history.csv";
@@ -321,24 +391,29 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
+//    public static int[] getPlayersOfMatch(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    int playerID1 = Integer.parseInt(values[2]);
+//                    int playerID2 = Integer.parseInt(values[3]);
+//                    fileReader.close();
+//                    return new int[]{playerID1, playerID2};
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return new int[0]; // FAILURE
+//    }
     public static int[] getPlayersOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    int playerID1 = Integer.parseInt(values[2]);
-                    int playerID2 = Integer.parseInt(values[3]);
-                    fileReader.close();
-                    return new int[]{playerID1, playerID2};
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return new int[0]; // FAILURE
+        String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+        return new int[]{Integer.parseInt(values[1]),Integer.parseInt(values[2])};
     }
     public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
         if (matchID.length() == MATCH_ID_LENGTH && player1ID != player2ID){
@@ -349,22 +424,28 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
+//    public static String getOutcomeOfMatch(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    fileReader.close();
+//                    return values[4];
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return null; // FAILURE
+//    }
+
     public static String getOutcomeOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    fileReader.close();
-                    return values[4];
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return null; // FAILURE
+        String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+        return values[4];
     }
     public static int setOutcomeOfMatch(String matchID, String outcome){
         if (matchID.length() == MATCH_ID_LENGTH) {
@@ -378,28 +459,36 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
 
     }
 
+//    public static int getWinningPlayerOfMatch(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    if (values[4].equals("Winner")){
+//                        int winningPlayerID = Integer.parseInt(values[5]);
+//                        fileReader.close();
+//                        return winningPlayerID;
+//                    }
+//                    else{
+//                        return -1;
+//                    }
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1; // FAILURE
+//    }
     public static int getWinningPlayerOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    if (values[4].equals("Winner")){
-                        int winningPlayerID = Integer.parseInt(values[5]);
-                        fileReader.close();
-                        return winningPlayerID;
-                    }
-                    else{
-                        return -1;
-                    }
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
+        if(getOutcomeOfMatch(matchID).equals("Winner")){
+            String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+            return Integer.parseInt(values[5]);
         }
-        return -1; // FAILURE
+        return -1;
     }
 
     /**
@@ -418,22 +507,27 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1; //Failure
     }
 
+//    public static int getTotalMovesOfMatch(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    fileReader.close();
+//                    return Integer.parseInt(values[6]);
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1; // FAILURE
+//    }
     public static int getTotalMovesOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    fileReader.close();
-                    return Integer.parseInt(values[6]);
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return -1; // FAILURE
+        String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+        return Integer.parseInt(values[6]);
     }
     public static int setTotalMovesOfMatch(String matchID, int totalMoves){
         if (matchID.length() == MATCH_ID_LENGTH && totalMoves >= 0) {
@@ -443,22 +537,27 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1; // FAILURE
     }
 
+//    public static int getMatchTimeOfMatch(String matchID){
+//        String filename = "src/networking/database/match_history.csv";
+//        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
+//            String line;
+//            while((line= fileReader.readLine()) != null) {
+//                String[] values = line.split(",");
+//                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
+//                    fileReader.close();
+//                    return Integer.parseInt(values[7]);
+//                }
+//            }
+//            fileReader.close();
+//        }catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return -1; // FAILURE
+//    }
     public static int getMatchTimeOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
-        try(BufferedReader fileReader = new BufferedReader(new FileReader(filename))){
-            String line;
-            while((line= fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_MATCH_HISTORY && values[0].equals(matchID)) {
-                    fileReader.close();
-                    return Integer.parseInt(values[7]);
-                }
-            }
-            fileReader.close();
-        }catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return -1; // FAILURE
+        String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
+        return Integer.parseInt(values[7]);
     }
 
     public static int setMatchTimeOfMatch(String matchID, int matchTime){

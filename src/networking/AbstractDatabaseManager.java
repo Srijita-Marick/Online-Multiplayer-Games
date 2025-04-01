@@ -41,6 +41,28 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         }
     }
 
+    protected static String[] readDatabaseFileForMatchID(String filename, String matchID, int total_values_const) {
+        readLock.lock();
+        try {
+            try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
+                String line;
+                while ((line = fileReader.readLine()) != null) {
+                    String[] values = line.split(",");
+                    if (values.length == total_values_const && values[0].equals(matchID)) {
+                        fileReader.close();
+                        return values;
+                    }
+                }
+                fileReader.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return new String[0]; // FAILURE
+        }finally {
+            readLock.unlock(); // Always unlock after reading
+        }
+    }
+
 
     protected static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value) {
         writeLock.lock();
