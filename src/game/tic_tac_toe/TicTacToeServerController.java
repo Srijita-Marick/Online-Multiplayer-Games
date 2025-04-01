@@ -63,7 +63,7 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public Map<long[], Piece[][]> gameLoop() {
+    public Map<long[], Piece[][]> gameLoop(int[] inputArray) {
         /*
         Send game state to players.
          */

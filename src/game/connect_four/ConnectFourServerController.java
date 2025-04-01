@@ -46,7 +46,6 @@ public class ConnectFourServerController extends GameServerController {
         // 2 is there was an error with the move
         // 3 is draw
         // 4 is not the right players turn
-
         // Somehow needs to get what class of pieces this player has
         ConnectFourModel model = (ConnectFourModel) this.model;
         //Set up dictionary to return
@@ -66,6 +65,7 @@ public class ConnectFourServerController extends GameServerController {
                     array[0] = 1;
                     array[1] = getCurrentPlayer().playerID();
                     dictionary.put(array, model.getBoard());
+                    playing = false;
                     return dictionary;
                 } else if (draw()) {
                     array[0] = 3;
@@ -94,15 +94,15 @@ public class ConnectFourServerController extends GameServerController {
                 int newRow = dropPiece(col);
                 BlueCircle piece = new BlueCircle(newRow,col);
                 if( checkWin(piece)){
-                    return 1; //And ID of checkWinner
+                    return dictionary; //And ID of checkWinner
                 } else if (draw()) {
-                    return 3; // -1 no winner
+                    return dictionary; // -1 no winner
                 } else{
-                    return 0; //ID of new turn
+                    return dictionary; //ID of new turn
                 }
             }else{
                 //send back error
-                return 2;
+                return dictionary;
             }
         }
     }
@@ -115,11 +115,11 @@ public class ConnectFourServerController extends GameServerController {
         int count = -1; //initiate this value
         for (int i = 0; i < players.size() ; i++) {
             if (players.get( i ).playerID() != getCurrentPlayer().playerID()) {
-                players.get( i ).setGameOutcome( 1 ); //lose
+                 //lose
                 count = i; // get correct ID of winner
             }
         }
-        getCurrentPlayer().setGameOutcome( 0 );
+        //getCurrentPlayer().setGameOutcome( 0 );
         return players.get(count).playerID();
         // other players id
     }
@@ -156,8 +156,17 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void gameLoop() {
+    public  Map<long[], Piece[][]>gameLoop(int[] input) {
         // Call all the game functions, (Maybe)
+        Map<long[], Piece[][]> dictionary = new HashMap<>();
+        int action = 0; // Default action to send back
+        long playerID = 0; // whichever ID we want at the end
+        //Make the array with the gamestate and playerID;
+        long[] array = {action, playerID};
+        //initialize it;
+        dictionary.put( array, model.getBoard() );
+        return dictionary;
+
     }
 
     //ConnectFourModel model = new ConnectFourModel(7,6, Piece.class );

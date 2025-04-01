@@ -70,5 +70,5 @@ public abstract class GameServerController {
 
     public abstract void gameEnd();
 
-    public abstract Map<long[], Piece[][]> gameLoop();
+    public abstract Map<long[], Piece[][]> gameLoop(int[] inputArray);
 }

@@ -1,5 +1,7 @@
 package game.chess;
 
+import game.GameModel;
+
 public abstract class Move {
     private final GameModel game;
     protected int startRow, startCol, endRow, endCol;
