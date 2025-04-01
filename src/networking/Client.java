@@ -112,7 +112,6 @@ public class Client {
                 data.put(key, json.get(key));
             }
         }
-
         return data;
     }
 }

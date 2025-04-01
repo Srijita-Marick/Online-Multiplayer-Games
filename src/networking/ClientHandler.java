@@ -51,141 +51,38 @@ public class ClientHandler implements Runnable {
 
     public static String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
-        JSONObject json = new JSONObject();
-        json.put("type", requestType);
-
-        switch(requestType.toLowerCase()){
-            case "authentication":
-                // Expect authentication details: username, password
-                if(data.containsKey("username") && data.containsKey("password")) {
-                    json.put("username", data.get("username"));
-                    json.put("password", data.get("password"));
-                    if(data.containsKey("email")){
-                        json.put("email", data.get("email"));
-                    }
-                } else {
-                    json.put("error", "Missing authentication fields");
-                }
-                break;
-
-            case "leaderboard":
-                // For leaderboard requests, expect like get top players and possibly additional parameters.
-                if(data.containsKey("action")) {
-                    json.put("action", data.get("action"));
-                    // Optionally include parameters like a limit for number of players to display.
-                    if(data.containsKey("limit")){
-                        json.put("limit", data.get("limit"));
-                    }
-                } else {
-                    json.put("error", "Missing leaderboard action");
-                }
-                break;
-
-            case "game_logic":
-                // For game logic, expect details such as gameId and move data.
-                if(data.containsKey("gameId") && data.containsKey("move")) {
-                    json.put("gameId", data.get("gameId"));
-                    json.put("move", data.get("move"));
-                } else {
-                    json.put("error", "Missing game logic fields");
-                }
-                break;
-
-            default:
-                // If the request type is unknown, include an error message.
-                json.put("error", "Unknown request type: " + requestType);
-                break;
+        try{
+            JSONObject json = new JSONObject();
+            json.put("type", requestType);
+            json.put("data", new JSONObject(data));
+            return json.toString();
         }
-        return json.toString();
+        catch (Exception e){
+            e.printStackTrace();
+        }
+        return null;
     }
 
-    public static Map<String, Object> parseJsonToData(String jsonString) {
-        JSONObject json = new JSONObject(jsonString);
-        return json.toMap();
-    }
-
-
-
-    private void handleRequest(String jsonData) {
+    private void handleRequest(String jsonString) {
         try {
-            JSONObject request = new JSONObject(jsonData);
+            JSONObject json = new JSONObject(jsonString);
 
             // Ensure the request has an action field
-            if (!request.has("action")) {
+            if (!json.has("type") || !json.has("data")) {
                 sendResponse("Invalid request: Missing action");
                 return;
             }
 
-            String action = request.getString("action");
+            String type = json.getString("type");  // Extract request type
+            JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
+            Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
 
-            switch (action) {
+            switch (type) {
+                // TO DO : REWRITE THE ALGORITHM AND CHANGE CASES TO CAP
                 case "login":
-                    // For login we need username and password to fulfill the login request
-                    if (request.has("username") && request.has("password")) {
-                        String username = request.getString("username");
-                        String password = request.getString("password");
-
-                        if (username instanceof String && password instanceof String) {
-                            boolean loginSuccess = userLogin(username, password);
-                            sendResponse(loginSuccess ? "Login successful" : "Login failed");
-                        } else {
-                            sendResponse("Invalid data types for login");
-                        }
-                    } else {
-                        sendResponse("Missing required fields for login");
-                    }
-                    break;
-
                 case "register":
-                    // For registering a user we need email, password, username from client request
-                    if (request.has("email") && request.has("password") && request.has("username") && request.has("confirmPassword")) {
-                        String email = request.getString("email");
-                        String user = request.getString("username");
-                        String pass = request.getString("password");
-                        String confirmPass = request.getString("confirmPassword");
-
-                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
-                            boolean registerSuccess = userRegister(email, pass, user, confirmPass);
-                            sendResponse(registerSuccess ? "Registration successful" : "Registration failed");
-                        } else {
-                            sendResponse("Invalid data types for registration");
-                        }
-                    } else {
-                        sendResponse("Missing required fields for registration");
-                    }
-                    break;
-                
                 case "updateProfile":
-                    // For updating the profile, we require a username and new profile data
-                    if (request.has("username") && request.has("newBio")) {
-                        String username = request.getString("username");
-                        String newBio = request.getString("newBio");
-
-                        if (username instanceof String && newBio instanceof String) {
-                            boolean updateSuccess = updateProfile(username, newBio);
-                            sendResponse(updateSuccess ? "Profile updated successfully" : "Profile update failed");
-                        } else {
-                            sendResponse("Invalid data types for updateProfile");
-                        }
-                    } else {
-                        sendResponse("Missing required fields for updateProfile");
-                    }
-                    break;
-
                 case "requestMatch":
-                    // For requesting a match, we need a game name and a player ID
-                    if (request.has("gameName") && request.has("playerID")) {
-                        String gameName = request.getString("gameName");
-                        int playerID = request.getInt("playerID");
-
-                        boolean matchFound = requestMatch(playerID, gameName);
-                        sendResponse(matchFound ? "Match request successful" : "Match request failed");
-                    } else {
-                        sendResponse("Missing required fields for requestMatch");
-                    }
-                    break;
-
-
                 default:
                     sendResponse("Invalid action");
             }
@@ -200,23 +97,26 @@ public class ClientHandler implements Runnable {
     public boolean userLogin(String username, String password) {
         // Calls authentication methods for login
         //return UserAuthentication.login(username, password);
+        return true;
     }
 
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for registering
         //return UserAuthentication.signup(email, password, user, confirmPass);
+        return true;
     }
 
     public boolean updateProfile(String username, String newBio) {
         // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);
         //return true; // Stub: assume profile update is successful
+        return true;
     }
 
     public boolean requestMatch(int playerID, String gameName) {
         // This is where you integrate your matchmaking logic.
         // For example, you might call a method like:
         // return serverStub.findGame(playerID, gameName) != null;
-        //return true; // Stub: assume match request is successful
+        return true; // Stub: assume match request is successful
     }
 
 
