@@ -35,6 +35,11 @@ public class ChessModel extends GameModel {
         super.movePiece(toRow, toCol, piece);
     }
 
+    @Override
+    public boolean isKingUnderAttack(long ownerID) {
+        return false;
+    }
+
     /**
      * Checks if there is a clear path between two positions
      * if they form a horizontal, vertical, or 45 degree diagonal line.

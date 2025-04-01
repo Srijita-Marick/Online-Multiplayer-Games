@@ -11,8 +11,8 @@ public class Pawn extends ChessPiece {
 
     public boolean isFirstMove() {
         return switch ((int) getOwnerID()) {
-            case (int) TEAM_1 -> getRow() == 6; // row 6 = rank 2
-            case (int) TEAM_2 -> getRow() == 1; // row 1 = rank 7
+            case (int) TEAM_1 -> getRow() == 6;
+            case (int) TEAM_2 -> getRow() == 1;
             default -> false;
         };
     }
@@ -69,17 +69,17 @@ public class Pawn extends ChessPiece {
 
         if (fileChangingDistance == 0) {
             if (rankAdvancingDisplacement == 1 && targetPiece == null) {
-                return true;
+                return !game.isKingUnderAttack(this.getOwnerID());
             }
             if (rankAdvancingDisplacement == 2 && isFirstMove() && targetPiece == null &&
                     game.getPieceAt(startRow + rankAdvancingDirection, startCol) == null) {
-                return true;
+                return !game.isKingUnderAttack( this.getOwnerID());
             }
         }
 
         if (rankAdvancingDisplacement == 1 && fileChangingDistance == 1 && targetPiece != null &&
                 targetPiece.getOwnerID() != this.getOwnerID()) {
-            return true;
+            return !game.isKingUnderAttack( this.getOwnerID());
         }
 
         return false;
@@ -92,6 +92,10 @@ public class Pawn extends ChessPiece {
         }
 
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+
+        return !game.isKingUnderAttack( this.getOwnerID());
     }
 }

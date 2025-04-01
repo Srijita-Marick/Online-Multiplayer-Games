@@ -309,4 +309,6 @@ public abstract class GameModel {
         }
         return 0;
     }
+
+    public abstract boolean isKingUnderAttack(long ownerID);
 }
