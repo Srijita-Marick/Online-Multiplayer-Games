@@ -122,6 +122,28 @@ public class ClientHandler implements Runnable {
 
                 case "FINDGAME":
                 case "HOSTMATCH":
+                    String gameName = null;
+                    Integer playerID = null;
+                    for (Map.Entry<String, Object> entry : dataMap.entrySet()) {
+                        if (entry.getKey().equals("gameName") && entry.getValue() instanceof String) {
+                            gameName = ((String) entry.getValue()).toLowerCase();
+                        }
+                        if (entry.getKey().equals("playerID") && entry.getValue() instanceof Number) {
+                            playerID = ((Number) entry.getValue()).intValue();
+                        }
+                    }
+                    if (gameName == null || playerID == null) {
+                        sendResponseToRequester("Missing required fields for HOSTMATCH");
+                        break;
+                    }
+                    if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                        sendResponseToRequester("Invalid game requested: " + gameName);
+                        break;
+                    }
+                    boolean hostSuccess = hostMatch(playerID, gameName);
+                    sendResponseToRequester(hostSuccess ? "Host match successful" : "Host match failed");
+                    break;
+
                 case "UNHOSTMATCH":
                 case "JOINMATCH":
                 case "REGISTERCHALLENGE":
@@ -167,12 +189,12 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean requestMatch(int playerID, String gameName) {
-        // This is where you integrate your matchmaking logic.
-        // For example, you might call a method like:
-        // return serverStub.findGame(playerID, gameName) != null;
-        return true; // Stub: assume match request is successful
+    public boolean hostMatch(int playerID, String gameName) {
+        // Integrate with the ServerStub or game matchmaking logic here.
+        // For now, this is a stub that returns true.
+        return true;
     }
+
 
     // Send response to the requester only
     private void sendResponseToRequester(String jsonString) {
