@@ -2,8 +2,12 @@ package networking;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
+    private static final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+    private static final ReentrantReadWriteLock.ReadLock readLock = lock.readLock();
+    private static final ReentrantReadWriteLock.WriteLock writeLock = lock.writeLock();
 
     public static final int TOTAL_VALUES_PROFILE = 8;
     public static final int TOTAL_VALUES_PLAYER_GAME_STATS = 13;
@@ -16,115 +20,136 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_QUEUE = 2;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
-                    fileReader.close();
-                    return values;
-                }
-            }
-            fileReader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return new String[0]; // FAILURE
-    }
-
-    protected static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value) {
-        if (index_of_value > 0) {
-            File inputFile = new File(filename);
-            File tempFile = new File("src/networking/database/temp.csv");
-            boolean playerFound = false;
-            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+        readLock.lock();
+        try {
+            try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
                 String line;
-                while ((line = reader.readLine()) != null) {
+                while ((line = fileReader.readLine()) != null) {
                     String[] values = line.split(",");
-
-                    // If it's the correct player, update the field
-                    if (values.length == total_values_const && Integer.parseInt(values[0]) == playerID) {
-                        values[index_of_value] = value;
-                        playerFound = true;
+                    if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                        fileReader.close();
+                        return values;
                     }
-                    writer.write(String.join(",", values));
-                    writer.newLine();
                 }
-                reader.close();
-                writer.close();
+                fileReader.close();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            if (!playerFound) {
-                return -1;
-            }
-            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-                System.out.println("File updated successfully.");
-            } else {
-                System.out.println("Error updating file.");
-            }
+            return new String[0]; // FAILURE
+        }finally {
+            readLock.unlock(); // Always unlock after reading
         }
-        return 1;
+    }
+
+
+    protected static int writeValueToDatabaseFileForPlayerID(String filename, int playerID, int total_values_const, String value, int index_of_value) {
+        writeLock.lock();
+        try {
+            if (index_of_value > 0) {
+                File inputFile = new File(filename);
+                File tempFile = new File("src/networking/database/temp.csv");
+                boolean playerFound = false;
+                try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                     BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        String[] values = line.split(",");
+
+                        // If it's the correct player, update the field
+                        if (values.length == total_values_const && Integer.parseInt(values[0]) == playerID) {
+                            values[index_of_value] = value;
+                            playerFound = true;
+                        }
+                        writer.write(String.join(",", values));
+                        writer.newLine();
+                    }
+                    reader.close();
+                    writer.close();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                if (!playerFound) {
+                    return -1;
+                }
+                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                    System.out.println("File updated successfully.");
+                } else {
+                    System.out.println("Error updating file.");
+                }
+            }
+            return 1;
+        }finally {
+            writeLock.unlock();
+        }
     }
 
     protected static int writeValueToDatabaseFileForMatchID(String filename, String matchID, int total_values_const, String value, int index_of_value) {
-        if (index_of_value > 0) {
-            File inputFile = new File(filename);
-            File tempFile = new File("src/networking/database/temp.csv");
-            boolean playerFound = false;
-            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    String[] values = line.split(",");
+        writeLock.lock();
+        try {
+            if (index_of_value > 0) {
+                File inputFile = new File(filename);
+                File tempFile = new File("src/networking/database/temp.csv");
+                boolean playerFound = false;
+                try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                     BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        String[] values = line.split(",");
 
-                    // If it's the correct match, update the field
-                    if (values.length == total_values_const && values[0].equals(matchID)) {
-                        values[index_of_value] = value;
-                        playerFound = true;
+                        // If it's the correct match, update the field
+                        if (values.length == total_values_const && values[0].equals(matchID)) {
+                            values[index_of_value] = value;
+                            playerFound = true;
+                        }
+                        writer.write(String.join(",", values));
+                        writer.newLine();
                     }
-                    writer.write(String.join(",", values));
-                    writer.newLine();
+                    reader.close();
+                    writer.close();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
-                reader.close();
-                writer.close();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+                if (!playerFound) {
+                    return -1;
+                }
+                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                    System.out.println("File updated successfully.");
+                } else {
+                    System.out.println("Error updating file.");
+                }
             }
-            if (!playerFound) {
-                return -1;
-            }
-            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-                System.out.println("File updated successfully.");
-            } else {
-                System.out.println("Error updating file.");
-            }
+            return 1;
+        }finally {
+            writeLock.unlock();
         }
-        return 1;
     }
 
     // ONLY FOR IN CLASS METHODS
     protected static void addLineToFile(String filename, String newLine) {
-        File inputFile = new File(filename);
-        File tempFile = new File("src/networking/database/temp.csv");
-        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                writer.write(line);
-                writer.newLine();
+        writeLock.lock();
+        try {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    writer.write(line);
+                    writer.newLine();
+                }
+                writer.write(newLine);
+                reader.close();
+                writer.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-            writer.write(newLine);
-            reader.close();
-            writer.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
+        }finally {
+            writeLock.unlock();
         }
     }
 
@@ -201,26 +226,31 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     }
 
     public static int[] getAllPlayerIDs() {
-        ArrayList<Integer> playerIDsArrayList = new ArrayList<Integer>();
-        try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE) {
-                   playerIDsArrayList.add(Integer.valueOf(values[0]));
+        readLock.lock();
+        try {
+            ArrayList<Integer> playerIDsArrayList = new ArrayList<Integer>();
+            try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
+                String line;
+                while ((line = fileReader.readLine()) != null) {
+                    String[] values = line.split(",");
+                    if (values.length == TOTAL_VALUES_PROFILE) {
+                        playerIDsArrayList.add(Integer.valueOf(values[0]));
+                    }
                 }
-            }
-            fileReader.close();
-            if (!playerIDsArrayList.isEmpty()) {
-                int[] playerIDs = new int[playerIDsArrayList.size()];
-                for (int i = 0; i < playerIDsArrayList.size(); i++) {
-                    playerIDs[i] = playerIDsArrayList.get(i);
+                fileReader.close();
+                if (!playerIDsArrayList.isEmpty()) {
+                    int[] playerIDs = new int[playerIDsArrayList.size()];
+                    for (int i = 0; i < playerIDsArrayList.size(); i++) {
+                        playerIDs[i] = playerIDsArrayList.get(i);
+                    }
+                    return playerIDs;
                 }
-                return playerIDs;
+                return new int[0];
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-            return new int[0];
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        }finally {
+            writeLock.unlock();
         }
     }
 
@@ -233,34 +263,39 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     }
 
     private static void removePlayerFromFile(String filename, int playerID) {
-        File inputFile = new File(filename);
-        File tempFile = new File("src/networking/database/temp.csv");
-        boolean playerFound = false;
-        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] values = line.split(",");
-                // If it's the correct player, update the field
-                if (!(Integer.parseInt(values[0]) == playerID)) {
-                    writer.write(String.join(",",line));
-                    writer.newLine();
-                }else{
-                    playerFound = true;
+        writeLock.lock();
+        try {
+            File inputFile = new File(filename);
+            File tempFile = new File("src/networking/database/temp.csv");
+            boolean playerFound = false;
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] values = line.split(",");
+                    // If it's the correct player, update the field
+                    if (!(Integer.parseInt(values[0]) == playerID)) {
+                        writer.write(String.join(",", line));
+                        writer.newLine();
+                    } else {
+                        playerFound = true;
+                    }
                 }
+                reader.close();
+                writer.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-            reader.close();
-            writer.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        if (!playerFound) {
-            throw new RuntimeException("Could not find player with id " + playerID);
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
+            if (!playerFound) {
+                throw new RuntimeException("Could not find player with id " + playerID);
+            }
+            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+                System.out.println("File updated successfully.");
+            } else {
+                System.out.println("Error updating file.");
+            }
+        }finally {
+            writeLock.unlock();
         }
     }
 
@@ -274,28 +309,33 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     }
 
     private static void backupDatabaseFile(String filename, String fileBackupName){
-        if (!filename.equals(fileBackupName)) {
-            File fileToBackup = new File(filename);
-            File backupFile = new File(fileBackupName);
-            if (backupFile.exists()) {
-                backupFile.delete();
-            }
-            if (fileToBackup.exists()) {
-                try (BufferedReader reader = new BufferedReader(new FileReader(fileToBackup));
-                     BufferedWriter writer = new BufferedWriter(new FileWriter(backupFile))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        writer.write(line);
-                        writer.newLine();
-                    }
-                    reader.close();
-                    writer.close();
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
+        writeLock.lock();
+        try {
+            if (!filename.equals(fileBackupName)) {
+                File fileToBackup = new File(filename);
+                File backupFile = new File(fileBackupName);
+                if (backupFile.exists()) {
+                    backupFile.delete();
                 }
-            } else {
-                throw new RuntimeException("File does not exist.");
+                if (fileToBackup.exists()) {
+                    try (BufferedReader reader = new BufferedReader(new FileReader(fileToBackup));
+                         BufferedWriter writer = new BufferedWriter(new FileWriter(backupFile))) {
+                        String line;
+                        while ((line = reader.readLine()) != null) {
+                            writer.write(line);
+                            writer.newLine();
+                        }
+                        reader.close();
+                        writer.close();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    throw new RuntimeException("File does not exist.");
+                }
             }
+        }finally {
+            writeLock.unlock();
         }
     }
 
