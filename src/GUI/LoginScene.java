@@ -9,6 +9,7 @@ public class LoginScene extends Scene {
 
     private JPanel loginPanel;
     private JPanel divLoginPanel;
+    private JPanel divUserInfoPanel;
     private JLabel loginTitle;
     private JButton createAccountButton;
     private JButton submitButton;
@@ -36,41 +37,42 @@ public class LoginScene extends Scene {
         loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel();
         divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
+        divUserInfoPanel = new JPanel();
+
 
 
         loginTitle = new JLabel("LOGIN");
         loginTitle.setFont(new Font("Arial", Font.BOLD, 50));
         loginTitle.setForeground(CustomColor.WHITE_2);
-        loginTitle.setBorder(BorderFactory.createEmptyBorder(0,150,0,0));
+        loginTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         usernameLabel = new JLabel("Username");
         usernameLabel.setFont(new Font("Serif", Font.PLAIN,25));
         usernameLabel.setForeground(CustomColor.WHITE_2);
-        usernameLabel.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+        usernameLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
 
         usernameField = new JTextField();
-        usernameField.setPreferredSize(new Dimension(400, 30));
-        usernameField.setMaximumSize(new Dimension(400, 30));
+        usernameField.setPreferredSize(new Dimension(300, 30));
+        usernameField.setMaximumSize(new Dimension(300, 30));
         usernameField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3)); // 3px black border
-        usernameField.setBounds(150,200,300,30);
 
 
 
         passwordLabel = new JLabel("Password");
         passwordLabel.setFont(new Font("Serif", Font.PLAIN,25));
         passwordLabel.setForeground(CustomColor.WHITE_2);
-        passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+        passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
         passwordField = new JPasswordField();
-        passwordField.setPreferredSize(new Dimension(400, 30));
-        passwordField.setMaximumSize(new Dimension(400, 30));
+        passwordField.setPreferredSize(new Dimension(300, 30));
+        passwordField.setMaximumSize(new Dimension(300, 30));
         passwordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
         labelToCreateAccount = new JLabel("If you don't have an account, click here to create one!");
         labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
         labelToCreateAccount.setForeground(CustomColor.WHITE_2);
-        passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+
 
         createAccountButton = new JButton("Create Account");
         createAccountButton.setPreferredSize(new Dimension(100, 30));
@@ -98,22 +100,58 @@ public class LoginScene extends Scene {
         divLoginPanel.setBackground(CustomColor.BLUE_2);
         divLoginPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK,3));
 
+        divUserInfoPanel.setBackground(CustomColor.BLUE_2);
 
         divLoginPanel.add(loginTitle);
         divLoginPanel.add(Box.createRigidArea(new Dimension(0, 10))); // 20px vertical space
-        divLoginPanel.add(usernameLabel);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-        divLoginPanel.add(usernameField);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-        divLoginPanel.add(passwordLabel);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-        divLoginPanel.add(passwordField);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-        divLoginPanel.add(submitButton);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-        divLoginPanel.add(labelToCreateAccount);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-        divLoginPanel.add(createAccountButton);
+
+        Box verticalUsernameBox = Box.createVerticalBox();
+        verticalUsernameBox.add(usernameLabel);
+        verticalUsernameBox.add(usernameField);
+        verticalUsernameBox.add(Box.createVerticalStrut(10));
+        verticalUsernameBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+
+        Box verticalPasswordBox = Box.createVerticalBox();
+        verticalPasswordBox.add(passwordLabel);
+        verticalPasswordBox.add(passwordField);
+        verticalPasswordBox.add(Box.createVerticalStrut(10));
+        verticalPasswordBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+
+        Box submitBox = Box.createVerticalBox();
+        submitBox.add(submitButton);
+        submitBox.add(Box.createVerticalStrut(10));
+        submitBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
+
+        Box createAccountBox = Box.createVerticalBox();
+        createAccountBox.add(createAccountButton);
+        createAccountBox.add(Box.createVerticalStrut(10));
+        createAccountBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
+
+        Box verticalBox = Box.createVerticalBox();
+        verticalBox.setBorder(BorderFactory.createEmptyBorder(0,50,0,0));
+
+        verticalBox.add(verticalUsernameBox);
+        verticalBox.add(verticalPasswordBox);
+        verticalBox.add(submitBox);
+        verticalBox.add(Box.createVerticalStrut(10));
+        verticalBox.add(labelToCreateAccount);
+        verticalBox.add(createAccountBox);
+
+        divUserInfoPanel.add(verticalBox);
+
+//        divUserInfoPanel.add(usernameLabel);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(usernameField);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(passwordLabel);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(passwordField);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(submitButton);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(labelToCreateAccount);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(createAccountButton);
 
         createAccountButton.addActionListener(new ActionListener() {
             @Override
@@ -134,6 +172,8 @@ public class LoginScene extends Scene {
                 new GameLibraryScene(window);
             }
         });
+
+        divLoginPanel.add(divUserInfoPanel);
         loginPanel.add(divLoginPanel);
         window.setSize(width, height);  // Set a fixed size
         window.setResizable(false); // Optional: Prevent resizing
