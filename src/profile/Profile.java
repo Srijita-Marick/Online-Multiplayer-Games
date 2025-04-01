@@ -7,10 +7,10 @@ import networking.ProfileDatabaseManager;
 import java.util.ArrayList;
 
 public class Profile {
-    private int userID;
+    private final int userID;
     private String username;
     private String password;
-    private int salt;
+    private String salt;
     private String email;
     private String bio;
     private int avatar;
@@ -20,21 +20,22 @@ public class Profile {
     private int gamesPlayed;
     private int timePlayed;
     private NotificationCentre notificationCentre;
+    public ProfileCommunityTab communityTab;
 
 
     /**
      * Constructor for new users. This is for authentication. Checks the database and assigns a unique userid.
      * Likely, the avatar will be null since they might not have selected those yet.
      */
-    Profile(String username, String password, String email, int avatar){
+    Profile(String username, String password, String salt, String email, int avatar){
 
         // assigning a unique userID (not yet in data base)
-        userID = ProfileDatabaseManager.getNextID();
-        ProfileDatabaseManager.setNextID(userID+1);
 
         // adding values to the profile object
+        this.userID = findNextID();
         this.username = username;
         this.password = password;
+        this.salt = salt;
         this.email = email;
         this.avatar = avatar;
 
@@ -42,8 +43,39 @@ public class Profile {
         ProfileDatabaseManager.createNewProfile(userID);
         ProfileDatabaseManager.setPlayerUsername(userID, username);
         ProfileDatabaseManager.setPlayerPass(userID, password);
+        ProfileDatabaseManager.setPlayerSalt(userID, salt);
         ProfileDatabaseManager.setEmail(userID, email);
         ProfileDatabaseManager.setAvatar(userID, avatar);
+    }
+
+    /**
+     * @return the next available UserID
+     */
+    private static int findNextID() {
+        int[] ids = ProfileDatabaseManager.getAllPlayerIDs();
+        int userID = 10000000;    // default value if there's no IDs taken yet
+
+        if (ids.length>0){      // if there are existing IDs, then we must make sure ours isn't taken
+
+            /*  in case there is an error in the order of the array, we will always double-check that it's unique by
+                iterating through the existing IDs
+            */
+
+            boolean unique = false; // this indicates that the ID is taken, turns true once it is confirmed unique
+
+            while(!unique){
+                unique = true;
+                userID= ids[ids.length-1]+1;     // the next available ID
+                for(int id: ids){
+                    if (id==userID){
+                        unique = false;         // make sure we run through this again
+                        userID++;               // iterate to the next ID
+                        break;
+                    }
+                }
+            }
+        }
+        return userID;
     }
 
     public int getID() {
@@ -133,9 +165,9 @@ public class Profile {
         return salt;
     }
 
-    public void setSalt(int salt) {
+    public void setSalt(String salt) {
         this.salt = salt;
-        ProfileDatabaseManager.setSalt(userID, salt);   // salt is not yet added to database
+        ProfileDatabaseManager.setPlayerSalt(userID, salt);   // salt is not yet added to database
     }
 
     public int getAvatar() {
