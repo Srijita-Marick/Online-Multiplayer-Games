@@ -31,25 +31,29 @@ public class ConnectFourModel extends GameModel {
      * @return
      */
     protected boolean winforwardDiagonal(Piece piece) {
-        if (getHorizontalLineLength(piece.getRow()-1, piece.getCol()+1, piece.getClass())==4){
+        if (getForwardSlashLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
         }
         return false;
     }
     // stay in the same column and keep moving up to check for a win
     protected boolean winColumn(Piece piece) {
-        if (getHorizontalLineLength(piece.getRow()+1, piece.getCol(), piece.getClass())==4){
+        if (getVerticalLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
         }
         return false;
     }
     // check the top row of that specific column. as long as it is null, the board is not full yet
-    public boolean checkFull( int column) {
+    protected boolean checkFull( int column) {
         if(board[0][column]==null){
             return false;
         }else{
             return true;
         }
+    }
+    protected int dropPiece(int col){
+        //The logic of playing a piece
+        return 0; //for now, should return the row number
     }
     @Override
     public String toString(){
@@ -61,6 +65,13 @@ public class ConnectFourModel extends GameModel {
             printout.append( "\n" );
         }
         return printout.toString();
+    }
+
+    public boolean draw() {
+        /*
+        TODO: implement this method
+         */
+        return false;
     }
     // Check functions, like win conditions or full board
     // winCol(piece) - C

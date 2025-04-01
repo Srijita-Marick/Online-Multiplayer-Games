@@ -6,9 +6,4 @@ public class BlueCircle extends ConnectFourPiece {
     public BlueCircle(int row, int col) {
         super( row, col, HOLLOW_CIRCLE, TEAM_1 );
     }
-
-    @Override
-    public boolean isValidMovementPattern(int toRow, int toCol) {
-        return false;
-    }
 }
