@@ -121,6 +121,26 @@ public class ClientHandler implements Runnable {
 
 
                 case "FINDGAME":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        if (gameNameObj instanceof String && playerIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int playerID = ((Number) playerIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean gameFound = findGame(playerID, gameName);
+                            sendResponseToRequester(gameFound ? "Game found" : "No game found");
+                        } else {
+                            sendResponseToRequester("Invalid data types for FINDGAME");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for FINDGAME");
+                    }
+                    break;
+
                 case "HOSTMATCH":
                     String gameName = null;
                     Integer playerID = null;
@@ -248,6 +268,12 @@ public class ClientHandler implements Runnable {
         // This stub returns true to indicate success.
         return true;
     }
+
+    public boolean findGame(int playerID, String gameName) {
+        // Stub: Replace with actual game finding logic.
+        return true;
+    }
+
 
 
     // Send response to the requester only
