@@ -7,7 +7,7 @@ import networking.ProfileDatabaseManager;
 import java.util.ArrayList;
 
 public class Profile {
-    private int userID;
+    private final int userID;
     private String username;
     private String password;
     private String salt;
