@@ -10,7 +10,7 @@ public class Profile {
     private int userID;
     private String username;
     private String password;
-    private int salt;
+    private String salt;
     private String email;
     private String bio;
     private int avatar;
@@ -27,7 +27,7 @@ public class Profile {
      * Constructor for new users. This is for authentication. Checks the database and assigns a unique userid.
      * Likely, the avatar will be null since they might not have selected those yet.
      */
-    Profile(String username, String password, String email, int avatar){
+    Profile(String username, String password, String salt, String email, int avatar){
 
         // assigning a unique userID (not yet in data base)
 
@@ -35,6 +35,7 @@ public class Profile {
         this.userID = findNextID();
         this.username = username;
         this.password = password;
+        this.salt = salt;
         this.email = email;
         this.avatar = avatar;
 
@@ -42,6 +43,7 @@ public class Profile {
         ProfileDatabaseManager.createNewProfile(userID);
         ProfileDatabaseManager.setPlayerUsername(userID, username);
         ProfileDatabaseManager.setPlayerPass(userID, password);
+        ProfileDatabaseManager.setPlayerSalt(userID, salt);
         ProfileDatabaseManager.setEmail(userID, email);
         ProfileDatabaseManager.setAvatar(userID, avatar);
     }
@@ -163,9 +165,9 @@ public class Profile {
         return salt;
     }
 
-    public void setSalt(int salt) {
+    public void setSalt(String salt) {
         this.salt = salt;
-        ProfileDatabaseManager.setSalt(userID, salt);   // salt is not yet added to database
+        ProfileDatabaseManager.setPlayerSalt(userID, salt);   // salt is not yet added to database
     }
 
     public int getAvatar() {
