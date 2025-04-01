@@ -186,9 +186,9 @@ public class MatchDatabaseManagerTest {
         MatchDatabaseManager.addTimePlayed(testPlayerId1,Game.ConnectFour,1);
         MatchDatabaseManager.addTimePlayed(testPlayerId1,Game.TicTacToe,1);
 
-        assertEquals(13,MatchDatabaseManager.getGamesPlayed(testPlayerId1,Game.Chess));
-        assertEquals(6,MatchDatabaseManager.getGamesPlayed(testPlayerId1,Game.ConnectFour));
-        assertEquals(16,MatchDatabaseManager.getGamesPlayed(testPlayerId1,Game.TicTacToe));
+        assertEquals(13,MatchDatabaseManager.getTimePlayed(testPlayerId1,Game.Chess));
+        assertEquals(6,MatchDatabaseManager.getTimePlayed(testPlayerId1,Game.ConnectFour));
+        assertEquals(16,MatchDatabaseManager.getTimePlayed(testPlayerId1,Game.TicTacToe));
     }
 
 
@@ -219,4 +219,5 @@ public class MatchDatabaseManagerTest {
         assertEquals("PPPPPPPPPPPPP", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.ConnectFour)[1]);
         assertEquals("LLLLLLLLLLLLL", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.TicTacToe)[1]);
     }
+
 }

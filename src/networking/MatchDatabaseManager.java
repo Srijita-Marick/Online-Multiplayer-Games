@@ -47,7 +47,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             case Game.ConnectFour: index = 5; break;
             case Game.TicTacToe: index = 9; break;
         }
-        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS);
+        if (values.length > 0){
+            return Integer.parseInt(values[index]);
+        }
+        return -1;
     }
 
 //    public static int setPlayerELO(int playerID, Game game, int elo) {
@@ -140,7 +144,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             case Game.ConnectFour: index = 6; break;
             case Game.TicTacToe: index = 10; break;
         }
-        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS);
+        if (values.length > 0){
+            return Integer.parseInt(values[index]);
+        }
+        return -1;
     }
 
     public static int setGameWins(int playerID, int gameWins, Game game){
@@ -200,7 +208,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             case Game.ConnectFour: index = 7; break;
             case Game.TicTacToe: index = 11; break;
         }
-        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS);
+        if (values.length > 0){
+            return Integer.parseInt(values[index]);
+        }
+        return -1;
     }
 
     public static int setGamesPlayed(int playerID, int gamesPlayed, Game game){
@@ -259,7 +271,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             case Game.ConnectFour: index = 8; break;
             case Game.TicTacToe: index = 12; break;
         }
-        return Integer.parseInt(readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS)[index]);
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS);
+        if (values.length > 0){
+            return Integer.parseInt(values[index]);
+        }
+        return -1;
     }
 
     public static int setTimePlayed(int playerID, int timePlayed, Game game){
@@ -275,8 +291,11 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
 
     public static int addTimePlayed(int playerID, Game game, int newTimePlayed){
         int timePlayed = getTimePlayed(playerID, game);
+        System.out.println(timePlayed);
+        System.out.println(newTimePlayed);
         if (timePlayed >= 0){
             timePlayed += newTimePlayed;
+            System.out.println((timePlayed));
             return setTimePlayed(playerID, timePlayed, game);
         }
         return -1;
@@ -364,15 +383,15 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public static Game getMatchGameType(String matchID) {
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-        String typeStringValue = values[1];
-        if (typeStringValue.equals("Chess")){
-            return Game.Chess;
-        }
-        else if (typeStringValue.equals("ConnectFour")){
-            return Game.ConnectFour;
-        }
-        else if (typeStringValue.equals("TicTacToe")){
-            return Game.TicTacToe;
+        if (values.length > 0) {
+            String typeStringValue = values[1];
+            if (typeStringValue.equals("Chess")) {
+                return Game.Chess;
+            } else if (typeStringValue.equals("ConnectFour")) {
+                return Game.ConnectFour;
+            } else if (typeStringValue.equals("TicTacToe")) {
+                return Game.TicTacToe;
+            }
         }
         return null;
     }
@@ -413,7 +432,10 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public static int[] getPlayersOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-        return new int[]{Integer.parseInt(values[1]),Integer.parseInt(values[2])};
+        if (values.length > 0) {
+            return new int[]{Integer.parseInt(values[1]), Integer.parseInt(values[2])};
+        }
+        return new int[0];
     }
     public static int setPlayersOfMatch(String matchID, int player1ID, int player2ID){
         if (matchID.length() == MATCH_ID_LENGTH && player1ID != player2ID){
@@ -445,7 +467,10 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public static String getOutcomeOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-        return values[4];
+        if (values.length > 0){
+            return values[4];
+        }
+        return null;
     }
     public static int setOutcomeOfMatch(String matchID, String outcome){
         if (matchID.length() == MATCH_ID_LENGTH) {
@@ -486,7 +511,9 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         String filename = "src/networking/database/match_history.csv";
         if(getOutcomeOfMatch(matchID).equals("Winner")){
             String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-            return Integer.parseInt(values[5]);
+            if (values.length > 0){
+                return Integer.parseInt(values[5]);
+            }
         }
         return -1;
     }
@@ -527,7 +554,10 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public static int getTotalMovesOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-        return Integer.parseInt(values[6]);
+        if (values.length > 0){
+            return Integer.parseInt(values[6]);
+        }
+        return -1;
     }
     public static int setTotalMovesOfMatch(String matchID, int totalMoves){
         if (matchID.length() == MATCH_ID_LENGTH && totalMoves >= 0) {
@@ -557,7 +587,10 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public static int getMatchTimeOfMatch(String matchID){
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
-        return Integer.parseInt(values[7]);
+        if (values.length > 0){
+            return Integer.parseInt(values[7]);
+        }
+        return -1;
     }
 
     public static int setMatchTimeOfMatch(String matchID, int matchTime){
@@ -577,7 +610,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,%d,%d,%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves,matchTime));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~%d~%d~%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves,matchTime));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
             addGamePlayed(player1ID,game);
@@ -600,7 +633,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s,%s,%d,%d,%s,-1,%d,%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves,matchTime));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~-1~%d~%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves,matchTime));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
             addGamePlayed(player1ID,game);
