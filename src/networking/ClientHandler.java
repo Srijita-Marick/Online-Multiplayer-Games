@@ -154,6 +154,23 @@ public class ClientHandler implements Runnable {
                         sendResponse("Missing required fields for registration");
                     }
                     break;
+                
+                case "updateProfile":
+                    // For updating the profile, we require a username and new profile data
+                    if (request.has("username") && request.has("newBio")) {
+                        String username = request.getString("username");
+                        String newBio = request.getString("newBio");
+
+                        if (username instanceof String && newBio instanceof String) {
+                            boolean updateSuccess = updateProfile(username, newBio);
+                            sendResponse(updateSuccess ? "Profile updated successfully" : "Profile update failed");
+                        } else {
+                            sendResponse("Invalid data types for updateProfile");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for updateProfile");
+                    }
+                    break;
 
                 default:
                     sendResponse("Invalid action");
@@ -176,6 +193,7 @@ public class ClientHandler implements Runnable {
     private void sendResponse(String response) {
         out.println(response);
     }
+
 
     public static void main(String[] args) {
         // Test case for authentication conversion.
