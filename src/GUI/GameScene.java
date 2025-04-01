@@ -9,26 +9,28 @@ import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 abstract class GameScene extends Scene {
 
-    private JPanel gamePanel;
+    private JPanel gamePanel = new JPanel(new GridLayout(1, 1));
     protected JSplitPane splitPane;
-    private JPanel opponent;
-    private JPanel textPane;
-    private JTextField messageInput;
-    private JTextArea opponentName;
-    private JPanel gameArea;
+    private JPanel opponent = new JPanel(new GridBagLayout());
+    private JPanel textPane = new JPanel(new BorderLayout(5, 0));
+    private JTextField messageInput = new JTextField();
+    private JTextArea opponentName = new JTextArea();
+    private JPanel gameArea = new JPanel(new BorderLayout());
     private JScrollPane chatPane;
-    private JPanel topOfGame;
-    private JPanel botOfGame;
-    protected JPanel game;
-    private JButton sendMessageButton;
-    private JTextPane chatMessages;
-    private JPanel sendPanel;
-    private JPanel messagePanel;
+    private JPanel topOfGame = new JPanel();
+    private JPanel botOfGame = new JPanel();
+    protected JPanel game1 = new JPanel();
+    private JButton sendMessageButton = new JButton();
+    private JTextPane chatMessages = new JTextPane();
+    private JPanel communicationPanel = new JPanel(new BorderLayout());
+
     protected final int SIDE_BORDER = 10;
 
     GameScene (Window window) {
@@ -68,48 +70,48 @@ abstract class GameScene extends Scene {
 
         // Chat Section background
         Color chatBG = CustomColor.DARK_BLUE_2;
-        messagePanel.setBackground(chatBG);
-        messagePanel.setBorder(BorderFactory.createLineBorder(chatBG, 2));
-        sendPanel.setBackground(chatBG);
+        communicationPanel.setBackground(chatBG);
+        communicationPanel.setBorder(BorderFactory.createLineBorder(chatBG, 2));
         opponent.setBackground(chatBG);
         opponentName.setBackground(chatBG);
         textPane.setBackground(chatBG);
-        splitPane.setBackground(chatBG);
-        splitPane.setUI(new BasicSplitPaneUI() {
-            @Override
-            public BasicSplitPaneDivider createDefaultDivider() {
-                BasicSplitPaneDivider divider = super.createDefaultDivider();
-                divider.setBackground(chatBG); // Change the divider color here
-                return divider;
-            }
-        });
 
         // Text Areas and Send Button
         sendMessageButton.setBackground(CustomColor.WHITE_1);
         chatMessages.setBackground(CustomColor.WHITE_1);
 
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, gameArea, communicationPanel);
         splitPane.setDividerLocation(window.getWidth() * 7/10);
         splitPane.setResizeWeight(1);
         splitPane.setDividerSize(SIDE_BORDER);
+        splitPane.setBackground(chatBG);
+        splitPane.setUI(new BasicSplitPaneUI() {
+            @Override
+            public BasicSplitPaneDivider createDefaultDivider() {
+                BasicSplitPaneDivider divider = super.createDefaultDivider();
+                divider.setBackground(chatBG);
+                return divider;
+            }
+        });
 
-        game.setPreferredSize(new Dimension(-1, window.getHeight()));
-        game.setLayout(new GridLayout(1, 1));
+        game1.setPreferredSize(new Dimension(-1, window.getHeight()));
+        game1.setLayout(new GridLayout(1, 1));
 
         // TODO get opponents name
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
 
-        textPane.setPreferredSize(new Dimension(-1, window.getHeight()/30));
+        textPane.setAlignmentX(Component.LEFT_ALIGNMENT);
+        textPane.setBorder(BorderFactory.createLineBorder(textPane.getBackground(), 5));
 
-        topOfGame.setMinimumSize(new Dimension(-1, window.getHeight()/30));
         topOfGame.setBackground(CustomColor.DARK_BLUE_2);
-        botOfGame.setMinimumSize(topOfGame.getMinimumSize());
+
         botOfGame.setBackground(topOfGame.getBackground());
 
         opponent.setMinimumSize(new Dimension(-1, window.getHeight()/30 - 8));
 
-        messageInput.setPreferredSize(new Dimension(-1, window.getHeight()/30));
+        messageInput.setPreferredSize(new Dimension(Math.abs(splitPane.getDividerLocation() - window.getWidth()), 30));
         messageInput.setBackground(CustomColor.WHITE_1);
         messageInput.addKeyListener(new KeyAdapter() {
             @Override
@@ -127,6 +129,22 @@ abstract class GameScene extends Scene {
         sendMessageButton.addActionListener(e -> sendMessage());
 
         chatMessages.setFocusable(false);
+        // TODO make text bigger
+
+        chatPane = new JScrollPane(chatMessages);
+
+        gamePanel.add(splitPane);
+        communicationPanel.add(opponent, BorderLayout.PAGE_START);
+        communicationPanel.add(chatPane, BorderLayout.CENTER);
+        communicationPanel.add(textPane, BorderLayout.PAGE_END);
+        opponent.add(opponentName);
+
+        textPane.add(messageInput, BorderLayout.CENTER);
+        textPane.add(sendMessageButton, BorderLayout.LINE_END);
+        
+        gameArea.add(topOfGame, BorderLayout.PAGE_START);
+        gameArea.add(game1, BorderLayout.CENTER);
+        gameArea.add(botOfGame, BorderLayout.PAGE_END);
     }
 
     /**
@@ -153,7 +171,7 @@ abstract class GameScene extends Scene {
      * Submits text from messageInput is the field is not empty
      */
     private void sendMessage() {
-        if (!messageInput.getText().equals("")) {
+        if (!messageInput.getText().isEmpty()) {
             // TODO send message to networking? Someone lol
             addMessage(messageInput.getText(), "Player");
             messageInput.setText("");

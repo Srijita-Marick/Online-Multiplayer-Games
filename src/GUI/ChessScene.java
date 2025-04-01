@@ -52,27 +52,34 @@ public class ChessScene extends GameScene {
 
     ChessScene(Window window) {
         super(window);
+
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
         Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
-        chessPanel.setLayout(new GridBagLayout());
+        chessPanel = new JPanel(new GridBagLayout());
+        chessBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
+        roundBorder = new JPanel(new GridLayout(1, 1));
+
         chessPanel.setBackground(CustomColor.BLUE_2);
         chessPanel.setMaximumSize(gridSize);
         chessPanel.setBorder(BorderFactory.createLineBorder(chessPanel.getBackground(), SIDE_BORDER));
 
-        chessBoard.setLayout(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
         chessBoard.setBackground(CustomColor.DARK_BLUE_1);
+        chessBoard.setMaximumSize(gridSize);
+        chessBoard.setMinimumSize(gridSize);
 
         roundBorder.setMinimumSize(gridSize);
         roundBorder.setMaximumSize(gridSize);
         roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
-        roundBorder.setBackground(chessPanel.getBackground());
+        roundBorder.setBackground(null);
 
         initGrid();
         makeBoard();
 
-        game.add(chessPanel);
+        roundBorder.add(chessBoard);
+        chessPanel.add(roundBorder);
+        game1.add(chessPanel);
     }
 
     /**
@@ -91,7 +98,7 @@ public class ChessScene extends GameScene {
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(_ -> pieceClick(finalI, finalJ));
+                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
                 chessBoard.add(grid[i][j]);
             }
         }
@@ -110,15 +117,18 @@ public class ChessScene extends GameScene {
                 grid[selectedXY[0]][selectedXY[1]].setIcon(null);
             }
 
-            if ((selectedXY[0] + selectedXY[1]) % 2 == 0) grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.WHITE_1);
-            else grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.BLUE_1);
+            if ((selectedXY[0] + selectedXY[1]) % 2 == 0) grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.WHITE_2);
+            else grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.BLUE_2);
             pieceSelected = false;
         } else {
             selectedXY = new int[]{i, j};
 
             if (grid[i][j].getIcon() != null) {
-                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
-                else grid[i][j].setBackground(CustomColor.BLUE_2);
+                /*
+                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.BLUE_1);
+                else grid[i][j].setBackground(CustomColor.BLUE_1);
+                 */
+                grid[i][j].setBackground(CustomColor.BLUE_1);
                 pieceSelected = true;
             }
         }
