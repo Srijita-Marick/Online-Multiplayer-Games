@@ -23,18 +23,18 @@ public class ChessServerController extends GameServerController {
 
     }
 
-    @Override
+    @Deprecated
     public void gameInit() {
 
     }
 
-    @Override
+    @Deprecated
     public void gameEnd() {
 
     }
 
     @Override
-    public Map<long[], Piece[][]> gameLoop(int[] inputArray) {
+    public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         //This is for Networking
         Map<long[], Piece[][]> dictionary = new HashMap<>();
         int action = 0; // Default action to send back

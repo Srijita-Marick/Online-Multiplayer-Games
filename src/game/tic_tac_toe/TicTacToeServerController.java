@@ -39,7 +39,7 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.playerID() == playerID);
     }
 
-    @Override
+    @Deprecated
     public void gameInit() {
         /*
         Network code to initialize server
@@ -49,7 +49,7 @@ public class TicTacToeServerController extends GameServerController {
          */
     }
 
-    @Override
+    @Deprecated
     public void gameEnd() {
         /*
         Communicate to players that the game is over.
@@ -63,7 +63,7 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public Map<long[], Piece[][]> gameLoop(int[] inputArray) {
+    public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         /*
         Send game state to players.
          */

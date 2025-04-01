@@ -36,6 +36,8 @@ public abstract class GameServerController {
         this.players = new PlayerControllerList(maxPlayers);
     }
 
+    /*
+
     public void run() {
         gameInit();
         timeStart = System.currentTimeMillis();
@@ -45,6 +47,8 @@ public abstract class GameServerController {
         timeEnd = System.currentTimeMillis();
         gameEnd();
     }
+
+     */
 
     public boolean isPlaying() {
         return playing;
@@ -66,9 +70,5 @@ public abstract class GameServerController {
         return players.current();
     }
 
-    public abstract void gameInit();
-
-    public abstract void gameEnd();
-
-    public abstract Map<long[], Piece[][]> gameLoop(int[] inputArray);
+    public abstract Map<long[], Piece[][]> handleInput(long[] inputArray);
 }

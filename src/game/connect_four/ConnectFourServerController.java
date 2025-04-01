@@ -147,16 +147,7 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void gameInit() {
-
-    }
-
-    @Override
-    public void gameEnd() {
-    }
-
-    @Override
-    public  Map<long[], Piece[][]>gameLoop(int[] input) {
+    public  Map<long[], Piece[][]> handleInput(long[] inputArray) {
         // Call all the game functions, (Maybe)
         Map<long[], Piece[][]> dictionary = new HashMap<>();
         int action = 0; // Default action to send back
