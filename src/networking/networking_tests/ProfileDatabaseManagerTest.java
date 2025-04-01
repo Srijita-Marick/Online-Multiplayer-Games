@@ -149,6 +149,45 @@ public class ProfileDatabaseManagerTest {
         assertEquals(-1, ProfileDatabaseManager.setPlayerSalt(fakePlayerID, "ac23"));
     }
 
+    @Test
+    public void getAndSetFriendsRequests() throws Exception {
+        ProfileDatabaseManager.setFriendsRequests(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
+        assertEquals(988776655, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultFriendsRequests() throws Exception {
+        assertEquals(0,ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+    }
+
+    @Test
+    public void setFriendsRequestsWithNoPlayer() {
+        assertEquals(-1,ProfileDatabaseManager.setFriendsRequests(fakePlayerID, new int[]{}));
+    }
+
+    @Test
+    public void addFriendToFriendsRequests() {
+        ProfileDatabaseManager.setFriendsRequests(testPlayerId1, new int[]{122334455});
+        assertEquals(1, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+
+        ProfileDatabaseManager.addRequest(testPlayerId1, 988776655);
+        assertEquals(2, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+        assertEquals(988776655, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[1]);
+        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeFriendFromFriendsRequests() {
+        ProfileDatabaseManager.setFriendsRequests(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+        ProfileDatabaseManager.removeFriendRequest(testPlayerId1, 988776655);
+        assertEquals(1, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
+    }
+
+
+
 
 }
 
