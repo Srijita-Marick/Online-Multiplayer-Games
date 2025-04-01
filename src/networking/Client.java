@@ -108,6 +108,7 @@ public class Client {
         }
     }
 
+    // THESE FUNCTIONS ARE TO BE CALLED BY GUI
     public boolean userLogin(String username, String password) throws InterruptedException {
         Map<String, Object> data = new HashMap<>();
         data.put("username", username);
@@ -117,9 +118,33 @@ public class Client {
 
         String jsonResponse = responseQueue.take();
         JSONObject json = new JSONObject(jsonResponse);
-        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
-        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
-        return (boolean) dataMap.get("result");
+        return json.getBoolean("data");
+    }
+
+    public boolean userRegister(String email, String password, String user, String confirmPass) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("email", email);
+        data.put("password", password);
+        data.put("user", user);
+        data.put("confirmPass", confirmPass);
+        String jsonString = convertToJSON("REGISTER", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return json.getBoolean("data");
+    }
+
+    public boolean updateProfile(String user, String newBio) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("user", user);
+        data.put("newBio", newBio);
+        String jsonString = convertToJSON("UPDATEPROFILE", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return json.getBoolean("data");
     }
 
     public static void main(String[] args) throws IOException {
