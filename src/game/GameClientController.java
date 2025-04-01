@@ -9,5 +9,21 @@ public abstract class GameClientController {
         this.playerID = playerID;
     }
 
-    public abstract void run();
+    public long getPlayerID() {
+        return playerID;
+    }
+
+    public String getMatchID() {
+        return MatchID;
+    }
+
+    public Piece[][] getBoard() {
+        return board;
+    }
+
+    public abstract void updateBoard();
+
+    public abstract boolean isTurn();
+
+    public abstract void sendInput(int[] input);
 }

@@ -1,14 +1,17 @@
 package leaderboard;
 
 import match_making.Game; // This isn't where I'd like it to be, perhaps we move this enum to networking?
-import networking.DatabaseManager;
+import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
+
 import java.util.Arrays;
 
 public class GameStatistics {
     private final Integer accountID;
     private final Integer wins;
     private Integer elo;
-    private final DatabaseManager db;
+    private final MatchDatabaseManager matchDB;
+    private final ProfileDatabaseManager profileDB;
     private final Integer gamesPlayed;
     private final Integer timePlayed;
     private float winRate;
@@ -19,14 +22,15 @@ public class GameStatistics {
      * @param accountID Globally unique identifier of a user's account.
      * @param game Identifier of a game.
      */
-    public GameStatistics(Integer accountID, Game game, DatabaseManager db) {
+    public GameStatistics(Integer accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        this.db = db;
-        if (db != null) {
-            this.wins = db.getGameWins(accountID, game);
-            this.elo = db.getPlayerELO(accountID);
-            this.gamesPlayed = db.getGamesPlayed(accountID, game);
-            this.timePlayed = db.getTimePlayed(accountID, game);
+        this.matchDB = matchDB;
+        this.profileDB = profileDB;
+        if (matchDB != null) {
+            this.wins = matchDB.getGameWins(accountID, game);
+            this.elo = matchDB.getPlayerELO(accountID, game);
+            this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
+            this.timePlayed = matchDB.getTimePlayed(accountID, game);
         }
         else{
             // defaults if the db is null
@@ -35,7 +39,6 @@ public class GameStatistics {
             this.gamesPlayed = 0;
             this.timePlayed = 0;
         }
-
     }
 
     public Integer getWins() {
@@ -48,11 +51,9 @@ public class GameStatistics {
      * @return Whether the other user is the friend of the owner of this GameStatistics object.
      */
     public boolean isFriend(int otherUserID) {
-        if (db != null) {
-            int[] friends = db.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
-            if (friends != null) {
-                return Arrays.stream(friends).anyMatch(id -> id == otherUserID);
-            }
+        if (profileDB != null) {
+            int[] friends = profileDB.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
+            return Arrays.stream(friends).anyMatch(id -> id == otherUserID);
         }
         return false;
     }
@@ -91,11 +92,10 @@ public class GameStatistics {
             throw new IllegalArgumentException("ELO must be a non-negative.");
         }
 
-        if (db == null) {
+        if (matchDB == null) {
             throw new IllegalStateException("Database is not initialized.");
         }
 
-        db.updatePlayerElo(accountID, newElo);
         this.elo = newElo;  // Update the local field
     }
 

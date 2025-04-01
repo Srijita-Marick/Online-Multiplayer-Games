@@ -13,7 +13,7 @@ import java.awt.event.ActionListener;
  * </pre>
  * This was created early on to help get an idea of how a board game would be made in Java and to help inspire the design of reusable board game components.
  * <p> </p>
- * ChatGPT WAS used to help learn how the Java Swing and Abstract Window Toolkit frameworks may be used to make the game render and take user input.
+ * ChatGPT WAS used to help learn how the Java Swing and Abstract GUI.Window Toolkit frameworks may be used to make the game render and take user input.
  * ChatGPT WAS NOT used to provide final implementations.
  */
 public class TicTacToe_Prototype extends JFrame implements ActionListener {
