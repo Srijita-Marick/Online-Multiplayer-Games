@@ -40,14 +40,14 @@ public class ChessScene extends GameScene {
     private Boolean pieceSelected = false;
     private int[] selectedXY;
     private final int[][] START_BOARD = {
-            {7, 8, 9, 0, 0, 9, 8, 7},
+            {7, 8, 9, 11, 10, 9, 8, 7},
             {6, 6, 6, 6, 6, 6, 6, 6},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 2, 3, 0, 0, 3, 2, 1},
+            {1, 2, 3, 5, 4, 3, 2, 1},
     };
 
     ChessScene(Window window) {
@@ -140,8 +140,8 @@ public class ChessScene extends GameScene {
      */
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","WhiteQueen",
-                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","BlackQueen"
+                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "TempWhiteKing","TempWhiteQueen",
+                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "TempBlackKing","TempBlackQueen"
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {
