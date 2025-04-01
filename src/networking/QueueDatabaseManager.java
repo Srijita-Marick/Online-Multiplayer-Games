@@ -115,6 +115,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_QUEUE,String.valueOf(attempts),1);
     }
 
+
     public static int addPlayerMatchmakingAttempt(int playerID, Game game){
         String filename = queueFileRequired(game);
         int attempts = getPlayerMatchmakingAttempts(playerID, game);
@@ -218,11 +219,11 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         return filename;
     }
     public static String lobbyFileRequired(Game game){
-        String filename = "src/networking/database/lobby_matches/chess_matches.csv";
+        String filename = "src/networking/database/lobby_matches/chess_host_ids.csv";
         switch (game) {
-            case Chess: filename = "src/networking/database/lobby_matches/chess_matches.csv"; break;
-            case ConnectFour: filename = "src/networking/database/lobby_matches/connect_four_matches.csv"; break;
-            case TicTacToe: filename = "src/networking/database/lobby_matches/tic_tac_toe_matches.csv"; break;
+            case Chess: filename = "src/networking/database/lobby_matches/chess_host_ids.csv"; break;
+            case ConnectFour: filename = "src/networking/database/lobby_matches/connect_four_host_ids.csv"; break;
+            case TicTacToe: filename = "src/networking/database/lobby_matches/tic_tac_toe_host_ids.csv"; break;
         }
         return filename;
     }
