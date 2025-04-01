@@ -1,7 +1,8 @@
 package leaderboard;
 
 import match_making.Game;
-import networking.DatabaseManager;
+
+import static networking.MatchDatabaseManager.getPlayersOfMatch;
 
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
@@ -19,7 +20,7 @@ public class MatchInfo {
      * Gets the system-wide ID of a game. For example Chess would have a separate ID from Checkers.
      * @return Globally unique identifier for a game.
      */
-    public Game getGameID() {
+    public Game getGame() {
         return game;
     }
 
@@ -79,12 +80,11 @@ public class MatchInfo {
      * Unimplemented stub currently. Construct from a database using a matchID.
      * @param matchID The ID the match being retrieved from the database.
      * @param game The game which was played in the match.
-     * @param db The database manager object to retrieve the data from.
      */
-    public MatchInfo(int matchID, Game game, DatabaseManager db){
-        this.player1ID = 1;
-        this.player2ID = 2;
-        this.game = Game.Chess;
+    public MatchInfo(int matchID, Game game){
+        this.game = game;
+        player1ID = 1;
+        player2ID = 2;
     }
 
 }
