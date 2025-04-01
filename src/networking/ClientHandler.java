@@ -78,11 +78,115 @@ public class ClientHandler implements Runnable {
             Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
 
             switch (type) {
-                // TO DO : REWRITE THE ALGORITHM AND CHANGE CASES TO CAP
-                case "login":
-                case "register":
-                case "updateProfile":
-                case "requestMatch":
+                case "LOGIN":
+                    if (request.has("username") && request.has("password")) {
+                        String username = request.getString("username");
+                        String password = request.getString("password");
+
+                        if (username instanceof String && password instanceof String) {
+                            boolean loginSuccess = userLogin(username, password);
+                            sendResponse(loginSuccess ? "Login successful" : "Login failed");
+                        } else {
+                            sendResponse("Invalid data types for login");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for login");
+                    }
+                    break;
+
+                case "REGISTER":
+                    if (request.has("email") && request.has("password") && request.has("username") && request.has("confirmPassword")) {
+                        String email = request.getString("email");
+                        String user = request.getString("username");
+                        String pass = request.getString("password");
+                        String confirmPass = request.getString("confirmPassword");
+
+                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                            boolean registerSuccess = userRegister(email, pass, user, confirmPass);
+                            sendResponse(registerSuccess ? "Registration successful" : "Registration failed");
+                        } else {
+                            sendResponse("Invalid data types for registration");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for registration");
+                    }
+                    break;
+
+                case "UPDATEPROFILE":
+                    if (request.has("username") && request.has("newBio")) {
+                        String username = request.getString("username");
+                        String newBio = request.getString("newBio");
+
+                        if (username instanceof String && newBio instanceof String) {
+                            boolean updateSuccess = updateProfile(username, newBio);
+                            sendResponse(updateSuccess ? "Profile updated successfully" : "Profile update failed");
+                        } else {
+                            sendResponse("Invalid data types for updateProfile");
+                        }
+                    } else {
+                        sendResponse("Missing required fields for updateProfile");
+                    }
+                    break;
+
+                case "HOSTMATCH":
+                    // For HOSTMATCH, we require gameName and playerID
+                    if (request.has("gameName") && request.has("playerID")) {
+                        String gameName = request.getString("gameName").toLowerCase();
+                        int playerID = request.getInt("playerID");
+
+                        // Validate the game name is one of the supported games
+                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                            sendResponse("Invalid game requested: " + gameName);
+                            break;
+                        }
+
+                        // Call the combined hostMatch method
+                        boolean hostSuccess = hostMatch(playerID, gameName);
+                        sendResponse(hostSuccess ? "Host match successful" : "Host match failed");
+                    } else {
+                        sendResponse("Missing required fields for HOSTMATCH");
+                    }
+                    break;
+                
+                case "UNHOSTMATCH":
+                    // Unhosting a match: cancel the hosting of a match by the host.
+                    if (request.has("gameName") && request.has("playerID")) {
+                        String gameName = request.getString("gameName").toLowerCase();
+                        int playerID = request.getInt("playerID");
+
+                        // Validate the game name
+                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                            sendResponse("Invalid game requested: " + gameName);
+                            break;
+                        }
+
+                        boolean unhostSuccess = unhostMatch(playerID, gameName);
+                        sendResponse(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
+                    } else {
+                        sendResponse("Missing required fields for UNHOSTMATCH");
+                    }
+                    break;
+
+                case "JOINMATCH":
+                    // Joining a match: the request should include gameName, playerID of the joining player, and hostID.
+                    if (request.has("gameName") && request.has("playerID") && request.has("hostID")) {
+                        String gameName = request.getString("gameName").toLowerCase();
+                        int playerID = request.getInt("playerID");
+                        int hostID = request.getInt("hostID");
+
+                        // Validate the game name
+                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                            sendResponse("Invalid game requested: " + gameName);
+                            break;
+                        }
+
+                        boolean joinSuccess = joinMatch(playerID, hostID, gameName);
+                        sendResponse(joinSuccess ? "Join match successful" : "Join match failed");
+                    } else {
+                        sendResponse("Missing required fields for JOINMATCH");
+                    }
+                    break;
+
                 default:
                     sendResponse("Invalid action");
             }
@@ -112,12 +216,27 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean requestMatch(int playerID, String gameName) {
-        // This is where you integrate your matchmaking logic.
-        // For example, you might call a method like:
-        // return serverStub.findGame(playerID, gameName) != null;
-        return true; // Stub: assume match request is successful
+    public boolean hostMatch(int playerID, String gameName) {
+        // Route the request to the appropriate game module based on gameName.
+        // Example: if (gameName.equals("tic-tac-toe")) { return ticTacToeHostMatch(playerID); }
+        // For now, return true as a stub.
+        return true;
     }
+
+    public boolean unhostMatch(int playerID, String gameName) {
+        // Implement logic to cancel a hosted match.
+        // For example, remove the host's match entry from your matchmaker.
+        return true; // Stub: assume unhost is successful
+    }
+
+    public boolean joinMatch(int playerID, int hostID, String gameName) {
+        // Implement logic to add the player to the host's match.
+        // For example, validate that the host is hosting a match and add the player to that match.
+        return true; // Stub: assume join is successful
+    }
+
+
+
 
 
     private void sendResponse(String message) {
