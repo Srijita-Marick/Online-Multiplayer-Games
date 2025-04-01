@@ -127,7 +127,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
 //                String[] values = line.split(","); // Split the string by comma
 //                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
 //                    fileReader.close();
-//                    return values[5];
+//                    return values[8];
 //                }
 //            }
 //            fileReader.close();
@@ -140,7 +140,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
 //    public static int setPrivacyLevel(int playerID, String privacyLevel) {
 //        String filename = "src/networking/database/player_profile_info.csv";
 //        if (privacyLevel != null) {
-//            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 4);
+//            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 8);
 //        }
 //        return -1;
 //    }
@@ -329,14 +329,14 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     public static String getPlayerSalt(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
-        if (!values[8].equals("null")) {
-            return values[8];
+        if (!values[5].equals("null")) {
+            return values[5];
         }return null;
     }
 
     public static int setPlayerSalt(int playerID, String salt) {
         String filename = "src/networking/database/player_profile_info.csv";
-        return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, salt, 8);
+        return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, salt, 5);
     }
 
     // NAMES ARE A BIT CONFUSING
