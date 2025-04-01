@@ -220,7 +220,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         addLineToFile(playerMatchHistoryFile, String.format("%d,null,null,null",playerID));
 
         String playerProfileInfoFile = "src/networking/database/player_profile_info.csv";
-        addLineToFile(playerProfileInfoFile, String.format("%d,null,null,null,null,null,null,-1",playerID));
+        addLineToFile(playerProfileInfoFile, String.format("%d,null,null,null,null,null,0,-1",playerID));
 
         return 1;
     }
