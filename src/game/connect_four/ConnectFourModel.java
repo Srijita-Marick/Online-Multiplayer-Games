@@ -66,6 +66,13 @@ public class ConnectFourModel extends GameModel {
         }
         return printout.toString();
     }
+
+    public boolean draw() {
+        /*
+        TODO: implement this method
+         */
+        return false;
+    }
     // Check functions, like win conditions or full board
     // winCol(piece) - C
     // winRow(piece) - A

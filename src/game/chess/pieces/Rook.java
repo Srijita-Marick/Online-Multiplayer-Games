@@ -1,7 +1,7 @@
 package game.chess.pieces;
 
+import game.chess.ChessModel;
 import game.chess.ChessPiece;
-import game.GameModel;
 
 public class Rook extends ChessPiece {
     public Rook(int x, int y, char symbol, long ownerID) {
@@ -9,12 +9,12 @@ public class Rook extends ChessPiece {
     }
 
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         return startRow == endRow || startCol == endCol;
     }
 
     @Override
-    public boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
@@ -33,12 +33,12 @@ public class Rook extends ChessPiece {
             col += colStep;
         }
 
-        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         return targetPiece == null || targetPiece.getOwnerID() != this.getOwnerID();
     }
 
     @Override
-    public boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
@@ -57,7 +57,7 @@ public class Rook extends ChessPiece {
             col += colStep;
         }
 
-        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
     }
 }

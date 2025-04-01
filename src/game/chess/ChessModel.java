@@ -59,4 +59,10 @@ public class ChessModel extends GameModel {
     Check the locations where a Knight that could attack the origin may be:
     return true if there is a knight on the opposing team at one of those locations
      */
+    public boolean isUnderAttack(int row, int col, long ownerID) {
+        /*
+        TODO: fill in code
+         */
+        return false;
+    }
 }

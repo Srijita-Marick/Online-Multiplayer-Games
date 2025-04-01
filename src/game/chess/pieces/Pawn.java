@@ -1,26 +1,24 @@
 package game.chess.pieces;
 
+import game.chess.ChessModel;
 import game.chess.ChessPiece;
-import game.GameModel;
 
 public class Pawn extends ChessPiece {
-    private boolean firstMove;
 
     public Pawn(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
-        firstMove = true;
     }
 
     public boolean isFirstMove() {
-        return firstMove;
-    }
-
-    public void setFirstMove(boolean firstMove) {
-        this.firstMove = firstMove;
+        return switch ((int) getOwnerID()) {
+            case (int) TEAM_1 -> getRow() == 6; // row 6 = rank 2
+            case (int) TEAM_2 -> getRow() == 1; // row 1 = rank 7
+            default -> false;
+        };
     }
 
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
 
@@ -31,7 +29,7 @@ public class Pawn extends ChessPiece {
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
 
-        if (firstMove) {
+        if (isFirstMove()) {
             return (rankAdvancingDisplacement == 1 || rankAdvancingDisplacement == 2);
         }
         return (rankAdvancingDisplacement == 1);
@@ -56,7 +54,7 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -67,7 +65,7 @@ public class Pawn extends ChessPiece {
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int fileChangingDistance = Math.abs(deltaCol);
 
-        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
 
         if (fileChangingDistance == 0) {
             if (rankAdvancingDisplacement == 1 && targetPiece == null) {
@@ -88,12 +86,12 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValidAttackPattern(startRow, startCol, endRow, endCol)) {
             return false;
         }
 
-        ChessPiece targetPiece = game.getPieceAt(endRow, endCol);
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
     }
 }

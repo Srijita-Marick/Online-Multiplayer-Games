@@ -32,4 +32,10 @@ public abstract class ChessPiece extends Piece {
     public ChessPiece(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
     }
+
+    public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
+
+    public abstract boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game);
+
+    public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
 }

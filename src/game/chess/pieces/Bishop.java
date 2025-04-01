@@ -1,7 +1,7 @@
 package game.chess.pieces;
 
+import game.chess.ChessModel;
 import game.chess.ChessPiece;
-import game.GameModel;
 
 public class Bishop extends ChessPiece {
 
@@ -10,14 +10,14 @@ public class Bishop extends ChessPiece {
     }
 
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         return Math.abs(deltaRow) == Math.abs(deltaCol);
     }
 
     @Override
-    public boolean toCapture(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
@@ -27,7 +27,7 @@ public class Bishop extends ChessPiece {
     }
 
     @Override
-    public boolean toMove(int startRow, int startCol, int endRow, int endCol, GameModel game) {
+    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
