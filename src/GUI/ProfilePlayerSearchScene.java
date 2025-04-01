@@ -3,6 +3,11 @@ package GUI;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 public class ProfilePlayerSearchScene {
     private JPanel playerSearchPanel;
@@ -10,12 +15,13 @@ public class ProfilePlayerSearchScene {
     private JScrollPane playersScrollPane;
     private JTextField playerSearchArea;
 
+    private ArrayList<JPanel> playersInfoPanels = new ArrayList<>();
+
     private int playerCount = 100; // Temp
 
     public ProfilePlayerSearchScene(JFrame playerSearchWindow) {
         initializeComponents(playerSearchWindow);
         setupListeners(playerSearchWindow);
-
     }
 
     private void initializeComponents(JFrame playerSearchWindow) {
@@ -24,50 +30,95 @@ public class ProfilePlayerSearchScene {
         playerSearchPanel.setBackground(CustomColor.BLUE_2);
         playerSearchPanel.setLayout(null);
 
-        int playersPanelHeight = (int) ((((int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top)) * (0.005 + (0.13 * playerCount))); // :(
+        //int playersPanelHeight = (int) ((((int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top)) * (0.005 + (0.13 * playerCount))); // :(
         playersPanel = new JPanel();
         playersPanel.setBackground(CustomColor.BLUE_1);
         playersPanel.setLayout(null);
-        playersPanel.setPreferredSize(new Dimension(0, playersPanelHeight));
+        //playersPanel.setPreferredSize(new Dimension(0, playersPanelHeight));
 
-        // Allows the JPanel to scroll
         playersScrollPane = new JScrollPane(playersPanel);
         playersScrollPane.setBorder(null);
         playersScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         playersScrollPane.setBounds((int) (playerSearchWindow.getWidth() * 0.02), (int) (playerSearchWindow.getHeight() * 0.25), (int) (playerSearchWindow.getWidth() * 0.96), (int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top); // insets refers to title bar
-        playersScrollPane = editUIComponents(playersScrollPane); // Changes scroll bar to have a custom look
+        playersScrollPane = editUIComponents(playersScrollPane);
 
         playerSearchArea = new JTextField();
         playerSearchArea.setBounds((int) (playerSearchWindow.getWidth() * 0.20), (int) (playerSearchWindow.getHeight() * 0.10), (int) (playerSearchWindow.getWidth() * 0.60), (int) (playerSearchWindow.getHeight() * 0.10));
         playerSearchArea.setBackground(CustomColor.WHITE_1);
         playerSearchArea.setFont(new Font("", Font.PLAIN, (int) (playerSearchArea.getHeight() * 0.80))); // TODO choose and set the font
         playerSearchArea.setForeground(CustomColor.GRAY);
-        playerSearchArea.setText("search");
+        playerSearchArea.setText("search username");
 
         playerSearchPanel.add(playersScrollPane);
         playerSearchPanel.add(playerSearchArea);
 
-        displayPlayers(playerSearchWindow); // TODO don't display anyone unless the player asks to.
+        createPlayers(playerSearchWindow);
 
         playerSearchWindow.add(playerSearchPanel);
     }
 
-    private void displayPlayers(JFrame playerSearchWindow) {
+    private void createPlayers(JFrame playerSearchWindow) {
         for (int i = 0; i < playerCount; i++) {
-            initializePlayerInfoPanel(playerSearchWindow, i, "friend username " + i);
+            initializePlayerInfoPanel(i, "player username " + i);
+        }
+    }
+
+    private void setupListeners(JFrame playerSearchWindow) {
+        playerSearchArea.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (playerSearchArea.getText().equals("search username")) {
+                    playerSearchArea.setText("");
+                    playerSearchArea.setForeground(Color.BLACK);
+                }
+            }
+        });
+
+        playerSearchArea.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    findPlayerSearchResults(playerSearchWindow);
+                }
+            }
+        });
+    }
+
+
+    private void findPlayerSearchResults(JFrame playerSearchWindow) {
+        String enteredText = playerSearchArea.getText();
+
+        ArrayList<JPanel> visibleButtons = new ArrayList<>();
+
+        for (JPanel playersPanel : playersInfoPanels) {
+            if (!playersPanel.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                playersPanel.setVisible(false);
+            } else {
+                visibleButtons.add(playersPanel);
+            }
         }
 
+
+
+        int playersPanelHeight = (int) ((((int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top)) * (0.005 + (0.13 * visibleButtons.size())));
+        playersPanel.setPreferredSize(new Dimension(0, playersPanelHeight));
+        displayPlayerInfoPanels(visibleButtons);
     }
 
-    private void setupListeners(JFrame userSearchWindow) {
+    private void displayPlayerInfoPanels(ArrayList<JPanel> playersInfoPanels ) {
+        for (int i = 0; i < playersInfoPanels.size(); i++) {
+            playersInfoPanels.get(i).setLocation(0, (int) (playersScrollPane.getHeight() * 0.13) * i);
+            playersInfoPanels.get(i).setVisible(true);
+        }
     }
 
 
-    private void initializePlayerInfoPanel(JFrame playerSearchWindow, int playerCount, String username) {
+    private void initializePlayerInfoPanel(int playerCount, String username) {
         JPanel playerInfoPanel = new JPanel();
         playerInfoPanel.setLayout(null);
         playerInfoPanel.setBounds(0, (int) (playersScrollPane.getHeight() * 0.13) * playerCount, playersScrollPane.getWidth(), (int) (playersScrollPane.getHeight() * 0.125));
         playerInfoPanel.setBackground(CustomColor.GREEN_2);
+        playerInfoPanel.setName(username);
 
         ImageIcon originalImage = new ImageIcon("src/GUI/images/FriendProfileImage.png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125), Image.SCALE_SMOOTH));
@@ -79,7 +130,7 @@ public class ProfilePlayerSearchScene {
 
         JTextField usernameTextField = new JTextField();
         usernameTextField.setBounds(playerPFP.getWidth(), 0, playersScrollPane.getWidth() - playerPFP.getWidth() * 3 - (int) (playersScrollPane.getWidth() * 0.02), playerPFP.getHeight());
-        usernameTextField.setBackground(CustomColor.ORANGE);
+        usernameTextField.setBackground(CustomColor.GREEN_2);
         usernameTextField.setForeground(Color.BLACK);
         usernameTextField.setBorder(null);
         usernameTextField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (usernameTextField.getHeight() * 0.50))); // TODO choose and set the font
@@ -102,12 +153,13 @@ public class ProfilePlayerSearchScene {
         playerInfoPanel.add(challengeButton);
         playerInfoPanel.add(blockButton);
 
+        playersInfoPanels.add(playerInfoPanel);
         playersPanel.add(playerInfoPanel);
+        playerInfoPanel.setVisible(false);
     }
 
 
     private JScrollPane editUIComponents(JScrollPane scrollPane) {
-        // TODO make it so it passes in a pane and then returns it rather than individually editing each pane
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
