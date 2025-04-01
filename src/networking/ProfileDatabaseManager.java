@@ -351,7 +351,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             for (int i = 1; i < blockedUsers.length; i++) {
                 stringOfBlockedList.append("-").append(blockedUsers[i]);
             }
-            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfBlockedList.toString(), 1);
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY, stringOfBlockedList.toString(), 1);
         }
         return -1;
     }
@@ -422,7 +422,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             for (int i = 1; i < blockers.length; i++) {
                 stringOfBlockersList.append("-").append(blockers[i]);
             }
-            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfBlockersList.toString(), 2);
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_BLOCK_HISTORY, stringOfBlockersList.toString(), 2);
         }
         return -1;
     }
@@ -469,19 +469,15 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // FUNCTIONS FOR FRIEND REQUEST FEATURE
     public static int[] getFriendsRequests(int playerID){
         String filename = "src/networking/database/friend_requests.csv";
-        String[] values = readDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_FRIEND_REQUESTS);
-        String friend_requests = values[1];
-        String[] friendRequestsString = friend_requests.split("-");
-        if (!(friendRequestsString.length == 1 && friendRequestsString[0] == "null")) {
-            int[] friendRequests = new int[friendRequestsString.length];
-            for (int i = 0; i < friendRequestsString.length; i++) {
-                try {
-                    friendRequests[i] = Integer.parseInt(friendRequestsString[i]);
-                } catch (NumberFormatException e) {
-                    throw new RuntimeException(e);
-                }
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_FRIEND_REQUESTS);
+        String[] requestsListString = values[1].split("-");
+        if (requestsListString.length > 0) {
+            if (!requestsListString[0].equals("0") && !requestsListString[0].equals("null")) {
+                int[] requestList = new int[requestsListString.length];
+                for (int i = 0; i < requestsListString.length; i++){
+                    requestList[i] = Integer.parseInt(requestsListString[i]);
+                }return requestList;
             }
-            return friendRequests;
         }
         return new int[0];
     }
@@ -489,13 +485,14 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     public static int setFriendsRequests(int playerID, int[] senderIDs){
         if (senderIDs.length > 0) {
             String filename = "src/networking/database/friend_requests.csv";
-            StringBuilder stringOfRequests = new StringBuilder(senderIDs[0]);
+            StringBuilder stringOfRequests = new StringBuilder(String.valueOf(senderIDs[0]));
             for (int i = 1; i < senderIDs.length; i++) {
                 stringOfRequests.append("-").append(senderIDs[i]);
             }
-            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, stringOfRequests.toString(), 1);
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_FRIEND_REQUESTS, stringOfRequests.toString(), 1);
         }
         return -1;
+
     }
 
     public static int addRequest(int playerID1, int playerID2) {
