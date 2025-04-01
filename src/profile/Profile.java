@@ -30,6 +30,26 @@ public class Profile {
     Profile(String username, String password, String email, int avatar){
 
         // assigning a unique userID (not yet in data base)
+
+        // adding values to the profile object
+        this.userID = findNextID();
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.avatar = avatar;
+
+        // storing information in the database
+        ProfileDatabaseManager.createNewProfile(userID);
+        ProfileDatabaseManager.setPlayerUsername(userID, username);
+        ProfileDatabaseManager.setPlayerPass(userID, password);
+        ProfileDatabaseManager.setEmail(userID, email);
+        ProfileDatabaseManager.setAvatar(userID, avatar);
+    }
+
+    /**
+     * @return the next available UserID
+     */
+    private static int findNextID() {
         int[] ids = ProfileDatabaseManager.getAllPlayerIDs();
         int userID = 10000000;    // default value if there's no IDs taken yet
 
@@ -43,7 +63,7 @@ public class Profile {
 
             while(!unique){
                 unique = true;
-                userID=ids[ids.length-1]+1;     // the next available ID
+                userID= ids[ids.length-1]+1;     // the next available ID
                 for(int id: ids){
                     if (id==userID){
                         unique = false;         // make sure we run through this again
@@ -53,20 +73,7 @@ public class Profile {
                 }
             }
         }
-
-        // adding values to the profile object
-        this.userID = userID;
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.avatar = avatar;
-
-        // storing information in the database
-        ProfileDatabaseManager.createNewProfile(userID);
-        ProfileDatabaseManager.setPlayerUsername(userID, username);
-        ProfileDatabaseManager.setPlayerPass(userID, password);
-        ProfileDatabaseManager.setEmail(userID, email);
-        ProfileDatabaseManager.setAvatar(userID, avatar);
+        return userID;
     }
 
     public int getID() {
