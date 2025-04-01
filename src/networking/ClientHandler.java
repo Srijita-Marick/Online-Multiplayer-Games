@@ -145,6 +145,26 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "UNHOSTMATCH":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        String gameName = (String) dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        if (gameName instanceof String && playerIDObj instanceof Number) {
+                            int playerID = ((Number) playerIDObj).intValue();
+                            gameName = gameName.toLowerCase();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                            } else {
+                                boolean unhostSuccess = unhostMatch(playerID, gameName);
+                                sendResponseToRequester(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
+                            }
+                        } else {
+                            sendResponseToRequester("Invalid data types for UNHOSTMATCH");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for UNHOSTMATCH");
+                    }
+                    break;
+
                 case "JOINMATCH":
                 case "REGISTERCHALLENGE":
                 case "DEREGISTERCHALLENGE":
@@ -195,6 +215,11 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
+    public boolean unhostMatch(int playerID, String gameName) {
+        // Integrate with your actual match cancellation logic here.
+        // This stub returns true to indicate success.
+        return true;
+    }
 
     // Send response to the requester only
     private void sendResponseToRequester(String jsonString) {
