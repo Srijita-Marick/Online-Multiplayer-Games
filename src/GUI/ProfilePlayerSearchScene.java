@@ -4,22 +4,19 @@ import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 
-import static javax.swing.UIManager.getInsets;
-
 public class ProfilePlayerSearchScene {
     private JPanel playerSearchPanel;
     private JPanel playersPanel;
     private JScrollPane playersScrollPane;
     private JTextField playerSearchArea;
 
-    private int playerCount = 100;
+    private int playerCount = 100; // Temp
 
     public ProfilePlayerSearchScene(JFrame playerSearchWindow) {
         initializeComponents(playerSearchWindow);
         setupListeners(playerSearchWindow);
 
     }
-
 
     private void initializeComponents(JFrame playerSearchWindow) {
         playerSearchPanel = new JPanel();
@@ -47,7 +44,6 @@ public class ProfilePlayerSearchScene {
         playerSearchArea.setForeground(CustomColor.GRAY);
         playerSearchArea.setText("search");
 
-
         playerSearchPanel.add(playersScrollPane);
         playerSearchPanel.add(playerSearchArea);
 
@@ -67,46 +63,46 @@ public class ProfilePlayerSearchScene {
     }
 
 
-    private void initializePlayerInfoPanel(JFrame playerSearchWindow, int friendNum, String username) {
-        JPanel friendInfoPanel = new JPanel();
-        friendInfoPanel.setLayout(null);
-        friendInfoPanel.setBounds(0, (int) (playersScrollPane.getHeight() * 0.13) * friendNum, playersScrollPane.getWidth(), (int) (playersScrollPane.getHeight() * 0.125));
-        friendInfoPanel.setBackground(CustomColor.GREEN_2);
+    private void initializePlayerInfoPanel(JFrame playerSearchWindow, int playerCount, String username) {
+        JPanel playerInfoPanel = new JPanel();
+        playerInfoPanel.setLayout(null);
+        playerInfoPanel.setBounds(0, (int) (playersScrollPane.getHeight() * 0.13) * playerCount, playersScrollPane.getWidth(), (int) (playersScrollPane.getHeight() * 0.125));
+        playerInfoPanel.setBackground(CustomColor.GREEN_2);
 
         ImageIcon originalImage = new ImageIcon("src/GUI/images/FriendProfileImage.png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125), Image.SCALE_SMOOTH));
 
-        JButton friendPFP = new JButton(resizedImage);
-        friendPFP.setBounds(0, 0, (int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125));
-        friendPFP.setBorder(null);
-        friendPFP.setFocusable(false);
+        JButton playerPFP = new JButton(resizedImage);
+        playerPFP.setBounds(0, 0, (int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125));
+        playerPFP.setBorder(null);
+        playerPFP.setFocusable(false);
 
-        JTextField friendUsername = new JTextField();
-        friendUsername.setBounds((int) (playersScrollPane.getHeight() * 0.13), 0, (int) (playersScrollPane.getWidth() * 0.70), (int) (playersScrollPane.getHeight() * 0.125));
-        friendUsername.setBackground(CustomColor.GREEN_2);
-        friendUsername.setForeground(Color.BLACK);
-        friendUsername.setBorder(null);
-        friendUsername.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (friendUsername.getHeight() * 0.50))); // TODO choose and set the font
-        friendUsername.setText(username);
-        friendUsername.setHorizontalAlignment(SwingConstants.CENTER);
-        friendUsername.setFocusable(false);
+        JTextField usernameTextField = new JTextField();
+        usernameTextField.setBounds(playerPFP.getWidth(), 0, playersScrollPane.getWidth() - playerPFP.getWidth() * 3 - (int) (playersScrollPane.getWidth() * 0.02), playerPFP.getHeight());
+        usernameTextField.setBackground(CustomColor.ORANGE);
+        usernameTextField.setForeground(Color.BLACK);
+        usernameTextField.setBorder(null);
+        usernameTextField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (usernameTextField.getHeight() * 0.50))); // TODO choose and set the font
+        usernameTextField.setText(username);
+        usernameTextField.setHorizontalAlignment(SwingConstants.CENTER);
+        usernameTextField.setFocusable(false);
 
-        JButton challengeFriend = new JButton();
-        challengeFriend.setBackground(CustomColor.GREEN);
-        challengeFriend.setBounds((int) ((int) (playersScrollPane.getHeight() * 0.120 * 2) + (playersScrollPane.getWidth() * 0.625)), 0, (int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125));
-        challengeFriend.setFocusable(false);
+        JButton challengeButton = new JButton();
+        challengeButton.setBackground(CustomColor.GREEN);
+        challengeButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth(), 0, playerPFP.getHeight(), playerPFP.getWidth());
+        challengeButton.setFocusable(false);
 
-        JButton removeFriend = new JButton();
-        removeFriend.setBackground(CustomColor.RED);
-        removeFriend.setBounds((int) ((int) (playersScrollPane.getHeight() * 0.120 * 3) + (playersScrollPane.getWidth() * 0.625)), 0, (int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125));
-        removeFriend.setFocusable(false);
+        JButton blockButton = new JButton();
+        blockButton.setBackground(CustomColor.RED);
+        blockButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth() * 2, 0, playerPFP.getHeight(), playerPFP.getWidth());
+        blockButton.setFocusable(false);
 
-        friendInfoPanel.add(friendPFP);
-        friendInfoPanel.add(friendUsername);
-        friendInfoPanel.add(challengeFriend);
-        friendInfoPanel.add(removeFriend);
+        playerInfoPanel.add(playerPFP);
+        playerInfoPanel.add(usernameTextField);
+        playerInfoPanel.add(challengeButton);
+        playerInfoPanel.add(blockButton);
 
-        playersPanel.add(friendInfoPanel);
+        playersPanel.add(playerInfoPanel);
     }
 
 
