@@ -166,7 +166,7 @@ public class MatchMaker {
     public GameServerController joinMatch(int playerID, int hostID){
         if (!hosts.contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
-            return null; // TODO: Perhaps this should throw an exception?
+            throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
         }
 
         GameServerController controller = getGameController(hostID, playerID);
@@ -211,7 +211,7 @@ public class MatchMaker {
      */
     public GameServerController acceptChallenge(MatchChallenge challenge) {
         if (!challenges.contains(challenge))
-            return null;
+            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
 
         GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID());
         if (controller == null) {
