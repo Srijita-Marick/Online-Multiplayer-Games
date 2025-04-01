@@ -192,14 +192,12 @@ public class UserAuthentication {
     }
 
     private static void sendEmail(String toEmail, String subject, String body) {
-        // Set up mail server properties
         Properties properties = new Properties();
         properties.put("mail.smtp.auth", "true");
         properties.put("mail.smtp.starttls.enable", "true");
         properties.put("mail.smtp.host", SMTP_HOST);
         properties.put("mail.smtp.port", SMTP_PORT);
 
-        // Create a session with authentication
         Session session = Session.getInstance(properties, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
@@ -208,14 +206,11 @@ public class UserAuthentication {
         });
 
         try {
-            // Create a new email message
             Message message = new MimeMessage(session);
             message.setFrom(new InternetAddress(SMTP_USER));
             message.setRecipient(Message.RecipientType.TO, new InternetAddress(toEmail));
             message.setSubject(subject);
             message.setText(body);
-
-            // Send the email
             Transport.send(message);
             System.out.println("Email sent successfully to " + toEmail);
         } catch (MessagingException e) {
