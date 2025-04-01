@@ -299,26 +299,10 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
     // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
     public static int getAvatar(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = fileReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
-                    String stringId = values[7];
-                    try {
-                        int avatarID = Integer.parseInt(stringId);
-                        fileReader.close();
-                        return avatarID;
-                    } catch (NumberFormatException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-            fileReader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return -1;
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
+        if (!values[7].equals("null")) {
+            return Integer.parseInt(values[7]);
+        }return -1;
     }
 
     public static int setAvatar(int playerID, int avatarID) {

@@ -135,5 +135,8 @@ public class ProfileDatabaseManagerTest {
         assertEquals(122334455, ProfileDatabaseManager.getFriendList(testPlayerId1)[0]);
     }
 
+    @Test
+
+
 }
 
