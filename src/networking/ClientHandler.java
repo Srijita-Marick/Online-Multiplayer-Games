@@ -79,11 +79,12 @@ public class ClientHandler implements Runnable {
 
             switch (type) {
                 case "LOGIN":
-                    if (request.has("username") && request.has("password")) {
-                        String username = request.getString("username");
-                        String password = request.getString("password");
-
-                        if (username instanceof String && password instanceof String) {
+                    if (dataMap.containsKey("username") && dataMap.containsKey("password")) {
+                        Object usernameObj = dataMap.get("username");
+                        Object passwordObj = dataMap.get("password");
+                        if (usernameObj instanceof String && passwordObj instanceof String) {
+                            String username = (String) usernameObj;
+                            String password = (String) passwordObj;
                             boolean loginSuccess = userLogin(username, password);
                             sendResponse(loginSuccess ? "Login successful" : "Login failed");
                         } else {
@@ -93,15 +94,17 @@ public class ClientHandler implements Runnable {
                         sendResponse("Missing required fields for login");
                     }
                     break;
-
                 case "REGISTER":
-                    if (request.has("email") && request.has("password") && request.has("username") && request.has("confirmPassword")) {
-                        String email = request.getString("email");
-                        String user = request.getString("username");
-                        String pass = request.getString("password");
-                        String confirmPass = request.getString("confirmPassword");
-
-                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                    if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPassword")) {
+                        Object emailObj = dataMap.get("email");
+                        Object usernameObj = dataMap.get("username");
+                        Object passObj = dataMap.get("password");
+                        Object confirmPassObj = dataMap.get("confirmPassword");
+                        if (emailObj instanceof String && usernameObj instanceof String && passObj instanceof String && confirmPassObj instanceof String) {
+                            String email = (String) emailObj;
+                            String user = (String) usernameObj;
+                            String pass = (String) passObj;
+                            String confirmPass = (String) confirmPassObj;
                             boolean registerSuccess = userRegister(email, pass, user, confirmPass);
                             sendResponse(registerSuccess ? "Registration successful" : "Registration failed");
                         } else {
@@ -111,13 +114,13 @@ public class ClientHandler implements Runnable {
                         sendResponse("Missing required fields for registration");
                     }
                     break;
-
                 case "UPDATEPROFILE":
-                    if (request.has("username") && request.has("newBio")) {
-                        String username = request.getString("username");
-                        String newBio = request.getString("newBio");
-
-                        if (username instanceof String && newBio instanceof String) {
+                    if (dataMap.containsKey("username") && dataMap.containsKey("newBio")) {
+                        Object usernameObj = dataMap.get("username");
+                        Object newBioObj = dataMap.get("newBio");
+                        if (usernameObj instanceof String && newBioObj instanceof String) {
+                            String username = (String) usernameObj;
+                            String newBio = (String) newBioObj;
                             boolean updateSuccess = updateProfile(username, newBio);
                             sendResponse(updateSuccess ? "Profile updated successfully" : "Profile update failed");
                         } else {
@@ -127,69 +130,73 @@ public class ClientHandler implements Runnable {
                         sendResponse("Missing required fields for updateProfile");
                     }
                     break;
-
                 case "HOSTMATCH":
-                    // For HOSTMATCH, we require gameName and playerID
-                    if (request.has("gameName") && request.has("playerID")) {
-                        String gameName = request.getString("gameName").toLowerCase();
-                        int playerID = request.getInt("playerID");
-
-                        // Validate the game name is one of the supported games
-                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
-                            sendResponse("Invalid game requested: " + gameName);
-                            break;
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        if (gameNameObj instanceof String && playerIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int playerID = ((Number) playerIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponse("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean hostSuccess = hostMatch(playerID, gameName);
+                            sendResponse(hostSuccess ? "Host match successful" : "Host match failed");
+                        } else {
+                            sendResponse("Invalid data types for HOSTMATCH");
                         }
-
-                        // Call the combined hostMatch method
-                        boolean hostSuccess = hostMatch(playerID, gameName);
-                        sendResponse(hostSuccess ? "Host match successful" : "Host match failed");
                     } else {
                         sendResponse("Missing required fields for HOSTMATCH");
                     }
                     break;
-                
                 case "UNHOSTMATCH":
-                    // Unhosting a match: cancel the hosting of a match by the host.
-                    if (request.has("gameName") && request.has("playerID")) {
-                        String gameName = request.getString("gameName").toLowerCase();
-                        int playerID = request.getInt("playerID");
-
-                        // Validate the game name
-                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
-                            sendResponse("Invalid game requested: " + gameName);
-                            break;
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        if (gameNameObj instanceof String && playerIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int playerID = ((Number) playerIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponse("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean unhostSuccess = unhostMatch(playerID, gameName);
+                            sendResponse(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
+                        } else {
+                            sendResponse("Invalid data types for UNHOSTMATCH");
                         }
-
-                        boolean unhostSuccess = unhostMatch(playerID, gameName);
-                        sendResponse(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
                     } else {
                         sendResponse("Missing required fields for UNHOSTMATCH");
                     }
                     break;
-
                 case "JOINMATCH":
-                    // Joining a match: the request should include gameName, playerID of the joining player, and hostID.
-                    if (request.has("gameName") && request.has("playerID") && request.has("hostID")) {
-                        String gameName = request.getString("gameName").toLowerCase();
-                        int playerID = request.getInt("playerID");
-                        int hostID = request.getInt("hostID");
-
-                        // Validate the game name
-                        if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
-                            sendResponse("Invalid game requested: " + gameName);
-                            break;
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID") && dataMap.containsKey("hostID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        Object hostIDObj = dataMap.get("hostID");
+                        if (gameNameObj instanceof String && playerIDObj instanceof Number && hostIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int playerID = ((Number) playerIDObj).intValue();
+                            int hostID = ((Number) hostIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponse("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean joinSuccess = joinMatch(playerID, hostID, gameName);
+                            sendResponse(joinSuccess ? "Join match successful" : "Join match failed");
+                        } else {
+                            sendResponse("Invalid data types for JOINMATCH");
                         }
-
-                        boolean joinSuccess = joinMatch(playerID, hostID, gameName);
-                        sendResponse(joinSuccess ? "Join match successful" : "Join match failed");
                     } else {
                         sendResponse("Missing required fields for JOINMATCH");
                     }
                     break;
-
                 default:
                     sendResponse("Invalid action");
+                    break;
             }
+
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
             errorResponse.put("responseType", "ERROR");
