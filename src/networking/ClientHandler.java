@@ -120,6 +120,7 @@ public class ClientHandler implements Runnable {
 
             switch (action) {
                 case "login":
+                    // For login we need username and password to fulfill the login request
                     if (request.has("username") && request.has("password")) {
                         String username = request.getString("username");
                         String password = request.getString("password");
@@ -136,6 +137,7 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "register":
+                    // For registering a user we need email, password, username from client request
                     if (request.has("email") && request.has("password") && request.has("username") && request.has("confirmPassword")) {
                         String email = request.getString("email");
                         String user = request.getString("username");
@@ -217,6 +219,7 @@ public class ClientHandler implements Runnable {
         //return true; // Stub: assume match request is successful
     }
 
+
     private void sendResponse(String message) {
         try {
             bufferedWriter.write(message);
@@ -241,8 +244,6 @@ public class ClientHandler implements Runnable {
             }
         }
     }
-
-
 
     public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
         removeClientHandler();
