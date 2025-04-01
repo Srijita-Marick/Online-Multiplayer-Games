@@ -111,11 +111,15 @@ public class ClientHandler implements Runnable {
                     }
                     break;
 
-
-
                 case "UPDATEPROFILE":
                 case "LBBYFRIENDS":
+
                 case "LBBYWIN":
+                    processLeaderboardByWins(game);
+                    break;
+                // other cases...
+
+
                 case "FINDGAME":
                 case "HOSTMATCH":
                 case "UNHOSTMATCH":
