@@ -219,6 +219,4 @@ public class MatchDatabaseManagerTest {
         assertEquals("PPPPPPPPPPPPP", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.ConnectFour)[1]);
         assertEquals("LLLLLLLLLLLLL", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.TicTacToe)[1]);
     }
-
-
 }

@@ -259,7 +259,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case Game.ConnectFour: index_of_value = 2;break;
                 case Game.TicTacToe: index_of_value = 3;break;
             }
-            String filename = "src/networking/database/player_game_stats.csv";
+            String filename = "src/networking/database/player_match_history.csv";
             StringBuilder stringOfMatchHistory = new StringBuilder(matchIDArray[0]);
             for (int i = 1; i < matchIDArray.length; i++) {
                 stringOfMatchHistory.append("-").append(matchIDArray[i]);
