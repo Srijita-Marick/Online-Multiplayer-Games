@@ -51,6 +51,10 @@ public class ConnectFourModel extends GameModel {
             return true;
         }
     }
+    protected int dropPiece(int col){
+        //The logic of playing a piece
+        return 0; //for now, should return the row number
+    }
     @Override
     public String toString(){
         StringBuilder printout = new StringBuilder( "/n CONNECT4 GAME BOARD\n" );
