@@ -4,15 +4,16 @@ import java.util.HashMap;
 
 public class User {
     private String username;
-    private HashMap<String, Integer> scores;
+    private int score;
 
-    public User(String username) {
+    public User(String username, int score) {
         this.username = username;
+        this.score = score;
         // Simulating score retrieval
     }
 
-    public String getGameScore(String selectedGame) {
-        return "10000"; // Placeholder for actual score retrieval
+    public int getGameScore(String selectedGame) {
+        return score; // Placeholder for actual score retrieval
     }
 
     public String getUsername() {
