@@ -12,7 +12,6 @@ public class ClientHandler implements Runnable {
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
-    private String clientName;
     private ProfileDatabaseManager profileDbManager;
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
@@ -23,12 +22,10 @@ public class ClientHandler implements Runnable {
             this.socket = socket;
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
             this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            this.clientName = bufferedReader.readLine();
             this.profileDbManager = new ProfileDatabaseManager();
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
             clientList.add(this);
-            broadcastMessage("SERVER: " + clientName + " has joined the chat!");
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
@@ -49,7 +46,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public static String convertDataToJson(String requestType, Map<String, Object> data) {
+    public String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
         try{
             JSONObject json = new JSONObject();
@@ -78,7 +75,7 @@ public class ClientHandler implements Runnable {
             Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
 
             switch (type) {
-                // TO DO : REWRITE THE ALGORITHM AND CHANGE CASES TO CAP
+                // TO DO : REWRITE THE ALGORITHM
                 case "LOGIN":
                 case "REGISTER":
                 case "UPDATEPROFILE":
@@ -94,11 +91,13 @@ public class ClientHandler implements Runnable {
                 case "MOVEPIECE":
                 case "ADDPLAYER":
                 case "REMOVEPLAYER":
+                case "FORFEITMATCH":
                 case "SENDMESSAGE":
                     broadcastMessage(jsonString);
                     break;
                 default:
                     sendResponseToRequester("Invalid action: " + type);
+                    break;
             }
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
@@ -145,11 +144,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // Send response to everyone except to the sender (Messaging)
+    // Send response to the opponent of the requester
     private void broadcastMessage(String jsonString) {
         for (ClientHandler clientHandler : clientList) {
             try {
-                if (!clientHandler.clientName.equals(this.clientName)) {
+                if (!clientHandler.equals(this)) {
                     clientHandler.bufferedWriter.write(jsonString);
                     clientHandler.bufferedWriter.newLine();
                     clientHandler.bufferedWriter.flush();
@@ -160,7 +159,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // Send response to everyone (Updating the game state)
+    // Send response to everyone in a game (Updating the game state)
     private void sendResponseToAll(String jsonString) {
         for (ClientHandler clientHandler : clientList) {
             try {
@@ -192,12 +191,9 @@ public class ClientHandler implements Runnable {
 
     public void removeClientHandler() {
         clientList.remove(this);
-        broadcastMessage("SERVER: " + clientName + "has left the chat!");
     }
-
-
     
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         // Test case for authentication conversion.
         Map<String, Object> authData = Map.of(
             "username", "user1",
@@ -222,7 +218,5 @@ public class ClientHandler implements Runnable {
         );
         String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
         System.out.println("Game Logic JSON: " + gameLogicJson);
-    }
-
-
+    }*/
 }

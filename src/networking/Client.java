@@ -6,26 +6,25 @@ import org.json.JSONObject;
 
 public class Client {
     private Socket socket;
-    private ObjectInputStream bufferedReader;
-    private ObjectOutputStream bufferedWriter;
+    private BufferedReader bufferedReader;
+    private BufferedWriter bufferedWriter;
     private final Object lock = new Object();
-    private Object lastMessage;
 
     public Client(Socket socket) {
         try{
             this.socket = socket;
-            this.bufferedReader = new ObjectInputStream(socket.getInputStream());
-            this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
+            this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         }
         catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
 
-    public void sendMessage(Object messageToSend) {
+    public void sendMessage(String jsonString) {
         try {
             if (socket.isConnected()) {
-                bufferedWriter.writeObject(messageToSend);
+                bufferedWriter.write(jsonString);
                 bufferedWriter.flush();
             }
         }
@@ -40,24 +39,20 @@ public class Client {
             public void run() {
                 while (socket.isConnected()) {
                     try{
-                        Object message;
-                        while ((message = bufferedReader.readObject()) != null) {
-                            synchronized (lock) {
-                                lastMessage = message;
-                            }
+                        String jsonString;
+                        while ((jsonString = bufferedReader.readLine()) != null) {
+                            analyzeMessage(jsonString);
                         }
                     }
                     catch (IOException e) {
                         closeEverything(socket, bufferedReader, bufferedWriter);
-                    } catch (ClassNotFoundException e) {
-                        throw new RuntimeException(e);
                     }
                 }
             }
         }).start();
     }
 
-    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
+    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
         try {
             if(bufferedWriter != null) {
                 bufferedWriter.close();
@@ -84,35 +79,40 @@ public class Client {
         return map;
     }
 
-    public static String convertToJSON(String type, Map<String, Object> data) {
-        JSONObject json = new JSONObject();
-        json.put("type", type);  // First parameter (request type)
-
-        // Add all other parameters dynamically with generic object support
-        int counter = 1;  // Counter for naming keys like "data1", "data2"
-        for (Map.Entry<String, Object> entry : data.entrySet()) {
-            json.put("data" + counter, entry.getValue());  // Change key format
-            counter++;
+    public static String convertToJSON(String requestType, Map<String, Object> data) {
+        // Create a new JSON object and record the type of request.
+        try{
+            JSONObject json = new JSONObject();
+            json.put("type", requestType);
+            json.put("data", new JSONObject(data));
+            return json.toString();
         }
-
-        return json.toString();  // Convert JSONObject to JSON String
+        catch (Exception e){
+            e.printStackTrace();
+        }
+        return null;
     }
 
-    // FROM JSON TO DATA
-    public static Map<String, Object> convertToData(String jsonString) {
+    // Analyze message
+    public void analyzeMessage(String jsonString) {
         JSONObject json = new JSONObject(jsonString);
-        Map<String, Object> data = new HashMap<>();
 
-        String type = json.getString("type");  // Extract type
-
-        Iterator<String> keys = json.keys();
-        while (keys.hasNext()) {
-            String key = keys.next();
-            if (key.startsWith("data")) {  // Extract dynamic keys
-                data.put(key, json.get(key));
-            }
+        // Ensure the request has an action field
+        if (!json.has("type") || !json.has("data")) {
+            return;
         }
-        return data;
+
+        String type = json.getString("type");  // Extract request type
+        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
+        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
+
+        switch (type) {
+            case "SENDMESSAGE":
+                // Call GUI code to show messages
+            case "UPDATEGAMESTATE":
+                // Call GUI code to update game states in all parties
+            default:
+        }
     }
 }
 
