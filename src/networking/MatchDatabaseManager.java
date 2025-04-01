@@ -5,6 +5,10 @@ import match_making.Game;
 import java.io.*;
 
 public class MatchDatabaseManager extends AbstractDatabaseManager {
+
+    public MatchDatabaseManager() {
+    }
+
     public static int getPlayerELO(int playerID, Game game) {
         String filename = "src/networking/database/player_game_stats.csv";
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {

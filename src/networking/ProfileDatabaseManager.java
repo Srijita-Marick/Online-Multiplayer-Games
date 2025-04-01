@@ -5,6 +5,9 @@ import java.util.Arrays;
 
 public class ProfileDatabaseManager extends AbstractDatabaseManager{
 
+    public ProfileDatabaseManager() {
+
+    }
     public static String getPlayerUsername(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file

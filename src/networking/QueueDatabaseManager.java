@@ -6,6 +6,10 @@ import java.io.*;
 
 public class QueueDatabaseManager extends AbstractDatabaseManager{
 
+    public QueueDatabaseManager() {
+
+    }
+
     public static int[] getAllPlayersInQueue(Game game){
         String filename = queueFileRequired(game);
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
@@ -53,7 +57,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
                 if (Integer.parseInt(line) == playerID) {
                     playerFound = true;
                 }else {
-                    writer.write(String.join(line));
+                    writer.write(String.join(",",line));
                     writer.newLine();
                 }
             }

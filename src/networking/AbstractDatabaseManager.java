@@ -131,7 +131,9 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         String fileProfile = "src/networking/database/player_profile_info.csv";
         String fileStats = "src/networking/database/player_game_stats.csv";
         String fileMatchHistory = "src/networking/database/player_match_history.csv";
-        if (readDatabaseFileForPlayerID(fileProfile, playerID, TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats, playerID, TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory, playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0) {
+        String fileFriendRequests = "src/networking/database/friend_requests.csv";
+        String fileBlockHistory = "src/networking/database/block_history.csv";
+        if (readDatabaseFileForPlayerID(fileProfile, playerID, TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats, playerID, TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory, playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0 && readDatabaseFileForPlayerID(fileFriendRequests, playerID, TOTAL_VALUES_FRIEND_REQUESTS).length > 0 && readDatabaseFileForPlayerID(fileBlockHistory, playerID, TOTAL_VALUES_BLOCK_HISTORY).length > 0) {
             return true;
         }
         return false;
@@ -221,7 +223,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         }
     }
 
-    public static void removePlayerProfile(int playerID) {
+    public static void removePlayerProfile(int playerID){
         removePlayerFromFile("src/networking/database/player_profile_info.csv", playerID);
         removePlayerFromFile("src/networking/database/player_game_stats.csv", playerID);
         removePlayerFromFile("src/networking/database/player_match_history.csv", playerID);
@@ -240,14 +242,19 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 String[] values = line.split(",");
                 // If it's the correct player, update the field
                 if (!(Integer.parseInt(values[0]) == playerID)) {
-                    writer.write(String.join(line));
+                    writer.write(String.join(",",line));
                     writer.newLine();
+                }else{
+                    playerFound = true;
                 }
             }
             reader.close();
             writer.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+        if (!playerFound) {
+            throw new RuntimeException("Could not find player with id " + playerID);
         }
         if (inputFile.delete() && tempFile.renameTo(inputFile)) {
             System.out.println("File updated successfully.");
@@ -359,11 +366,10 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     private static void restoreDatabaseFileBackupAndOverrideCurrent(String filename, String backupFileName) {
         File fileToRestore = new File(filename);
         File backupFile = new File(backupFileName);
-        if (fileToRestore.exists()) {
-            fileToRestore.delete();
-        }
         if (backupFile.exists()) {
-            backupFile.renameTo(fileToRestore);
+            if (fileToRestore.delete() && backupFile.renameTo(fileToRestore)) {
+                System.out.println("File restored.");
+            }
         }
         else{
             throw new RuntimeException("File does not exist.");
