@@ -13,6 +13,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int PLAYER_ID_LENGTH = 9; // Size TBD
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
     public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
+    public static final int TOTAL_VALUES_QUEUE = 2;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
         try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
@@ -43,7 +44,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                     String[] values = line.split(",");
 
                     // If it's the correct player, update the field
-                    if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
+                    if (values.length == total_values_const && Integer.parseInt(values[0]) == playerID) {
                         values[index_of_value] = value;
                         playerFound = true;
                     }
