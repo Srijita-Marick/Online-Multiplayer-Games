@@ -209,7 +209,51 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "REGISTERCHALLENGE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object challengerIDObj = dataMap.get("challengerID");
+                        Object challengedIDObj = dataMap.get("challengedID");
+                        if (gameNameObj instanceof String && challengerIDObj instanceof Number && challengedIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int challengerID = ((Number) challengerIDObj).intValue();
+                            int challengedID = ((Number) challengedIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean challengeSuccess = registerChallenge(challengerID, challengedID, gameName);
+                            sendResponseToRequester(challengeSuccess ? "Challenge registered" : "Challenge registration failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for REGISTERCHALLENGE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for REGISTERCHALLENGE");
+                    }
+                    break;
+
                 case "DEREGISTERCHALLENGE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object challengerIDObj = dataMap.get("challengerID");
+                        Object challengedIDObj = dataMap.get("challengedID");
+                        if (gameNameObj instanceof String && challengerIDObj instanceof Number && challengedIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int challengerID = ((Number) challengerIDObj).intValue();
+                            int challengedID = ((Number) challengedIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean deregisterSuccess = deregisterChallenge(challengerID, challengedID, gameName);
+                            sendResponseToRequester(deregisterSuccess ? "Challenge deregistered" : "Challenge deregistration failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for DEREGISTERCHALLENGE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for DEREGISTERCHALLENGE");
+                    }
+                    break;
+
                 case "ACCEPTCHALLENGE":
                 case "MOVEPIECE":
                 case "ADDPLAYER":
@@ -287,7 +331,23 @@ public class ClientHandler implements Runnable {
         };
     }
 
+    public void registerChallenge(String gameName, int challengerID, int challengedID) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.registerChallenge(challengerID, challengedID);
+            case "chess" -> chessMatchMaker.registerChallenge(challengerID, challengedID);
+            case "connect4" -> connect4MatchMaker.registerChallenge(challengerID, challengedID);
+            default -> null;
+        };
+    }
 
+    public void deregisterChallenge(String gameName, int challengerID, int challengedID) {
+        return switch (gameName) {
+            case "tic-tac-toe" -> ticTacToeMatchMaker.deregisterChallenge(challengerID, challengedID);
+            case "chess" -> chessMatchMaker.deregisterChallenge(challengerID, challengedID);
+            case "connect4" -> connect4MatchMaker.deregisterChallenge(challengerID, challengedID);
+            default -> null;
+        };
+    }
 
     // Send response to the requester only
     private void sendResponseToRequester(String jsonString) {
