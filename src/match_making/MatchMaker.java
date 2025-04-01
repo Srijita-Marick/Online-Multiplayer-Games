@@ -17,9 +17,6 @@ import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
     protected Game game;
-    private MatchDatabaseManager matchDB;
-    private QueueDatabaseManager queueDB;
-    private ProfileDatabaseManager profileDB;
     private ArrayList<Integer> hosts;
     private ArrayList<MatchChallenge> challenges;
 
@@ -29,11 +26,8 @@ public class MatchMaker {
      * @param game
      *      The game that they are playing
      */
-    MatchMaker(Game game, MatchDatabaseManager matchDB, QueueDatabaseManager queueDB, ProfileDatabaseManager profileDB){
+    public MatchMaker(Game game){
         this.game = game;
-        this.matchDB = matchDB;
-        this.queueDB = queueDB;
-        this.profileDB = profileDB;
     }
 
     /**
@@ -49,7 +43,7 @@ public class MatchMaker {
      */
     public GameServerController findMatch(int player1ID) {
         int matchingAttempts = getPlayerMatchmakingAttempts(player1ID, game);
-        GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
+        GameStatistics player1 = new GameStatistics(player1ID, game);
 
         int[] playersIDList = getAllPlayersInQueue(this.game);
         addPlayerToQueue(player1ID,this.game);

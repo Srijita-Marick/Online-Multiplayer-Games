@@ -2,24 +2,26 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import java.util.Map;
 
-import static java.lang.System.out;
+import org.json.JSONObject;
+
+import java.util.Arrays;
+import java.util.Map;
 
 public class ClientHandler implements Runnable {
 
-    public static ArrayList<ClientHandler> clientList = new ArrayList<>();
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
     private ProfileDatabaseManager profileDbManager;
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
+    private GameServerManager manager;
+    private boolean loggedIn;
+    protected int clientID;
 
 
-    public ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket, GameServerManager manager) {
         try {
             this.socket = socket;
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
@@ -27,7 +29,7 @@ public class ClientHandler implements Runnable {
             this.profileDbManager = new ProfileDatabaseManager();
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
-            clientList.add(this);
+            this.manager = manager;
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
@@ -40,7 +42,7 @@ public class ClientHandler implements Runnable {
         while (socket.isConnected()) {
             try {
                 messageFromClient = bufferedReader.readLine();
-                broadcastMessage(messageFromClient);
+                handleRequest(messageFromClient);
             } catch (IOException e) {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
@@ -48,7 +50,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public String convertDataToJson(String requestType, Map<String, Object> data) {
+    public static String convertDataToJson(String requestType, Map<String, Object> data) {
         // Create a new JSON object and record the type of request.
         try {
             JSONObject json = new JSONObject();
@@ -61,84 +63,96 @@ public class ClientHandler implements Runnable {
         return null;
     }
 
+    public static Message convertJsonToData(String jsonString) {
+        JSONObject json = new JSONObject(jsonString);
+
+        // Ensure the request has an action field
+        if (!json.has("type") || !json.has("data")) {
+            throw new IllegalArgumentException("Invalid request: Missing action");
+        }
+
+        String type = json.getString("type");  // Extract request type
+        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
+        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
+        return new Message(type, dataMap);
+    }
+
     private void handleRequest(String jsonString) {
         try {
-            JSONObject json = new JSONObject(jsonString);
-
-            // Ensure the request has an action field
-            if (!json.has("type") || !json.has("data")) {
-                sendResponseToRequester("Invalid request: Missing action");
+            Message msg;
+            try {
+                msg = convertJsonToData(jsonString);
+            }
+            catch (IllegalArgumentException e) {
+                sendMessage(e.getMessage());
                 return;
             }
 
-            String type = json.getString("type");  // Extract request type
-            JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
-            Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
+            if (loggedIn) {
+                switch (msg.action()) {
+                    case "UPDATEPROFILE":
+                        updateProfile((String) msg.dataMap().get("Username"), (String) msg.dataMap().get("Bio"));
+                    case "LBBYFRIENDS":
+                    case "LBBYWIN":
+                    case "FINDGAME":
+                        manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
+                    case "HOSTMATCH":
+                        manager.hostMatch(clientID);
+                    case "UNHOSTMATCH":
+                        manager.unhostMatch(clientID);
+                    case "JOINMATCH":
+                        manager.joinMatch((Integer) msg.dataMap().get("HostID"));
+                    case "REGISTERCHALLENGE":
+                        manager.registerChallenge(clientID);
+                    case "DEREGISTERCHALLENGE":
+                        manager.deregisterChallenge(clientID);
+                    case "ACCEPTCHALLENGE":
+                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                    case "MOVEPIECE":
+                        manager.makeMove(clientID, msg.dataMap().get("Move"));
+                    case "ADDPLAYER":
+                    case "REMOVEPLAYER":
+                    case "FORFEITMATCH":
+                        manager.forfeitMatch(clientID);
+                    case "SENDMESSAGE":
+                        manager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
+                        break;
+                    default:
+                        sendMessage("Invalid action: " + msg.action());
+                        break;
+                }
+            }
+            else {
+                switch (msg.action()) {
+                    case "LOGIN":
+                        if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
+                            String username = (String) msg.dataMap().get("username");
+                            String password = (String) msg.dataMap().get("password");
 
-            switch (type) {
-                // TO DO : REWRITE THE ALGORITHM
-                case "LOGIN":
-                    if (dataMap.containsKey("username") && dataMap.containsKey("password")) {
-                        String username = (String) dataMap.get("username");
-                        String password = (String) dataMap.get("password");
-
-                        if (username instanceof String && password instanceof String) {
-                            boolean loginSuccess = userLogin(username, password);
-                            sendResponseToRequester(loginSuccess ? "Login successful" : "Login failed");
+                            if (username instanceof String && password instanceof String) {
+                                boolean loginSuccess = userLogin(username, password);
+                                sendMessage(loginSuccess ? "Login successful" : "Login failed");
+                            } else {
+                                sendMessage("Invalid data types for login");
+                            }
                         } else {
-                            sendResponseToRequester("Invalid data types for login");
+                            sendMessage("Missing required fields for login");
                         }
-                    } else {
-                        sendResponseToRequester("Missing required fields for login");
-                    }
-                    break;
+                        break;
 
-                case "REGISTER":
-                    if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
-                        String email = (String) dataMap.get("email");
-                        String user = (String) dataMap.get("username");
-                        String pass = (String) dataMap.get("password");
-                        String confirmPass = (String) dataMap.get("confirmPass");
+                    case "REGISTER":
+                        userRegister(msg.dataMap());
+                        break;
 
-                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
-                            boolean registerSuccess = userRegister(email, pass, user, confirmPass);
-                            sendResponseToRequester(registerSuccess ? "Registration successful" : "Registration failed");
-                        } else {
-                            sendResponseToRequester("Invalid data types for registration");
-                        }
-                    } else {
-                        sendResponseToRequester("Missing required fields for registration");
-                    }
-                    break;
-
-
-
-                case "UPDATEPROFILE":
-                case "LBBYFRIENDS":
-                case "LBBYWIN":
-                case "FINDGAME":
-                case "HOSTMATCH":
-                case "UNHOSTMATCH":
-                case "JOINMATCH":
-                case "REGISTERCHALLENGE":
-                case "DEREGISTERCHALLENGE":
-                case "ACCEPTCHALLENGE":
-                case "MOVEPIECE":
-                case "ADDPLAYER":
-                case "REMOVEPLAYER":
-                case "FORFEITMATCH":
-                case "SENDMESSAGE":
-                    broadcastMessage(jsonString);
-                    break;
-                default:
-                    sendResponseToRequester("Invalid action: " + type);
-                    break;
+                    default:
+                        throw new IllegalStateException("Cannot handle " + msg.action() + ". Not logged in.");
+                }
             }
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
             errorResponse.put("responseType", "ERROR");
             errorResponse.put("message", "Failed to handle client request: " + e.getMessage());
-            sendResponseToRequester(errorResponse.toString());
+            sendMessage(errorResponse.toString());
         }
     }
 
@@ -147,13 +161,32 @@ public class ClientHandler implements Runnable {
 
     public boolean userLogin(String username, String password) {
         // Calls authentication methods for login
-        //return UserAuthentication.login(username, password);
+        //UserAuthentication.login(username, password);
+        //TODO: Need to be able to get player ID from username and password
+        int userID = 2;
+
+        manager.registerLoggedInUser(userID, this);
+
         return true;
     }
 
-    public boolean userRegister(String email, String password, String user, String confirmPass) {
-        // Calls authentication methods for registering
-        //return UserAuthentication.signup(email, password, user, confirmPass);
+    public boolean userRegister(Map<String, Object> dataMap) {
+        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
+            String email = (String) dataMap.get("email");
+            String user = (String) dataMap.get("username");
+            String pass = (String) dataMap.get("password");
+            String confirmPass = (String) dataMap.get("confirmPass");
+
+            if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                // TODO: Do registration here
+                boolean registerSuccess = true;
+                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
+            } else {
+                sendMessage("Invalid data types for registration");
+            }
+        } else {
+            sendMessage("Missing required fields for registration");
+        }
         return true;
     }
 
@@ -163,15 +196,10 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean requestMatch(int playerID, String gameName) {
-        // This is where you integrate your matchmaking logic.
-        // For example, you might call a method like:
-        // return serverStub.findGame(playerID, gameName) != null;
-        return true; // Stub: assume match request is successful
-    }
+
 
     // Send response to the requester only
-    private void sendResponseToRequester(String jsonString) {
+    protected void sendMessage(String jsonString) {
         try {
             bufferedWriter.write(jsonString);
             bufferedWriter.newLine();
@@ -182,36 +210,8 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // Send response to the opponent of the requester
-    private void broadcastMessage(String jsonString) {
-        for (ClientHandler clientHandler : clientList) {
-            try {
-                if (!clientHandler.equals(this)) {
-                    clientHandler.bufferedWriter.write(jsonString);
-                    clientHandler.bufferedWriter.newLine();
-                    clientHandler.bufferedWriter.flush();
-                }
-            } catch (IOException e) {
-                closeEverything(socket, bufferedReader, bufferedWriter);
-            }
-        }
-    }
-
-    // Send response to everyone in a game (Updating the game state)
-    private void sendResponseToAll(String jsonString) {
-        for (ClientHandler clientHandler : clientList) {
-            try {
-                clientHandler.bufferedWriter.write(jsonString);
-                clientHandler.bufferedWriter.newLine();
-                clientHandler.bufferedWriter.flush();
-            } catch (IOException e) {
-                closeEverything(socket, bufferedReader, bufferedWriter);
-            }
-        }
-    }
-
     public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
-        removeClientHandler();
+        manager.removeClientHandler(clientID);
         try {
             if (bufferedReader != null) {
                 bufferedReader.close();
@@ -225,10 +225,6 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    public void removeClientHandler() {
-        clientList.remove(this);
     }
     
     /*public static void main(String[] args) {

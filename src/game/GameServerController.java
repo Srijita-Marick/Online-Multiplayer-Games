@@ -1,5 +1,6 @@
 package game;
 
+import java.util.ArrayList;
 import java.util.Map;
 
 /**
@@ -68,6 +69,14 @@ public abstract class GameServerController {
 
     public PlayerController getCurrentPlayer() {
         return players.current();
+    }
+
+    public ArrayList<Integer> getPlayerIDs() {
+        var out = new ArrayList<Integer>();
+        for (var player : players) {
+            out.add(player.playerID());
+        }
+        return out;
     }
 
     public abstract Map<long[], Piece[][]> handleInput(long[] inputArray);
