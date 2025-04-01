@@ -19,12 +19,14 @@ public class TicTacToeScene extends GameScene {
         SPRITES = initSprites();
         Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
-        ticTacToePanel.setLayout(new GridBagLayout());
+        ticTacToePanel = new JPanel(new GridBagLayout());
+        ticTacToeBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
+        roundBorder = new JPanel(new GridLayout(1, 1));
+
         ticTacToePanel.setBackground(CustomColor.BLUE_2);
         ticTacToePanel.setMaximumSize(gridSize);
         ticTacToePanel.setBorder(BorderFactory.createLineBorder(ticTacToePanel.getBackground(), SIDE_BORDER));
 
-        ticTacToeBoard.setLayout(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
         ticTacToeBoard.setBackground(CustomColor.DARK_BLUE_1);
 
         roundBorder.setMinimumSize(gridSize);
@@ -33,7 +35,9 @@ public class TicTacToeScene extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        game.add(ticTacToePanel);
+        roundBorder.add(ticTacToeBoard);
+        ticTacToePanel.add(roundBorder);
+        game1.add(ticTacToePanel);
     }
 
     private void initGrid() {

@@ -52,17 +52,22 @@ public class ChessScene extends GameScene {
 
     ChessScene(Window window) {
         super(window);
+
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
         Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
-        chessPanel.setLayout(new GridBagLayout());
+        chessPanel = new JPanel(new GridBagLayout());
+        chessBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
+        roundBorder = new JPanel(new GridLayout(1, 1));
+
         chessPanel.setBackground(CustomColor.BLUE_2);
         chessPanel.setMaximumSize(gridSize);
         chessPanel.setBorder(BorderFactory.createLineBorder(chessPanel.getBackground(), SIDE_BORDER));
 
-        chessBoard.setLayout(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
         chessBoard.setBackground(CustomColor.DARK_BLUE_1);
+        chessBoard.setMaximumSize(gridSize);
+        chessBoard.setMinimumSize(gridSize);
 
         roundBorder.setMinimumSize(gridSize);
         roundBorder.setMaximumSize(gridSize);
@@ -72,7 +77,9 @@ public class ChessScene extends GameScene {
         initGrid();
         makeBoard();
 
-        game.add(chessPanel);
+        roundBorder.add(chessBoard);
+        chessPanel.add(roundBorder);
+        game1.add(chessPanel);
     }
 
     /**
