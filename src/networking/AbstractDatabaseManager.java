@@ -25,7 +25,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
                 String line;
                 while ((line = fileReader.readLine()) != null) {
-                    String[] values = line.split(",");
+                    String[] values = line.split("~");
                     if (values.length == total_values_const && Integer.valueOf(values[0]) == playerID) {
                         fileReader.close();
                         return values;
@@ -47,7 +47,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
                 String line;
                 while ((line = fileReader.readLine()) != null) {
-                    String[] values = line.split(",");
+                    String[] values = line.split("~");
                     if (values.length == total_values_const && values[0].equals(matchID)) {
                         fileReader.close();
                         return values;
@@ -75,14 +75,14 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                      BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
                     String line;
                     while ((line = reader.readLine()) != null) {
-                        String[] values = line.split(",");
+                        String[] values = line.split("~");
 
                         // If it's the correct player, update the field
                         if (values.length == total_values_const && Integer.parseInt(values[0]) == playerID) {
                             values[index_of_value] = value;
                             playerFound = true;
                         }
-                        writer.write(String.join(",", values));
+                        writer.write(String.join("~", values));
                         writer.newLine();
                     }
                     reader.close();
@@ -116,14 +116,14 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                      BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
                     String line;
                     while ((line = reader.readLine()) != null) {
-                        String[] values = line.split(",");
+                        String[] values = line.split("~");
 
                         // If it's the correct match, update the field
                         if (values.length == total_values_const && values[0].equals(matchID)) {
                             values[index_of_value] = value;
                             playerFound = true;
                         }
-                        writer.write(String.join(",", values));
+                        writer.write(String.join("~", values));
                         writer.newLine();
                     }
                     reader.close();
@@ -254,7 +254,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
                 String line;
                 while ((line = fileReader.readLine()) != null) {
-                    String[] values = line.split(",");
+                    String[] values = line.split("~");
                     if (values.length == TOTAL_VALUES_PROFILE) {
                         playerIDsArrayList.add(Integer.valueOf(values[0]));
                     }
@@ -272,7 +272,65 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 throw new RuntimeException(e);
             }
         }finally {
-            writeLock.unlock();
+            readLock.unlock();
+        }
+    }
+
+    public static int[] getAllUsernames() {
+        readLock.lock();
+        try {
+            ArrayList<Integer> usernamesArrayList = new ArrayList<Integer>();
+            try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
+                String line;
+                while ((line = fileReader.readLine()) != null) {
+                    String[] values = line.split("~");
+                    if (values.length == TOTAL_VALUES_PROFILE) {
+                        usernamesArrayList.add(Integer.valueOf(values[1]));
+                    }
+                }
+                fileReader.close();
+                if (!usernamesArrayList.isEmpty()) {
+                    int[] usernames = new int[usernamesArrayList.size()];
+                    for (int i = 0; i < usernamesArrayList.size(); i++) {
+                        usernames[i] = usernamesArrayList.get(i);
+                    }
+                    return usernames;
+                }
+                return new int[0];
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }finally {
+            readLock.unlock();
+        }
+    }
+
+    public static int[] getAllEmails() {
+        readLock.lock();
+        try {
+            ArrayList<Integer> emailsArrayList = new ArrayList<Integer>();
+            try (BufferedReader fileReader = new BufferedReader(new FileReader("src/networking/database/player_profile_info.csv"))) {
+                String line;
+                while ((line = fileReader.readLine()) != null) {
+                    String[] values = line.split("~");
+                    if (values.length == TOTAL_VALUES_PROFILE) {
+                        emailsArrayList.add(Integer.valueOf(values[3]));
+                    }
+                }
+                fileReader.close();
+                if (!emailsArrayList.isEmpty()) {
+                    int[] emails = new int[emailsArrayList.size()];
+                    for (int i = 0; i < emailsArrayList.size(); i++) {
+                        emails[i] = emailsArrayList.get(i);
+                    }
+                    return emails;
+                }
+                return new int[0];
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }finally {
+            readLock.unlock();
         }
     }
 
@@ -294,10 +352,10 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                  BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    String[] values = line.split(",");
+                    String[] values = line.split("~");
                     // If it's the correct player, update the field
                     if (!(Integer.parseInt(values[0]) == playerID)) {
-                        writer.write(String.join(",", line));
+                        writer.write(String.join("~", line));
                         writer.newLine();
                     } else {
                         playerFound = true;
