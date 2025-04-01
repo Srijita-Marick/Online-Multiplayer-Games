@@ -20,6 +20,7 @@ public class Profile {
     private int gamesPlayed;
     private int timePlayed;
     private NotificationCentre notificationCentre;
+    public ProfileCommunityTab communityTab;
 
 
     /**
@@ -29,10 +30,32 @@ public class Profile {
     Profile(String username, String password, String email, int avatar){
 
         // assigning a unique userID (not yet in data base)
-        userID = ProfileDatabaseManager.getNextID();
-        ProfileDatabaseManager.setNextID(userID+1);
+        int[] ids = ProfileDatabaseManager.getAllPlayerIDs();
+        int userID = 10000000;    // default value if there's no IDs taken yet
+
+        if (ids.length>0){      // if there are existing IDs, then we must make sure ours isn't taken
+
+            /*  in case there is an error in the order of the array, we will always double-check that it's unique by
+                iterating through the existing IDs
+            */
+
+            boolean unique = false; // this indicates that the ID is taken, turns true once it is confirmed unique
+
+            while(!unique){
+                unique = true;
+                userID=ids[ids.length-1]+1;     // the next available ID
+                for(int id: ids){
+                    if (id==userID){
+                        unique = false;         // make sure we run through this again
+                        userID++;               // iterate to the next ID
+                        break;
+                    }
+                }
+            }
+        }
 
         // adding values to the profile object
+        this.userID = userID;
         this.username = username;
         this.password = password;
         this.email = email;
