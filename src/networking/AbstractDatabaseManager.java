@@ -18,6 +18,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_BLOCK_HISTORY = 3;
     public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
     public static final int TOTAL_VALUES_QUEUE = 2;
+    public static final int TOTAL_VALUES_HOST_IDS = 1;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
         readLock.lock();
@@ -371,7 +372,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         removePlayerFromFile("src/networking/database/block_history.csv", playerID);
     }
 
-    private static void removePlayerFromFile(String filename, int playerID) {
+    protected static void removePlayerFromFile(String filename, int playerID) {
         writeLock.lock();
         try {
             File inputFile = new File(filename);
