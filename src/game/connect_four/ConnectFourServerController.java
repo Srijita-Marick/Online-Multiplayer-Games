@@ -109,9 +109,16 @@ public class ConnectFourServerController extends GameServerController {
             }
         }
     }
+    /*
 
+    */
     private long updateTurn() {
-        return 0; //TODO
+        if (players.getFirst().playerID() == getCurrentPlayer().playerID()){
+            return players.getLast().playerID();
+        }else{
+            return players.getFirst().playerID();
+        }
+         //TODO
     }
 
     private Map<long[], Piece[][]> forfeit(){
