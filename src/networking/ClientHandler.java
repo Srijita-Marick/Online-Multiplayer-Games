@@ -1,0 +1,181 @@
+package networking;
+
+import java.io.*;
+import java.net.Socket;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import java.util.Map;
+
+public class ClientHandler implements Runnable {
+
+    public static ArrayList<ClientHandler> clientList = new ArrayList<>();
+    private Socket socket;
+    private BufferedReader bufferedReader;
+    private BufferedWriter bufferedWriter;
+    private String clientName;
+    private ProfileDatabaseManager profileDbManager;
+    private MatchDatabaseManager matchDbManager;
+    private QueueDatabaseManager queueDbManager;
+
+
+    public ClientHandler(Socket socket) {
+        try {
+            this.socket = socket;
+            this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.clientName = bufferedReader.readLine();
+            this.profileDbManager = new ProfileDatabaseManager();
+            this.matchDbManager = new MatchDatabaseManager();
+            this.queueDbManager = new QueueDatabaseManager();
+            clientList.add(this);
+            broadcastMessage("SERVER: " + clientName + " has joined the chat!");
+        } catch (IOException e) {
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
+    }
+
+    private void sendMessage(String message) {
+        try {
+            bufferedWriter.write(message);
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
+        } catch (IOException e) {
+            closeEverything(socket, bufferedReader, bufferedWriter);
+        }
+    }
+
+    private void broadcastMessage(String message) {
+        for (ClientHandler clientHandler : clientList) {
+            try {
+                if (!clientHandler.clientName.equals(this.clientName)) {
+                    clientHandler.bufferedWriter.write(message);
+                    clientHandler.bufferedWriter.newLine();
+                    clientHandler.bufferedWriter.flush();
+                }
+            } catch (IOException e) {
+                closeEverything(socket, bufferedReader, bufferedWriter);
+            }
+        }
+    }
+
+
+
+    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
+        removeClientHandler();
+        try {
+            if (bufferedReader != null) {
+                bufferedReader.close();
+            }
+            if (bufferedWriter != null) {
+                bufferedWriter.close();
+            }
+            if (socket != null) {
+                socket.close();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void removeClientHandler() {
+        clientList.remove(this);
+        broadcastMessage("SERVER: " + clientName + "has left the chat!");
+    }
+
+    @Override
+    public void run() {
+        String messageFromClient;
+
+        while (socket.isConnected()) {
+            try {
+                messageFromClient = bufferedReader.readLine();
+                broadcastMessage(messageFromClient);
+            } catch (IOException e) {
+                closeEverything(socket, bufferedReader, bufferedWriter);
+                break;
+            }
+        }
+    }
+
+    public static String convertDataToJson(String requestType, Map<String, Object> data) {
+        // Create a new JSON object and record the type of request.
+        JSONObject json = new JSONObject();
+        json.put("type", requestType);
+
+        switch(requestType.toLowerCase()){
+            case "authentication":
+                // Expect authentication details: username, password
+                if(data.containsKey("username") && data.containsKey("password")) {
+                    json.put("username", data.get("username"));
+                    json.put("password", data.get("password"));
+                    if(data.containsKey("email")){
+                        json.put("email", data.get("email"));
+                    }
+                } else {
+                    json.put("error", "Missing authentication fields");
+                }
+                break;
+
+            case "leaderboard":
+                // For leaderboard requests, expect like get top players and possibly additional parameters.
+                if(data.containsKey("action")) {
+                    json.put("action", data.get("action"));
+                    // Optionally include parameters like a limit for number of players to display.
+                    if(data.containsKey("limit")){
+                        json.put("limit", data.get("limit"));
+                    }
+                } else {
+                    json.put("error", "Missing leaderboard action");
+                }
+                break;
+
+            case "game_logic":
+                // For game logic, expect details such as gameId and move data.
+                if(data.containsKey("gameId") && data.containsKey("move")) {
+                    json.put("gameId", data.get("gameId"));
+                    json.put("move", data.get("move"));
+                } else {
+                    json.put("error", "Missing game logic fields");
+                }
+                break;
+
+            default:
+                // If the request type is unknown, include an error message.
+                json.put("error", "Unknown request type: " + requestType);
+                break;
+        }
+        return json.toString();
+    }
+
+    public static Map<String, Object> parseJsonToData(String jsonString) {
+        JSONObject json = new JSONObject(jsonString);
+        return json.toMap();
+    }
+
+    public static void main(String[] args) {
+        // Test case for authentication conversion.
+        Map<String, Object> authData = Map.of(
+            "username", "user1",
+            "password", "pass123",
+            "email", "user1@example.com"
+        );
+        String authJson = convertDataToJson("authentication", authData);
+        System.out.println("Authentication JSON: " + authJson);
+
+        // Test case for leaderboard conversion.
+        Map<String, Object> leaderboardData = Map.of(
+            "action", "getTopPlayers",
+            "limit", 10
+        );
+        String leaderboardJson = convertDataToJson("leaderboard", leaderboardData);
+        System.out.println("Leaderboard JSON: " + leaderboardJson);
+
+        // Test case for game logic conversion.
+        Map<String, Object> gameLogicData = Map.of(
+            "gameId", 123,
+            "move", "e2e4"
+        );
+        String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
+        System.out.println("Game Logic JSON: " + gameLogicJson);
+    }
+}

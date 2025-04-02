@@ -1,7 +1,8 @@
 package leaderboard;
 
 import match_making.Game;
-import networking.DatabaseManager;
+import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,14 +15,15 @@ public class Leaderboard {
      * A constructor for the server side. Gets all necessary GameStatistics objects using the ID and Game provided.
      * @param accountID Globally unique identifier of a user account.
      * @param game Identifier for a game.
-     * @param db The database manager to get leaderboard info from.
+     * @param matchDB Statistics database to get data from.
+     * @param profileDB Profile database to get data from.
      */
-    public Leaderboard(int accountID, Game game, DatabaseManager db) {
+    public Leaderboard(int accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        var players = db.getFriendList(accountID); // TODO: Currently just using the friends list since that's all the database provides. Hopefully we'll get a method to get all players
+        var players = profileDB.getFriendList(accountID); // TODO: Currently just using the friends list since that's all the database provides. Hopefully we'll get a method to get all players
         playerStats = new ArrayList<>();
-        for (var player : players) {
-            playerStats.add(new GameStatistics(player, game, db)); // TODO: If a player hasn't played a game before what do we put here instead?
+        for (int player : players) {
+            playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?
         }
     }
 

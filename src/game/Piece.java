@@ -55,12 +55,4 @@ public abstract class Piece {
     public long getOwnerID() {
         return ownerID;
     }
-
-    /**
-     * A method for validating if a piece is capable of moving in a particular way.
-     * @param toRow The row position of the desired location for the piece.
-     * @param toCol The column position of the desired location for the piece.
-     * @return True, iff the piece's change in position would adhere to its defined movement.
-     */
-    public abstract boolean isValidMovementPattern(int toRow, int toCol);
 }
