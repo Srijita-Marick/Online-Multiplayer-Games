@@ -115,7 +115,6 @@ public class ClientHandler implements Runnable {
                 case "LBBYFRIENDS":
 
                 case "LBBYWIN":
-                    processLeaderboardByWins(game);
                     break;
                 // other cases...
 
