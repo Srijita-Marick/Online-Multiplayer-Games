@@ -81,13 +81,20 @@ public class ConnectFourModel extends GameModel {
     }
 
     /**
-     * This function the logic of placing a piece
+     * This function the logic of placing a piece. Start at the bottom of the board and keep checking for a null spot.
+     * once a place on that column is null, that means we can place a piece there.
+     * Otherwise, we decrement to move up on the board. If we reach row 0 and nothing is null, we return -1 which means that this column is full
      * @param col takes in a column for the piece to go
      * @return int value, row that piece fell to
      */
     protected int dropPiece(int col){
         //The logic of playing a piece
-        return 0; //for now, should return the row number
+        for(int i = ROWS-1; i >= 0; i--) { //rows-1 because we start from index 0
+            if (board[i][col]==null){
+                return i;       // piece was placed at this row i
+            }
+        }
+        return -1; // return -1 if all rows for this column were not null(i.e. were full)
     }
     /**
      * This function is used for getting a view of the board, used in debugging.
