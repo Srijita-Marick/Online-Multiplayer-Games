@@ -1,6 +1,7 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -26,7 +27,7 @@ public class LoginScene extends Scene {
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
 
         //Custom JPanel for Background Image
-        loginPanel = new JPanel(null) {
+        loginPanel = new JPanel(new GridBagLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
@@ -34,8 +35,8 @@ public class LoginScene extends Scene {
             }
         };
 
-        loginPanel.setBounds(0, 0, width, height); // Set full window size
-        divLoginPanel = new JPanel();
+//        loginPanel.setBounds(0, 0, width, height); // Set full window size
+        divLoginPanel = new JPanel(new BorderLayout());
         divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
         divUserInfoPanel = new JPanel();
 
@@ -105,6 +106,11 @@ public class LoginScene extends Scene {
         divLoginPanel.add(loginTitle);
         divLoginPanel.add(Box.createRigidArea(new Dimension(0, 10))); // 20px vertical space
 
+        Box verticalLoginTitleBox = Box.createVerticalBox();
+        verticalLoginTitleBox.add(loginTitle);
+        verticalLoginTitleBox.add(Box.createVerticalStrut(10));
+
+
         Box verticalUsernameBox = Box.createVerticalBox();
         verticalUsernameBox.add(usernameLabel);
         verticalUsernameBox.add(usernameField);
@@ -129,6 +135,7 @@ public class LoginScene extends Scene {
 
         Box verticalBox = Box.createVerticalBox();
         verticalBox.setBorder(BorderFactory.createEmptyBorder(0,50,0,0));
+
 
         verticalBox.add(verticalUsernameBox);
         verticalBox.add(verticalPasswordBox);
@@ -173,12 +180,13 @@ public class LoginScene extends Scene {
             }
         });
 
+        divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
         divLoginPanel.add(divUserInfoPanel);
         loginPanel.add(divLoginPanel);
-        window.setSize(width, height);  // Set a fixed size
-        window.setResizable(false); // Optional: Prevent resizing
+//        window.setSize(width, height);  // Set a fixed size
+//        window.setResizable(false); // Optional: Prevent resizing
         window.add(loginPanel);
-        window.setVisible(true);
+//        window.setVisible(true);
         loginPanel.revalidate();
         loginPanel.repaint();
     }

@@ -14,8 +14,8 @@ public class Window extends JFrame {
             this.setTitle("OMG!");
             this.setVisible(true);
 
-            //new LoginScene(this);
-            new TicTacToeScene(this);
+            new LoginScene(this);
+//            new TicTacToeScene(this);
         });
     }
 }
