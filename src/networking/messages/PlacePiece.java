@@ -8,5 +8,5 @@ import java.io.Serializable;
  * @param row the row location to place the piece
  * @param col the column location to place the piece
  */
-public record PlacePiece(int playerID, int row, int col) implements Serializable {
+public record PlacePiece(Integer playerID, Integer row, Integer col) implements Serializable {
 }

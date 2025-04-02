@@ -1,5 +1,7 @@
 package game;
 
+import networking.messages.GameState;
+
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -79,5 +81,5 @@ public abstract class GameServerController {
         return out;
     }
 
-    public abstract Map<long[], Piece[][]> handleInput(long[] inputArray);
+    public abstract GameState handleInput();
 }

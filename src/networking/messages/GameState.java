@@ -9,5 +9,5 @@ import java.io.Serializable;
  * @param board The board's current state
  * @param currentPlayerID The ID of the player who should be taking a turn
  */
-public record GameState(Piece[][] board,int currentPlayerID) implements Serializable {
+public record GameState(Piece[][] board, Integer currentPlayerID) implements Serializable {
 }
