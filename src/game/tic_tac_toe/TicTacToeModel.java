@@ -35,4 +35,9 @@ public class TicTacToeModel extends GameModel {
                 getForwardSlashLineLength(fromX, fromY, piece) >= 3
                 );
     }
+
+    @Override
+    public boolean isKingUnderAttack(long ownerID) {
+        return false;
+    }
 }

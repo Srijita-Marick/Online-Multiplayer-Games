@@ -57,7 +57,7 @@ public class ProfileSocialScene extends Scene {
                 playerSearchWindow.setVisible(true);
                 playerSearchWindow.requestFocusInWindow();
 
-                new ProfilePlayerSearchScene(playerSearchWindow);
+                new playerSearchScene(playerSearchWindow);
             }
         });
     }
