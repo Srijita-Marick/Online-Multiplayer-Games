@@ -277,7 +277,52 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "ACCEPTCHALLENGE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
+                        String gName = (String) dataMap.get("gameName");
+                        Object chalIDObj = dataMap.get("challengerID");
+                        Object chaldIDObj = dataMap.get("challengedID");
+
+                        if (gName instanceof String && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
+                            int chalID = ((Number) chalIDObj).intValue();
+                            int chaldID = ((Number) chaldIDObj).intValue();
+                            gName = gName.toLowerCase();
+
+                            if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gName);
+                                break;
+                            }
+
+                            boolean acceptSuccess = acceptChallenge(chalID, chaldID, gName);
+                            sendResponseToRequester(acceptSuccess ? "Challenge accepted" : "Challenge acceptance failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for ACCEPTCHALLENGE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for ACCEPTCHALLENGE");
+                    }
+                    break;
+
                 case "MOVEPIECE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("x") && dataMap.containsKey("y")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object xObj = dataMap.get("x");
+                        Object yObj = dataMap.get("y");
+
+                        if (gameNameObj instanceof String && xObj instanceof Number && yObj instanceof Number) {
+                            String gameName1 = (String) gameNameObj;
+                            int x = ((Number) xObj).intValue();
+                            int y = ((Number) yObj).intValue();
+
+                            Map<String, Object> moveResult = movePiece(gameName1, x, y);
+                            sendResponseToRequester(moveResult.toString());
+                        } else {
+                            sendResponseToRequester("Invalid data types for MOVEPIECE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for MOVEPIECE");
+                    }
+                    break;
+
                 case "ADDPLAYER":
                 case "REMOVEPLAYER":
                 case "FORFEITMATCH":
@@ -365,6 +410,21 @@ public class ClientHandler implements Runnable {
         // Stub: Integrate actual challenge deregistration logic here.
         return true;
     }
+
+     public Boolean acceptChallenge(int challengerID, int challengedID, String gameName) {
+         // Stub: Integrate actual challenge acceptChallenge logic here.
+        return true;
+     }
+
+     public Map<String, Object> movePiece(String gameName, int x, int y) {
+//        return switch (gameName) {
+//            case "tic-tac-toe" -> ticTacToeServerController.placePiece(x, y);
+//            case "chess" -> chessMatchMaker.placePiece(x, y);
+//            case "connect4" -> connect4MatchMaker.placePiece(x, y);
+//            default -> null;
+         return null;
+     };
+
 
 
     // Send response to the requester only
