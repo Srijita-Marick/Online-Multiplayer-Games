@@ -57,8 +57,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 fileReader.close();
                 if (!valuesArray.isEmpty()) {
                     String[] allValues = new String[valuesArray.size()];
-                    for (String value : valuesArray) {
-                        allValues[value_index] = value;
+                    for (int i = 0; i < valuesArray.size(); i++) {
+                        allValues[i] = valuesArray.get(i);
                     }
                     return allValues;
                 }

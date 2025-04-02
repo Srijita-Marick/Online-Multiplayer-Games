@@ -144,9 +144,9 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
     public static String hostIDFileRequired(Game game){
         String filename = "src/networking/database/lobby_matches/chess_host_ids.csv";
         switch (game) {
-            case Chess: filename = "src/networking/database/lobby_matches/chess_host_ids.csv"; break;
-            case ConnectFour: filename = "src/networking/database/lobby_matches/connect_four_host_ids.csv"; break;
-            case TicTacToe: filename = "src/networking/database/lobby_matches/tic_tac_toe_host_ids.csv"; break;
+            case Chess: filename = "src/networking/database/host_ids/chess_host_ids.csv"; break;
+            case ConnectFour: filename = "src/networking/database/host_ids/connect_four_host_ids.csv"; break;
+            case TicTacToe: filename = "src/networking/database/host_ids/tic_tac_toe_host_ids.csv"; break;
         }
         return filename;
     }
