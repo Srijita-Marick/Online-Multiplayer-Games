@@ -39,7 +39,7 @@ public class ConnectFourModel extends GameModel {
     }
 
     /**
-     * Check forward slash / win. row+1 means we go 1 above the current row and then col+1 means 1 to the right of this column which is essentially the piece at the diagonal
+     * Check forward slash / win. Use getforwardLineLength method
      * @param piece
      * @return
      */
@@ -49,7 +49,7 @@ public class ConnectFourModel extends GameModel {
         }
         return false;
     }
-    // stay in the same column and keep moving up to check for a win
+    //use getverticalLineLength from the gameModel to check for a win in the current column
     protected boolean winColumn(Piece piece) {
         if (getVerticalLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
@@ -72,7 +72,12 @@ public class ConnectFourModel extends GameModel {
         /*
         TODO: implement this method
          */
-        return false;
+        for (int i = 0; i < COLUMNS; i++) {
+            if (!checkFull(i)){    // if any column is not full, then that means we do not have a draw yet
+                return false;
+            }
+        }
+        return true;  // if we get here, means all columns were full and now in was detected and hence we have a
     }
 
     /**
