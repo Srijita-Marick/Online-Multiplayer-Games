@@ -141,7 +141,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             if (index_of_value > 0) {
                 File inputFile = new File(filename);
                 File tempFile = new File("src/networking/database/temp.csv");
-                boolean playerFound = false;
+                boolean matchFound = false;
                 try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
                      BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
                     String line;
@@ -151,7 +151,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                         // If it's the correct match, update the field
                         if (values.length == total_values_const && values[0].equals(matchID)) {
                             values[index_of_value] = value;
-                            playerFound = true;
+                            matchFound = true;
                         }
                         writer.write(String.join("~", values));
                         writer.newLine();
@@ -161,7 +161,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-                if (!playerFound) {
+                if (!matchFound) {
                     return -1;
                 }
                 if (inputFile.delete() && tempFile.renameTo(inputFile)) {

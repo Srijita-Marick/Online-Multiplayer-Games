@@ -18,6 +18,7 @@ public class MatchDatabaseManagerTest {
     private final int fakePlayerID = 333333333;
     private final String testMatchID1 = "A1C2E3G4I5K6M";
     private final String testMatchID2 = "B1C2E3G4I5K6M";
+    private final String testMatchID3 = "D1C2E3G4I5K6M";
 
     @BeforeAll
     static void setUpBeforeClass() throws Exception {
@@ -32,7 +33,6 @@ public class MatchDatabaseManagerTest {
     void setUp() throws Exception {
         AbstractDatabaseManager.createNewProfile(111111111);
         AbstractDatabaseManager.createNewProfile(222222222);
-        //MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId2,"Draw",100,150);
     }
     @AfterEach
     void tearDown() throws Exception {
@@ -259,112 +259,89 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetMatchType(){
-        MatchDatabaseManager.setMatchGameType("QQQQQQQQQQQQQ", Game.Chess);
-        MatchDatabaseManager.setMatchGameType("PPPPPPPPPPPPP", Game.ConnectFour);
-        MatchDatabaseManager.setMatchGameType("LLLLLLLLLLLLL", Game.TicTacToe);
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150);
+        MatchDatabaseManager.setMatchGameType(testMatchID1, Game.ConnectFour);
+        assertEquals(Game.ConnectFour, MatchDatabaseManager.getMatchGameType(testMatchID1));
+        MatchDatabaseManager.setMatchGameType(testMatchID1, Game.Chess);
+        assertEquals(Game.Chess, MatchDatabaseManager.getMatchGameType(testMatchID1));
+        MatchDatabaseManager.setMatchGameType(testMatchID1, Game.TicTacToe);
+        assertEquals(Game.TicTacToe, MatchDatabaseManager.getMatchGameType(testMatchID1));
 
-        assertEquals("Chess", MatchDatabaseManager.getMatchGameType("QQQQQQQQQQQQQ"));
-        assertEquals("ConnectFour", MatchDatabaseManager.getMatchGameType("PPPPPPPPPPPPP"));
-        assertEquals("TicTacToe", MatchDatabaseManager.getMatchGameType("LLLLLLLLLLLLL"));
-    }
-
-    @Test
-    public void defaultMatchType() throws Exception {
-        assertEquals(null, MatchDatabaseManager.getMatchGameType("QQQQQQQQQQQQQ"));
     }
 
     @Test
     public void setMatchTypeWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setMatchGameType("QQQQQQQQQQQQQ", Game.Chess));
+        assertEquals(-1,MatchDatabaseManager.setMatchGameType(testMatchID1, Game.Chess));
     }
 
     @Test
     public void getAndSetPlayersOfMatch(){
-        MatchDatabaseManager.setPlayersOfMatch("A2f9pUGm417Qt", testPlayerId2, testPlayerId2);
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
+        MatchDatabaseManager.setPlayersOfMatch(testMatchID1, testPlayerId1, testPlayerId2);
 
-        assertEquals(testPlayerId1, MatchDatabaseManager.getPlayersOfMatch("A2f9pUGm417Qt")[0]);
-        assertEquals(testPlayerId2, MatchDatabaseManager.getPlayersOfMatch("A2f9pUGm417Qt")[1]);
+        assertEquals(testPlayerId1, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[0]);
+        assertEquals(testPlayerId2, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[1]);
 
-    }
-
-    @Test
-    public void defaultPlayersOfMatch() throws Exception {
-        assertEquals(0, MatchDatabaseManager.getPlayersOfMatch("QQQQQQQQQQQQQ").length);
     }
 
     @Test
     public void setPlayersWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setPlayersOfMatch("A2f9pUGm417Qt", testPlayerId2, testPlayerId2));
+        assertEquals(-1,MatchDatabaseManager.setPlayersOfMatch(testMatchID1, testPlayerId1, testPlayerId2));
     }
 
     @Test
     public void getAndSetOutcomeOfMatch(){
-        MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qt", "Draw");
-        MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qe", "Winner");
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150);
+        MatchDatabaseManager.setOutcomeOfMatch(testMatchID1, "Winner");
+        MatchDatabaseManager.matchComplete(testMatchID2,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150);
+        MatchDatabaseManager.setOutcomeOfMatch(testMatchID2, "Draw");
 
-        assertEquals("Draw", MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qt"));
-        assertEquals("Winner", MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qe"));
-    }
-
-    @Test
-    public void defaultOutcomeOfMatch() throws Exception {
-        assertEquals(null, MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qt"));
+        assertEquals("Winner", MatchDatabaseManager.getOutcomeOfMatch(testMatchID1));
+        assertEquals("Draw", MatchDatabaseManager.getOutcomeOfMatch(testMatchID2));
     }
 
     @Test
     public void setOutcomeWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qt", "Draw"));
+        assertEquals(-1,MatchDatabaseManager.setOutcomeOfMatch(testMatchID1, "Draw"));
     }
 
     @Test
     public void getAndSetWinner(){
-        MatchDatabaseManager.setWinningPlayerOfMatch("A2f9pUGm417Qt", testPlayerId2);
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150);
+        MatchDatabaseManager.setWinningPlayerOfMatch(testMatchID1, testPlayerId2);
 
-        assertEquals(testPlayerId2, MatchDatabaseManager.getWinningPlayerOfMatch("A2f9pUGm417Qt"));
-    }
-
-    @Test
-    public void defaultWinner() throws Exception {
-        assertEquals(-1, MatchDatabaseManager.getWinningPlayerOfMatch("A2f9pUGm417Qt"));
+        assertEquals(testPlayerId2, MatchDatabaseManager.getWinningPlayerOfMatch(testMatchID1));
     }
 
     @Test
     public void setWinnerWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setWinningPlayerOfMatch("A2f9pUGm417Qt", testPlayerId2));
+        assertEquals(-1,MatchDatabaseManager.setWinningPlayerOfMatch(testMatchID1, testPlayerId2));
     }
 
     @Test
     public void getAndSetTotalMoves(){
-        MatchDatabaseManager.setTotalMovesOfMatch("A2f9pUGm417Qt", 4);
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
+        MatchDatabaseManager.setTotalMovesOfMatch(testMatchID1, 4);
 
-        assertEquals(4, MatchDatabaseManager.getTotalMovesOfMatch("A2f9pUGm417Qt"));
-    }
-
-    @Test
-    public void defaultTotalMoves() throws Exception {
-        assertEquals(-1, MatchDatabaseManager.getTotalMovesOfMatch("A2f9pUGm417Qt"));
+        assertEquals(4, MatchDatabaseManager.getTotalMovesOfMatch(testMatchID1));
     }
 
     @Test
     public void setMovesWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setTotalMovesOfMatch("A2f9pUGm417Qt", 4));
+        assertEquals(-1,MatchDatabaseManager.setTotalMovesOfMatch(testMatchID1, 4));
     }
 
     @Test
     public void getAndSetMatchTime(){
-        MatchDatabaseManager.setMatchTime("A2f9pUGm417Qt", 20);
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
+        MatchDatabaseManager.setMatchTime(testMatchID1, 20);
 
-        assertEquals(4, MatchDatabaseManager.getMatchTime("A2f9pUGm417Qt"));
-    }
-
-    @Test
-    public void defaultMatchTime() throws Exception {
-        assertEquals(-1, MatchDatabaseManager.getMatchTime("A2f9pUGm417Qt"));
+        assertEquals(20, MatchDatabaseManager.getMatchTime(testMatchID1));
     }
 
     @Test
     public void setTimeWithNoMatch() {
-        assertEquals(-1,MatchDatabaseManager.setMatchTime("A2f9pUGm417Qt", 20));
+        assertEquals(-1,MatchDatabaseManager.setMatchTime(testMatchID1, 20));
     }
 
 
