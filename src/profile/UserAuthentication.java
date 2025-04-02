@@ -23,10 +23,10 @@ public class UserAuthentication {
     // User login and signup process
     public static boolean login(String username, String password) {
 
-        Profile user = ProfileManager.get(username);
+        int userID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
 
         // Check to see user exists in database
-        if (user == null) {
+        if (ProfileDatabaseManager.playerExists(userID) == false) {
             System.err.println("User does not exist");
             updateLoginAttempts(username);
             return false;
@@ -39,8 +39,8 @@ public class UserAuthentication {
         }
         try {
             // Verify entered password with password/salt in database
-            String databaseUserPass = user.getPassword();
-            String databaseUserSalt = user.getSalt();
+            String databaseUserPass = ProfileDatabaseManager.getPlayerPass(userID);
+            String databaseUserSalt = ProfileDatabaseManager.getPlayerSalt(userID);
             boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
 
             if (validPass) {
@@ -94,15 +94,21 @@ public class UserAuthentication {
             return false;
         }
 
-        // Check to see if email or username is already taken
-        if (ProfileManager.emailExists(email) || ProfileManager.usernameExists(user)) {
+        // Check to see if email or username is already taken in database
+        String[] duplicateUsername = ProfileDatabaseManager.getAllUsernames();
+        String[] duplicateEmail = ProfileDatabaseManager.getAllEmails();
+        if ( contains(duplicateUsername, user) || contains(duplicateEmail, email)) {
             System.err.println("Username or email already exists!");
             return false;
         }
 
         String salt = PasswordManager.createSalt();
         String hashedPassword = PasswordManager.hashPassword(password, salt);
-        ProfileManager.register(user, email, hashedPassword, salt);
+
+        // Creating a new profile 
+        // Registration process
+        int avatar = 0; // default avatar, change later?
+        Profile newUser = new Profile(user, hashedPassword, salt, email, avatar);
 
         // Send welcome email with verification
         String verificationCode = generateVerificationCode();
@@ -112,24 +118,34 @@ public class UserAuthentication {
         return true;
     }
 
+    /*
+     * Helper function to see if an array contains a target String
+     */
+    public static boolean contains(String[] list, String target) {
+        for (String element : list) {
+            if (element.equalsIgnoreCase(target)) return true;
+        }
+        return false;
+    }
+
     public static boolean forgotPassword(String username) {
-        Profile user = ProfileManager.get(username);
-        if (user == null) {
+        int userID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
+        if (ProfileDatabaseManager.playerExists(userID) == false) {
             System.err.println("User does not exist");
             return false;
         }
 
         String resetCode = generateVerificationCode();
-        verificationCodes.put(user.getUsername(), resetCode);
-        sendResetPasswordEmail(user.getEmail(), resetCode);
+        verificationCodes.put(ProfileDatabaseManager.getPlayerUsername(userID), resetCode);
+        sendResetPasswordEmail(ProfileDatabaseManager.getEmail(userID), resetCode);
         System.out.println("Password reset code sent to your email");
         return true;
     }
 
     public static boolean resetPassword(String username, String resetCode, String newPassword) {
-        Profile user = ProfileManager.get(username);
-        if (user == null || !verificationCodes.containsKey(user.getUsername()) ||
-                !verificationCodes.get(user.getUsername()).equals(resetCode)) {
+        int userID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
+        if ((ProfileDatabaseManager.playerExists(userID) == false) || !verificationCodes.containsKey(ProfileDatabaseManager.getPlayerUsername(userID)) ||
+                !verificationCodes.get(ProfileDatabaseManager.getPlayerUsername(userID)).equals(resetCode)) {
             System.err.println("Invalid reset code or email");
             return false;
         }
@@ -141,8 +157,9 @@ public class UserAuthentication {
 
         String newSalt = PasswordManager.createSalt();
         String newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
-        ProfileManager.updatePassword(user.getUsername(), newHashedPassword, newSalt);
-        verificationCodes.remove(user.getUsername());
+        ProfileDatabaseManager.setPlayerPass(ProfileDatabaseManager.getPlayerUsername(userID), newHashedPassword);
+        ProfileDatabaseManager.setPlayerSalt(ProfileDatabaseManager.getPlayerUsername(userID), newSalt);
+        verificationCodes.remove(ProfileDatabaseManager.getPlayerUsername(userID));
         System.out.println("Password successfully reset");
         return true;
     }
