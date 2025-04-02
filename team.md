@@ -19,13 +19,13 @@
 | Mahdiyar Ashrafioun       | 30232243 |
 
 ### GUI
-| Name                      | UCID      |
-|---------------------------|-----------|
-| Divya Sree Lakshmi Gude   | 30203095  |
-| Justice Olson             | 30211124  |
-| Nathan Welch              | 30231941  |
-| Kostiantyn Ilnytskyi      | 30235641  |
-| Christopher Umukoro       | 30228900 |
+| Name                      | UCID       |
+|---------------------------|------------|
+| Divya Sree Lakshmi Gude   | 30203095   |
+| Justice Olson             | 30211124   |
+| Nathan Welch              | 30231941   |
+| Kostiantyn Ilnytskyi      | 30235641   |
+| Christopher Umukoro       | 30228900   |
 
 ### Networking
 | Name                      | UCID     |

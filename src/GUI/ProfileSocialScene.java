@@ -3,25 +3,26 @@ package GUI;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 public class ProfileSocialScene extends Scene {
-
     // TODO remove magic numbers :(
 
     private JPanel profileSocialPanel;
     private JButton lookUpPlayerButton;
     private JFrame playerSearchWindow;
 
+    private int friendCount = 10; // Temp
+
     public ProfileSocialScene(Window window) {
         initializeComponents(window);
         setupListeners(window);
     }
 
-    //TODO close this window if you move off the social scene with userSearchWindow.dispose(); may need to check if null in case it's not open
+    // TODO close this window if you move off the social scene with userSearchWindow.dispose(); may need to check if null in case it's not open
+    // TODO consider error handling for opening up missing images
 
     private void initializeComponents(Window window) {
         profileSocialPanel = new JPanel();
@@ -54,19 +55,18 @@ public class ProfileSocialScene extends Scene {
                 playerSearchWindow.setTitle("Player Search");
                 playerSearchWindow.setResizable(false);
                 playerSearchWindow.setVisible(true);
+                playerSearchWindow.requestFocusInWindow();
 
-                new ProfilePlayerSearchScene(playerSearchWindow);
+                new playerSearchScene(playerSearchWindow);
             }
         });
     }
-
-
+    
 
     /**
      * Replaces built in scrollbar with custom one.
      */
     private JScrollPane editUIComponents(JScrollPane scrollPane) {
-        // TODO make it so it passes in a pane and then returns it rather than individually editing each pane
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 

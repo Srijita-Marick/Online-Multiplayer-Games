@@ -6,9 +6,12 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+
 public class ProfileHomepageScene extends Scene {
 
     // TODO remove magic numbers :(
+    // TODO as profile if char limit for names
 
     private JPanel profileHomepagePanel;
     private JButton profileImage;
@@ -17,6 +20,8 @@ public class ProfileHomepageScene extends Scene {
     private JPanel friendsPanel;
     private JScrollPane userStatsScrollPane;
     private JPanel userStatsPanel;
+
+    private JFrame avatarSelectWindow;
 
     private int friendCount = 50; // TODO need friend count passed to this
 
@@ -32,14 +37,14 @@ public class ProfileHomepageScene extends Scene {
         profileHomepagePanel.setLayout(null);
 
         ImageIcon originalImage = new ImageIcon("src/GUI/images/CurrentUserProfileImage.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (profileHomepagePanel.getWidth() * 0.20), (int) (profileHomepagePanel.getWidth() * 0.20), Image.SCALE_SMOOTH));
+        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getWidth() * 0.15), Image.SCALE_SMOOTH));
         profileImage = new JButton(resizedImage);
-        profileImage.setBounds((int) (profileHomepagePanel.getWidth() * 0.40), (int) (profileHomepagePanel.getHeight() * 0.02), (int) (profileHomepagePanel.getWidth() * 0.20), (int) (profileHomepagePanel.getWidth() * 0.20));
+        profileImage.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.02), (int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getWidth() * 0.15));
         profileImage.setFocusable(false);
         profileImage.setName("profileButton");
 
         userNameArea = new JTextField();
-        userNameArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.40), (int) (profileHomepagePanel.getHeight() * 0.40), (int) (profileHomepagePanel.getWidth() * 0.20), (int) (profileHomepagePanel.getHeight() * 0.05));
+        userNameArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.20), (int) (profileHomepagePanel.getHeight() * 0.05));
         userNameArea.setBackground(CustomColor.BLUE_1);
         userNameArea.setBorder(null);
         userNameArea.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameArea.getHeight() * 0.65))); // TODO choose and set the font
@@ -48,6 +53,7 @@ public class ProfileHomepageScene extends Scene {
         userNameArea.setForeground(Color.BLACK);
         userNameArea.setFocusable(false);
 
+        /*
         double userStatsPanelHeight = window.getHeight();
         userStatsPanel = new JPanel();
         userStatsPanel.setBackground(CustomColor.BLUE_1);
@@ -76,11 +82,11 @@ public class ProfileHomepageScene extends Scene {
         friendsScrollPane = editUIComponents(friendsScrollPane);
 
         displayFriends(window);
-
+        */
         //createUIComponents();
 
-        profileHomepagePanel.add(userStatsScrollPane);
-        profileHomepagePanel.add(friendsScrollPane);
+        //profileHomepagePanel.add(userStatsScrollPane);
+        //profileHomepagePanel.add(friendsScrollPane);
         profileHomepagePanel.add(userNameArea);
         profileHomepagePanel.add(profileImage);
         window.add(profileHomepagePanel);
@@ -143,7 +149,19 @@ public class ProfileHomepageScene extends Scene {
         profileImage.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println(profileImage.getName());
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+
+                avatarSelectWindow = new JFrame();
+                avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+                avatarSelectWindow.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.5));
+                avatarSelectWindow.setTitle("Avatar Select");
+                avatarSelectWindow.setResizable(false);
+                avatarSelectWindow.setVisible(true);
+                avatarSelectWindow.requestFocusInWindow();
+
+                new avatarSelectScene(avatarSelectWindow);
             }
         });
     }

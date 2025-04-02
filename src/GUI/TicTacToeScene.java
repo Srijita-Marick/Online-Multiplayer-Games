@@ -64,7 +64,7 @@ public class TicTacToeScene extends GameScene {
 
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "x.png", "o.png"
+                "x", "o"
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {

@@ -1,6 +1,73 @@
 package game.chess;
 
 import game.GameModel;
+import game.Piece;
 
 public class ChessModel extends GameModel {
+    /**
+     * In Chess, we will assume that "rows" represent the rank.
+     * <p></p>
+     * Indices 0-7 (from-to) in the first Piece[][] dimension are ranks 8-1 (from-to).
+     */
+    public static final int ROWS = 8;
+    /**
+     * In Chess, we will assume that "columns" represent the file.
+     * <p></p>
+     * Indices 0-7 (from-to) in the second Piece[][] dimension are files a-h (from-to).
+     */
+    public static final int COLUMNS = 8;
+    public static final Class<?> PIECE_CLASS = ChessPiece.class;
+
+    public ChessModel() {
+        super(new ChessPiece[ROWS][COLUMNS]);
+    }
+
+    @Override
+    public void movePiece(int toRow, int toCol, Piece piece) {
+        /*
+        TODO: Handle movement validation depending on piece type.
+        The Knight does not need an unobstructed path.
+        The Pawn has a separate attack pattern from its regular movement pattern.
+        Make sure to use the Pawn's isValidMovementPattern() vs isValidAttackPattern() appropriately.
+        The King should not be able to make moves that will force it into check.
+        We should make a separate helper method for determining if a piece can be attacked from some position.
+         */
+        super.movePiece(toRow, toCol, piece);
+    }
+
+    @Override
+    public boolean isKingUnderAttack(long ownerID) {
+        return false;
+    }
+
+    /**
+     * Checks if there is a clear path between two positions
+     * if they form a horizontal, vertical, or 45 degree diagonal line.
+     * @param fromRow origin row
+     * @param fromCol origin column
+     * @param toRow destination row
+     * @param toCol destination column
+     * @return True, iff there is a clear path along the line between the two positions.
+     */
+    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol) {
+        int deltaRow = toRow - fromRow;
+        int deltaCol = toCol - fromCol;
+        // TODO: fill in algorithm for checking if there is a clear path
+        return false;
+    }
+
+    /*
+    TODO: Helper method for determining if a piece can be attacked if it were at some position.
+    This could probably be made as a recursive algorithm that disperses from an origin.
+    It should search vertically, horizontally, and diagonally for the first pieces that can be found in those directions:
+    check if those pieces are on the opposing team and could attack the origin position, return true if yes
+    Check the locations where a Knight that could attack the origin may be:
+    return true if there is a knight on the opposing team at one of those locations
+     */
+    public boolean isUnderAttack(int row, int col, long ownerID) {
+        /*
+        TODO: fill in code
+         */
+        return false;
+    }
 }

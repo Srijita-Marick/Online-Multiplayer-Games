@@ -54,17 +54,15 @@ public class GameLibraryScene extends Scene {
         gamesPanel.setLayout(null);
         gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
 
-        // Allows the JPanel to scroll
         scrollPane = new JScrollPane(gamesPanel);
         scrollPane.setBorder(null);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.setBounds((int) (window.getWidth() * 0.125), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.75), (int) (window.getHeight() * 0.75)); // Fill the container
-        createUIComponents(); // Changes scroll bar to have a custom look
+        createUIComponents();
 
         gameSearchArea = new JTextField();
         gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
         gameSearchArea.setBackground(CustomColor.WHITE_1);
-        // TODO choose and set the font
         gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
         gameSearchArea.setForeground(CustomColor.GRAY);
         gameSearchArea.setText("search");
@@ -89,7 +87,9 @@ public class GameLibraryScene extends Scene {
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println(profileButton.getName());
+
+
+
                 // TODO switch between panels
             }
         });
@@ -109,7 +109,7 @@ public class GameLibraryScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    displayGameSearchResults(window);
+                    findGameSearchResults(window);
                 }
             }
         });
@@ -121,7 +121,7 @@ public class GameLibraryScene extends Scene {
      *
      * @param window: the window to add info to
      */
-    private void displayGameSearchResults(Window window) {
+    private void findGameSearchResults(Window window) {
         String enteredText = gameSearchArea.getText();
 
         ArrayList<JButton> visibleButtons = new ArrayList<>();
