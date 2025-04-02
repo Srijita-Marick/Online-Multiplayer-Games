@@ -31,7 +31,7 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                g.drawImage(backgroundImage.getImage(), 0, 0, getWidth(), getHeight(), this);
+                g.drawImage(backgroundImage.getImage(), 0, 0, screenSize.width, screenSize.height, this);
             }
         };
 
