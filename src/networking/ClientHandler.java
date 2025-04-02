@@ -129,11 +129,138 @@ public class ClientHandler implements Runnable {
                     break;
 
                 case "FINDGAME":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        Object gameNameObj = dataMap.get("gameName");
+                        Object playerIDObj = dataMap.get("playerID");
+                        if (gameNameObj instanceof String && playerIDObj instanceof Number) {
+                            String gameName = ((String) gameNameObj).toLowerCase();
+                            int playerID = ((Number) playerIDObj).intValue();
+                            if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gameName);
+                                break;
+                            }
+                            boolean gameFound = findGame(playerID, gameName);
+                            sendResponseToRequester(gameFound ? "Game found" : "No game found");
+                        } else {
+                            sendResponseToRequester("Invalid data types for FINDGAME");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for FINDGAME");
+                    }
+
                 case "HOSTMATCH":
+                    String gameName = null;
+                    Integer playerID = null;
+                    for (Map.Entry<String, Object> entry : dataMap.entrySet()) {
+                        if (entry.getKey().equals("gameName") && entry.getValue() instanceof String) {
+                            gameName = ((String) entry.getValue()).toLowerCase();
+                        }
+                        if (entry.getKey().equals("playerID") && entry.getValue() instanceof Number) {
+                            playerID = ((Number) entry.getValue()).intValue();
+                        }
+                    }
+                    if (gameName == null || playerID == null) {
+                        sendResponseToRequester("Missing required fields for HOSTMATCH");
+                        break;
+                    }
+                    if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                        sendResponseToRequester("Invalid game requested: " + gameName);
+                        break;
+                    }
+                    boolean hostSuccess = hostMatch(playerID, gameName);
+                    sendResponseToRequester(hostSuccess ? "Host match successful" : "Host match failed");
+                    break;
+
                 case "UNHOSTMATCH":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
+                        String gName = (String) dataMap.get("gameName");
+                        Object pIDObj = dataMap.get("playerID");
+                        if (gName instanceof String && pIDObj instanceof Number) {
+                            int pID = ((Number) pIDObj).intValue();
+                            gName = gName.toLowerCase();
+                            if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gName);
+                            } else {
+                                boolean unhostSuccess = unhostMatch(pID, gName);
+                                sendResponseToRequester(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
+                            }
+                        } else {
+                            sendResponseToRequester("Invalid data types for UNHOSTMATCH");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for UNHOSTMATCH");
+                    }
+                    break;
+
                 case "JOINMATCH":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID") && dataMap.containsKey("hostID")) {
+                        String gName = (String) dataMap.get("gameName");
+                        Object pIDObj = dataMap.get("playerID");
+                        Object hIDObj = dataMap.get("hostID");
+                        if (gName instanceof String && pIDObj instanceof Number && hIDObj instanceof Number) {
+                            int pID = ((Number) pIDObj).intValue();
+                            int hID = ((Number) hIDObj).intValue();
+                            gName = gName.toLowerCase();
+                            if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gName);
+                                break;
+                            }
+                            boolean joinSuccess = joinMatch(pID, hID, gName);
+                            sendResponseToRequester(joinSuccess ? "Join match successful" : "Join match failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for JOINMATCH");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for JOINMATCH");
+                    }
+                    break;
+
                 case "REGISTERCHALLENGE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
+                        String gName = (String) dataMap.get("gameName");
+                        Object chalIDObj = dataMap.get("challengerID");
+                        Object chaldIDObj = dataMap.get("challengedID");
+                        if (gName instanceof String && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
+                            int chalID = ((Number) chalIDObj).intValue();
+                            int chaldID = ((Number) chaldIDObj).intValue();
+                            gName = gName.toLowerCase();
+                            if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gName);
+                                break;
+                            }
+                            boolean challengeSuccess = registerChallenge(chalID, chaldID, gName);
+                            sendResponseToRequester(challengeSuccess ? "Challenge registered" : "Challenge registration failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for REGISTERCHALLENGE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for REGISTERCHALLENGE");
+                    }
+                    break;
+
                 case "DEREGISTERCHALLENGE":
+                    if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
+                        String gName = (String) dataMap.get("gameName");
+                        Object chalIDObj = dataMap.get("challengerID");
+                        Object chaldIDObj = dataMap.get("challengedID");
+                        if (gName instanceof String && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
+                            int chalID = ((Number) chalIDObj).intValue();
+                            int chaldID = ((Number) chaldIDObj).intValue();
+                            gName = gName.toLowerCase();
+                            if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                sendResponseToRequester("Invalid game requested: " + gName);
+                                break;
+                            }
+                            boolean deregisterSuccess = deregisterChallenge(chalID, chaldID, gName);
+                            sendResponseToRequester(deregisterSuccess ? "Challenge deregistered" : "Challenge deregistration failed");
+                        } else {
+                            sendResponseToRequester("Invalid data types for DEREGISTERCHALLENGE");
+                        }
+                    } else {
+                        sendResponseToRequester("Missing required fields for DEREGISTERCHALLENGE");
+                    }
+                    break;
+
                 case "ACCEPTCHALLENGE":
                 case "MOVEPIECE":
                 case "ADDPLAYER":
@@ -183,12 +310,39 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean requestMatch(int playerID, String gameName) {
-        // This is where you integrate your matchmaking logic.
-        // For example, you might call a method like:
-        // return serverStub.findGame(playerID, gameName) != null;
-        return true; // Stub: assume match request is successful
+    public boolean hostMatch(int playerID, String gameName) {
+        // Integrate with the ServerStub or game matchmaking logic here.
+        // For now, this is a stub that returns true.
+        return true;
     }
+
+    public boolean unhostMatch(int playerID, String gameName) {
+        // Integrate with your actual match cancellation logic here.
+        // This stub returns true to indicate success.
+        return true;
+    }
+
+    public boolean joinMatch(int playerID, int hostID, String gameName) {
+        // Integrate with your actual match joining logic here.
+        // This stub returns true to indicate success.
+        return true;
+    }
+
+    public boolean findGame(int playerID, String gameName) {
+        // Stub: Replace with actual game finding logic.
+        return true;
+    }
+
+    public boolean registerChallenge(int challengerID, int challengedID, String gameName) {
+        // Stub: Integrate actual challenge registration logic here.
+        return true;
+    }
+
+    public boolean deregisterChallenge(int challengerID, int challengedID, String gameName) {
+        // Stub: Integrate actual challenge deregistration logic here.
+        return true;
+    }
+
 
     // Send response to the requester only
     private void sendResponseToRequester(String jsonString) {
