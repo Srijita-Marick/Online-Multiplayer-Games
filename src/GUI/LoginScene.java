@@ -36,6 +36,7 @@ public class LoginScene extends Scene {
                 g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this);
             }
         };
+        loginPanel.setBackground(CustomColor.DARK_BLUE_2);
 
 //        loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel(new BorderLayout());
