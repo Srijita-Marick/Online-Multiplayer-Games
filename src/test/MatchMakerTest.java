@@ -19,13 +19,4 @@ public class MatchMakerTest {
         CONNECTFOURMATCHMAKING = new MatchMaker(Game.ConnectFour);
     }
 
-    @Test
-    public void findMatchTest(){
-
-    }
-
-    @Test
-    public void getOpponentTest{
-
-    }
 }

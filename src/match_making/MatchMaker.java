@@ -22,7 +22,7 @@ public class MatchMaker {
      * @param game
      *      The game that they are playing
      */
-    MatchMaker(Game game){
+    public MatchMaker(Game game){
         this.game = game;
     }
 
