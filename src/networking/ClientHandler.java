@@ -3,6 +3,10 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+
+import game.GameController;
+import game.tic_tac_toe.TicTacToe;
+import match_making.MatchMaker;
 import org.json.JSONObject;
 import java.util.Map;
 
@@ -17,6 +21,11 @@ public class ClientHandler implements Runnable {
     private ProfileDatabaseManager profileDbManager;
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
+    private MatchMaker ticTacToeMatchMaker;
+    private MatchMaker chessMatchMaker;
+    private MatchMaker connect4MatchMaker;
+//    private ProfileDatabaseManager db;
+
 
 
     public ClientHandler(Socket socket) {
@@ -27,6 +36,10 @@ public class ClientHandler implements Runnable {
             this.profileDbManager = new ProfileDatabaseManager();
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
+//            this.db = db;
+            this.ticTacToeMatchMaker = new MatchMaker();
+            this.chessMatchMaker = new MatchMaker();
+            this.connect4MatchMaker = new MatchMaker();
             clientList.add(this);
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
@@ -110,6 +123,8 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for registration");
                     }
                     break;
+
+
 
                 case "UPDATEPROFILE":
 
@@ -273,6 +288,7 @@ public class ClientHandler implements Runnable {
                     sendResponseToRequester("Invalid action: " + type);
                     break;
             }
+
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
             errorResponse.put("responseType", "ERROR");
@@ -320,6 +336,13 @@ public class ClientHandler implements Runnable {
         // Integrate with your actual match cancellation logic here.
         // This stub returns true to indicate success.
         return true;
+    }
+
+    public boolean requestMatch(int playerID, String gameName) {
+        // This is where you integrate your matchmaking logic.
+        // For example, you might call a method like:
+        // return serverStub.findGame(playerID, gameName) != null;
+        return true; // Stub: assume match request is successful
     }
 
     public boolean joinMatch(int playerID, int hostID, String gameName) {
