@@ -96,13 +96,4 @@ public class ConnectFourModel extends GameModel {
   //        }
   //        return printout.toString();
   //    }
-
-
-    // Check functions, like win conditions or full board
-    // winCol(piece) - C
-    // winRow(piece) - A
-    // ForwardSlashDiagonal (piece)  / - C
-    // BackwardSlashDiagonal (piece) \ - A
-    // checkFull - C
-    // toString - A
 }
