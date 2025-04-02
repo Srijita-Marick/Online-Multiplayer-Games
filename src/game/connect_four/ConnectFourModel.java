@@ -6,14 +6,17 @@ import game.Piece;
 public class ConnectFourModel extends GameModel {
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
-    // Close game, for forfeit or win
-    // Recommended might change
+
+    /**
+     * The constructor for a new model of Connect4
+     */
     public ConnectFourModel() {
         super(new ConnectFourPiece[ROWS][COLUMNS]);
     }
     /**
      * This function checks if there is a win horizontally
      * @param piece requires the current piece to check and see if there is a win
+     * @return a boolean value, true if there was a win and false otherwise.
      */
     protected boolean winRow(Piece piece) {
         //use to get if there is a win in this row, needs x and y coords
@@ -24,9 +27,9 @@ public class ConnectFourModel extends GameModel {
     }
 
     /**
-     * This function checks for wins in a backslash diagonal, so row
-     * @param piece
-     * @return
+     * This function checks for wins in a backslash diagonal pattern \.
+     * @param piece requires a piece object to check for
+     * @return a boolean value, true if there was a win and false otherwise.
      */
     protected boolean winBackwardDiagonal(Piece piece) {
         if(getHorizontalLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
