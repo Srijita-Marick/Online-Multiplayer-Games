@@ -94,15 +94,21 @@ public class UserAuthentication {
             return false;
         }
 
-        // Check to see if email or username is already taken
-        if (ProfileManager.emailExists(email) || ProfileManager.usernameExists(user)) {
+        // Check to see if email or username is already taken in database
+        String[] duplicateUsername = ProfileDatabaseManager.getAllUsernames();
+        String[] duplicateEmail = ProfileDatabaseManager.getAllEmails();
+        if ( contains(duplicateUsername, user) || contains(duplicateEmail, email)) {
             System.err.println("Username or email already exists!");
             return false;
         }
 
         String salt = PasswordManager.createSalt();
         String hashedPassword = PasswordManager.hashPassword(password, salt);
-        ProfileManager.register(user, email, hashedPassword, salt);
+
+        // Creating a new profile 
+        // Registration process
+        int avatar = 0; // default avatar, change later?
+        Profile newUser = new Profile(user, hashedPassword, salt, email, avatar);
 
         // Send welcome email with verification
         String verificationCode = generateVerificationCode();
@@ -110,6 +116,16 @@ public class UserAuthentication {
 
         System.out.println("User successfully signed up. Please verify your email.");
         return true;
+    }
+
+    /*
+     * Helper function to see if an array contains a target String
+     */
+    public static boolean contains(String[] list, String target) {
+        for (String element : list) {
+            if (element.equalsIgnoreCase(target)) return true;
+        }
+        return false;
     }
 
     public static boolean forgotPassword(String username) {
