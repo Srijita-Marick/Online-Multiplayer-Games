@@ -6,8 +6,9 @@ import game.chess.ChessPiece;
 public class King extends ChessPiece {
     public King(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
-    }
 
+    }
+    public boolean hasMoved = false;
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(endRow, endCol)) return false;

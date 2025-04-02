@@ -7,7 +7,7 @@ public class Rook extends ChessPiece {
     public Rook(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
     }
-
+    public boolean hasMoved = false;
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         return startRow == endRow || startCol == endCol;
@@ -18,7 +18,7 @@ public class Rook extends ChessPiece {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
-
+        hasMoved = true;
         int rowStep = (endRow > startRow) ? 1 : (endRow < startRow) ? -1 : 0;
         int colStep = (endCol > startCol) ? 1 : (endCol < startCol) ? -1 : 0;
 
