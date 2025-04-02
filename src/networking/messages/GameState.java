@@ -6,8 +6,8 @@ import java.io.Serializable;
 
 /**
  * A record object for sending a game state.
- * @param board The board's current state.
- * @param currentPlayerID The ID of the player who should be taking a turn.
+ * @param board The board's current state
+ * @param currentPlayerID The ID of the player who should be taking a turn
  */
 public record GameState(Piece[][] board,int currentPlayerID) implements Serializable {
 }
