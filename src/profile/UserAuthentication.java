@@ -1,7 +1,4 @@
 package profile;
-import profile.EmailValidator;
-import profile.PasswordManager;
-import profile.Profile;
 import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -28,7 +25,6 @@ public class UserAuthentication {
         // Check to see user exists in database
         if (ProfileDatabaseManager.playerExists(userID) == false) {
             System.err.println("User does not exist");
-            updateLoginAttempts(username);
             return false;
         }
 
@@ -47,7 +43,7 @@ public class UserAuthentication {
                 // Generate and send 2FA code
                 String verificationCode = generateVerificationCode();
                 verificationCodes.put(username, verificationCode);
-                sendVerificationEmail(user.getEmail(), verificationCode);
+                sendVerificationEmail(ProfileDatabaseManager.getEmail(userID), verificationCode);
 
                 // Reset login attempts on successful password
                 loginAttempts.remove(username);
@@ -78,7 +74,7 @@ public class UserAuthentication {
 
     public static boolean signup(String email, String password, String user, String confirmPass) {
         // Check to see user email is a valid email address
-        if (!EmailValidator.validateEmail(email)) {
+        if (!EmailManager.validateEmail(email)) {
             System.err.println("Invalid email entered");
             return false;
         }
@@ -191,47 +187,15 @@ public class UserAuthentication {
         return String.format("%06d", random.nextInt(999999));
     }
 
-
-    // Email configuration (replace with our app credentials - could be set as environment variable instead of hardcode for professionalism :})
-    private static final String SMTP_HOST = "smtp.gmail.com";
-    private static final String SMTP_PORT = "587"; // TLS port
-    private static final String SMTP_USER = "[email protected]"; // App Gmail address
-    private static final String SMTP_PASSWORD = "app-password"; // App Password
-
     private static void sendVerificationEmail(String email, String code) {
-        sendEmail(email, "Verification Code",
+        EmailManager.sendEmail(email, "Verification Code",
                 "Please use the following code to verify your login: " + code);
     }
 
     private static void sendResetPasswordEmail(String email, String code) {
-        sendEmail(email, "Password Reset Code",
+        EmailManager.sendEmail(email, "Password Reset Code",
                 "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
     }
 
-    private static void sendEmail(String toEmail, String subject, String body) {
-        Properties properties = new Properties();
-        properties.put("mail.smtp.auth", "true");
-        properties.put("mail.smtp.starttls.enable", "true");
-        properties.put("mail.smtp.host", SMTP_HOST);
-        properties.put("mail.smtp.port", SMTP_PORT);
 
-        Session session = Session.getInstance(properties, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(SMTP_USER, SMTP_PASSWORD);
-            }
-        });
-
-        try {
-            Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(SMTP_USER));
-            message.setRecipient(Message.RecipientType.TO, new InternetAddress(toEmail));
-            message.setSubject(subject);
-            message.setText(body);
-            Transport.send(message);
-            System.out.println("Email sent successfully to " + toEmail);
-        } catch (MessagingException e) {
-            System.err.println("Failed to send email: " + e.getMessage());
-        }
-    }
 }
