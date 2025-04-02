@@ -16,11 +16,11 @@ public class ProfileSettings {
 
     /**
      * General helper to update any field for a given playerID.
-     * The player record is identified by the value in field index 0.
+     * The record is identified by the value in field index 0.
      *
-     * @param playerID The player's ID (integer).
+     * @param playerID   The player's ID (integer).
      * @param fieldIndex The index of the field to update.
-     * @param newValue The new value to set.
+     * @param newValue   The new value to set.
      * @return true if update succeeded, false otherwise.
      */
     private boolean updateFieldInDatabase(int playerID, int fieldIndex, String newValue) {
@@ -31,7 +31,7 @@ public class ProfileSettings {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] fields = line.split(",");
-                // Ensure the record has exactly TOTAL_VALUES_PROFILE fields.
+                // Ensure record has exactly TOTAL_VALUES_PROFILE fields.
                 if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
                     fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
                     for (int i = 0; i < fields.length; i++) {
@@ -50,12 +50,12 @@ public class ProfileSettings {
                 updatedLines.add(String.join(",", fields));
             }
         } catch (IOException e) {
-            // For production, replace with gui.showError(...)
+            // For production, replace with GUI error message.
             return false;
         }
 
         if (!playerFound) {
-            // For production: gui.showError("User not found in database.");
+            // For production: display "User not found in database."
             return false;
         }
 
@@ -66,7 +66,7 @@ public class ProfileSettings {
                 bw.newLine();
             }
         } catch (IOException e) {
-            // For production: gui.showError("Error writing temporary file: " + e.getMessage());
+            // For production: display error about writing temporary file.
             return false;
         }
 
@@ -75,15 +75,13 @@ public class ProfileSettings {
         if (originalFile.delete() && tempFile.renameTo(originalFile)) {
             return true;
         } else {
-            // For production: gui.showError("Error updating the database file: " + PROFILE_FILE);
+            // For production: display error updating the database file.
             return false;
         }
     }
 
     /**
-     * Helper method that checks if the given new username is unique.
-     * It reads all records from the CSV file (excluding the record with the currentPlayerID)
-     * and returns false if any record uses the new username (ignoring case).
+     * Helper method to check if the given new username is unique among all records (except current user).
      */
     private boolean isUsernameUnique(int currentPlayerID, String newUserName) {
         try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
@@ -96,14 +94,37 @@ public class ProfileSettings {
                 if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
                     int id = Integer.parseInt(fields[0]);
                     String username = fields[1];
-                    // If this record is not the current user and the username matches (case-insensitive), it's not unique.
                     if (id != currentPlayerID && username.equalsIgnoreCase(newUserName)) {
                         return false;
                     }
                 }
             }
         } catch (IOException e) {
-            // In production, handle or log the error appropriately.
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Helper method to check if the given new email is unique among all records (except current user).
+     */
+    private boolean isEmailUnique(int currentPlayerID, String newEmail) {
+        try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] fields = line.split(",");
+                if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
+                    fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
+                }
+                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
+                    int id = Integer.parseInt(fields[0]);
+                    String email = fields[3];
+                    if (id != currentPlayerID && email.equalsIgnoreCase(newEmail)) {
+                        return false;
+                    }
+                }
+            }
+        } catch (IOException e) {
             return false;
         }
         return true;
@@ -123,7 +144,6 @@ public class ProfileSettings {
                 if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
                     fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
                 }
-                // If this is the record to delete, skip it.
                 if (Integer.parseInt(fields[0]) == playerID) {
                     playerFound = true;
                     continue;
@@ -131,12 +151,10 @@ public class ProfileSettings {
                 updatedLines.add(String.join(",", fields));
             }
         } catch (IOException e) {
-            // For production: gui.showError("Error reading database: " + e.getMessage());
             return false;
         }
 
         if (!playerFound) {
-            // For production: gui.showError("User not found in database.");
             return false;
         }
 
@@ -146,7 +164,6 @@ public class ProfileSettings {
                 bw.newLine();
             }
         } catch (IOException e) {
-            // For production: gui.showError("Error writing temporary file: " + e.getMessage());
             return false;
         }
 
@@ -155,7 +172,6 @@ public class ProfileSettings {
         if (originalFile.delete() && tempFile.renameTo(originalFile)) {
             return true;
         } else {
-            // For production: gui.showError("Error updating the database file during deletion.");
             return false;
         }
     }
@@ -169,34 +185,34 @@ public class ProfileSettings {
         try {
             playerID = Integer.parseInt(userId);
         } catch (NumberFormatException e) {
-            // gui.showError("Invalid user ID");
+            // GUI: showError("Invalid user ID");
             return false;
         }
 
-        // Validate bio (adjust restrictions as needed)
-        if (newBio.contains(",") || newBio.contains(" ")) {  // Note: disallowing spaces may be too strict.
-            // gui.showError("Bio cannot contain commas or spaces.");
+        // Validate bio: adjust restrictions as needed.
+        if (newBio.contains(",") || newBio.contains(" ")) { // (Note: disallowing spaces may be too strict.)
+            // GUI: showError("Bio cannot contain commas or spaces.");
             return false;
         }
         if (newBio.length() < 10) {
-            // gui.showError("Bio must be at least 10 characters long.");
+            // GUI: showError("Bio must be at least 10 characters long.");
             return false;
         }
         if (newBio.length() > 150) {
-            // gui.showError("Bio cannot exceed 150 characters.");
+            // GUI: showError("Bio cannot exceed 150 characters.");
             return false;
         }
 
-        // Optionally, show current bio:
-        // String currentBio = ProfileDatabaseManager.getBio(playerID);
-        // gui.showNotification("Current Bio: " + currentBio);
+        // Optionally, retrieve current bio using getter:
+        String currentBio = ProfileDatabaseManager.getBio(playerID);
+        // GUI: showNotification("Current Bio: " + currentBio);
 
         boolean updateSuccess = updateFieldInDatabase(playerID, 4, newBio);
         if (updateSuccess) {
-            // gui.showNotification("Successfully updated bio.");
+            // GUI: showNotification("Successfully updated bio.");
             return true;
         } else {
-            // gui.showError("Failed to update bio.");
+            // GUI: showError("Failed to update bio.");
             return false;
         }
     }
@@ -209,7 +225,7 @@ public class ProfileSettings {
         try {
             playerID = Integer.parseInt(userID);
         } catch (NumberFormatException e) {
-            // gui.showError("Invalid user ID");
+            // GUI: showError("Invalid user ID");
             return false;
         }
 
@@ -217,27 +233,31 @@ public class ProfileSettings {
         try {
             storedPassword = ProfileDatabaseManager.getPlayerPass(playerID);
         } catch (Exception e) {
-            // gui.showError("Error retrieving stored password: " + e.getMessage());
+            // GUI: showError("Error retrieving stored password: " + e.getMessage());
             return false;
         }
 
-        // gui.showNotification("Enter current password to confirm deletion:");
+        // GUI: showNotification("Enter current password to confirm deletion:");
         String currentPassword = scanner.nextLine().trim();
         if (!currentPassword.equals(storedPassword)) {
-            // gui.showError("Incorrect Password.");
+            // GUI: showError("Incorrect Password.");
             return false;
         }
 
         boolean deletionSuccess = deleteProfileRecord(playerID);
         if (deletionSuccess) {
-            // gui.showNotification("Successfully deleted profile.");
+            // GUI: showNotification("Successfully deleted profile.");
             return true;
         } else {
-            // gui.showError("Failed to delete profile.");
+            // GUI: showError("Failed to delete profile.");
             return false;
         }
     }
 
+    /**
+     * Edits the username for the given user.
+     * Uses the getter to display the current username and verifies uniqueness.
+     */
     protected boolean editUsername(String userId, String newUserName) {
         int playerID;
         try {
@@ -247,29 +267,24 @@ public class ProfileSettings {
             return false;
         }
 
-        // Retrieve and display the current username using the getter from ProfileDatabaseManager.
+        // Retrieve and display the current username using the getter.
         String currentUsername = ProfileDatabaseManager.getPlayerUsername(playerID);
         // GUI: showNotification("Current username: " + currentUsername);
 
-        // Validate new username length.
+        // Validate new username.
         if (newUserName.length() < 3 || newUserName.length() > 20) {
             // GUI: showError("Username must be between 3 and 20 characters.");
             return false;
         }
-
-        // Validate that the username contains only alphanumeric characters.
         if (!newUserName.matches("^[a-zA-Z0-9]+$")) {
             // GUI: showError("Username can only contain letters and numbers.");
             return false;
         }
-
-        // Check that the new username is unique among all records.
         if (!isUsernameUnique(playerID, newUserName)) {
             // GUI: showError("Username is already taken.");
             return false;
         }
 
-        // Update the username using the general update helper (field index 1).
         boolean updateSuccess = updateFieldInDatabase(playerID, 1, newUserName);
         if (updateSuccess) {
             // GUI: showNotification("Username updated successfully.");
@@ -280,24 +295,122 @@ public class ProfileSettings {
         }
     }
 
-
+    /**
+     * Edits the email for the given user.
+     * Validates the format using a regex and checks uniqueness.
+     */
     protected boolean editEmail(String userId, String newEmail) {
-        // Use updateFieldInDatabase with field index 3 (email)
-        return true;
+        int playerID;
+        try {
+            playerID = Integer.parseInt(userId);
+        } catch (NumberFormatException e) {
+            // GUI: showError("Invalid user ID");
+            return false;
+        }
+
+        // Retrieve and display the current email using the getter.
+        String currentEmail = ProfileDatabaseManager.getEmail(playerID);
+        // GUI: showNotification("Current email: " + currentEmail);
+
+        // Validate email format using a regex.
+        if (newEmail == null || !newEmail.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            // GUI: showError("Invalid email format.");
+            return false;
+        }
+        if (!isEmailUnique(playerID, newEmail)) {
+            // GUI: showError("Email is already taken.");
+            return false;
+        }
+
+        boolean updateSuccess = updateFieldInDatabase(playerID, 3, newEmail);
+        if (updateSuccess) {
+            // GUI: showNotification("Email updated successfully.");
+            return true;
+        } else {
+            // GUI: showError("Failed to update email.");
+            return false;
+        }
     }
 
     protected boolean editPassword(String userId, String newPassword) {
-        // Use updateFieldInDatabase with field index 2 (password)
-        return true;
+        int playerID;
+        try {
+            playerID = Integer.parseInt(userId);
+        } catch (NumberFormatException e) {
+            // GUI: showError("Invalid user ID");
+            return false;
+        }
+
+        // Retrieve stored hashed password and salt (salt is now stored at field index 5).
+        String storedHashedPassword;
+        String storedSalt;
+        try {
+            storedHashedPassword = ProfileDatabaseManager.getPlayerPass(playerID);
+            storedSalt = ProfileDatabaseManager.getPlayerSalt(playerID); // This getter should be implemented in ProfileDatabaseManager.
+        } catch (Exception e) {
+            // GUI: showError("Error retrieving stored password or salt: " + e.getMessage());
+            return false;
+        }
+
+        // Prompt the user for their current password.
+        System.out.println("Enter current password:");
+        String currentPassword = scanner.nextLine().trim();
+
+        // Verify that the entered current password is correct.
+        boolean validCurrent = PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt);
+        if (!validCurrent) {
+            // GUI: showError("Current password is incorrect.");
+            return false;
+        }
+
+        // Prompt for the new password and confirmation.
+        System.out.println("Enter new password:");
+        String enteredNewPassword = scanner.nextLine().trim();
+        System.out.println("Retype new password:");
+        String retypeNewPassword = scanner.nextLine().trim();
+
+        if (!enteredNewPassword.equals(retypeNewPassword)) {
+            // GUI: showError("New passwords do not match.");
+            return false;
+        }
+
+        // Validate the strength of the new password.
+        if (!PasswordManager.checkPasswordStrength(enteredNewPassword)) {
+            // GUI: showError("New password does not meet security requirements.");
+            return false;
+        }
+
+        // Generate a new salt and hash the new password.
+        String newSalt = PasswordManager.createSalt();
+        String newHashedPassword = PasswordManager.hashPassword(enteredNewPassword, newSalt);
+
+        // Update the password (field index 2) and salt (field index 5).
+        boolean updatePassSuccess = updateFieldInDatabase(playerID, 2, newHashedPassword);
+        boolean updateSaltSuccess = updateFieldInDatabase(playerID, 5, newSalt);
+
+        if (updatePassSuccess && updateSaltSuccess) {
+            // GUI: showNotification("Password updated successfully.");
+            return true;
+        } else {
+            // GUI: showError("Failed to update password.");
+            return false;
+        }
     }
 
+
+
+    /**
+     * Stub for editing avatar. To be implemented.
+     */
     protected boolean editAvatar(String userId, String newAvatar) {
         // Use updateFieldInDatabase with field index 7 (avatar)
         return true;
     }
 
+    /**
+     * Stub for logging out. To be implemented.
+     */
     protected boolean logout() {
-        // Implementation for logging out.
         return true;
     }
 }
