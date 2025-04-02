@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import match_making.Game;
+import match_making.Match;
 import networking.MatchDatabaseManager;
 import org.junit.jupiter.api.*;
 
@@ -13,6 +14,9 @@ public class MatchDatabaseManagerTest {
     private final int testPlayerId1 = 111111111;
     private final int testPlayerId2 = 222222222;
     private final int fakePlayerID = 333333333;
+    private final String testMatchID1 = "A1C2E3G4I5K6M";
+    private final String testMatchID2 = "B1C2E3G4I5K6M";
+
     @BeforeAll
     static void setUpBeforeClass() throws Exception {
         AbstractDatabaseManager.backupAndClearDatabase();
@@ -26,6 +30,7 @@ public class MatchDatabaseManagerTest {
     void setUp() throws Exception {
         AbstractDatabaseManager.createNewProfile(111111111);
         AbstractDatabaseManager.createNewProfile(222222222);
+        //MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId2,"Draw",100,150);
     }
     @AfterEach
     void tearDown() throws Exception {
@@ -218,6 +223,36 @@ public class MatchDatabaseManagerTest {
         assertEquals("QQQQQQQQQQQQQ", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.Chess)[1]);
         assertEquals("PPPPPPPPPPPPP", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.ConnectFour)[1]);
         assertEquals("LLLLLLLLLLLLL", MatchDatabaseManager.getPlayerMatchHistory(testPlayerId1, Game.TicTacToe)[1]);
+    }
+
+    /*
+
+    TESTS FOR MATCH HISTORY FUNCTIONS
+
+     */
+
+    @Test
+    public void matchCompleteTest() {
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150);
+        assertEquals(Game.Chess, MatchDatabaseManager.getMatchGameType(testMatchID1));
+        assertEquals(testPlayerId1, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[0]);
+        assertEquals(testPlayerId2, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[1]);
+        assertEquals("Winner", MatchDatabaseManager.getOutcomeOfMatch(testMatchID1));
+        assertEquals(testPlayerId1, MatchDatabaseManager.getWinningPlayerOfMatch(testMatchID1));
+        assertEquals(100,MatchDatabaseManager.getTotalMovesOfMatch(testMatchID1));
+        assertEquals(150,MatchDatabaseManager.getMatchTime(testMatchID1));
+    }
+
+    @Test
+    public void matchCompleteTestDraw(){
+        MatchDatabaseManager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150);
+        assertEquals(Game.Chess, MatchDatabaseManager.getMatchGameType(testMatchID1));
+        assertEquals(testPlayerId1, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[0]);
+        assertEquals(testPlayerId2, MatchDatabaseManager.getPlayersOfMatch(testMatchID1)[1]);
+        assertEquals("Draw", MatchDatabaseManager.getOutcomeOfMatch(testMatchID1));
+        assertEquals(-1, MatchDatabaseManager.getWinningPlayerOfMatch(testMatchID1));
+        assertEquals(100,MatchDatabaseManager.getTotalMovesOfMatch(testMatchID1));
+        assertEquals(150,MatchDatabaseManager.getMatchTime(testMatchID1));
     }
 
 }

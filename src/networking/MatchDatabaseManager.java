@@ -430,7 +430,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
         if (values.length > 0) {
-            return new int[]{Integer.parseInt(values[1]), Integer.parseInt(values[2])};
+            return new int[]{Integer.parseInt(values[2]), Integer.parseInt(values[3])};
         }
         return new int[0];
     }
@@ -581,7 +581,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
 //        }
 //        return -1; // FAILURE
 //    }
-    public static int getMatchTimeOfMatch(String matchID){
+    public static int getMatchTime(String matchID){
         String filename = "src/networking/database/match_history.csv";
         String[] values = readDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY);
         if (values.length > 0){
@@ -590,7 +590,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
         return -1;
     }
 
-    public static int setMatchTimeOfMatch(String matchID, int matchTime){
+    public static int setMatchTime(String matchID, int matchTime){
         if (matchID.length() == MATCH_ID_LENGTH && matchTime >= 0) {
             String filename = "src/networking/database/match_history.csv";
             writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(matchTime),7);
