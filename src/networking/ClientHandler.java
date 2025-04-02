@@ -95,17 +95,19 @@ public class ClientHandler implements Runnable {
                         String username = (String) dataMap.get("username");
                         String password = (String) dataMap.get("password");
 
-                        if (username instanceof String && password instanceof String) {
+                        if (username != null && password != null) {
                             boolean loginSuccess = userLogin(username, password);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(loginSuccess ? "Login successful" : "Login failed");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for login");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for login");
                     }
                     break;
-
                 case "REGISTER":
                     if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
                         String email = (String) dataMap.get("email");
@@ -113,36 +115,35 @@ public class ClientHandler implements Runnable {
                         String pass = (String) dataMap.get("password");
                         String confirmPass = (String) dataMap.get("confirmPass");
 
-                        if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+                        if (email != null && user != null && pass != null && confirmPass != null) {
                             boolean registerSuccess = userRegister(email, pass, user, confirmPass);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(registerSuccess ? "Registration successful" : "Registration failed");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for registration");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for registration");
                     }
                     break;
-
-
-
                 case "UPDATEPROFILE":
-
                 case "LBBYFRIENDS":
                     int accountIDFriends = dataObject.getInt("accountID");
                     String gameNameFriends = dataObject.getString("gameName");
+                    // TODO: Change return value
                     String friendsLeaderboard = retrieveLeaderboardByFriends(accountIDFriends, gameNameFriends);
                     sendResponseToRequester(friendsLeaderboard);
                     break;
-
                 case "LBBYWIN":
                     int accountIDWin = dataObject.getInt("accountID");
                     String gameNameWin = dataObject.getString("gameName");
                     boolean order = dataObject.getBoolean("greatestToLeast");
+                    // TODO: Change return value
                     String winLeaderboard = retrieveLeaderboardByWin(accountIDWin, gameNameWin, order);
                     sendResponseToRequester(winLeaderboard);
                     break;
-
                 case "FINDGAME":
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
                         Object gameNameObj = dataMap.get("gameName");
@@ -155,17 +156,20 @@ public class ClientHandler implements Runnable {
                                 break;
                             }
                             boolean gameFound = findGame(playerID, gameName);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(gameFound ? "Game found" : "No game found");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for FINDGAME");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for FINDGAME");
                     }
-
                 case "HOSTMATCH":
                     String gameName = null;
                     Integer playerID = null;
+                    // TODO: Do we need for loop to get data from MAP?
                     for (Map.Entry<String, Object> entry : dataMap.entrySet()) {
                         if (entry.getKey().equals("gameName") && entry.getValue() instanceof String) {
                             gameName = ((String) entry.getValue()).toLowerCase();
@@ -175,34 +179,40 @@ public class ClientHandler implements Runnable {
                         }
                     }
                     if (gameName == null || playerID == null) {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for HOSTMATCH");
                         break;
                     }
                     if (!gameName.equals("tic-tac-toe") && !gameName.equals("chess") && !gameName.equals("connect4")) {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Invalid game requested: " + gameName);
                         break;
                     }
                     boolean hostSuccess = hostMatch(playerID, gameName);
+                    // TODO: The following sending message to be updated
                     sendResponseToRequester(hostSuccess ? "Host match successful" : "Host match failed");
                     break;
-
                 case "UNHOSTMATCH":
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID")) {
                         String gName = (String) dataMap.get("gameName");
                         Object pIDObj = dataMap.get("playerID");
-                        if (gName instanceof String && pIDObj instanceof Number) {
+                        if (gName != null && pIDObj instanceof Number) {
                             int pID = ((Number) pIDObj).intValue();
                             gName = gName.toLowerCase();
                             if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                // TODO: The following sending message to be updated
                                 sendResponseToRequester("Invalid game requested: " + gName);
                             } else {
                                 boolean unhostSuccess = unhostMatch(pID, gName);
+                                // TODO: The following sending message to be updated
                                 sendResponseToRequester(unhostSuccess ? "Unhost match successful" : "Unhost match failed");
                             }
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for UNHOSTMATCH");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for UNHOSTMATCH");
                     }
                     break;
@@ -210,9 +220,10 @@ public class ClientHandler implements Runnable {
                 case "JOINMATCH":
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("playerID") && dataMap.containsKey("hostID")) {
                         String gName = (String) dataMap.get("gameName");
+                        // TODO: Will have to check data type here
                         Object pIDObj = dataMap.get("playerID");
                         Object hIDObj = dataMap.get("hostID");
-                        if (gName instanceof String && pIDObj instanceof Number && hIDObj instanceof Number) {
+                        if (gName != null && pIDObj instanceof Number && hIDObj instanceof Number) {
                             int pID = ((Number) pIDObj).intValue();
                             int hID = ((Number) hIDObj).intValue();
                             gName = gName.toLowerCase();
@@ -221,34 +232,41 @@ public class ClientHandler implements Runnable {
                                 break;
                             }
                             boolean joinSuccess = joinMatch(pID, hID, gName);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(joinSuccess ? "Join match successful" : "Join match failed");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for JOINMATCH");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for JOINMATCH");
                     }
                     break;
-
                 case "REGISTERCHALLENGE":
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
                         String gName = (String) dataMap.get("gameName");
+                        // TODO: Will have to check data type here
                         Object chalIDObj = dataMap.get("challengerID");
                         Object chaldIDObj = dataMap.get("challengedID");
-                        if (gName instanceof String && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
+                        if (gName != null && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
                             int chalID = ((Number) chalIDObj).intValue();
                             int chaldID = ((Number) chaldIDObj).intValue();
                             gName = gName.toLowerCase();
                             if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                // TODO: The following sending message to be updated
                                 sendResponseToRequester("Invalid game requested: " + gName);
                                 break;
                             }
                             boolean challengeSuccess = registerChallenge(chalID, chaldID, gName);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(challengeSuccess ? "Challenge registered" : "Challenge registration failed");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for REGISTERCHALLENGE");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for REGISTERCHALLENGE");
                     }
                     break;
@@ -256,32 +274,42 @@ public class ClientHandler implements Runnable {
                 case "DEREGISTERCHALLENGE":
                     if (dataMap.containsKey("gameName") && dataMap.containsKey("challengerID") && dataMap.containsKey("challengedID")) {
                         String gName = (String) dataMap.get("gameName");
+                        // TODO: Will have to check data type here
                         Object chalIDObj = dataMap.get("challengerID");
                         Object chaldIDObj = dataMap.get("challengedID");
-                        if (gName instanceof String && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
+                        if (gName != null && chalIDObj instanceof Number && chaldIDObj instanceof Number) {
                             int chalID = ((Number) chalIDObj).intValue();
                             int chaldID = ((Number) chaldIDObj).intValue();
                             gName = gName.toLowerCase();
                             if (!gName.equals("tic-tac-toe") && !gName.equals("chess") && !gName.equals("connect4")) {
+                                // TODO: The following sending message to be updated
                                 sendResponseToRequester("Invalid game requested: " + gName);
                                 break;
                             }
                             boolean deregisterSuccess = deregisterChallenge(chalID, chaldID, gName);
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester(deregisterSuccess ? "Challenge deregistered" : "Challenge deregistration failed");
                         } else {
+                            // TODO: The following sending message to be updated
                             sendResponseToRequester("Invalid data types for DEREGISTERCHALLENGE");
                         }
                     } else {
+                        // TODO: The following sending message to be updated
                         sendResponseToRequester("Missing required fields for DEREGISTERCHALLENGE");
                     }
                     break;
-
                 case "ACCEPTCHALLENGE":
+                    // TODO: Me, Vanja, and Parker will work on this
                 case "MOVEPIECE":
+                    // TODO: Me, Vanja, and Parker will work on this
                 case "ADDPLAYER":
+                    // TODO: Me, Vanja, and Parker will work on this
                 case "REMOVEPLAYER":
+                    // TODO: Me, Vanja, and Parker will work on this
                 case "FORFEITMATCH":
+                    // TODO: Me, Vanja, and Parker will work on this
                 case "SENDMESSAGE":
+                    // TODO: Me, Vanja, and Parker will work on this
                     broadcastMessage(jsonString);
                     break;
                 default:
