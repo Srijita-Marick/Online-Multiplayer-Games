@@ -2,4 +2,4 @@ package networking;
 
 import java.util.Map;
 
-public record Message(String action, Map<String, Object> dataMap) {}
+public record Message(String type, Map<String, Object> dataMap) {}

@@ -89,7 +89,7 @@ public class ClientHandler implements Runnable {
             }
 
             if (loggedIn) {
-                switch (msg.action()) {
+                switch (msg.type()) {
                     case "UPDATEPROFILE":
                         updateProfile((String) msg.dataMap().get("Username"), (String) msg.dataMap().get("Bio"));
                     case "LBBYFRIENDS":
@@ -109,7 +109,7 @@ public class ClientHandler implements Runnable {
                     case "ACCEPTCHALLENGE":
                         manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
                     case "MOVEPIECE":
-                        manager.makeMove(clientID, msg.dataMap().get("Move"));
+                        manager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
                     case "ADDPLAYER":
                     case "REMOVEPLAYER":
                     case "FORFEITMATCH":
@@ -118,34 +118,37 @@ public class ClientHandler implements Runnable {
                         manager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
                     default:
-                        sendMessage("Invalid action: " + msg.action());
+                        sendMessage("Invalid action: " + msg.type());
                         break;
                 }
             }
             else {
-                switch (msg.action()) {
+                switch (msg.type()) {
                     case "LOGIN":
                         if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
                             String username = (String) msg.dataMap().get("username");
                             String password = (String) msg.dataMap().get("password");
-
-                            if (username instanceof String && password instanceof String) {
+                            if (username != null && password != null) {
                                 boolean loginSuccess = userLogin(username, password);
+                                if (loginSuccess) { loggedIn = true; }
+                                // TODO: The following sending message line to be updated
                                 sendMessage(loginSuccess ? "Login successful" : "Login failed");
                             } else {
+                                // TODO: The following sending message line to be updated
                                 sendMessage("Invalid data types for login");
                             }
                         } else {
                             sendMessage("Missing required fields for login");
                         }
                         break;
-
                     case "REGISTER":
-                        userRegister(msg.dataMap());
+                        boolean registerSuccess = userRegister(msg.dataMap());
+                        if (registerSuccess) { loggedIn = true; }
+                        // TODO: The following sending message line to be updated
+                        sendMessage(registerSuccess ? "Register successful" : "Register failed");
                         break;
-
                     default:
-                        throw new IllegalStateException("Cannot handle " + msg.action() + ". Not logged in.");
+                        throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
                 }
             }
         } catch (Exception e) {
@@ -156,15 +159,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
-
-
-
     public boolean userLogin(String username, String password) {
         // Calls authentication methods for login
-        //UserAuthentication.login(username, password);
+        // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
         int userID = 2;
-
         manager.registerLoggedInUser(userID, this);
 
         return true;
@@ -177,7 +176,7 @@ public class ClientHandler implements Runnable {
             String pass = (String) dataMap.get("password");
             String confirmPass = (String) dataMap.get("confirmPass");
 
-            if (email instanceof String && user instanceof String && pass instanceof String && confirmPass instanceof String) {
+            if (email != null && user != null && pass != null && confirmPass != null) {
                 // TODO: Do registration here
                 boolean registerSuccess = true;
                 sendMessage(registerSuccess ? "Registration successful" : "Registration failed");

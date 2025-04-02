@@ -1,6 +1,7 @@
 package networking;
 
 import game.GameServerController;
+import game.Piece;
 import match_making.Game;
 import match_making.MatchMaker;
 
@@ -131,14 +132,15 @@ public class GameServerManager extends AbstractNetworkManager{
 
     protected boolean makeMove(int playerID, long[] board) {
         var controller = matches.get(playerID);
-        var data = controller.handleInput(board);
+        Map<long[], Piece[][]> data = controller.handleInput(board);
+        Map<String, Object> map = new HashMap<>();
+        map.put("newBoard", data);
 
-        var updateMsg = ClientHandler.convertDataToJson(data);
+        var updateMsg = ClientHandler.convertDataToJson("UPDATEGAMESTATE", map);
 
         for (var ID : controller.getPlayerIDs()) {
             loggedInClients.get(ID).sendMessage(updateMsg);
         }
-
         return true;
     }
 
