@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import game.tic_tac_toe.TicTacToe;
 import match_making.Game;
 import match_making.Match;
 import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
 import org.junit.jupiter.api.*;
 
 import networking.AbstractDatabaseManager;
@@ -254,5 +256,117 @@ public class MatchDatabaseManagerTest {
         assertEquals(100,MatchDatabaseManager.getTotalMovesOfMatch(testMatchID1));
         assertEquals(150,MatchDatabaseManager.getMatchTime(testMatchID1));
     }
+
+    @Test
+    public void getAndSetMatchType(){
+        MatchDatabaseManager.setMatchGameType("QQQQQQQQQQQQQ", Game.Chess);
+        MatchDatabaseManager.setMatchGameType("PPPPPPPPPPPPP", Game.ConnectFour);
+        MatchDatabaseManager.setMatchGameType("LLLLLLLLLLLLL", Game.TicTacToe);
+
+        assertEquals("Chess", MatchDatabaseManager.getMatchGameType("QQQQQQQQQQQQQ"));
+        assertEquals("ConnectFour", MatchDatabaseManager.getMatchGameType("PPPPPPPPPPPPP"));
+        assertEquals("TicTacToe", MatchDatabaseManager.getMatchGameType("LLLLLLLLLLLLL"));
+    }
+
+    @Test
+    public void defaultMatchType() throws Exception {
+        assertEquals(null, MatchDatabaseManager.getMatchGameType("QQQQQQQQQQQQQ"));
+    }
+
+    @Test
+    public void setMatchTypeWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setMatchGameType("QQQQQQQQQQQQQ", Game.Chess));
+    }
+
+    @Test
+    public void getAndSetPlayersOfMatch(){
+        MatchDatabaseManager.setPlayersOfMatch("A2f9pUGm417Qt", testPlayerId2, testPlayerId2);
+
+        assertEquals(testPlayerId1, MatchDatabaseManager.getPlayersOfMatch("A2f9pUGm417Qt")[0]);
+        assertEquals(testPlayerId2, MatchDatabaseManager.getPlayersOfMatch("A2f9pUGm417Qt")[1]);
+
+    }
+
+    @Test
+    public void defaultPlayersOfMatch() throws Exception {
+        assertEquals(0, MatchDatabaseManager.getPlayersOfMatch("QQQQQQQQQQQQQ").length);
+    }
+
+    @Test
+    public void setPlayersWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setPlayersOfMatch("A2f9pUGm417Qt", testPlayerId2, testPlayerId2));
+    }
+
+    @Test
+    public void getAndSetOutcomeOfMatch(){
+        MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qt", "Draw");
+        MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qe", "Winner");
+
+        assertEquals("Draw", MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qt"));
+        assertEquals("Winner", MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qe"));
+    }
+
+    @Test
+    public void defaultOutcomeOfMatch() throws Exception {
+        assertEquals(null, MatchDatabaseManager.getOutcomeOfMatch("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void setOutcomeWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setOutcomeOfMatch("A2f9pUGm417Qt", "Draw"));
+    }
+
+    @Test
+    public void getAndSetWinner(){
+        MatchDatabaseManager.setWinningPlayerOfMatch("A2f9pUGm417Qt", testPlayerId2);
+
+        assertEquals(testPlayerId2, MatchDatabaseManager.getWinningPlayerOfMatch("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void defaultWinner() throws Exception {
+        assertEquals(-1, MatchDatabaseManager.getWinningPlayerOfMatch("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void setWinnerWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setWinningPlayerOfMatch("A2f9pUGm417Qt", testPlayerId2));
+    }
+
+    @Test
+    public void getAndSetTotalMoves(){
+        MatchDatabaseManager.setTotalMovesOfMatch("A2f9pUGm417Qt", 4);
+
+        assertEquals(4, MatchDatabaseManager.getTotalMovesOfMatch("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void defaultTotalMoves() throws Exception {
+        assertEquals(-1, MatchDatabaseManager.getTotalMovesOfMatch("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void setMovesWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setTotalMovesOfMatch("A2f9pUGm417Qt", 4));
+    }
+
+    @Test
+    public void getAndSetMatchTime(){
+        MatchDatabaseManager.setMatchTime("A2f9pUGm417Qt", 20);
+
+        assertEquals(4, MatchDatabaseManager.getMatchTime("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void defaultMatchTime() throws Exception {
+        assertEquals(-1, MatchDatabaseManager.getMatchTime("A2f9pUGm417Qt"));
+    }
+
+    @Test
+    public void setTimeWithNoMatch() {
+        assertEquals(-1,MatchDatabaseManager.setMatchTime("A2f9pUGm417Qt", 20));
+    }
+
+
 
 }
