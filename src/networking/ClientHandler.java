@@ -86,39 +86,47 @@ public class ClientHandler implements Runnable {
                 }
             }
             else {
-                /*switch (message) {
-                    case "LOGIN":
-                        if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
-                            String username = (String) msg.dataMap().get("username");
-                            String password = (String) msg.dataMap().get("password");
-                            if (username != null && password != null) {
-                                boolean loginSuccess = userLogin(username, password);
-                                if (loginSuccess) { loggedIn = true; }
-                                // TODO: The following sending message line to be updated
-                                sendMessage(loginSuccess ? "Login successful" : "Login failed");
-                            } else {
-                                // TODO: The following sending message line to be updated
-                                sendMessage("Invalid data types for login");
+                switch (message) {
+                    case LogIn m:
+                        String loginUsername = m.username();
+                        String loginPassword = m.password();
+
+                        if (loginUsername != null && loginPassword != null) {
+                            boolean loginSuccess = userLogin(loginUsername, loginPassword);
+                            if (loginSuccess) {
+                                loggedIn = true;
                             }
+                            sendMessage(loginSuccess ? "Login successful" : "Login failed");
                         } else {
-                            sendMessage("Missing required fields for login");
+                            sendMessage("Invalid login request. Username or password cannot be null.");
                         }
                         break;
-                    case "REGISTER":
-                        boolean registerSuccess = userRegister(msg.dataMap());
-                        if (registerSuccess) { loggedIn = true; }
-                        // TODO: The following sending message line to be updated
-                        sendMessage(registerSuccess ? "Register successful" : "Register failed");
+
+                    case Register m:
+                        String email = m.email();
+                        String password = m.password();
+                        String username = m.user();
+                        String confirmPass = m.confirmPass();
+
+                        if (email != null && password != null && username != null && confirmPass != null) {
+                            if (!password.equals(confirmPass)) {
+                                sendMessage("Registration failed: Passwords do not match.");
+                            } else {
+                                boolean registrationSuccess = userRegister(email, password, username, confirmPass);
+                                sendMessage(registrationSuccess ? "Registration successful" : "Registration failed");
+                            }
+                        } else {
+                            sendMessage("Invalid registration request. All fields must be provided.");
+                        }
                         break;
                     default:
-                        throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
-                }*/
+                        sendMessage("Not logged in, Please log in first.");
+                        break;
+                }
             }
+
         } catch (Exception e) {
-            JSONObject errorResponse = new JSONObject();
-            errorResponse.put("responseType", "ERROR");
-            errorResponse.put("message", "Failed to handle client request: " + e.getMessage());
-            sendMessage(errorResponse.toString());
+           sendMessage("Failed to handle client request: " + e.getMessage());
         }
     }
 
@@ -135,6 +143,10 @@ public class ClientHandler implements Runnable {
 
         return true;
     }
+
+    public boolean userRegister(String email, String password, String user, String confirmPass) implements Serializable {
+    }
+
 
     public boolean userRegister(Map<String, Object> dataMap) {
         if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
