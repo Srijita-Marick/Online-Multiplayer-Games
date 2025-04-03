@@ -44,12 +44,19 @@ public class MatchMaker {
      *      opponent could be found.
      */
     public GameServerController findMatch(int player1ID, Game game) {
+        //Get match attempts
         int matchingAttempts = queueDB.getPlayerMatchmakingAttempts(player1ID, game);
+
+        //Setting game statistics for player
         GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
 
+        //Getting all player in queue from database
         int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+
+        //Add player to database
         queueDB.addPlayerToQueue(player1ID, game);
 
+        //Check if the queue is 0 and returning null and adding 1 to match making attempts
         if (playersIDList.length == 0) {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
@@ -57,6 +64,7 @@ public class MatchMaker {
 
         System.out.println("Finding Match");
 
+        //Setting ELO difference dependents on match making attempts
         int ELODifference;
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
@@ -68,6 +76,7 @@ public class MatchMaker {
             ELODifference = 1000 * matchingAttempts;
         }
 
+        
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
         if (opponentID == -1) {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
