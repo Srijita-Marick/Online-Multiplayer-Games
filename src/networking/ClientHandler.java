@@ -5,7 +5,6 @@ import java.net.Socket;
 import java.util.ArrayList;
 
 import game.GameController;
-import game.tic_tac_toe.TicTacToe;
 import match_making.MatchMaker;
 import org.json.JSONObject;
 import java.util.Map;
@@ -21,9 +20,7 @@ public class ClientHandler implements Runnable {
     private ProfileDatabaseManager profileDbManager;
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
-    private MatchMaker ticTacToeMatchMaker;
-    private MatchMaker chessMatchMaker;
-    private MatchMaker connect4MatchMaker;
+    private MatchMaker matchMaker;
 //    private ProfileDatabaseManager db;
 
 
@@ -37,9 +34,7 @@ public class ClientHandler implements Runnable {
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
 //            this.db = db;
-            this.ticTacToeMatchMaker = new MatchMaker();
-            this.chessMatchMaker = new MatchMaker();
-            this.connect4MatchMaker = new MatchMaker();
+            this.matchMaker = new MatchMaker(matchDbManager, queueDbManager, profileDbManager);
             clientList.add(this);
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
