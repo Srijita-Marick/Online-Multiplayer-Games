@@ -16,19 +16,8 @@ import static networking.MatchDatabaseManager.getPlayerELO;
 import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
-    protected Game game;
     private ArrayList<Integer> hosts;
     private ArrayList<MatchChallenge> challenges;
-
-    /**
-     * Basic constructor for MatchMaker
-     *
-     * @param game
-     *      The game that they are playing
-     */
-    public MatchMaker(Game game){
-        this.game = game;
-    }
 
     /**
      * Adds the requesting player to the queue and searches for a match. Returns immediately if
@@ -41,12 +30,12 @@ public class MatchMaker {
      *      The GameServerController with both player1 and an opponent. Null if no reasonable
      *      opponent could be found.
      */
-    public GameServerController findMatch(int player1ID) {
+    public GameServerController findMatch(int player1ID, Game game) {
         int matchingAttempts = getPlayerMatchmakingAttempts(player1ID, game);
         GameStatistics player1 = new GameStatistics(player1ID, game);
 
-        int[] playersIDList = getAllPlayersInQueue(this.game);
-        addPlayerToQueue(player1ID,this.game);
+        int[] playersIDList = getAllPlayersInQueue(game);
+        addPlayerToQueue(player1ID, game);
 
         if (playersIDList.length == 0) {
             addPlayerMatchmakingAttempt(player1ID, game);
@@ -80,7 +69,7 @@ public class MatchMaker {
         return getGameController(player1ID, opponentID);
     }
 
-    public void leaveQueue(int playerID) {
+    public void leaveQueue(int playerID, Game game) {
         removePlayerFromQueue(playerID, game);
         setPlayerMatchmakingAttempts(playerID, game, 0);
     }
@@ -96,7 +85,7 @@ public class MatchMaker {
      *      The allowed ELO difference between the opponent and the searching player
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
-    private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference) {
+    private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
         if (playersIDList.length == 0) {
             return -1;
         }
@@ -106,7 +95,7 @@ public class MatchMaker {
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
                 int currentOpponentID = playersIDList[i];
                 opponentID = currentOpponentID;
-                opponentFound = Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO()) <= ELODifference;
+                opponentFound = Math.abs(getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
             }
 
             if (opponentFound)
@@ -116,7 +105,7 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID) {
+    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
@@ -157,13 +146,13 @@ public class MatchMaker {
      * @return status
      *      return a boolean statement to networking
      */
-    public GameServerController joinMatch(int playerID, int hostID){
+    public GameServerController joinMatch(int playerID, int hostID, Game game){
         if (!hosts.contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
             throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
         }
 
-        GameServerController controller = getGameController(hostID, playerID);
+        GameServerController controller = getGameController(hostID, playerID, game);
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
@@ -207,7 +196,7 @@ public class MatchMaker {
         if (!challenges.contains(challenge))
             throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
 
-        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID());
+        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
         if (controller == null) {
             return null;
         }

@@ -15,7 +15,7 @@ import java.util.Map;
 public class GameServerManager extends AbstractNetworkManager{
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
     private ServerSocket serverSocket;
-    private MatchManager matchManager = new MatchManager();
+    private MatchMaker matchMaker = new MatchMaker();
 
     public GameServerManager(ServerSocket serverSocket) {  // Constructor
         super();
@@ -63,5 +63,68 @@ public class GameServerManager extends AbstractNetworkManager{
 
     protected void removeClientHandler(int clientID) {
         loggedInClients.remove(clientID);
+    }
+
+    public boolean requestMatch(int playerID, String gameName) {
+        Game game;
+        switch (gameName) {
+            case "Chess" -> game = Game.Chess;
+            case "TicTacToe" -> game = Game.TicTacToe;
+            case "Connect4" -> game = Game.ConnectFour;
+            default -> throw new IllegalArgumentException();
+        }
+
+        var controller = matchMaker.findMatch(playerID, game);
+        if (controller == null) {
+            // TODO: Tell the client handler no match found
+            throw new IllegalStateException();
+        }
+
+        var clients = new ArrayList<ClientHandler>();
+        for (var ID : controller.getPlayerIDs()) {
+            var client = loggedInClients.get(ID);
+            clients.add(client);
+        }
+
+        new Match(controller, clients);
+
+        return true;
+    }
+
+    public boolean hostMatch(int hostID) {
+        // TODO: Call hostMatch in match maker, get the GameController
+
+        return true;
+    }
+
+    public boolean unhostMatch(int hostID) {
+        // TODO: unhost match in the matchmaker
+        return true;
+    }
+
+    /**
+     *
+     * @param playerID ID of match host.
+     * @return
+     */
+    public boolean joinMatch(int playerID) {
+        // TODO: Join match in matchmaker, send message to players?
+        return true;
+    }
+
+    public boolean registerChallenge(int playerID) {
+        // TODO: Register challenge
+        return true;
+    }
+
+    public boolean deregisterChallenge(int clientID) {
+        // TODO: Deregister match in matchmaker
+        return true;
+    }
+
+    // TODO: Needs all arguments
+    public boolean acceptChallenge(int challengerID) {
+        // TODO: Join match in matchmaker and send message to both players
+        return true;
     }
 }

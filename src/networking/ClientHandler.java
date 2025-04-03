@@ -16,12 +16,12 @@ public class ClientHandler implements Runnable {
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
     private GameServerManager manager;
-    private MatchManager matchManager;
+    private Match match;
     private boolean loggedIn;
     protected int clientID;
 
 
-    public ClientHandler(Socket socket, GameServerManager manager, MatchManager matchManager) {
+    public ClientHandler(Socket socket, GameServerManager manager) {
         try {
             this.socket = socket;
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
@@ -30,7 +30,6 @@ public class ClientHandler implements Runnable {
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
             this.manager = manager;
-            this.matchManager = matchManager;
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
@@ -59,27 +58,27 @@ public class ClientHandler implements Runnable {
                         updateProfile(m.username(), m.bio());
                     case RequestLeaderboard m:
                     case FindGame m:
-                        matchManager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
+                        manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
                     case HostMatch m:
-                        matchManager.hostMatch(clientID);
+                        manager.hostMatch(clientID);
                     case UnhostMatch m:
-                        matchManager.unhostMatch(clientID);
+                        manager.unhostMatch(clientID);
                     case JoinMatch m:
-                        matchManager.joinMatch((Integer) msg.dataMap().get("HostID"));
+                        manager.joinMatch((Integer) msg.dataMap().get("HostID"));
                     case RegisterChallenge m:
-                        matchManager.registerChallenge(clientID);
+                        manager.registerChallenge(clientID);
                     case DeregisterChallenge m:
-                        matchManager.deregisterChallenge(clientID);
+                        manager.deregisterChallenge(clientID);
                     case AcceptChallenge m:
-                        matchManager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
                     case MovePiece m:
-                        matchManager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
+                        match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
                         break;
                     case PlacePiece m:
                     case ForfeitMatch m:
-                        matchManager.forfeitMatch(clientID);
+                        match.forfeitMatch(clientID);
                     case ChatMessage m:
-                        matchManager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
+                        match.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
                     default:
                         sendMessage("Invalid action: " + msg.type());
@@ -121,6 +120,10 @@ public class ClientHandler implements Runnable {
             errorResponse.put("message", "Failed to handle client request: " + e.getMessage());
             sendMessage(errorResponse.toString());
         }
+    }
+
+    public void setMatch(Match match) {
+        this.match = match;
     }
 
     public boolean userLogin(String username, String password) {

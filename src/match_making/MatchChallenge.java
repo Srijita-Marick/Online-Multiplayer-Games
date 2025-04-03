@@ -5,6 +5,7 @@ import java.util.Date;
 public class MatchChallenge {
     private int challengerID;
     private int challengedID;
+    private Game game;
     private Date date;
 
     public int getChallengerID() {
@@ -17,6 +18,10 @@ public class MatchChallenge {
 
     public Date getDate() {
         return date;
+    }
+
+    public Game getGame() {
+        return game;
     }
 
     public MatchChallenge(int challengerID, int challengedID) {
