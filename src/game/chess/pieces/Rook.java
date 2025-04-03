@@ -34,7 +34,15 @@ public class Rook extends ChessPiece {
         }
 
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        return targetPiece == null || targetPiece.getOwnerID() != this.getOwnerID();
+        if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+
+        if (game.isKingUnderAttack(this.getOwnerID())) {
+            return false;
+        }
+
+        return true;
     }
 
     @Override
@@ -58,6 +66,14 @@ public class Rook extends ChessPiece {
         }
 
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        return targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID();
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+
+        if (game.isKingUnderAttack(this.getOwnerID())) {
+            return false;
+        }
+
+        return true;
     }
 }
