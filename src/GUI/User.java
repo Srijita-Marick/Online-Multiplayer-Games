@@ -1,7 +1,5 @@
 package GUI;
 
-import java.util.HashMap;
-
 public class User {
     private String username;
     private int score;

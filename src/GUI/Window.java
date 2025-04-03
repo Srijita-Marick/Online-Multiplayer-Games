@@ -1,8 +1,5 @@
 package GUI;
 
-import match_making.Game;
-import profile.ProfileSettings;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -19,6 +16,8 @@ public class Window extends JFrame {
             this.setTitle("OMG!");
             this.setVisible(true);
 
+            currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
+
             //new LoginScene(this);
             //new CreateAccountScene(this);
             //new GameLibraryScene(this);
@@ -27,17 +26,9 @@ public class Window extends JFrame {
             //new ChessScene(this);
             //new TicTacToeScene(this);
             //new ConnectFourScene(this);
+
+
         });
     }
 
-    /*
-    public void setCurrentAvatar(String path) {
-        currentAvatar = new ImageIcon(path);
-    }
-
-    public ImageIcon getCurrentProfileIMage() {
-        return currentAvatar;
-    }
-
-     */
 }

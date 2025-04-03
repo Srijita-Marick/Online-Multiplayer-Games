@@ -9,7 +9,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
-public class playerSearchScene {
+public class PlayerSearchScene {
     private JPanel playerSearchPanel;
     private JPanel playersPanel;
     private JScrollPane playersScrollPane;
@@ -21,7 +21,7 @@ public class playerSearchScene {
 
     // TODO make good code.
 
-    public playerSearchScene(JFrame playerSearchWindow) {
+    public PlayerSearchScene(JFrame playerSearchWindow) {
         initializeComponents(playerSearchWindow);
         setupListeners(playerSearchWindow);
     }

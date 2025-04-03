@@ -1,9 +1,6 @@
 package GUI;
 
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicButtonUI;
-import javax.swing.plaf.basic.BasicRadioButtonMenuItemUI;
-import javax.swing.plaf.synth.SynthToggleButtonUI;
 import java.awt.*;
 
 public class ChessScene extends GameScene {

@@ -8,14 +8,16 @@ import java.util.ArrayList;
 
 import static GUI.Window.currentAvatar;
 
-public class avatarSelectScene extends Scene {
+public class AvatarSelectScene extends Scene {
     private JPanel avatarScenePanel;
     private JPanel avatarsPanel;
     private JScrollPane avatarScrollPane;
 
     private ArrayList<String> avatarsNames = new ArrayList<>();
 
-    public avatarSelectScene(JFrame avatarSelectWindow, JButton profileImageButton) {
+    public AvatarSelectScene(JFrame avatarSelectWindow, JButton profileImageButton) {
+        avatarsNames.add("GreenSnorkelAvatar");
+        avatarsNames.add("BlueSnorkelAvatar");
         avatarsNames.add("FishAvatarTest");
         avatarsNames.add("StarfishAvatarTest");
         initializeComponents(avatarSelectWindow, profileImageButton);
@@ -87,7 +89,7 @@ public class avatarSelectScene extends Scene {
     }
 
     public JButton createButton(String imageName, double x, double y, double width, double height, JButton profileImageButton) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + imageName + ".png");
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
         JButton button = new JButton(resizedImage);
         button.setBounds((int) x, (int)y, (int) width, (int) height);
@@ -97,7 +99,7 @@ public class avatarSelectScene extends Scene {
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                currentAvatar = new ImageIcon("src/GUI/images/" + imageName + ".png");
+                currentAvatar = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
                 ImageIcon resized = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImageButton.getWidth(), profileImageButton.getWidth(), Image.SCALE_SMOOTH));
                 profileImageButton.setIcon(resized);
             }

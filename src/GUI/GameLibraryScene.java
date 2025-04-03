@@ -96,6 +96,7 @@ public class GameLibraryScene extends Scene {
         ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
         ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
         gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
+        gameLibraryButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
 
 
 

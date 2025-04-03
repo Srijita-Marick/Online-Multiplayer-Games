@@ -18,8 +18,6 @@ public class ProfileSocialScene extends Scene {
     private JButton profileButton;
     private JButton gameLibraryButton;
 
-    private int friendCount = 10; // Temp
-
     public ProfileSocialScene(Window window) {
         initializeComponents(window);
         setupListeners(window);
@@ -39,8 +37,6 @@ public class ProfileSocialScene extends Scene {
         lookUpPlayerButton = new JButton(resizedImage);
         lookUpPlayerButton.setBounds((int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.1), (int) (window.getWidth() * 0.06), (int) (window.getWidth() * 0.06));
 
-
-
         settingButton = new JButton();
         settingButton.setBounds((int) (profileSocialPanel.getWidth() * 0.925), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
         ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
@@ -52,6 +48,7 @@ public class ProfileSocialScene extends Scene {
         ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
         ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
         socialButton.setIcon(resizedSocialButtonImage);
+        socialButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
 
         profileButton = new JButton();
         profileButton.setBounds((int) (profileSocialPanel.getWidth() * 0.815), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
@@ -80,6 +77,10 @@ public class ProfileSocialScene extends Scene {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+
                 profileSocialPanel.setVisible(false);
                 new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -88,6 +89,10 @@ public class ProfileSocialScene extends Scene {
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+
                 profileSocialPanel.setVisible(false);
                 new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -96,6 +101,10 @@ public class ProfileSocialScene extends Scene {
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+
                 profileSocialPanel.setVisible(false);
                 new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -104,6 +113,10 @@ public class ProfileSocialScene extends Scene {
         gameLibraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+
                 profileSocialPanel.setVisible(false);
                 new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
             }
@@ -124,7 +137,7 @@ public class ProfileSocialScene extends Scene {
                 playerSearchWindow.setVisible(true);
                 playerSearchWindow.requestFocusInWindow();
 
-                new playerSearchScene(playerSearchWindow);
+                new PlayerSearchScene(playerSearchWindow);
             }
         });
     }

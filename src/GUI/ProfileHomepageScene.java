@@ -43,7 +43,6 @@ public class ProfileHomepageScene extends Scene {
         profileImage.setFocusable(false);
         profileImage.setName("profileButton");
 
-        currentAvatar = new ImageIcon("src/GUI/images/CurrentUserProfileImage.png");
         ImageIcon resizedAvatar = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImage.getWidth(), profileImage.getWidth(), Image.SCALE_SMOOTH));
         profileImage.setIcon(resizedAvatar);
 
@@ -93,7 +92,7 @@ public class ProfileHomepageScene extends Scene {
         ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
         ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
         profileButton.setIcon(resizedProfileButtonImage);
-
+        profileButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
 
         gameLibraryButton = new JButton();
         gameLibraryButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.760), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
@@ -123,6 +122,10 @@ public class ProfileHomepageScene extends Scene {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+
                 profileHomepagePanel.setVisible(false);
                 new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -131,6 +134,10 @@ public class ProfileHomepageScene extends Scene {
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+
                 profileHomepagePanel.setVisible(false);
                 new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -139,6 +146,10 @@ public class ProfileHomepageScene extends Scene {
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+
                 profileHomepagePanel.setVisible(false);
                 new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
             }
@@ -147,6 +158,10 @@ public class ProfileHomepageScene extends Scene {
         gameLibraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+
                 profileHomepagePanel.setVisible(false);
                 new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
             }
@@ -168,7 +183,7 @@ public class ProfileHomepageScene extends Scene {
                 avatarSelectWindow.setVisible(true);
                 avatarSelectWindow.requestFocusInWindow();
 
-                new avatarSelectScene(avatarSelectWindow, profileImage);
+                new AvatarSelectScene(avatarSelectWindow, profileImage);
             }
         });
     }

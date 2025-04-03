@@ -29,6 +29,7 @@ public class ProfileSettingsScene {
         ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
         ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
         settingButton.setIcon(resizedSettingButtonImage);
+        settingButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
 
         socialButton = new JButton();
         socialButton.setBounds((int) (profileSettingsPanel.getWidth() * 0.87), (int) (profileSettingsPanel.getHeight() * 0.025), (int) (profileSettingsPanel.getWidth() * 0.05), (int) (profileSettingsPanel.getWidth() * 0.05));
