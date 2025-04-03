@@ -4,6 +4,7 @@ import game.GameServerController;
 import game.Piece;
 import match_making.Game;
 import match_making.MatchMaker;
+import networking.messages.GameState;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -132,7 +133,7 @@ public class GameServerManager extends AbstractNetworkManager{
 
     protected boolean makeMove(int playerID, long[] board) {
         var controller = matches.get(playerID);
-        Map<long[], Piece[][]> data = controller.handleInput(board);
+        GameState data = controller.handleInput(board);
         Map<String, Object> map = new HashMap<>();
         map.put("newBoard", data);
 

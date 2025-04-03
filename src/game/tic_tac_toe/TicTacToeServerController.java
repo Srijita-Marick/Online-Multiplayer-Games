@@ -3,6 +3,8 @@ package game.tic_tac_toe;
 import game.GameServerController;
 import game.Piece;
 import game.PlayerController;
+import networking.messages.GameState;
+import networking.messages.PlacePiece;
 
 import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
@@ -17,11 +19,11 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public void addPlayer(long playerID) {
+    public void addPlayer(int playerID) {
         if (players.size() >= MAX_PLAYERS) {
             throw new IllegalStateException("No more players may join the game.");
         }
-        long team;
+        int team;
         if (players.size() % 2 == 0) {
             team = TEAM_1;
         } else {
@@ -35,7 +37,7 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public void removePlayer(long playerID) {
+    public void removePlayer(int playerID) {
         players.removeIf(player -> player.playerID() == playerID);
     }
 
@@ -62,7 +64,6 @@ public class TicTacToeServerController extends GameServerController {
          */
     }
 
-    @Override
     public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         /*
         Send game state to players.
@@ -93,5 +94,27 @@ public class TicTacToeServerController extends GameServerController {
         to send the dictionary to the clients?
          */
         return dictionary;
+    }
+
+    @Override
+    public GameState handleInput(Object input) {
+        try {
+            switch (input) {
+                case PlacePiece action:
+                    var player = action.playerID();
+                    var row = action.row();
+                    var col = action.col();
+                    placePiece(player, row, col);
+                default:
+                    break;
+            }
+        } catch (Exception e) {
+            return getGameState(e);
+        }
+        return getGameState();
+    }
+
+    public void placePiece(Integer player, Integer row, Integer col) {
+
     }
 }

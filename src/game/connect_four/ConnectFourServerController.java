@@ -5,7 +5,7 @@ import game.Piece;
 import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
-import game.tic_tac_toe.TicTacToeModel;
+import networking.messages.GameState;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,7 +39,7 @@ public class ConnectFourServerController extends GameServerController {
         return false;
     }
     private long returnWinner(){
-        return getCurrentPlayer().playerID();
+        return players.current().playerID();
     }
     private Map<long[], Piece[][]> placePiece(int row, int col){
         //When passing back information through the server the last piece of data is the game state,
@@ -58,7 +58,7 @@ public class ConnectFourServerController extends GameServerController {
         long[] array = {action, playerID};
         //initialize it;
         dictionary.put( array, model.getBoard() );
-        if(getCurrentPlayer().ownerID() == TEAM_1){
+        if(players.current().ownerID() == TEAM_1){
             if(!model.checkFull(col)) {
                 int newRow = model.dropPiece(col);
                 RedCircle piece = new RedCircle( newRow, col );
@@ -118,7 +118,7 @@ public class ConnectFourServerController extends GameServerController {
         //whatever the lose outcome int is
         int count = -1; //initiate this value
         for (int i = 0; i < players.size() ; i++) {
-            if (players.get( i ).playerID() != getCurrentPlayer().playerID()) {
+            if (players.get( i ).playerID() != players.current().playerID()) {
                  //lose
                 count = i; // get correct ID of winner
             }
@@ -137,11 +137,11 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void addPlayer(long playerID) {
+    public void addPlayer(int playerID) {
         if (players.size() >= 2) {
             throw new IllegalStateException("No more players may join the game.");
         }
-        long team;
+        int team;
         if (players.size() % 2 == 0) {
             team = TEAM_1;
         } else {
@@ -156,7 +156,7 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public void removePlayer(long playerID) {
+    public void removePlayer(int playerID) {
         for (int i = 0; i < players.size() ; i++) {
             if(players.get(i).playerID() == playerID){
                 players.remove(i);
@@ -164,7 +164,6 @@ public class ConnectFourServerController extends GameServerController {
         }
     }
 
-    @Override
     public  Map<long[], Piece[][]> handleInput(long[] inputArray) {
         // Call all the game functions, (Maybe)
         Map<long[], Piece[][]> dictionary = new HashMap<>();
@@ -201,7 +200,16 @@ public class ConnectFourServerController extends GameServerController {
         return false; // change
     }
 
+
     //ConnectFourModel model = new ConnectFourModel(7,6, Piece.class );
     //Take input, add piece and call check functions, return board//print string??
     //TODO CHECKTURN
+
+    @Override
+    public GameState handleInput(Object input) {
+        /*
+        TODO: how to
+         */
+        return null;
+    }
 }

@@ -9,27 +9,9 @@ public abstract class GameModel {
      */
     public static final Piece NO_PIECE = null;
     /**
-     * The total rows of the game board.
-     */
-    /*
-    private final int totalRows;
-     */
-    /**
-     * The total columns of the game board.
-     */
-    /*
-    private final int totalCols;
-     */
-    /**
      * A two-dimensional array of pieces which represents the game board
      */
     protected final Piece[][] board;
-    /**
-     * The type of pieces that are allowed in this game.
-     */
-    /*
-    private final Class<?> allowedPieceClass;
-     */
 
     /**
      * Abstract game model constructor.
@@ -37,29 +19,11 @@ public abstract class GameModel {
      */
     public GameModel(Piece[][] board) {
         this.board = board;
-//        this.totalRows = this.board.length;
-//        this.totalCols = this.board[0].length;
     }
-
-    /*
-    public int getTotalRows() {
-        return this.totalRows;
-    }
-
-    public int getTotalCols() {
-        return this.totalCols;
-    }
-     */
 
     public Piece[][] getBoard() {
         return board.clone();
     }
-
-    /*
-    public Class<?> getAllowedPieceClass() {
-        return allowedPieceClass;
-    }
-     */
 
     /**
      * Validates whether a pair of integers represent a valid position on the game board.
@@ -70,17 +34,6 @@ public abstract class GameModel {
     public boolean isValidCoordinate(int row, int col) {
         return (0 <= row && row < this.board.length && 0 <= col && col < this.board[row].length);
     }
-
-    /**
-     * Validates whether a piece is allowed in this game.
-     * @param piece the piece being validated
-     * @return True, iff the type of piece is allowed in this game.
-     */
-    /*
-    public boolean isValidPiece(Piece piece) {
-        return (allowedPieceClass.isAssignableFrom(piece.getClass()));
-    }
-     */
 
     /**
      * Gets the piece located at a position on the board.

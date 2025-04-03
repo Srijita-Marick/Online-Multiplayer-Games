@@ -10,8 +10,8 @@ public class TicTacToeModel extends GameModel {
     public static final int ROWS = 3;
     public static final int COLUMNS = 3;
 
-    public static final long TEAM_1 = 1;
-    public static final long TEAM_2 = 2;
+    public static final int TEAM_1 = 1;
+    public static final int TEAM_2 = 2;
 
     public TicTacToeModel() {
         super(new TicTacToePiece[ROWS][COLUMNS]);

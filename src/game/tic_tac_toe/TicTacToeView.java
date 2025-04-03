@@ -5,6 +5,7 @@ import game.TerminalView;
 
 import java.util.Scanner;
 
+@Deprecated
 public class TicTacToeView extends TerminalView {
     PlayerController player;
 

@@ -1,8 +1,7 @@
 package game;
 
-public abstract class
-
-GameController {
+@Deprecated
+public abstract class GameController {
     // Current Board
     // Game being Played
     // Player 1
