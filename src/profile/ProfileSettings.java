@@ -163,104 +163,94 @@ public class ProfileSettings {
     }
 
     // Edit Bio: Rejects '-' characters and requires bio length between 10 and 120.
-    public boolean editBio(String userId) {
+    public boolean editBio(String userId, String newBio) {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
+            //System.out.println("Invalid user ID.");
             return false;
         }
 
-        System.out.println("Enter your new bio:");
-        String newBio = scanner.nextLine().trim();
 
         if (newBio.contains("-")) {
-            System.out.println("Bio cannot contain '-' characters.");
+            // System.out.println("Bio cannot contain '-' characters.");
             return false;
         }
         if (newBio.length() < 10 || newBio.length() > 120) {
-            System.out.println("Bio must be between 10 and 120 characters.");
+            // System.out.println("Bio must be between 10 and 120 characters.");
             return false;
         }
 
-        String currentBio = ProfileDatabaseManager.getBio(playerID);
-        System.out.println("Current Bio: " + currentBio);
-
-        if (updateFieldInDatabase(playerID, 4, newBio)) {
-            System.out.println("Bio updated successfully.");
+        if (ProfileDatabaseManager.setBio(playerID, newBio)) {
+            //System.out.println("Bio updated successfully.")r
             return true;
         } else {
-            System.out.println("Failed to update bio.");
+            //System.out.println("Something wrong");
             return false;
         }
     }
 
     // Edit Username: Disallows dashes, requires alphanumeric only, unique, and 3–20 characters.
-    public boolean editUsername(String userId) {
+    public boolean editUsername(String userId, String newUserName) {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
+            // System.out.println("Invalid user ID.");
             return false;
         }
 
-        System.out.println("Enter your new username:");
-        String newUserName = scanner.nextLine().trim();
-
         if (newUserName.contains("-")) {
-            System.out.println("Username cannot contain '-' characters.");
+            // System.out.println("Username cannot contain '-' characters.");
             return false;
         }
         if (newUserName.length() < 3 || newUserName.length() > 20) {
-            System.out.println("Username must be between 3 and 20 characters.");
+            // System.out.println("Username must be between 3 and 20 characters.");
             return false;
         }
         if (!newUserName.matches("^[a-zA-Z0-9]+$")) {
-            System.out.println("Username can only contain letters and numbers.");
+            // System.out.println("Username can only contain letters and numbers.");
             return false;
         }
         if (!isUsernameUnique(playerID, newUserName)) {
-            System.out.println("Username is already taken.");
+            // System.out.println("Username is already taken.");
             return false;
         }
 
-        if (updateFieldInDatabase(playerID, 1, newUserName)) {
-            System.out.println("Username updated successfully.");
+        if (ProfileDataManager.setPlayerUsername(playerID, newUserName)){
+            // System.out.println("Username updatd successfully.")
             return true;
         } else {
-            System.out.println("Failed to update username.");
             return false;
         }
     }
 
     // Edit Email: Checks format, uniqueness, sends 2FA code via EmailManager, then updates email.
-    public boolean editEmail(String userId) {
+    public boolean editEmail(String userId, String newEmail) {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
+            // System.out.println("Invalid user ID.");
             return false;
         }
 
-        System.out.println("Enter your new email:");
-        String newEmail = scanner.nextLine().trim();
+
 
         if (newEmail == null || !EmailManager.validateEmail(newEmail)) {
-            System.out.println("Invalid email format.");
+            // System.out.println("Invalid email format.");
             return false;
         }
         if (!isEmailUnique(playerID, newEmail)) {
-            System.out.println("Email is already taken.");
+            // System.out.println("Email is already taken.");
             return false;
         }
 
         // Generate a verification code and send it via EmailManager
         String verificationCode = generateVerificationCode();
         EmailManager.sendEmail(newEmail, "Email Verification", "Your verification code is: " + verificationCode);
-        System.out.println("A verification code has been sent to your new email. Please enter the code:");
+        //  System.out.println("A verification code has been sent to your new email. Please enter the code:");
         String enteredCode = scanner.nextLine().trim();
 
         if (!verificationCode.equals(enteredCode)) {
@@ -269,16 +259,16 @@ public class ProfileSettings {
         }
 
         if (updateFieldInDatabase(playerID, 3, newEmail)) {
-            System.out.println("Email updated successfully.");
+            // System.out.println("Email updated successfully.");
             return true;
         } else {
-            System.out.println("Failed to update email.");
+            // System.out.println("Failed to update email.");
             return false;
         }
     }
 
     // Edit Password: Prompts for current password, verifies using PasswordManager, then updates to new password.
-    public boolean editPassword(String userId) {
+    public boolean editPassword(String userId, String newPassword) {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
@@ -370,34 +360,35 @@ public class ProfileSettings {
     }
 
     // Edit Avatar: Prompts user to select a new avatar (from 1 to 5) and updates the CSV accordingly.
-    public boolean editAvatar(String userId) {
+    public boolean editAvatar(String userId, String newAvatar) {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
+            //System.out.println("Invalid user ID.");
             return false;
         }
 
-        int currentAvatar = ProfileDatabaseManager.getAvatar(playerID);
-        System.out.println("Current Avatar: " + currentAvatar);
-        System.out.println("Select a new avatar (enter a number between 1 and 5):");
-        String input = scanner.nextLine().trim();
-        int newAvatar;
+
+        // System.out.println("Select a new avatar (enter a number between 1 and 5):");
+        int Avatar;
         try {
-            newAvatar = Integer.parseInt(input);
+            Avatar = Integer.parseInt(newAvatar);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter a number.");
+            // System.out.println("Invalid input. Please enter a number.");
             return false;
         }
-        if (newAvatar < 1 || newAvatar > 5) {
-            System.out.println("Avatar must be between 1 and 5.");
+        if (Avatar < 1 || Avatar > 5) {
+            // System.out.println("Avatar must be between 1 and 5.");
             return false;
         }
 
-        ProfileDatabaseManager.setAvatar(playerID, newAvatar);
-        System.out.println("Avatar updated successfully.");
-        return true;
+        if(ProfileDatabaseManager.setAvatar(playerID, Avatar)) {
+            // System.out.println("Avatar updated successfully.");
+            return true;
+        }else {
+            return false;
+        }
     }
 
     // Logout: Confirms logout and simulates closing any open connections.
