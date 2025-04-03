@@ -1,9 +1,12 @@
 package networking;
 
-import game.GameController;
-import game.tic_tac_toe.TicTacToe;
+import game.chess.ChessServerController;
+import game.connect_four.ConnectFourServerController;
+import game.tic_tac_toe.TicTacToeServerController;
 import match_making.*;
 import java.util.*;
+import networking.*;
+import static match_making.Game.*;
 
 public class ServerStub {
     // THIS FILE IS TEMPORARY FOR TESTING
@@ -11,17 +14,17 @@ public class ServerStub {
     // THIS IS JUST A STUB. NO SOCKET AND SYNCHRONIZATION INCLUDED
     // BUT THESE METHODS WILL BE A GOOD START FOR ACTUAL SERVER IMPLEMENTATION
 
-    /*public ServerStub() {
+    public ServerStub() {
         MatchDatabaseManager matchDB = new MatchDatabaseManager();
         QueueDatabaseManager queueDB = new QueueDatabaseManager();
         ProfileDatabaseManager profileDB = new ProfileDatabaseManager();
-        MatchMaker ticTacToeMatchMaker = new MatchMaker(TicTacToe, matchDB, queueDB, profileDB);
-        MatchMaker chessMatchMaker = new MatchMaker(Chess, matchDB, queueDB, profileDB);
-        MatchMaker connect4MatchMaker = new MatchMaker(ConnectFour, matchDB, queueDB, profileDB);
+        // MatchMaker ticTacToeMatchMaker = new MatchMaker(TicTacToe, matchDB, queueDB, profileDB);
+        // MatchMaker chessMatchMaker = new MatchMaker(Chess, matchDB, queueDB, profileDB);
+        // MatchMaker connect4MatchMaker = new MatchMaker(ConnectFour, matchDB, queueDB, profileDB);
         TicTacToeServerController ticTacToeServerController = new TicTacToeServerController();
         ChessServerController chessServerController = new ChessServerController();
-        ServerController ticTacToeServerController = new TicTacToeServerController();
-    }*/
+        ConnectFourServerController connectFourServerController = new ConnectFourServerController();
+    }
 
     public boolean userLogin(String username, String password) {
         // boolean result = UserAuthentication.login(username, password);
