@@ -19,12 +19,17 @@ public class ProfileHomepageScene extends Scene {
     private JButton profileImage;
     private JTextField userNameField;
     private JFrame avatarSelectWindow;
-    private JTextArea bioTextArea;
     private JTextField bioTextField;
+    private JTextArea bioTextArea;
+    private JTextField playerStatsTextField;
+    private JPanel playerStatsPanel;
+    private JScrollPane playerStatsScrollPane;
+
     private JButton settingButton;
     private JButton socialButton;
     private JButton profileButton;
     private JButton gameLibraryButton;
+
 
 
     public ProfileHomepageScene(Window window) {
@@ -48,32 +53,51 @@ public class ProfileHomepageScene extends Scene {
 
 
         userNameField = new JTextField();
-        userNameField.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getHeight() * 0.05));
-        userNameField.setBackground(CustomColor.BLUE_1);
+        userNameField.setBounds((int) (profileHomepagePanel.getWidth() * 0.07 + profileImage.getWidth()), (int) (profileHomepagePanel.getHeight() * 0.02 + profileImage.getHeight() - profileHomepagePanel.getHeight() * 0.10), (int) (profileHomepagePanel.getWidth() * 0.33), (int) (profileHomepagePanel.getHeight() * 0.10));
+        userNameField.setBackground(CustomColor.BLUE_2);
+        userNameField.setForeground(CustomColor.LIGHTGREEN);
         userNameField.setBorder(null);
         userNameField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameField.getHeight() * 0.65))); // TODO choose and set the font
-        userNameField.setHorizontalAlignment(SwingConstants.CENTER);
         userNameField.setText("Current User"); // TODO track current user
-        userNameField.setForeground(Color.BLACK);
         userNameField.setFocusable(false);
 
         bioTextField = new JTextField();
-        bioTextField.setBounds((int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.17), (int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.07));
+        bioTextField.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.07));
         bioTextField.setBackground(CustomColor.BLUE_2);
         bioTextField.setForeground(CustomColor.LIGHTGREEN);
-        bioTextField.setFont(new Font("Comic Sans MS", Font.BOLD, (int) (userNameField.getHeight() * 0.70))); // TODO choose and set the font
+        bioTextField.setFont(new Font("Comic Sans MS", Font.BOLD, (int) (bioTextField.getHeight() * 0.60))); // TODO choose and set the font
         bioTextField.setBorder(null);
         bioTextField.setText("Bio");
         bioTextField.setFocusable(false);
 
         bioTextArea = new JTextArea();
-        bioTextArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.25), (int) (profileHomepagePanel.getWidth() * 0.50), (int) (profileHomepagePanel.getHeight() * 0.50));
+        bioTextArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.40), (int) (profileHomepagePanel.getWidth() * 0.50), (int) (profileHomepagePanel.getHeight() * 0.50));
+        bioTextArea.setLineWrap(true);
         bioTextArea.setBackground(CustomColor.BLUE_1);
-        bioTextField.setForeground(CustomColor.LIGHTGREEN);
-        bioTextArea.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameField.getHeight() * 0.65))); // TODO choose and set the font
+        bioTextArea.setForeground(CustomColor.LIGHTGREEN);
+        bioTextArea.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (bioTextField.getHeight() * 0.50))); // TODO choose and set the font
         bioTextArea.setText(getBio());
 
+        playerStatsTextField = new JTextField();
+        playerStatsTextField.setBounds((int) (profileHomepagePanel.getWidth() * 0.60), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.07));
+        playerStatsTextField.setBackground(CustomColor.BLUE_2);
+        playerStatsTextField.setForeground(CustomColor.LIGHTGREEN);
+        playerStatsTextField.setFont(new Font("Comic Sans MS", Font.BOLD, (int) (playerStatsTextField.getHeight() * 0.60))); // TODO choose and set the font
+        playerStatsTextField.setBorder(null);
+        playerStatsTextField.setText("Game Stats");
+        playerStatsTextField.setFocusable(false);
 
+        double playerStatsPanelHeight = 1000; // TODO temp
+        playerStatsPanel = new JPanel();
+        playerStatsPanel.setBackground(CustomColor.BLUE_1);
+        playerStatsPanel.setLayout(null);
+        playerStatsPanel.setPreferredSize(new Dimension(0, (int) playerStatsPanelHeight));
+
+        playerStatsScrollPane = new JScrollPane(playerStatsPanel);
+        playerStatsScrollPane.setBorder(null);
+        playerStatsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        playerStatsScrollPane.setBounds((int) (profileHomepagePanel.getWidth() * 0.60), (int) (profileHomepagePanel.getHeight() * 0.40), (int) (profileHomepagePanel.getWidth() * 0.35), (int) (profileHomepagePanel.getHeight() * 0.50));
+        editUIComponents(playerStatsScrollPane);
 
         settingButton = new JButton();
         settingButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.925), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
@@ -100,11 +124,14 @@ public class ProfileHomepageScene extends Scene {
         ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
         gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
 
+
         profileHomepagePanel.add(settingButton);
         profileHomepagePanel.add(socialButton);
         profileHomepagePanel.add(profileButton);
         profileHomepagePanel.add(gameLibraryButton);
 
+        profileHomepagePanel.add(playerStatsTextField);
+        profileHomepagePanel.add(playerStatsScrollPane);
         profileHomepagePanel.add(bioTextField);
         profileHomepagePanel.add(bioTextArea);
         profileHomepagePanel.add(userNameField);

@@ -62,7 +62,7 @@ public class GameLibraryScene extends Scene {
         scrollPane.setBorder(null);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.setBounds((int) (window.getWidth() * 0.125), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.75), (int) (window.getHeight() * 0.75)); // Fill the container
-        createUIComponents();
+        editUIComponents();
 
         gameSearchArea = new JTextField();
         gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
@@ -272,7 +272,7 @@ public class GameLibraryScene extends Scene {
     /**
      * Replaces built in scrollbar with custom one.
      */
-    private void createUIComponents() {
+    private void editUIComponents() {
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
