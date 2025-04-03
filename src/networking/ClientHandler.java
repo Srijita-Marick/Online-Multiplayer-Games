@@ -3,9 +3,9 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
+import networking.messages.FindGame;
+import networking.messages.UpdateProfile;
 import org.json.JSONObject;
-
-import java.util.Arrays;
 import java.util.Map;
 
 public class ClientHandler implements Runnable {
@@ -50,51 +50,15 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public static String convertDataToJson(String requestType, Map<String, Object> data) {
-        // Create a new JSON object and record the type of request.
+    private void handleRequest(Object message) {
         try {
-            JSONObject json = new JSONObject();
-            json.put("type", requestType);
-            json.put("data", new JSONObject(data));
-            return json.toString();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    public static Message convertJsonToData(String jsonString) {
-        JSONObject json = new JSONObject(jsonString);
-
-        // Ensure the request has an action field
-        if (!json.has("type") || !json.has("data")) {
-            throw new IllegalArgumentException("Invalid request: Missing action");
-        }
-
-        String type = json.getString("type");  // Extract request type
-        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
-        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
-        return new Message(type, dataMap);
-    }
-
-    private void handleRequest(String jsonString) {
-        try {
-            Message msg;
-            try {
-                msg = convertJsonToData(jsonString);
-            }
-            catch (IllegalArgumentException e) {
-                sendMessage(e.getMessage());
-                return;
-            }
-
             if (loggedIn) {
-                switch (msg.type()) {
-                    case "UPDATEPROFILE":
-                        updateProfile((String) msg.dataMap().get("Username"), (String) msg.dataMap().get("Bio"));
+                switch (message) {
+                    case UpdateProfile m:
+                        updateProfile(m.username(), m.bio());
                     case "LBBYFRIENDS":
                     case "LBBYWIN":
-                    case "FINDGAME":
+                    case FindGame m:
                         manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
                     case "HOSTMATCH":
                         manager.hostMatch(clientID);
@@ -123,7 +87,7 @@ public class ClientHandler implements Runnable {
                 }
             }
             else {
-                switch (msg.type()) {
+                /*switch (message) {
                     case "LOGIN":
                         if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
                             String username = (String) msg.dataMap().get("username");
@@ -149,7 +113,7 @@ public class ClientHandler implements Runnable {
                         break;
                     default:
                         throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
-                }
+                }*/
             }
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
