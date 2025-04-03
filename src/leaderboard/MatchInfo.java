@@ -1,6 +1,9 @@
 package leaderboard;
 
 import match_making.Game;
+import networking.DatabaseManager;
+
+import java.util.ArrayList;
 
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
@@ -63,7 +66,9 @@ public class MatchInfo {
     }
 
     /**
-     * Construct the info for a match that has not been completed.
+     * Construct the info for a match that has not been completed. This should be given to game
+     * logic to use throughout the game, and returned from game logic populated with end of game
+     * data.
      * @param player1ID Globally unique identifier of player one. Same as account identifier.
      * @param player2ID Globally unique identifier of player two. Same as account identifier.
      * @param game Game that this info is for.
@@ -75,19 +80,15 @@ public class MatchInfo {
     }
 
     /**
-     * Unimplemented stub currently. Construct from a database using a matchID.
-     * @param matchID The ID the match being retrieved from the database.
-     * @param game The game which was played in the match.
-     */
-    public MatchInfo(int matchID, Game game){
-        this.game = game;
-        player1ID = 1;
-        player2ID = 2;
-    }
-    public MatchInfo(String matchID, networking.MatchDatabaseManager db) {
+    //     * Unimplemented stub currently. Construct from a database using a matchID.
+    //     * @param matchID The ID the match being retrieved from the database.
+    //     * @param game The game which was played in the match.
+    //     */
+    public MatchInfo(String matchID, DatabaseManager db) {
         int winnerID = db.getWinningPlayerOfMatch(matchID);
         var outComeOfGame = db.getOutcomeOfMatch(matchID);
         int[] playersOfMatch = db.getPlayersOfMatch(matchID);
         var typeOfGame = db.getMatchGameType(matchID);
     }
+
 }
