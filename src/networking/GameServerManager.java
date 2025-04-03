@@ -91,11 +91,36 @@ public class GameServerManager extends AbstractNetworkManager{
         return true;
     }
 
-    public boolean hostMatch(int hostID) {
-        // TODO: Call hostMatch in match maker, get the GameController
-
-        return true;
+    public void hostMatch(String gameName, int playerID) {
+        Game game;
+        switch (gameName) {
+            case "tic-tac-toe":
+                game = Game.TicTacToe;
+                break;
+            case "chess":
+                game = Game.Chess;
+                break;
+            case "connect4":
+                game = Game.ConnectFour;
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        GameServerController controller = matchMaker.hostMatch(playerID, game);
+        if (controller == null) {
+            System.out.println("hostMatch failed: Could not create a match for player " + playerID);
+            return;
+        }
+        ClientHandler hostHandler = loggedInClients.get(playerID);
+        if (hostHandler == null) {
+            System.out.println("hostMatch failed: No client handler found for player " + playerID);
+            return;
+        }
+        List<ClientHandler> players = new ArrayList<>();
+        players.add(hostHandler);
+        new Match(controller, players);
     }
+
 
     public boolean unhostMatch(int hostID) {
         // TODO: unhost match in the matchmaker

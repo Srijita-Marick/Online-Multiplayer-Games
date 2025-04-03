@@ -74,7 +74,15 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case HostMatch m:
-                        manager.hostMatch(clientID);
+                        Integer hostPlayerID = m.playerID();
+                        Object gameObj = m.game();
+                        if (hostPlayerID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            manager.hostMatch(gameName, hostPlayerID);
+                        } else {
+                            sendMessage("Invalid host match request. Missing game or player ID.");
+                        }
+                        break;
 
                     case UnhostMatch m:
                         manager.unhostMatch(clientID);
