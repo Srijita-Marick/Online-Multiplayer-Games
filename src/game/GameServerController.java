@@ -1,9 +1,8 @@
 package game;
 
-import networking.messages.GameState;
+import networking.requestMessages.GameState;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.

@@ -1,7 +1,8 @@
 package networking;
 import game.Piece;
+import leaderboard.Leaderboard;
 import match_making.Game;
-import networking.messages.*;
+import networking.requestMessages.*;
 
 import java.io.*;
 import java.net.Socket;
@@ -213,6 +214,57 @@ public class Client {
             }
         }
         return true;
+    }
+
+    public Leaderboard requestLeaderboard(Game game) {
+        switch (game) {
+            case Game.TicTacToe -> {
+                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.TicTacToe);
+                sendMessage(requestLeaderboard);
+
+                // TODO: data type to be updated
+                while (!responseQueue.isEmpty()) {
+                    try {
+                        responseQueue.take();
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                // TODO: To be updated
+                return null;
+            }
+            case Game.Chess -> {
+                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.Chess);
+                sendMessage(requestLeaderboard);
+
+                // TODO: data type to be updated
+                while (!responseQueue.isEmpty()) {
+                    try {
+                        responseQueue.take();
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                // TODO: To be updated
+                return null;
+            }
+            case Game.ConnectFour -> {
+                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.ConnectFour);
+                sendMessage(requestLeaderboard);
+
+                // TODO: data type to be updated
+                while (!responseQueue.isEmpty()) {
+                    try {
+                        responseQueue.take();
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                // TODO: To be updated
+                return null;
+            }
+            default -> throw new IllegalStateException("Unexpected value: " + game);
+        }
     }
 
     public void chatMessage(int playerID, String message){

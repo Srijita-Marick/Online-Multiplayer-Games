@@ -3,8 +3,8 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
-import networking.messages.FindGame;
-import networking.messages.UpdateProfile;
+import networking.requestMessages.FindGame;
+import networking.requestMessages.UpdateProfile;
 import org.json.JSONObject;
 import java.util.Map;
 
@@ -189,31 +189,4 @@ public class ClientHandler implements Runnable {
             e.printStackTrace();
         }
     }
-    
-    /*public static void main(String[] args) {
-        // Test case for authentication conversion.
-        Map<String, Object> authData = Map.of(
-            "username", "user1",
-            "password", "pass123",
-            "email", "user1@example.com"
-        );
-        String authJson = convertDataToJson("authentication", authData);
-        System.out.println("Authentication JSON: " + authJson);
-
-        // Test case for leaderboard conversion.
-        Map<String, Object> leaderboardData = Map.of(
-            "action", "getTopPlayers",
-            "limit", 10
-        );
-        String leaderboardJson = convertDataToJson("leaderboard", leaderboardData);
-        System.out.println("Leaderboard JSON: " + leaderboardJson);
-
-        // Test case for game logic conversion.
-        Map<String, Object> gameLogicData = Map.of(
-            "gameId", 123,
-            "move", "e2e4"
-        );
-        String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
-        System.out.println("Game Logic JSON: " + gameLogicJson);
-    }*/
 }
