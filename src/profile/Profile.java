@@ -193,13 +193,23 @@ public class Profile {
     }
 
     public void addBlocker(int blockerID){
-        bl.add(blockerID);
+        blockerIDs.add(blockerID);
         ProfileDatabaseManager.addBlockedBy(userID,blockerID);
     }
 
     public void removeBlocker(int blockerID){
-        friendIDs.remove(blockerID);
+        blockerIDs.remove(blockerID);
         ProfileDatabaseManager.removeBlockedBy(userID,blockerID);
+    }
+
+    public void addBlocked(int blockedID){
+        blockedIDs.add(blockedID);
+        ProfileDatabaseManager.addHasBlocked(userID,blockedID);
+    }
+
+    public void removeBlocked(int blockedID){
+        blockedIDs.remove(blockedID);
+        ProfileDatabaseManager.removeHasBlocked(userID,blockedID);
     }
 
 }
