@@ -4,12 +4,9 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
-import game.GameController;
 import match_making.MatchMaker;
 import org.json.JSONObject;
 import java.util.Map;
-
-import static java.lang.System.out;
 
 public class ClientHandler implements Runnable {
 
