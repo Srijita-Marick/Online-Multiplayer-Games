@@ -55,7 +55,7 @@ public class MatchMaker {
             ELODifference = 1000 * matchingAttempts;
         }
 
-        int opponentID = getOpponent(player1, playersIDList, ELODifference);
+        int opponentID = getOpponent(player1, playersIDList, ELODifference,game);
         if (opponentID == -1) {
             addPlayerMatchmakingAttempt(player1ID, game);
             return null;
@@ -66,7 +66,7 @@ public class MatchMaker {
         setPlayerMatchmakingAttempts(player1ID, game, 0);
         setPlayerMatchmakingAttempts(opponentID, game, 0);
 
-        return getGameController(player1ID, opponentID);
+        return getGameController(player1ID, opponentID, game);
     }
 
     public void leaveQueue(int playerID, Game game) {
