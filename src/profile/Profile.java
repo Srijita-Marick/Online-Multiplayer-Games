@@ -1,6 +1,7 @@
 package profile;
 
 import match_making.Game;
+import networking.AbstractDatabaseManager;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
@@ -43,7 +44,7 @@ public class Profile {
         this.avatar = avatar;
 
         // storing information in the database
-        profileDatabaseManager.createNewProfile(userID);
+        AbstractDatabaseManager.createNewProfile(userID);
         profileDatabaseManager.setPlayerUsername(userID, username);
         profileDatabaseManager.setPlayerPass(userID, password);
         profileDatabaseManager.setPlayerSalt(userID, salt);
@@ -56,7 +57,7 @@ public class Profile {
      * @return the next available UserID
      */
     private static int findNextID() {
-        int[] ids = profileDatabaseManager.getAllPlayerIDs();
+        int[] ids = AbstractDatabaseManager.getAllPlayerIDs();
         int userID = 10000000;    // default value if there's no IDs taken yet
 
         if (ids.length>0){      // if there are existing IDs, then we must make sure ours isn't taken
@@ -130,40 +131,6 @@ public class Profile {
         profileDatabaseManager.addFriend(userID, friendID);
     }
 
-    public int getElo() {
-        return elo;
-    }
-
-    public void setElo(int elo, Game game) {
-        this.elo = elo;
-        matchDatabaseManager.setMatchGameType(userID, game, elo);
-    }
-
-    public int getGameWins() {
-        return gameWins;
-    }
-
-    public void setGameWins(int gameWins) {
-        this.gameWins = gameWins;
-    }
-
-    public int getGamesPlayed() {
-        return gamesPlayed;
-    }
-
-    public void setGamesPlayed(int gamesPlayed, Game game) {
-        this.gamesPlayed = gamesPlayed;
-        matchDatabaseManager.setGamesPlayed(userID, gamesPlayed, game);
-    }
-
-    public int getTimePlayed() {
-        return timePlayed;
-    }
-
-    public void setTimePlayed(int timePlayed, Game game) {
-        this.timePlayed = timePlayed;
-        matchDatabaseManager.setTimePlayed(userID, timePlayed, game);
-    }
 
     public String getSalt() {
         return salt;
