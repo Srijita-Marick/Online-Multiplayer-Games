@@ -41,29 +41,6 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.playerID() == playerID);
     }
 
-    @Deprecated
-    public void gameInit() {
-        /*
-        Network code to initialize server
-         */
-        /*
-        Wait for players to join
-         */
-    }
-
-    @Deprecated
-    public void gameEnd() {
-        /*
-        Communicate to players that the game is over.
-         */
-        /*
-        Upload game statistics.
-         */
-        /*
-        Shutdown server.
-         */
-    }
-
     public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         /*
         Send game state to players.
@@ -114,7 +91,7 @@ public class TicTacToeServerController extends GameServerController {
         return getGameState();
     }
 
-    public void placePiece(Integer player, Integer row, Integer col) {
+    private void placePiece(Integer player, Integer row, Integer col) {
 
     }
 }

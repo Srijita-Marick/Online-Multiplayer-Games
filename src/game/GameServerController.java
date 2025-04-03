@@ -45,6 +45,7 @@ public abstract class GameServerController {
      * Is the game still being played? I.e., is the game not over?
      * @return True, iff the game is ongoing.
      */
+    @Deprecated
     public boolean isPlaying() {
         return playing;
     }
@@ -53,6 +54,7 @@ public abstract class GameServerController {
      * Get a copy of the game's current board state.
      * @return A two-dimensional array of pieces representing the game's current state.
      */
+    @Deprecated
     public Piece[][] getBoard() {
         return model.getBoard();
     }
@@ -62,7 +64,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(getBoard(), players.current().playerID());
+        return new GameState(model.getBoard(), players.current().playerID());
     }
 
     /**
@@ -74,7 +76,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     protected GameState getGameState(Exception error) {
-        return new GameState(getBoard(), players.current().playerID(), error);
+        return new GameState(model.getBoard(), players.current().playerID(), error);
     }
 
     /**
@@ -96,6 +98,7 @@ public abstract class GameServerController {
      * </p>
      * @return The player's ID.
      */
+    @Deprecated
     public Integer getCurrentPlayerID() {
         return players.current().playerID();
     }

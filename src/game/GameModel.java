@@ -21,6 +21,10 @@ public abstract class GameModel {
         this.board = board;
     }
 
+    /**
+     * Get the current state of the board from the model.
+     * @return a <i>copy</i> of the board.
+     */
     public Piece[][] getBoard() {
         return board.clone();
     }
@@ -262,6 +266,4 @@ public abstract class GameModel {
         }
         return 0;
     }
-
-    public abstract boolean isKingUnderAttack(long ownerID);
 }
