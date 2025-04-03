@@ -76,7 +76,7 @@ public class MatchMaker {
             ELODifference = 1000 * matchingAttempts;
         }
 
-        
+
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
         if (opponentID == -1) {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
