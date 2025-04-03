@@ -5,6 +5,7 @@ import game.chess.ChessServerController;
 import game.connect_four.ConnectFourServerController;
 import game.tic_tac_toe.TicTacToeServerController;
 import leaderboard.GameStatistics;
+import networking.AbstractDatabaseManager;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 import networking.QueueDatabaseManager;
@@ -44,6 +45,14 @@ public class MatchMaker {
      *      opponent could be found.
      */
     public GameServerController findMatch(int player1ID, Game game) {
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(player1ID)){
+            throw new InvalidPlayerIDException("Player ID " + player1ID + " does not exist in the database");
+        }
+
+        //Add player to database
+        queueDB.addPlayerToQueue(player1ID, game);
+
         //Get match attempts
         int matchingAttempts = queueDB.getPlayerMatchmakingAttempts(player1ID, game);
 
@@ -52,9 +61,6 @@ public class MatchMaker {
 
         //Getting all player in queue from database
         int[] playersIDList = queueDB.getAllPlayersInQueue(game);
-
-        //Add player to database
-        queueDB.addPlayerToQueue(player1ID, game);
 
         //Check if the queue is 0 and returning null and adding 1 to match making attempts
         if (playersIDList.length == 0) {

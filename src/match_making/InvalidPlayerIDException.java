@@ -1,10 +1,10 @@
 package match_making;
 
-public class PlayerNotFoundException extends RuntimeException {
+public class InvalidPlayerIDException extends RuntimeException {
     private static final long serialVersionUID = 452947297L;
 
 
-    public PlayerNotFoundException(String message) {
+    public InvalidPlayerIDException(String message) {
         super(message);
     }
 }
