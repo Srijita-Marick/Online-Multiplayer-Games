@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import game.tic_tac_toe.TicTacToe;
 import match_making.Game;
 import match_making.Match;
 import networking.MatchDatabaseManager;
