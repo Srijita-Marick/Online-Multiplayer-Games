@@ -184,12 +184,12 @@ public class ProfileSettings {
             return false;
         }
 
-        if (profileDatabaseManager.setBio(playerID, newBio)) {
+        if (profileDatabaseManager.setBio(playerID, newBio) == -1) {
             //System.out.println("Bio updated successfully.")r
-            return true;
+            return false;
         } else {
             //System.out.println("Something wrong");
-            return false;
+            return true;
         }
     }
 
@@ -220,11 +220,11 @@ public class ProfileSettings {
             return false;
         }
 
-        if (profileDatabaseManager.setPlayerUsername(playerID, newUserName)){
+        if (profileDatabaseManager.setPlayerUsername(playerID, newUserName) == -1){
             // System.out.println("Username updatd successfully.")
-            return true;
-        } else {
             return false;
+        } else {
+            return true;
         }
     }
 
@@ -398,11 +398,11 @@ public class ProfileSettings {
         System.out.println("Are you sure you want to log out? (yes/no)");
         String response = scanner.nextLine().trim().toLowerCase();
         if (response.equals("yes") || response.equals("y")) {
-            System.out.println("Logging out and closing connection...");
+            //System.out.println("Logging out and closing connection...");
             // Confirm with networking
             return true;
         } else {
-            System.out.println("Logout cancelled.");
+            //System.out.println("Logout cancelled.");
             return false;
         }
     }
