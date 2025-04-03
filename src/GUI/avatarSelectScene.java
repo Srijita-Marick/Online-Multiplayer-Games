@@ -6,26 +6,23 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
-public class avatarSelectScene {
+import static GUI.Window.currentAvatar;
+
+public class avatarSelectScene extends Scene {
     private JPanel avatarScenePanel;
     private JPanel avatarsPanel;
     private JScrollPane avatarScrollPane;
 
     private ArrayList<String> avatarsNames = new ArrayList<>();
 
-    public avatarSelectScene(JFrame avatarSelectWindow) {
-        avatarsNames.add("avatar1");
-        avatarsNames.add("avatar2");
-        avatarsNames.add("a");
-        avatarsNames.add("a");
-        avatarsNames.add("a");
-        avatarsNames.add("a");
-        avatarsNames.add("a");
-        initializeComponents(avatarSelectWindow);
-        setupListeners(avatarSelectWindow);
+    public avatarSelectScene(JFrame avatarSelectWindow, JButton profileImageButton) {
+        avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        initializeComponents(avatarSelectWindow, profileImageButton);
+        setupListeners(avatarSelectWindow, profileImageButton);
     }
 
-    private void initializeComponents(JFrame playerSearchWindow) {
+    private void initializeComponents(JFrame playerSearchWindow, JButton profileImageButton) {
         avatarScenePanel = new JPanel();
         avatarScenePanel.setBounds(0, 0, playerSearchWindow.getWidth(), playerSearchWindow.getHeight());
         avatarScenePanel.setBackground(CustomColor.BLUE_2);
@@ -44,22 +41,22 @@ public class avatarSelectScene {
         avatarScrollPane = editUIComponents(avatarScrollPane);
 
         avatarScenePanel.add(avatarScrollPane);
-        addGameSelectButtons();
+        addGameSelectButtons(profileImageButton);
 
         playerSearchWindow.add(avatarScenePanel);
     }
 
-    private void setupListeners(JFrame playerSearchWindow) {
+    private void setupListeners(JFrame playerSearchWindow, JButton profileImageButton) {
 
     }
 
-    private void addGameSelectButtons() {
+    private void addGameSelectButtons(JButton profileImageButton) {
         ArrayList<JButton> avatarButtons = new ArrayList<>();
 
         double dimension = (double) avatarScrollPane.getWidth() * 0.3;
 
         for (int i = 0; i < avatarsNames.size(); i++) {
-            JButton avatarSelectButton = createButton("Avatar",0.0, 0.0, dimension, dimension);
+            JButton avatarSelectButton = createButton(avatarsNames.get(i),0.0, 0.0, dimension, dimension, profileImageButton);
             avatarsPanel.add(avatarSelectButton);
             avatarButtons.add(avatarSelectButton);
         }
@@ -89,24 +86,27 @@ public class avatarSelectScene {
         }
     }
 
-    public JButton createButton(String name, double x, double y, double width, double height) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + ".png");
+    public JButton createButton(String imageName, double x, double y, double width, double height, JButton profileImageButton) {
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + imageName + ".png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
         JButton button = new JButton(resizedImage);
         button.setBounds((int) x, (int)y, (int) width, (int) height);
         button.setFocusable(false);
-        button.setName(name);
+        button.setName(imageName);
 
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println(button.getName());
-                // TODO switch between panels
+                currentAvatar = new ImageIcon("src/GUI/images/" + imageName + ".png");
+                ImageIcon resized = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImageButton.getWidth(), profileImageButton.getWidth(), Image.SCALE_SMOOTH));
+                profileImageButton.setIcon(resized);
             }
         });
 
         return button;
     }
+
+
 
 
     private JScrollPane editUIComponents(JScrollPane scrollPane) {

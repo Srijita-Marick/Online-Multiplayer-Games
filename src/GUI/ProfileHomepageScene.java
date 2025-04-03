@@ -6,6 +6,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static GUI.Window.currentAvatar;
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 public class ProfileHomepageScene extends Scene {
@@ -13,17 +14,18 @@ public class ProfileHomepageScene extends Scene {
     // TODO remove magic numbers :(
     // TODO as profile if char limit for names
 
+
     private JPanel profileHomepagePanel;
     private JButton profileImage;
-    private JTextField userNameArea;
-    private JScrollPane friendsScrollPane;
-    private JPanel friendsPanel;
-    private JScrollPane userStatsScrollPane;
-    private JPanel userStatsPanel;
-
+    private JTextField userNameField;
     private JFrame avatarSelectWindow;
+    private JTextArea bioTextArea;
+    private JTextField bioTextField;
+    private JButton settingButton;
+    private JButton socialButton;
+    private JButton profileButton;
+    private JButton gameLibraryButton;
 
-    private int friendCount = 50; // TODO need friend count passed to this
 
     public ProfileHomepageScene(Window window) {
         initializeComponents(window);
@@ -36,116 +38,121 @@ public class ProfileHomepageScene extends Scene {
         profileHomepagePanel.setBackground(CustomColor.BLUE_2);
         profileHomepagePanel.setLayout(null);
 
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/CurrentUserProfileImage.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getWidth() * 0.15), Image.SCALE_SMOOTH));
-        profileImage = new JButton(resizedImage);
+        profileImage = new JButton();
         profileImage.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.02), (int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getWidth() * 0.15));
         profileImage.setFocusable(false);
         profileImage.setName("profileButton");
 
-        userNameArea = new JTextField();
-        userNameArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.20), (int) (profileHomepagePanel.getHeight() * 0.05));
-        userNameArea.setBackground(CustomColor.BLUE_1);
-        userNameArea.setBorder(null);
-        userNameArea.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameArea.getHeight() * 0.65))); // TODO choose and set the font
-        userNameArea.setHorizontalAlignment(SwingConstants.CENTER);
-        userNameArea.setText("Current User"); // TODO track current user
-        userNameArea.setForeground(Color.BLACK);
-        userNameArea.setFocusable(false);
-
-        /*
-        double userStatsPanelHeight = window.getHeight();
-        userStatsPanel = new JPanel();
-        userStatsPanel.setBackground(CustomColor.BLUE_1);
-        userStatsPanel.setLayout(null);
-        userStatsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-        userStatsPanel.setPreferredSize(new Dimension(0, (int) userStatsPanelHeight));
-
-        userStatsScrollPane = new JScrollPane(userStatsPanel);
-        userStatsScrollPane.setBorder(null);
-        userStatsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        userStatsScrollPane.setBounds((int) (window.getWidth() * 0.05), (int) (window.getHeight() * 0.50), (int) (window.getWidth() * 0.30), (int) (window.getHeight() * 0.40));
-        userStatsScrollPane = editUIComponents(userStatsScrollPane);
+        currentAvatar = new ImageIcon("src/GUI/images/CurrentUserProfileImage.png");
+        ImageIcon resizedAvatar = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImage.getWidth(), profileImage.getWidth(), Image.SCALE_SMOOTH));
+        profileImage.setIcon(resizedAvatar);
 
 
-        double friendsPanelHeight = (int) (window.getHeight() * 0.40 * 0.1288 * friendCount); // 0.13 to account for each row doesn't work properly idk why but 0.1288 does.
-        friendsPanel = new JPanel();
-        friendsPanel.setBackground(CustomColor.BLUE_1);
-        friendsPanel.setLayout(null);
-        friendsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-        friendsPanel.setPreferredSize(new Dimension(0, (int) friendsPanelHeight));
+        userNameField = new JTextField();
+        userNameField.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.05 + profileImage.getHeight()), (int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getHeight() * 0.05));
+        userNameField.setBackground(CustomColor.BLUE_1);
+        userNameField.setBorder(null);
+        userNameField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameField.getHeight() * 0.65))); // TODO choose and set the font
+        userNameField.setHorizontalAlignment(SwingConstants.CENTER);
+        userNameField.setText("Current User"); // TODO track current user
+        userNameField.setForeground(Color.BLACK);
+        userNameField.setFocusable(false);
 
-        friendsScrollPane = new JScrollPane(friendsPanel);
-        friendsScrollPane.setBorder(null);
-        friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        friendsScrollPane.setBounds((int) (window.getWidth() * 0.65), (int) (window.getHeight() * 0.50), (int) (window.getWidth() * 0.30), (int) (window.getHeight() * 0.40));
-        friendsScrollPane = editUIComponents(friendsScrollPane);
+        bioTextField = new JTextField();
+        bioTextField.setBounds((int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.17), (int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.07));
+        bioTextField.setBackground(CustomColor.BLUE_2);
+        bioTextField.setForeground(CustomColor.LIGHTGREEN);
+        bioTextField.setFont(new Font("Comic Sans MS", Font.BOLD, (int) (userNameField.getHeight() * 0.70))); // TODO choose and set the font
+        bioTextField.setBorder(null);
+        bioTextField.setText("Bio");
+        bioTextField.setFocusable(false);
 
-        displayFriends(window);
-        */
-        //createUIComponents();
+        bioTextArea = new JTextArea();
+        bioTextArea.setBounds((int) (profileHomepagePanel.getWidth() * 0.25), (int) (profileHomepagePanel.getHeight() * 0.25), (int) (profileHomepagePanel.getWidth() * 0.50), (int) (profileHomepagePanel.getHeight() * 0.50));
+        bioTextArea.setBackground(CustomColor.BLUE_1);
+        bioTextField.setForeground(CustomColor.LIGHTGREEN);
+        bioTextArea.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (userNameField.getHeight() * 0.65))); // TODO choose and set the font
+        bioTextArea.setText(getBio());
 
-        //profileHomepagePanel.add(userStatsScrollPane);
-        //profileHomepagePanel.add(friendsScrollPane);
-        profileHomepagePanel.add(userNameArea);
+
+
+        settingButton = new JButton();
+        settingButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.925), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
+        ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
+        ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
+        settingButton.setIcon(resizedSettingButtonImage);
+
+        socialButton = new JButton();
+        socialButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.87), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
+        ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
+        ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
+        socialButton.setIcon(resizedSocialButtonImage);
+
+        profileButton = new JButton();
+        profileButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.815), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
+        ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
+        ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
+        profileButton.setIcon(resizedProfileButtonImage);
+
+
+        gameLibraryButton = new JButton();
+        gameLibraryButton.setBounds((int) (profileHomepagePanel.getWidth() * 0.760), (int) (profileHomepagePanel.getHeight() * 0.025), (int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getWidth() * 0.05));
+        ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
+        ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
+        gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
+
+        profileHomepagePanel.add(settingButton);
+        profileHomepagePanel.add(socialButton);
+        profileHomepagePanel.add(profileButton);
+        profileHomepagePanel.add(gameLibraryButton);
+
+        profileHomepagePanel.add(bioTextField);
+        profileHomepagePanel.add(bioTextArea);
+        profileHomepagePanel.add(userNameField);
         profileHomepagePanel.add(profileImage);
         window.add(profileHomepagePanel);
 
 
     }
 
-    private void displayFriends(Window window) {
-        for (int i = 0; i < friendCount; i++) {
-            initializeFriendInfoPanel(window, i, "friend username " + i);
-        }
-
+    private String getBio() { // TODO replace with networking
+        return "This is my bio. :O";
     }
-
-    private void initializeFriendInfoPanel(Window window, int friendNum, String username) {
-        JPanel friendInfoPanel = new JPanel();
-        friendInfoPanel.setLayout(null);
-        friendInfoPanel.setBounds(0, (int) (friendsScrollPane.getHeight() * 0.13) * friendNum, friendsScrollPane.getWidth(), (int) (friendsScrollPane.getHeight() * 0.125));
-        friendInfoPanel.setBackground(CustomColor.GREEN_2);
-
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/FriendProfileImage.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125), Image.SCALE_SMOOTH));
-
-        JButton friendPFP = new JButton(resizedImage);
-        friendPFP.setBounds(0, 0, (int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125));
-        friendPFP.setBorder(null);
-        friendPFP.setFocusable(false);
-
-        JTextField friendUsername = new JTextField();
-        friendUsername.setBounds((int) (friendsScrollPane.getHeight() * 0.13), 0, (int) (friendsScrollPane.getWidth() * 0.70), (int) (friendsScrollPane.getHeight() * 0.125));
-        friendUsername.setBackground(CustomColor.GREEN_2);
-        friendUsername.setForeground(Color.BLACK);
-        friendUsername.setBorder(null);
-        friendUsername.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (friendUsername.getHeight() * 0.50))); // TODO choose and set the font
-        friendUsername.setText(username);
-        friendUsername.setHorizontalAlignment(SwingConstants.CENTER);
-        friendUsername.setFocusable(false);
-
-        JButton challengeFriend = new JButton();
-        challengeFriend.setBackground(CustomColor.GREEN);
-        challengeFriend.setBounds((int) ((int) (friendsScrollPane.getHeight() * 0.120 * 2) + (friendsScrollPane.getWidth() * 0.625)), 0, (int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125));
-        challengeFriend.setFocusable(false);
-
-        JButton removeFriend = new JButton();
-        removeFriend.setBackground(CustomColor.RED);
-        removeFriend.setBounds((int) ((int) (friendsScrollPane.getHeight() * 0.120 * 3) + (friendsScrollPane.getWidth() * 0.625)), 0, (int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125));
-        removeFriend.setFocusable(false);
-
-        friendInfoPanel.add(friendPFP);
-        friendInfoPanel.add(friendUsername);
-        friendInfoPanel.add(challengeFriend);
-        friendInfoPanel.add(removeFriend);
-
-        friendsPanel.add(friendInfoPanel);
-    }
-
-
 
     private void setupListeners(Window window) {
+        settingButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                profileHomepagePanel.setVisible(false);
+                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                profileHomepagePanel.setVisible(false);
+                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
+        profileButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                profileHomepagePanel.setVisible(false);
+                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
+        gameLibraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                profileHomepagePanel.setVisible(false);
+                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
+
         profileImage.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -161,7 +168,7 @@ public class ProfileHomepageScene extends Scene {
                 avatarSelectWindow.setVisible(true);
                 avatarSelectWindow.requestFocusInWindow();
 
-                new avatarSelectScene(avatarSelectWindow);
+                new avatarSelectScene(avatarSelectWindow, profileImage);
             }
         });
     }

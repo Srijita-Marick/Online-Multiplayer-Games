@@ -17,8 +17,12 @@ public class GameLibraryScene extends Scene {
     private ArrayList<JButton> gameSelectButtons = new ArrayList<>();
     private JPanel gamesPanel;
     private JScrollPane scrollPane;
-    private JButton profileButton;
     private JTextField gameSearchArea;
+    private JButton settingButton;
+    private JButton socialButton;
+    private JButton profileButton;
+    private JButton gameLibraryButton;
+
     private ArrayList<String> gameNames = new ArrayList<>();
 
     /**
@@ -67,10 +71,40 @@ public class GameLibraryScene extends Scene {
         gameSearchArea.setForeground(CustomColor.GRAY);
         gameSearchArea.setText("search");
 
-        profileButton = createButton("ProfileButton", window.getWidth() * 0.92, window.getWidth() * 0.01, window.getWidth() * 0.06, window.getWidth() * 0.06);
+
+        settingButton = new JButton();
+        settingButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.925), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
+        ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
+        settingButton.setIcon(resizedSettingButtonImage);
+
+        socialButton = new JButton();
+        socialButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.87), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
+        ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
+        socialButton.setIcon(resizedSocialButtonImage);
+
+        profileButton = new JButton();
+        profileButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.815), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
+        ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
+        profileButton.setIcon(resizedProfileButtonImage);
+
+
+        gameLibraryButton = new JButton();
+        gameLibraryButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.760), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
+        ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
+        gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
+
+
+
+        gameLibraryPanel.add(settingButton);
+        gameLibraryPanel.add(socialButton);
+        gameLibraryPanel.add(profileButton);
+        gameLibraryPanel.add(gameLibraryButton);
 
         gameLibraryPanel.add(gameSearchArea);
-        gameLibraryPanel.add(profileButton);
         gameLibraryPanel.add(scrollPane);
         addGameSelectButtons(gameNames);
 
@@ -84,13 +118,35 @@ public class GameLibraryScene extends Scene {
      * @param window: the window to add listeners to
      */
     private void setupListeners(Window window) {
+        settingButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                gameLibraryPanel.setVisible(false);
+                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                gameLibraryPanel.setVisible(false);
+                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
+
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                gameLibraryPanel.setVisible(false);
+                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            }
+        });
 
-
-
-                // TODO switch between panels
+        gameLibraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                gameLibraryPanel.setVisible(false);
+                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
             }
         });
 

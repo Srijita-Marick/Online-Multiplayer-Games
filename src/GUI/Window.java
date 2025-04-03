@@ -1,9 +1,14 @@
 package GUI;
 
+import match_making.Game;
+import profile.ProfileSettings;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class Window extends JFrame {
+    protected static ImageIcon currentAvatar;
+
     public Window() {
         SwingUtilities.invokeLater(() -> {
             Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -15,7 +20,24 @@ public class Window extends JFrame {
             this.setVisible(true);
 
             //new LoginScene(this);
-            new TicTacToeScene(this);
+            //new CreateAccountScene(this);
+            //new GameLibraryScene(this);
+            new ProfileHomepageScene(this);
+            //new ProfileSocialScene(this);
+            //new ChessScene(this);
+            //new TicTacToeScene(this);
+            //new ConnectFourScene(this);
         });
     }
+
+    /*
+    public void setCurrentAvatar(String path) {
+        currentAvatar = new ImageIcon(path);
+    }
+
+    public ImageIcon getCurrentProfileIMage() {
+        return currentAvatar;
+    }
+
+     */
 }

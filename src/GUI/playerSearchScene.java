@@ -19,6 +19,8 @@ public class playerSearchScene {
 
     private int playerCount = 100; // Temp
 
+    // TODO make good code.
+
     public playerSearchScene(JFrame playerSearchWindow) {
         initializeComponents(playerSearchWindow);
         setupListeners(playerSearchWindow);
