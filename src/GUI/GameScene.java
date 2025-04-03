@@ -24,7 +24,7 @@ abstract class GameScene extends Scene {
     private JScrollPane chatPane;
     private JPanel topOfGame = new JPanel();
     private JPanel botOfGame = new JPanel();
-    protected JPanel game1 = new JPanel();
+    protected JPanel game = new JPanel(new BorderLayout());
     private JButton sendMessageButton = new JButton();
     private JTextPane chatMessages = new JTextPane();
     private JPanel communicationPanel = new JPanel(new BorderLayout());
@@ -92,8 +92,8 @@ abstract class GameScene extends Scene {
             }
         });
 
-        game1.setPreferredSize(new Dimension(-1, window.getHeight()));
-        game1.setLayout(new GridLayout(1, 1));
+        game.setPreferredSize(new Dimension(-1, window.getHeight()));
+        game.setLayout(new GridLayout(1, 1));
 
         // TODO get opponents name
         opponentName.setText("Opponents Name Here");
@@ -141,7 +141,7 @@ abstract class GameScene extends Scene {
         textPane.add(sendMessageButton, BorderLayout.LINE_END);
         
         gameArea.add(topOfGame, BorderLayout.PAGE_START);
-        gameArea.add(game1, BorderLayout.CENTER);
+        gameArea.add(game, BorderLayout.CENTER);
         gameArea.add(botOfGame, BorderLayout.PAGE_END);
     }
 

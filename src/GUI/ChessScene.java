@@ -2,31 +2,10 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 public class ChessScene extends GameScene {
-
-    enum ChessPieces {
-        EMPTY(-1),
-        W_PAWN(0),
-        W_ROOK(1),
-        W_HORSE(2),
-        W_BISHOP(3),
-        W_KING(4),
-        W_QUEEN(5),
-        B_PAWN(6),
-        B_ROOK(7),
-        B_HORSE(8),
-        B_BISHOP(9),
-        B_KING(10),
-        B_QUEEN(11);
-
-        private final int value;
-
-        ChessPieces(int value) {
-            this.value = value;
-        }
-    }
-
     private JPanel chessPanel;
     private JPanel chessBoard;
     private JPanel roundBorder;
@@ -34,8 +13,18 @@ public class ChessScene extends GameScene {
     private final int SQUARE_SIZE;
     private JButton[][] grid = new JButton[BOARD_LENGTH][BOARD_LENGTH];
     private final ImageIcon[] SPRITES;
-    private Boolean pieceSelected = false;
-    private int[] selectedXY;
+    private boolean pieceTapped = false;
+    private int[] tappedXY;
+    private int[] startHoldXY;
+    private int[] endHoldXY;
+    private boolean pieceHeld = false;
+    private Icon newIcon;
+    private Icon oldIcon;
+    /*
+    -1 = EMPTY
+    0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_King | 5 = W_Queen
+    6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_King | 11 = B_Queen
+     */
     private final int[][] START_BOARD = {
             {7, 8, 9, 11, 10, 9, 8, 7},
             {6, 6, 6, 6, 6, 6, 6, 6},
@@ -52,31 +41,34 @@ public class ChessScene extends GameScene {
 
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
-        Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
-        chessPanel = new JPanel(new GridBagLayout());
+        chessPanel = new JPanel(new BorderLayout());
         chessBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
-        roundBorder = new JPanel(new GridLayout(1, 1));
+        roundBorder = new JPanel(new GridLayout(1, 1)) {
+            // Square magic
+            @Override
+            public void doLayout() {
+                int size = Math.min(getWidth(), getHeight());
+                setSize(size, size);
+                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - size) / 2);
+                super.doLayout();
+            }
+        };
 
         chessPanel.setBackground(CustomColor.BLUE_2);
-        chessPanel.setMaximumSize(gridSize);
         chessPanel.setBorder(BorderFactory.createLineBorder(chessPanel.getBackground(), SIDE_BORDER));
 
         chessBoard.setBackground(CustomColor.DARK_BLUE_1);
-        chessBoard.setMaximumSize(gridSize);
-        chessBoard.setMinimumSize(gridSize);
 
-        roundBorder.setMinimumSize(gridSize);
-        roundBorder.setMaximumSize(gridSize);
         roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
         roundBorder.setBackground(null);
 
         initGrid();
-        makeBoard();
+        makeBoard(START_BOARD);
 
         roundBorder.add(chessBoard);
-        chessPanel.add(roundBorder);
-        game1.add(chessPanel);
+        chessPanel.add(roundBorder, BorderLayout.CENTER);
+        game.add(chessPanel, BorderLayout.CENTER);
     }
 
     /**
@@ -87,7 +79,6 @@ public class ChessScene extends GameScene {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new JButton();
-                grid[i][j].setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 grid[i][j].setFocusable(false);
                 grid[i][j].setRolloverEnabled(false);
                 grid[i][j].setFocusPainted(false);
@@ -95,40 +86,89 @@ public class ChessScene extends GameScene {
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                grid[i][j].addMouseListener(new MouseListener() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        pieceClick(finalI, finalJ);
+                    }
+
+                    @Override
+                    public void mousePressed(MouseEvent e) {
+                        newIcon = grid[finalI][finalJ].getIcon();
+                        startHoldXY = new int[]{finalI, finalJ};
+                        pieceHeld = true;
+                    }
+
+                    @Override
+                    public void mouseReleased(MouseEvent e) {
+                        // TODO add legal move logic
+                        if (true) {
+                            grid[startHoldXY[0]][startHoldXY[1]].setIcon(null);
+                            grid[endHoldXY[0]][endHoldXY[1]].setIcon(newIcon);
+                        } else {
+                            grid[startHoldXY[0]][startHoldXY[1]].setIcon(newIcon);
+                            grid[endHoldXY[0]][endHoldXY[1]].setIcon(oldIcon);
+                        }
+                        pieceHeld = false;
+                        oldIcon = null;
+                    }
+
+                    @Override
+                    public void mouseEntered(MouseEvent e) {
+                        if (pieceHeld) {
+                            oldIcon = grid[finalI][finalJ].getIcon();
+                            grid[finalI][finalJ].setIcon(newIcon);
+                        }
+                        endHoldXY = new int[]{finalI, finalJ};
+                    }
+
+                    @Override
+                    public void mouseExited(MouseEvent e) {
+                        if (pieceHeld) {
+                            if (pieceTapped) resetPieceTapped();
+                            grid[finalI][finalJ].setIcon(oldIcon);
+                        }
+                    }
+                });
                 chessBoard.add(grid[i][j]);
+                // TODO show where a piece can go?
             }
         }
     }
 
     /**
      * moves pieces
+     * selectedXY is startXY
+     * i and j is endXY
      * @param i Y location of click
      * @param j X location of click
      */
     private void pieceClick(int i, int j) {
-        if (pieceSelected) {
-            if (i != selectedXY[0] || j != selectedXY[1]) {
+        if (pieceTapped) {
+            if (i != tappedXY[0] || j != tappedXY[1]) {
                 // TODO add legal move logic
-                grid[i][j].setIcon(grid[selectedXY[0]][selectedXY[1]].getIcon());
-                grid[selectedXY[0]][selectedXY[1]].setIcon(null);
+                grid[i][j].setIcon(grid[tappedXY[0]][tappedXY[1]].getIcon());
+                grid[tappedXY[0]][tappedXY[1]].setIcon(null);
             }
 
-            if ((selectedXY[0] + selectedXY[1]) % 2 == 0) grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.WHITE_2);
-            else grid[selectedXY[0]][selectedXY[1]].setBackground(CustomColor.BLUE_2);
-            pieceSelected = false;
+            resetPieceTapped();
         } else {
-            selectedXY = new int[]{i, j};
+            tappedXY = new int[]{i, j};
 
             if (grid[i][j].getIcon() != null) {
-                /*
-                if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.BLUE_1);
-                else grid[i][j].setBackground(CustomColor.BLUE_1);
-                 */
                 grid[i][j].setBackground(CustomColor.BLUE_1);
-                pieceSelected = true;
+                pieceTapped = true;
             }
         }
+    }
+
+    /**
+     * Resets the piece currently tapped
+     */
+    private void resetPieceTapped() {
+        if ((tappedXY[0] + tappedXY[1]) % 2 == 0) grid[tappedXY[0]][tappedXY[1]].setBackground(CustomColor.WHITE_2);
+        else grid[tappedXY[0]][tappedXY[1]].setBackground(CustomColor.BLUE_2);
+        pieceTapped = false;
     }
 
     /**
@@ -151,11 +191,11 @@ public class ChessScene extends GameScene {
      * Makes Board bassed off START_BOARD
      * Can be made to work with an input board
      */
-    private void makeBoard() {
+    private void makeBoard(int[][] board) {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
-                if (START_BOARD[i][j] >= 0) {
-                    grid[i][j].setIcon((SPRITES[START_BOARD[i][j]]));
+                if (board[i][j] >= 0) {
+                    grid[i][j].setIcon((SPRITES[board[i][j]]));
                 } else {
                     grid[i][j].setIcon(null);
                 }
