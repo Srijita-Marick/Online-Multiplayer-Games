@@ -3,6 +3,7 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
+import match_making.Game;
 import networking.requestMessages.*;
 import org.json.JSONObject;
 import java.util.Map;
@@ -56,30 +57,53 @@ public class ClientHandler implements Runnable {
                 switch (message) {
                     case UpdateBio m:
                         updateProfile(m.username(), m.bio());
+
                     case RequestLeaderboard m:
+                        Game game = m.game();
+                        if (game != null) {
+                            handleLeaderboardRequest(m.game());
+                        }
+                        break;
+
                     case FindGame m:
-                        manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
+                        Integer playerid = m.playerID();
+                        Game findgame = m.game();
+                        if (playerid != null && findgame != null) {
+                            handleFindGameRequest(m.playerID(), m.game());
+                        }
+                        break;
+
                     case HostMatch m:
                         manager.hostMatch(clientID);
+
                     case UnhostMatch m:
                         manager.unhostMatch(clientID);
+
                     case JoinMatch m:
                         manager.joinMatch((Integer) msg.dataMap().get("HostID"));
+
                     case RegisterChallenge m:
                         manager.registerChallenge(clientID);
+
                     case DeregisterChallenge m:
                         manager.deregisterChallenge(clientID);
+
                     case AcceptChallenge m:
                         manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+
                     case MovePiece m:
                         match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
                         break;
+
                     case PlacePiece m:
+
                     case ForfeitMatch m:
                         match.forfeitMatch(clientID);
+
                     case ChatMessage m:
                         match.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
+
                     default:
                         sendMessage("Invalid action: " + msg.type());
                         break;
@@ -147,6 +171,15 @@ public class ClientHandler implements Runnable {
     public boolean userRegister(String email, String password, String user, String confirmPass) implements Serializable {
     }
 
+    public boolean handleLeaderboardRequest (Game game){
+
+        return false;
+    }
+
+    public boolean handleFindGameRequest (Integer playerID, Game game){
+
+        return false;
+    }
 
     public boolean userRegister(Map<String, Object> dataMap) {
         if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
