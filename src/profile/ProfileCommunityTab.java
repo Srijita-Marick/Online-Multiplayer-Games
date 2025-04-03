@@ -16,6 +16,15 @@ public class ProfileCommunityTab {
     private ProfileDatabaseManager profileDatabaseManager;
 
 
+    /**
+     * Sends a friend request from sender to receiver
+     * After ensuring that neither player is blocked by the other, it adds to the receiver's incoming friend requests,
+     * and adds a notification to their centre.
+     *
+     * @param senderID is the id of the user who is sending a friend request
+     * @param receiverID is the id of the user who they want to be friends with
+     * @return whether it was successful
+     */
     public boolean sendFriendRequest(int senderID, int receiverID){
         if (usersExist(senderID,receiverID)){
             boolean receiverBlocked = isOnList(profileDatabaseManager.getHasBlocked(receiverID),senderID);
@@ -32,6 +41,13 @@ public class ProfileCommunityTab {
         return false;
     }
 
+    /**
+     * Accepts a friend request that had been received, deleting the notification.
+     * @param userID is the id of the user who wants to accept the request
+     * @param friendID is the id of the user who sent the friend request
+     * @return whether it was successful
+     */
+
     public boolean acceptFriendRequest(int userID, int friendID){
         if (usersExist(userID,friendID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),friendID)){
             profileDatabaseManager.removeFriendRequest(userID, friendID);
@@ -44,15 +60,28 @@ public class ProfileCommunityTab {
         return false;
     }
 
-    public boolean declineFriendRequest(int userID, int otherID){
-        if (usersExist(userID,otherID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),otherID)){
-            profileDatabaseManager.removeFriendRequest(userID, otherID);
-            Notification notification = new Notification(userID,otherID,NotifType.FRIEND);
+    /**
+     * Declines a friend request that had been received, deleting the notification.
+     * @param userID is the id of the user who wants to decline a request
+     * @param senderID is the id of the user who sent the request
+     * @return whether it was successful
+     */
+    public boolean declineFriendRequest(int userID, int senderID){
+        if (usersExist(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
+            profileDatabaseManager.removeFriendRequest(userID, senderID);
+            Notification notification = new Notification(userID,senderID,NotifType.FRIEND);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
         return false;
     }
+
+    /**
+     * Removes two users from each others friend lists.
+     * @param userID is the id of the user who wants to unfriend someone
+     * @param friendID is the id of the user they want to unfriend
+     * @return whether it was successful
+     */
 
     public boolean removeFriend(int userID, int friendID){
         if (usersExist(userID,friendID) && isOnList(profileDatabaseManager.getFriendList(userID),friendID)){
@@ -64,7 +93,7 @@ public class ProfileCommunityTab {
     }
 
     /**
-     * Gets a convenient list for viewing friends
+     * Gets a convenient list for viewing friends in this format <Username, Avatar>.
      * @param userID is the player whose friends we want displayed
      * @return a HashMap. The key for each pair is a String and the value is the avatar's corresponding Integer
      */
@@ -82,6 +111,13 @@ public class ProfileCommunityTab {
         return null;
     }
 
+    /**
+     * Allows a user to block another. If they were friends, this is undone.
+     * @param playerID is the id of the user who wants to block someone
+     * @param blockedID is the id of the user who they want to block
+     * @return whether it was successful
+     */
+
     public boolean blockUser(int playerID, int blockedID){
         if (usersExist(playerID,blockedID)) {
             int[] blockedList = profileDatabaseManager.getHasBlocked(playerID);
@@ -98,6 +134,13 @@ public class ProfileCommunityTab {
         }
         return false;
     }
+
+    /**
+     * Unblocks a user.
+     * @param userID is the id of the user who wants to unblock someone
+     * @param blockedID is the id of the user they want unblocked
+     * @return whether it was successful
+     */
 
     public boolean unBlockUser(int userID, int blockedID){
         if (usersExist(userID,blockedID) && isOnList(profileDatabaseManager.getHasBlocked(userID),blockedID)){
