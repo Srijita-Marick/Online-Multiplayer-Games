@@ -1,4 +1,4 @@
-package networking.messages;
+package networking.requestMessages;
 
 import game.Piece;
 

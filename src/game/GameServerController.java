@@ -1,6 +1,6 @@
 package game;
 
-import networking.messages.GameState;
+import networking.requestMessages.GameState;
 
 import java.util.ArrayList;
 

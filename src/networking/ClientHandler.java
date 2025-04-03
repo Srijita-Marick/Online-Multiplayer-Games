@@ -3,9 +3,8 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
+import networking.requestMessages.*;
 import org.json.JSONObject;
-
-import java.util.Arrays;
 import java.util.Map;
 
 public class ClientHandler implements Runnable {
@@ -50,71 +49,34 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public static String convertDataToJson(String requestType, Map<String, Object> data) {
-        // Create a new JSON object and record the type of request.
+    private void handleRequest(Object message) {
         try {
-            JSONObject json = new JSONObject();
-            json.put("type", requestType);
-            json.put("data", new JSONObject(data));
-            return json.toString();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    public static Message convertJsonToData(String jsonString) {
-        JSONObject json = new JSONObject(jsonString);
-
-        // Ensure the request has an action field
-        if (!json.has("type") || !json.has("data")) {
-            throw new IllegalArgumentException("Invalid request: Missing action");
-        }
-
-        String type = json.getString("type");  // Extract request type
-        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
-        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
-        return new Message(type, dataMap);
-    }
-
-    private void handleRequest(String jsonString) {
-        try {
-            Message msg;
-            try {
-                msg = convertJsonToData(jsonString);
-            }
-            catch (IllegalArgumentException e) {
-                sendMessage(e.getMessage());
-                return;
-            }
-
             if (loggedIn) {
-                switch (msg.type()) {
-                    case "UPDATEPROFILE":
-                        updateProfile((String) msg.dataMap().get("Username"), (String) msg.dataMap().get("Bio"));
-                    case "LBBYFRIENDS":
-                    case "LBBYWIN":
-                    case "FINDGAME":
+                switch (message) {
+                    case UpdateProfile m:
+                        updateProfile(m.username(), m.bio());
+                    case RequestLeaderboard m:
+                    case FindGame m:
                         manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
-                    case "HOSTMATCH":
+                    case HostMatch m:
                         manager.hostMatch(clientID);
-                    case "UNHOSTMATCH":
+                    case UnhostMatch m:
                         manager.unhostMatch(clientID);
-                    case "JOINMATCH":
+                    case JoinMatch m:
                         manager.joinMatch((Integer) msg.dataMap().get("HostID"));
-                    case "REGISTERCHALLENGE":
+                    case RegisterChallenge m:
                         manager.registerChallenge(clientID);
-                    case "DEREGISTERCHALLENGE":
+                    case DeregisterChallenge m:
                         manager.deregisterChallenge(clientID);
-                    case "ACCEPTCHALLENGE":
+                    case AcceptChallenge m:
                         manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
-                    case "MOVEPIECE":
+                    case MovePiece m:
                         manager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
-                    case "ADDPLAYER":
-                    case "REMOVEPLAYER":
-                    case "FORFEITMATCH":
+                        break;
+                    case PlacePiece m:
+                    case ForfeitMatch m:
                         manager.forfeitMatch(clientID);
-                    case "SENDMESSAGE":
+                    case ChatMessage m:
                         manager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
                     default:
@@ -123,8 +85,8 @@ public class ClientHandler implements Runnable {
                 }
             }
             else {
-                switch (msg.type()) {
-                    case "LOGIN":
+                switch (message) {
+                    case LogIn m:
                         if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
                             String username = (String) msg.dataMap().get("username");
                             String password = (String) msg.dataMap().get("password");
@@ -141,7 +103,7 @@ public class ClientHandler implements Runnable {
                             sendMessage("Missing required fields for login");
                         }
                         break;
-                    case "REGISTER":
+                    case Register m:
                         boolean registerSuccess = userRegister(msg.dataMap());
                         if (registerSuccess) { loggedIn = true; }
                         // TODO: The following sending message line to be updated
@@ -225,31 +187,4 @@ public class ClientHandler implements Runnable {
             e.printStackTrace();
         }
     }
-    
-    /*public static void main(String[] args) {
-        // Test case for authentication conversion.
-        Map<String, Object> authData = Map.of(
-            "username", "user1",
-            "password", "pass123",
-            "email", "user1@example.com"
-        );
-        String authJson = convertDataToJson("authentication", authData);
-        System.out.println("Authentication JSON: " + authJson);
-
-        // Test case for leaderboard conversion.
-        Map<String, Object> leaderboardData = Map.of(
-            "action", "getTopPlayers",
-            "limit", 10
-        );
-        String leaderboardJson = convertDataToJson("leaderboard", leaderboardData);
-        System.out.println("Leaderboard JSON: " + leaderboardJson);
-
-        // Test case for game logic conversion.
-        Map<String, Object> gameLogicData = Map.of(
-            "gameId", 123,
-            "move", "e2e4"
-        );
-        String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
-        System.out.println("Game Logic JSON: " + gameLogicJson);
-    }*/
 }
