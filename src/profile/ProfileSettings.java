@@ -19,60 +19,60 @@ public class ProfileSettings {
 
     private final Scanner scanner = new Scanner(System.in);
 
-    private boolean updateFieldInDatabase(int playerID, int fieldIndex, String newValue) {
-        boolean playerFound = false;
-        List<String> updatedLines = new ArrayList<>();
-
-        try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                String[] fields = line.split(",");
-                // Ensure CSV record is complete
-                if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-                    fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
-                    for (int i = 0; i < fields.length; i++) {
-                        if (fields[i] == null) {
-                            fields[i] = "null";
-                        }
-                    }
-                }
-                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-                    if (Integer.parseInt(fields[0]) == playerID) {
-                        fields[fieldIndex] = newValue;
-                        playerFound = true;
-                    }
-                }
-                updatedLines.add(String.join(",", fields));
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading the profile file: " + e.getMessage());
-            return false;
-        }
-
-        if (!playerFound) {
-            System.out.println("User not found in the database.");
-            return false;
-        }
-
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(TEMP_FILE))) {
-            for (String updatedLine : updatedLines) {
-                bw.write(updatedLine);
-                bw.newLine();
-            }
-        } catch (IOException e) {
-            System.out.println("Error writing to temporary file: " + e.getMessage());
-            return false;
-        }
-
-        File originalFile = new File(PROFILE_FILE);
-        File tempFile = new File(TEMP_FILE);
-        if (originalFile.delete() && tempFile.renameTo(originalFile)) {
-            return true;
-        } else {
-            System.out.println("Error updating the database file.");
-            return false;
-        }
-    }
+//    private boolean updateFieldInDatabase(int playerID, int fieldIndex, String newValue) {
+//        boolean playerFound = false;
+//        List<String> updatedLines = new ArrayList<>();
+//
+//        try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
+//            String line;
+//            while ((line = br.readLine()) != null) {
+//                String[] fields = line.split(",");
+//                // Ensure CSV record is complete
+//                if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
+//                    fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
+//                    for (int i = 0; i < fields.length; i++) {
+//                        if (fields[i] == null) {
+//                            fields[i] = "null";
+//                        }
+//                    }
+//                }
+//                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
+//                    if (Integer.parseInt(fields[0]) == playerID) {
+//                        fields[fieldIndex] = newValue;
+//                        playerFound = true;
+//                    }
+//                }
+//                updatedLines.add(String.join(",", fields));
+//            }
+//        } catch (IOException e) {
+//            System.out.println("Error reading the profile file: " + e.getMessage());
+//            return false;
+//        }
+//
+//        if (!playerFound) {
+//            System.out.println("User not found in the database.");
+//            return false;
+//        }
+//
+//        try (BufferedWriter bw = new BufferedWriter(new FileWriter(TEMP_FILE))) {
+//            for (String updatedLine : updatedLines) {
+//                bw.write(updatedLine);
+//                bw.newLine();
+//            }
+//        } catch (IOException e) {
+//            System.out.println("Error writing to temporary file: " + e.getMessage());
+//            return false;
+//        }
+//
+//        File originalFile = new File(PROFILE_FILE);
+//        File tempFile = new File(TEMP_FILE);
+//        if (originalFile.delete() && tempFile.renameTo(originalFile)) {
+//            return true;
+//        } else {
+//            System.out.println("Error updating the database file.");
+//            return false;
+//        }
+//    }
     private boolean isUsernameUnique(int currentPlayerID, String newUserName) {
         try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
             String line;
@@ -221,7 +221,6 @@ public class ProfileSettings {
         }
 
         if (profileDatabaseManager.setPlayerUsername(playerID, newUserName) == -1){
-            // System.out.println("Username updatd successfully.")
             return false;
         } else {
             return true;
@@ -260,17 +259,17 @@ public class ProfileSettings {
             return false;
         }
 
-        if (updateFieldInDatabase(playerID, 3, newEmail)) {
+        if (profileDatabaseManager.setEmail(playerID, newEmail) == -1) {
             // System.out.println("Email updated successfully.");
-            return true;
+            return false;
         } else {
             // System.out.println("Failed to update email.");
-            return false;
+            return true;
         }
     }
 
     // Edit Password: Prompts for current password, verifies using PasswordManager, then updates to new password.
-    public boolean editPassword(String userId, String newPassword) {
+    public boolean changePassword(String userId, String newPassword) throws Exception {
         int playerID;
         try {
             playerID = Integer.parseInt(userId);
@@ -283,17 +282,14 @@ public class ProfileSettings {
         String storedSalt;
         try {
             storedHashedPassword = profileDatabaseManager.getPlayerPass(playerID);
-            storedSalt = profileDatabaseManager.getPlayerSalt(playerID); // Ensure getter is implemented
+            storedSalt = profileDatabaseManager.getPlayerSalt(playerID);
         } catch (Exception e) {
             System.out.println("Error retrieving stored password or salt: " + e.getMessage());
             return false;
         }
 
-        System.out.println("Enter current password:");
-        String currentPassword = scanner.nextLine().trim();
-
-        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
-            System.out.println("Current password is incorrect.");
+        if (!PasswordManager.verifyPassword(storedHashedPassword, newPassword, storedSalt)) {
+            //System.out.println("Current password is incorrect.");
             return false;
         }
 
@@ -314,15 +310,13 @@ public class ProfileSettings {
         String newSalt = PasswordManager.createSalt();
         String newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
 
-        boolean passUpdated = updateFieldInDatabase(playerID, 2, newHashedPassword);
-        boolean saltUpdated = updateFieldInDatabase(playerID, 5, newSalt);
+        int passUpdated = profileDatabaseManager.setPlayerPass(playerID, newHashedPassword);
+        int saltUpdated = profileDatabaseManager.setPlayerSalt(playerID,  newSalt);
 
-        if (passUpdated && saltUpdated) {
-            System.out.println("Password updated successfully.");
-            return true;
-        } else {
-            System.out.println("Failed to update password.");
+        if ((passUpdated == -1) || (saltUpdated == -1)) {
             return false;
+        } else {
+            return true;
         }
     }
 
@@ -340,23 +334,22 @@ public class ProfileSettings {
         try {
             storedPassword = profileDatabaseManager.getPlayerPass(playerID);
         } catch (Exception e) {
-            System.out.println("Error retrieving stored password: " + e.getMessage());
+            // System.out.println("Error retrieving stored password: " + e.getMessage());
             return false;
         }
 
-        System.out.println("Enter current password to confirm deletion:");
         String currentPassword = scanner.nextLine().trim();
         if (!currentPassword.equals(storedPassword)) {
-            System.out.println("Incorrect password.");
+            // System.out.println("Incorrect password.");
             return false;
         }
 
         if (deleteProfileRecord(playerID)) {
-            System.out.println("Profile deleted successfully.");
+            // System.out.println("Profile deleted successfully.");
             logout(); // Log out after deletion
             return true;
         } else {
-            System.out.println("Failed to delete profile.");
+            // System.out.println("Failed to delete profile.");
             return false;
         }
     }
@@ -385,26 +378,15 @@ public class ProfileSettings {
             return false;
         }
 
-        if(profileDatabaseManager.setAvatar(playerID, Avatar)) {
-            // System.out.println("Avatar updated successfully.");
-            return true;
-        }else {
+        if(profileDatabaseManager.setAvatar(playerID, Avatar) == -1) {
             return false;
+        }else {
+            return true;
         }
     }
 
-    // Logout: Confirms logout and simulates closing any open connections.
-    public boolean logout() {
-        System.out.println("Are you sure you want to log out? (yes/no)");
-        String response = scanner.nextLine().trim().toLowerCase();
-        if (response.equals("yes") || response.equals("y")) {
-            //System.out.println("Logging out and closing connection...");
-            // Confirm with networking
-            return true;
-        } else {
-            //System.out.println("Logout cancelled.");
-            return false;
-        }
+    public void logout() {
+        cliendHandler.closeEverything()
     }
 
     // Generates a 6-digit verification code.
