@@ -7,6 +7,8 @@ import networking.ProfileDatabaseManager;
 import java.util.ArrayList;
 import java.util.Comparator;
 
+import static networking.AbstractDatabaseManager.getAllPlayerIDs;
+
 public class Leaderboard {
     private final int accountID;
     private final ArrayList<GameStatistics> playerStats;
@@ -20,7 +22,7 @@ public class Leaderboard {
      */
     public Leaderboard(int accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        var players = profileDB.getFriendList(accountID); // TODO: Currently just using the friends list since that's all the database provides. Hopefully we'll get a method to get all players
+        var players = getAllPlayerIDs();
         playerStats = new ArrayList<>();
         for (int player : players) {
             playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?

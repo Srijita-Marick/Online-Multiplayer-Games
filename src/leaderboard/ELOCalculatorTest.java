@@ -1,8 +1,9 @@
 package leaderboard;
 
 import match_making.Game;
-import networking.DatabaseManager;
 
+import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,18 +20,19 @@ public class ELOCalculatorTest {
         // initialize ELOCalculator
         eloCalculator = new ELOCalculator(Game.Chess);
 
-        // initialize database manager
-        DatabaseManager db = new DatabaseManager();
+        // initialize database managers
+        var matchDB = new MatchDatabaseManager();
+        var profileDB = new ProfileDatabaseManager();
 
         // create GameStats
-        player1 = new GameStatistics(1, Game.Chess, db);
-        player2 = new GameStatistics(2, Game.Chess, db);
+        player1 = new GameStatistics(1, Game.Chess, matchDB, profileDB);
+        player2 = new GameStatistics(2, Game.Chess, matchDB, profileDB);
 
         player1.setELO(1200);
         player2.setELO(1400);
 
         // initialize MatchInfo
-        matchInfo = new MatchInfo(1001, Game.Chess, db);
+        matchInfo = new MatchInfo(1001, Game.Chess);
     }
 
     @Test
