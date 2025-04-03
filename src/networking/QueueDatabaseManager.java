@@ -11,7 +11,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
 
     }
 
-    public static int[] getAllPlayersInQueue(Game game){
+    public int[] getAllPlayersInQueue(Game game){
         String[] playerStrings = getAllOfOneValueTypeFromFile(queueFileRequired(game),0, TOTAL_VALUES_QUEUE);
         if (playerStrings.length > 0) {
             int[] playerIDs = new int[playerStrings.length];
@@ -24,7 +24,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
     }
 
 
-    public static int addPlayerToQueue(int playerID, Game game){
+    public int addPlayerToQueue(int playerID, Game game){
         String filename = queueFileRequired(game);
         int[] currentQueue = getAllPlayersInQueue(game);
         for (int i = 0; i < currentQueue.length; i++) {
@@ -35,12 +35,12 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         addLineToFile(filename, String.format("%d~0",playerID));
         return 1;
     }
-    public static void removePlayerFromQueue(int playerID, Game game){
+    public void removePlayerFromQueue(int playerID, Game game){
         String filename = queueFileRequired(game);
         removePlayerFromFile(filename, playerID);
     }
 
-    public static void clearQueue(Game game){
+    public void clearQueue(Game game){
         String filename = queueFileRequired(game);
         File fileToClear = new File(filename);
         File newFile = new File("src/networking/database/game_queues/temp.csv");
@@ -58,7 +58,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
     }
 
 
-    public static int getPlayerMatchmakingAttempts(int playerID, Game game){
+    public int getPlayerMatchmakingAttempts(int playerID, Game game){
         String filename = queueFileRequired(game);
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_QUEUE);
         try{
@@ -68,13 +68,13 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         }
     }
 
-    public static int setPlayerMatchmakingAttempts(int playerID, Game game, int attempts){
+    public int setPlayerMatchmakingAttempts(int playerID, Game game, int attempts){
         String filename = queueFileRequired(game);
         return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_QUEUE,String.valueOf(attempts),1);
     }
 
 
-    public static int addPlayerMatchmakingAttempt(int playerID, Game game){
+    public int addPlayerMatchmakingAttempt(int playerID, Game game){
         String filename = queueFileRequired(game);
         int attempts = getPlayerMatchmakingAttempts(playerID, game);
         attempts++;
@@ -83,7 +83,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
 
 
 
-    public static int[] getAllHostIDs(Game game){
+    public int[] getAllHostIDs(Game game){
         ArrayList<String> matchIDsArrayList = new ArrayList<String>();
         String filename = hostIDFileRequired(game);
         String[] hostIDStrings = getAllOfOneValueTypeFromFile(filename,0,TOTAL_VALUES_HOST_IDS);
@@ -98,7 +98,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
     }
 
 
-    public static int addHostID(int hostID, Game game){
+    public int addHostID(int hostID, Game game){
         String filename = hostIDFileRequired(game);
         int[] currentQueue = getAllHostIDs(game);
         for (int i = 0; i < currentQueue.length; i++) {
@@ -109,12 +109,12 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         addLineToFile(filename, String.valueOf(hostID));
         return 1;
     }
-    public static void removeHostID(int hostID, Game game){
+    public void removeHostID(int hostID, Game game){
         String filename = hostIDFileRequired(game);
         removePlayerFromFile(filename,hostID);
     }
 
-    public static void clearAllHostIDs(Game game){
+    public void clearAllHostIDs(Game game){
         String filename = hostIDFileRequired(game);
         File fileToClear = new File(filename);
         File newFile = new File("src/networking/database/host_ids/temp.csv");
@@ -132,7 +132,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
     }
 
 
-    public static String queueFileRequired(Game game){
+    public String queueFileRequired(Game game){
         String filename = "src/networking/database/game_queues/chess_queue.csv";
         switch (game) {
             case Chess: filename = "src/networking/database/game_queues/chess_queue.csv"; break;
@@ -141,7 +141,7 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         }
         return filename;
     }
-    public static String hostIDFileRequired(Game game){
+    public String hostIDFileRequired(Game game){
         String filename = "src/networking/database/lobby_matches/chess_host_ids.csv";
         switch (game) {
             case Chess: filename = "src/networking/database/host_ids/chess_host_ids.csv"; break;
