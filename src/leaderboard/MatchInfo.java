@@ -90,5 +90,4 @@ public class MatchInfo {
         int[] playersOfMatch = db.getPlayersOfMatch(matchID);
         var typeOfGame = db.getMatchGameType(matchID);
     }
-
 }
