@@ -5,7 +5,7 @@ import game.Piece;
 import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
-import networking.messages.GameState;
+import networking.requestMessages.GameState;
 
 import java.util.HashMap;
 import java.util.Map;

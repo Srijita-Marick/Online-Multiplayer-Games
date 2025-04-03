@@ -2,7 +2,7 @@ package game.chess;
 
 import game.GameServerController;
 import game.Piece;
-import networking.messages.GameState;
+import networking.requestMessages.GameState;
 
 import java.util.HashMap;
 import java.util.Map;

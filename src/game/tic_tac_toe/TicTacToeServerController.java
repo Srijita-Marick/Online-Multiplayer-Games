@@ -3,8 +3,8 @@ package game.tic_tac_toe;
 import game.GameServerController;
 import game.Piece;
 import game.PlayerController;
-import networking.messages.GameState;
-import networking.messages.PlacePiece;
+import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 
 import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
