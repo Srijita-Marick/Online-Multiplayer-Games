@@ -15,11 +15,13 @@ public class Profile {
     private String bio;
     private int avatar;
     private ArrayList<Integer> friendIDs;
+    private ArrayList<Integer> blockerIDs;
+    private ArrayList<Integer> blockedIDs;
     private int elo;
     private int gameWins;
     private int gamesPlayed;
     private int timePlayed;
-    private NotificationCentre notificationCentre;
+    private ArrayList<Notification> notificationCentre;
     public ProfileCommunityTab communityTab;
 
 
@@ -49,6 +51,7 @@ public class Profile {
     }
 
     /**
+     * Users do not choose their own username - so we pick a unique one that is never changed
      * @return the next available UserID
      */
     private static int findNextID() {
@@ -161,7 +164,7 @@ public class Profile {
         MatchDatabaseManager.setTimePlayed(userID, timePlayed, game);
     }
 
-    public int getSalt() {
+    public String getSalt() {
         return salt;
     }
 
@@ -178,4 +181,25 @@ public class Profile {
         this.avatar = avatar;
         ProfileDatabaseManager.setAvatar(userID, avatar);
     }
+
+    public void addFriend(int friendID){
+        friendIDs.add(friendID);
+        ProfileDatabaseManager.addFriend(userID,friendID);
+    }
+
+    public void removeFriend(int friendID){
+        friendIDs.remove(friendID);
+        ProfileDatabaseManager.removeFriend(userID,friendID);
+    }
+
+    public void addBlocker(int blockerID){
+        bl.add(blockerID);
+        ProfileDatabaseManager.addBlockedBy(userID,blockerID);
+    }
+
+    public void removeBlocker(int blockerID){
+        friendIDs.remove(blockerID);
+        ProfileDatabaseManager.removeBlockedBy(userID,blockerID);
+    }
+
 }

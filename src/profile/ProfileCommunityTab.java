@@ -8,6 +8,10 @@ package profile;
  */
 public class ProfileCommunityTab {
     // Add friends
+
+    public void sendFriendRequest(int senderID, int receiverID){
+
+    }
     // View friends
     // Remove friends
     // Block user
