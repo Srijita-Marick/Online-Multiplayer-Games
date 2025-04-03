@@ -1,5 +1,6 @@
 package profile;
 
+import networking.ProfileDatabaseManager;
 /**
  * This class represents the Community Tab in the Online Multiplayer
  * board Game (OMG) platform. It allows users to manage their social
@@ -8,13 +9,29 @@ package profile;
  */
 public class ProfileCommunityTab {
     // Add friends
-
     public void sendFriendRequest(int senderID, int receiverID){
 
     }
     // View friends
     // Remove friends
+
     // Block user
+    public boolean blockUser(int playerID, int blockedID){
+        if (ProfileDatabaseManager.playerExists(playerID) &&
+            ProfileDatabaseManager.playerExists(blockedID)) {
+            int[] blockedList = ProfileDatabaseManager.getHasBlocked(playerID);
+            for (int i = 0; i < blockedList.length; i++) {
+                if (blockedList[i] == blockedID){
+                    return false;
+                } else {
+                    ProfileDatabaseManager.addBlockedBy(blockedID, playerID);
+                    ProfileDatabaseManager.addHasBlocked(playerID, blockedID);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     // View blocked users
     // View leaderboard
 }
