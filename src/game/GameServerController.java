@@ -1,5 +1,7 @@
 package game;
 
+import java.util.Map;
+
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.
  */
@@ -15,28 +17,38 @@ public abstract class GameServerController {
     /**
      * Boolean that is true while the game is in play.
      */
-    private boolean playing;
+    protected boolean playing;
     /**
      * The amount of turns played in this game.
      */
-    private int turnsPlayed;
+    protected int turnsPlayed;
     /**
-     * The amount of time played in this game.
+     * When the game being run by this game server controller started.
      */
-    private long timePlayed;
+    protected long timeStart;
+    /**
+     * When the game being run by this game server controller ended.
+     */
+    protected long timeEnd;
 
     public GameServerController(GameModel model, int maxPlayers) {
         this.model = model;
         this.players = new PlayerControllerList(maxPlayers);
     }
 
+    /*
+
     public void run() {
-        startGame();
+        gameInit();
+        timeStart = System.currentTimeMillis();
         while (playing) {
-            handleInput();
+            gameLoop();
         }
-        endGame();
+        timeEnd = System.currentTimeMillis();
+        gameEnd();
     }
+
+     */
 
     public boolean isPlaying() {
         return playing;
@@ -58,9 +70,5 @@ public abstract class GameServerController {
         return players.current();
     }
 
-    public abstract void startGame();
-
-    public abstract void endGame();
-
-    public abstract void handleInput();
+    public abstract Map<long[], Piece[][]> handleInput(long[] inputArray);
 }

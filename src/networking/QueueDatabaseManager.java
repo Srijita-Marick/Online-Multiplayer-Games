@@ -3,33 +3,28 @@ package networking;
 import match_making.Game;
 
 import java.io.*;
+import java.util.ArrayList;
 
 public class QueueDatabaseManager extends AbstractDatabaseManager{
 
-    public static int[] getAllPlayersInQueue(Game game){
-        String filename = queueFileRequired(game);
-        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) {
-            String line = fileReader.readLine();
-            if (line != null) {
-                String[] playerIDStrings = line.split(",");
-                int[] playerIDs = new int[playerIDStrings.length];
-                for (int i = 0; i < playerIDStrings.length; i++) {
-                    try{
-                        playerIDs[i] = Integer.parseInt(playerIDStrings[i]);
-                    }catch (NumberFormatException e){
-                        throw new RuntimeException(e);
-                    }
-                }
-                fileReader.close();
-                return playerIDs;
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return new int[0]; // FAILURE
+    public QueueDatabaseManager() {
+
     }
 
-    public static int addPlayerToQueue(int playerID, Game game){
+    public int[] getAllPlayersInQueue(Game game){
+        String[] playerStrings = getAllOfOneValueTypeFromFile(queueFileRequired(game),0, TOTAL_VALUES_QUEUE);
+        if (playerStrings.length > 0) {
+            int[] playerIDs = new int[playerStrings.length];
+            for (int i = 0; i < playerStrings.length; i++) {
+                playerIDs[i] = Integer.parseInt(playerStrings[i]);
+            }
+            return playerIDs;
+        }
+        return new int[0];
+    }
+
+
+    public int addPlayerToQueue(int playerID, Game game){
         String filename = queueFileRequired(game);
         int[] currentQueue = getAllPlayersInQueue(game);
         for (int i = 0; i < currentQueue.length; i++) {
@@ -37,43 +32,107 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
                 return -1;
             }
         }
-        addLineToFile(filename, String.valueOf(playerID));
+        addLineToFile(filename, String.format("%d~0",playerID));
         return 1;
     }
-    public static int removePlayerFromQueue(int playerID, Game game){
+    public void removePlayerFromQueue(int playerID, Game game){
         String filename = queueFileRequired(game);
-        File inputFile = new File(filename);
-        File tempFile = new File("src/networking/database/temp.csv");
-        boolean playerFound = false;
-        try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-             BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                // If it's the correct player, update the field
-                if (Integer.parseInt(line) == playerID) {
-                    playerFound = true;
-                }else {
-                    writer.write(String.join(line));
-                    writer.newLine();
-                }
+        removePlayerFromFile(filename, playerID);
+    }
+
+    public void clearQueue(Game game){
+        String filename = queueFileRequired(game);
+        File fileToClear = new File(filename);
+        File newFile = new File("src/networking/database/game_queues/temp.csv");
+        try {
+            newFile.createNewFile();
+            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
+                System.out.println("File cleared.");
             }
-            reader.close();
-            writer.close();
+            else{
+                System.out.println("Error clearing file.");
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        if (!playerFound) {
-            return -1;
-        }
-        if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-            System.out.println("File updated successfully.");
-        } else {
-            System.out.println("Error updating file.");
-        }
-        return 1;
     }
 
-    public static String queueFileRequired(Game game){
+
+    public int getPlayerMatchmakingAttempts(int playerID, Game game){
+        String filename = queueFileRequired(game);
+        String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_QUEUE);
+        try{
+            return Integer.parseInt(values[1]);
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public int setPlayerMatchmakingAttempts(int playerID, Game game, int attempts){
+        String filename = queueFileRequired(game);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_QUEUE,String.valueOf(attempts),1);
+    }
+
+
+    public int addPlayerMatchmakingAttempt(int playerID, Game game){
+        String filename = queueFileRequired(game);
+        int attempts = getPlayerMatchmakingAttempts(playerID, game);
+        attempts++;
+        return setPlayerMatchmakingAttempts(playerID, game, attempts);
+    }
+
+
+
+    public int[] getAllHostIDs(Game game){
+        ArrayList<String> matchIDsArrayList = new ArrayList<String>();
+        String filename = hostIDFileRequired(game);
+        String[] hostIDStrings = getAllOfOneValueTypeFromFile(filename,0,TOTAL_VALUES_HOST_IDS);
+        if (hostIDStrings.length > 0) {
+            int[] hostIDs = new int[hostIDStrings.length];
+            for (int i = 0; i < hostIDStrings.length; i++) {
+                hostIDs[i] = Integer.parseInt(hostIDStrings[i]);
+            }
+            return hostIDs;
+        }
+        return new int[0];
+    }
+
+
+    public int addHostID(int hostID, Game game){
+        String filename = hostIDFileRequired(game);
+        int[] currentQueue = getAllHostIDs(game);
+        for (int i = 0; i < currentQueue.length; i++) {
+            if (currentQueue[i] == hostID) {
+                return -1;
+            }
+        }
+        addLineToFile(filename, String.valueOf(hostID));
+        return 1;
+    }
+    public void removeHostID(int hostID, Game game){
+        String filename = hostIDFileRequired(game);
+        removePlayerFromFile(filename,hostID);
+    }
+
+    public void clearAllHostIDs(Game game){
+        String filename = hostIDFileRequired(game);
+        File fileToClear = new File(filename);
+        File newFile = new File("src/networking/database/host_ids/temp.csv");
+        try {
+            newFile.createNewFile();
+            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
+                System.out.println("File cleared.");
+            }
+            else{
+                System.out.println("Error clearing file.");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    public String queueFileRequired(Game game){
         String filename = "src/networking/database/game_queues/chess_queue.csv";
         switch (game) {
             case Chess: filename = "src/networking/database/game_queues/chess_queue.csv"; break;
@@ -82,4 +141,14 @@ public class QueueDatabaseManager extends AbstractDatabaseManager{
         }
         return filename;
     }
+    public String hostIDFileRequired(Game game){
+        String filename = "src/networking/database/lobby_matches/chess_host_ids.csv";
+        switch (game) {
+            case Chess: filename = "src/networking/database/host_ids/chess_host_ids.csv"; break;
+            case ConnectFour: filename = "src/networking/database/host_ids/connect_four_host_ids.csv"; break;
+            case TicTacToe: filename = "src/networking/database/host_ids/tic_tac_toe_host_ids.csv"; break;
+        }
+        return filename;
+    }
+
 }

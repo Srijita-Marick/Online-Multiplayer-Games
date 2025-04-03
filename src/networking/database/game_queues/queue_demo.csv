@@ -1,3 +1,6 @@
-<playerID>,<playerID>,<playerID>...
+<playerID>,<matchmakingAttempts>
+<playerID>,<matchmakingAttempts>
+<playerID>,<matchmakingAttempts>
+...
 
 
