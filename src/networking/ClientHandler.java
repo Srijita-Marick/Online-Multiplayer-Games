@@ -16,11 +16,12 @@ public class ClientHandler implements Runnable {
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
     private GameServerManager manager;
+    private MatchManager matchManager;
     private boolean loggedIn;
     protected int clientID;
 
 
-    public ClientHandler(Socket socket, GameServerManager manager) {
+    public ClientHandler(Socket socket, GameServerManager manager, MatchManager matchManager) {
         try {
             this.socket = socket;
             this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
@@ -29,6 +30,7 @@ public class ClientHandler implements Runnable {
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
             this.manager = manager;
+            this.matchManager = matchManager;
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
@@ -57,27 +59,27 @@ public class ClientHandler implements Runnable {
                         updateProfile(m.username(), m.bio());
                     case RequestLeaderboard m:
                     case FindGame m:
-                        manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
+                        matchManager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
                     case HostMatch m:
-                        manager.hostMatch(clientID);
+                        matchManager.hostMatch(clientID);
                     case UnhostMatch m:
-                        manager.unhostMatch(clientID);
+                        matchManager.unhostMatch(clientID);
                     case JoinMatch m:
-                        manager.joinMatch((Integer) msg.dataMap().get("HostID"));
+                        matchManager.joinMatch((Integer) msg.dataMap().get("HostID"));
                     case RegisterChallenge m:
-                        manager.registerChallenge(clientID);
+                        matchManager.registerChallenge(clientID);
                     case DeregisterChallenge m:
-                        manager.deregisterChallenge(clientID);
+                        matchManager.deregisterChallenge(clientID);
                     case AcceptChallenge m:
-                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                        matchManager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
                     case MovePiece m:
-                        manager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
+                        matchManager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
                         break;
                     case PlacePiece m:
                     case ForfeitMatch m:
-                        manager.forfeitMatch(clientID);
+                        matchManager.forfeitMatch(clientID);
                     case ChatMessage m:
-                        manager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
+                        matchManager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
                     default:
                         sendMessage("Invalid action: " + msg.type());
@@ -85,8 +87,8 @@ public class ClientHandler implements Runnable {
                 }
             }
             else {
-                switch (message) {
-                    case LogIn m:
+                /*switch (message) {
+                    case "LOGIN":
                         if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
                             String username = (String) msg.dataMap().get("username");
                             String password = (String) msg.dataMap().get("password");
@@ -103,7 +105,7 @@ public class ClientHandler implements Runnable {
                             sendMessage("Missing required fields for login");
                         }
                         break;
-                    case Register m:
+                    case "REGISTER":
                         boolean registerSuccess = userRegister(msg.dataMap());
                         if (registerSuccess) { loggedIn = true; }
                         // TODO: The following sending message line to be updated
@@ -111,7 +113,7 @@ public class ClientHandler implements Runnable {
                         break;
                     default:
                         throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
-                }
+                }*/
             }
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();
@@ -187,4 +189,31 @@ public class ClientHandler implements Runnable {
             e.printStackTrace();
         }
     }
+    
+    /*public static void main(String[] args) {
+        // Test case for authentication conversion.
+        Map<String, Object> authData = Map.of(
+            "username", "user1",
+            "password", "pass123",
+            "email", "user1@example.com"
+        );
+        String authJson = convertDataToJson("authentication", authData);
+        System.out.println("Authentication JSON: " + authJson);
+
+        // Test case for leaderboard conversion.
+        Map<String, Object> leaderboardData = Map.of(
+            "action", "getTopPlayers",
+            "limit", 10
+        );
+        String leaderboardJson = convertDataToJson("leaderboard", leaderboardData);
+        System.out.println("Leaderboard JSON: " + leaderboardJson);
+
+        // Test case for game logic conversion.
+        Map<String, Object> gameLogicData = Map.of(
+            "gameId", 123,
+            "move", "e2e4"
+        );
+        String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
+        System.out.println("Game Logic JSON: " + gameLogicJson);
+    }*/
 }
