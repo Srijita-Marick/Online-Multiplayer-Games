@@ -7,5 +7,5 @@ import java.io.Serializable;
  * @param username info
  * @param bio info
  */
-public record UpdateProfile(String username, String bio) implements Serializable {
+public record UpdateBio(String username, String bio) implements Serializable {
 }

@@ -54,7 +54,7 @@ public class ClientHandler implements Runnable {
         try {
             if (loggedIn) {
                 switch (message) {
-                    case UpdateProfile m:
+                    case UpdateBio m:
                         updateProfile(m.username(), m.bio());
                     case RequestLeaderboard m:
                     case FindGame m:

@@ -1,11 +1,15 @@
 package networking;
-import game.Piece;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
+import networking.responseMessages.BooleanResponse;
+import networking.responseMessages.ChatMessageResponse;
+import networking.responseMessages.GameStateResponse;
+import networking.responseMessages.ObjectResponse;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.EventObject;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -14,6 +18,7 @@ public class Client {
     private ObjectInputStream bufferedReader;
     private ObjectOutputStream bufferedWriter;
     private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
+    EventObject event;
 
     public Client(Socket socket) {
         try{
@@ -74,34 +79,128 @@ public class Client {
         }
     }
 
-    // Analyze message
     public void analyzeMessage(Object message) {
-        // TODO: switch cases
+        switch (message){
+            case ChatMessageResponse m:
+                /*event = new ChatMessageEvent(this, m.message());
+                for (var listener : eventListeners) {
+                    listener.chatMessageReceived((ChatMessageEvent) event);
+                }*/
+                break;
+            case GameStateResponse m:
+                /*event = new ChatMessageEvent(this, m.pieces());
+                for (var listener : eventListeners) {
+                    listener.chatMessageReceived((GameStateEvent) event);
+                }*/
+                break;
+            default:
+                responseQueue.add(message);
+                break;
+        }
     }
 
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
     public boolean userLogin(String username, String password){
         // TODO: write algorithm
-        return true;
+        LogIn logIn = new LogIn(username, password);
+        sendMessage(logIn);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    public void LogOut(){
+        LogOut logOut = new LogOut();
+        sendMessage(logOut);
     }
 
     public boolean userRegister(String email, String password, String user, String confirmPass){
         // TODO: write algorithm
-        return true;
+        Register register = new Register(email, password, user, confirmPass);
+        sendMessage(register);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
     }
 
-    public boolean updateProfile(String user, String newBio){
-        UpdateProfile updateProfile = new UpdateProfile(user, newBio);
-        sendMessage(updateProfile);
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+    public boolean deleteProfile(String userId, String currentPassword){
+        DeleteProfile deleteProfile = new DeleteProfile(userId, currentPassword);
+        sendMessage(deleteProfile);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
-        return true;
+        return booleanResponse.bool();
+    }
+
+    public boolean updateBio(String user, String newBio){
+        UpdateBio updateBio = new UpdateBio(user, newBio);
+        sendMessage(updateBio);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    public boolean updateUsername(String userId, String newUserName){
+        UpdateUsername updateUsername = new UpdateUsername(userId, newUserName);
+        sendMessage(updateUsername);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
+        UpdatePassword updatePassword = new UpdatePassword(userId, currentPassword, newPassword, retypeNewPassword);
+        sendMessage(updatePassword);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
+        UpdateEmail updateEmail = new UpdateEmail(userId, newEmail, verificationCodeProvided);
+        sendMessage(updateEmail);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    public boolean updateAvatar(String userId, String newAvatar){
+        UpdateAvatar updateAvatar = new UpdateAvatar(userId, newAvatar);
+        sendMessage(updateAvatar);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
     }
 
     public boolean findGame(int playerID, Game game){
@@ -120,15 +219,13 @@ public class Client {
             }
             default -> throw new IllegalStateException("Unexpected value: " + game);
         }
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
-        return true;
+        return booleanResponse.bool();
     }
 
     // TODO: void might be changed into boolean
@@ -205,15 +302,13 @@ public class Client {
             }
             default -> throw new IllegalStateException("Unexpected value: " + game);
         }
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
-        return true;
+        return booleanResponse.bool();
     }
 
     public Leaderboard requestLeaderboard(Game game) {
@@ -222,46 +317,37 @@ public class Client {
                 RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.TicTacToe);
                 sendMessage(requestLeaderboard);
 
-                // TODO: data type to be updated
-                while (!responseQueue.isEmpty()) {
-                    try {
-                        responseQueue.take();
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
+                ObjectResponse objectResponse;
+                try {
+                    objectResponse = (ObjectResponse) responseQueue.take();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
-                // TODO: To be updated
-                return null;
+                return (Leaderboard) objectResponse.data();
             }
             case Game.Chess -> {
                 RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.Chess);
                 sendMessage(requestLeaderboard);
 
-                // TODO: data type to be updated
-                while (!responseQueue.isEmpty()) {
-                    try {
-                        responseQueue.take();
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
+                ObjectResponse objectResponse;
+                try {
+                    objectResponse = (ObjectResponse) responseQueue.take();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
-                // TODO: To be updated
-                return null;
+                return (Leaderboard) objectResponse.data();
             }
             case Game.ConnectFour -> {
                 RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.ConnectFour);
                 sendMessage(requestLeaderboard);
 
-                // TODO: data type to be updated
-                while (!responseQueue.isEmpty()) {
-                    try {
-                        responseQueue.take();
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
+                ObjectResponse objectResponse;
+                try {
+                    objectResponse = (ObjectResponse) responseQueue.take();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
-                // TODO: To be updated
-                return null;
+                return (Leaderboard) objectResponse.data();
             }
             default -> throw new IllegalStateException("Unexpected value: " + game);
         }
@@ -289,62 +375,36 @@ public class Client {
             }
             default -> throw new IllegalStateException("Unexpected value: " + game);
         }
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
-        return true;
+        return booleanResponse.bool();
     }
 
     public boolean forfeitMatch(int playerID){
         ForfeitMatch forfeitMatch = new ForfeitMatch(playerID);
         sendMessage(forfeitMatch);
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
-        return true;
+        return booleanResponse.bool();
     }
 
-    public Piece[][] movePiece(int playerID, int fromRow, int fromCol, int toCol, int toRow) {
+    public void movePiece(int playerID, int fromRow, int fromCol, int toCol, int toRow) {
         MovePiece movePiece = new MovePiece(playerID, fromRow, fromCol, toCol, toRow);
         sendMessage(movePiece);
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        // TODO: to be updated
-        return new Piece[toRow][toCol];
     }
 
-    public Piece[][] placePiece(int playerID, int row, int col) {
+    public void placePiece(int playerID, int row, int col) {
         PlacePiece placePiece = new PlacePiece(playerID, row, col);
         sendMessage(placePiece);
-        // TODO: data type to be updated
-        while (!responseQueue.isEmpty()) {
-            try {
-                responseQueue.take();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        // TODO: to be updated
-        return new Piece[row][col];
     }
-
-
 
     public static void main(String[] args) throws IOException {
         Socket socket = new Socket("localhost", 12345);
