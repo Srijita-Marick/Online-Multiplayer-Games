@@ -56,7 +56,7 @@ public class ProfileSocialScene extends Scene {
         friendsTextField.setFocusable(false);
 
         friendSearchArea = new JTextField();
-        friendSearchArea.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.20), (int) (profileSocialPanel.getWidth() * 0.35), (int) (profileSocialPanel.getHeight() * 0.05));
+        friendSearchArea.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.20), (int) (profileSocialPanel.getWidth() * 0.40), (int) (profileSocialPanel.getHeight() * 0.05));
         friendSearchArea.setBackground(CustomColor.WHITE_1);
         friendSearchArea.setFont(new Font("", Font.PLAIN, (int) (friendSearchArea.getHeight() * 0.80))); // TODO choose and set the font
         friendSearchArea.setForeground(CustomColor.GRAY);
@@ -71,7 +71,7 @@ public class ProfileSocialScene extends Scene {
         friendsScrollPane = new JScrollPane(friendsPanel);
         friendsScrollPane.setBorder(null);
         friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        friendsScrollPane.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.275), (int) (profileSocialPanel.getWidth() * 0.35), (int) (profileSocialPanel.getHeight() * 0.625));
+        friendsScrollPane.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.275), (int) (profileSocialPanel.getWidth() * 0.40), (int) (profileSocialPanel.getHeight() * 0.625));
         editUIComponents(friendsScrollPane);
 
 
