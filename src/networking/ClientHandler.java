@@ -3,8 +3,7 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
-import networking.requestMessages.FindGame;
-import networking.requestMessages.UpdateProfile;
+import networking.requestMessages.*;
 import org.json.JSONObject;
 import java.util.Map;
 
@@ -56,29 +55,28 @@ public class ClientHandler implements Runnable {
                 switch (message) {
                     case UpdateProfile m:
                         updateProfile(m.username(), m.bio());
-                    case "LBBYFRIENDS":
-                    case "LBBYWIN":
+                    case RequestLeaderboard m:
                     case FindGame m:
                         manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
-                    case "HOSTMATCH":
+                    case HostMatch m:
                         manager.hostMatch(clientID);
-                    case "UNHOSTMATCH":
+                    case UnhostMatch m:
                         manager.unhostMatch(clientID);
-                    case "JOINMATCH":
+                    case JoinMatch m:
                         manager.joinMatch((Integer) msg.dataMap().get("HostID"));
-                    case "REGISTERCHALLENGE":
+                    case RegisterChallenge m:
                         manager.registerChallenge(clientID);
-                    case "DEREGISTERCHALLENGE":
+                    case DeregisterChallenge m:
                         manager.deregisterChallenge(clientID);
-                    case "ACCEPTCHALLENGE":
+                    case AcceptChallenge m:
                         manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
-                    case "MOVEPIECE":
+                    case MovePiece m:
                         manager.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
-                    case "ADDPLAYER":
-                    case "REMOVEPLAYER":
-                    case "FORFEITMATCH":
+                        break;
+                    case PlacePiece m:
+                    case ForfeitMatch m:
                         manager.forfeitMatch(clientID);
-                    case "SENDMESSAGE":
+                    case ChatMessage m:
                         manager.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
                     default:
@@ -87,8 +85,8 @@ public class ClientHandler implements Runnable {
                 }
             }
             else {
-                /*switch (message) {
-                    case "LOGIN":
+                switch (message) {
+                    case LogIn m:
                         if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
                             String username = (String) msg.dataMap().get("username");
                             String password = (String) msg.dataMap().get("password");
@@ -105,7 +103,7 @@ public class ClientHandler implements Runnable {
                             sendMessage("Missing required fields for login");
                         }
                         break;
-                    case "REGISTER":
+                    case Register m:
                         boolean registerSuccess = userRegister(msg.dataMap());
                         if (registerSuccess) { loggedIn = true; }
                         // TODO: The following sending message line to be updated
@@ -113,7 +111,7 @@ public class ClientHandler implements Runnable {
                         break;
                     default:
                         throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
-                }*/
+                }
             }
         } catch (Exception e) {
             JSONObject errorResponse = new JSONObject();

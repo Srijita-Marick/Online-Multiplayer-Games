@@ -80,12 +80,12 @@ public class Client {
     }
 
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
-    public boolean userLogin(String username, String password) throws InterruptedException {
+    public boolean userLogin(String username, String password){
         // TODO: write algorithm
         return true;
     }
 
-    public boolean userRegister(String email, String password, String user, String confirmPass) throws InterruptedException {
+    public boolean userRegister(String email, String password, String user, String confirmPass){
         // TODO: write algorithm
         return true;
     }
