@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -26,7 +27,7 @@ public class King extends ChessPiece {
         ChessPiece originalPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
 
         game.setPieceAt(endRow, endCol, originalPiece);
-        game.setPieceAt(startRow, startCol, null);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
 
         boolean isKingUnderAttack = game.isKingUnderAttack(this.getOwnerID());
 
@@ -49,7 +50,7 @@ public class King extends ChessPiece {
 
         ChessPiece originalPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
         game.setPieceAt(endRow, endCol, originalPiece);
-        game.setPieceAt(startRow, startCol, null);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
 
         boolean isKingUnderAttack = game.isKingUnderAttack(this.getOwnerID());
 

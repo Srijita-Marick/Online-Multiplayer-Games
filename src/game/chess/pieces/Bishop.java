@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -54,7 +55,7 @@ public class Bishop extends ChessPiece {
             return false;
         }
         game.setPieceAt(endRow, endCol, this);
-        game.setPieceAt(startRow, startCol, null);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
         if (game.isKingUnderAttack(this.getOwnerID())) {
             game.setPieceAt(startRow, startCol, this);
             game.setPieceAt(endRow, endCol, targetPiece);
@@ -71,7 +72,7 @@ public class Bishop extends ChessPiece {
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         game.setPieceAt(endRow, endCol, this);
-        game.setPieceAt(startRow, startCol, null);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
         if (game.isKingUnderAttack(this.getOwnerID())) {
             game.setPieceAt(startRow, startCol, this);
             game.setPieceAt(endRow, endCol, targetPiece);
