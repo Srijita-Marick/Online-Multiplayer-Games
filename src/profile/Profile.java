@@ -21,8 +21,9 @@ public class Profile {
     private int gameWins;
     private int gamesPlayed;
     private int timePlayed;
-    private ArrayList<Notification> notificationCentre;
-    public ProfileCommunityTab communityTab;
+    private ArrayList<Notification> notificationCentre = new ArrayList<>();
+    private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private static MatchDatabaseManager matchDatabaseManager = new MatchDatabaseManager();
 
 
     /**
@@ -42,12 +43,12 @@ public class Profile {
         this.avatar = avatar;
 
         // storing information in the database
-        ProfileDatabaseManager.createNewProfile(userID);
-        ProfileDatabaseManager.setPlayerUsername(userID, username);
-        ProfileDatabaseManager.setPlayerPass(userID, password);
-        ProfileDatabaseManager.setPlayerSalt(userID, salt);
-        ProfileDatabaseManager.setEmail(userID, email);
-        ProfileDatabaseManager.setAvatar(userID, avatar);
+        profileDatabaseManager.createNewProfile(userID);
+        profileDatabaseManager.setPlayerUsername(userID, username);
+        profileDatabaseManager.setPlayerPass(userID, password);
+        profileDatabaseManager.setPlayerSalt(userID, salt);
+        profileDatabaseManager.setEmail(userID, email);
+        profileDatabaseManager.setAvatar(userID, avatar);
     }
 
     /**
@@ -55,7 +56,7 @@ public class Profile {
      * @return the next available UserID
      */
     private static int findNextID() {
-        int[] ids = ProfileDatabaseManager.getAllPlayerIDs();
+        int[] ids = profileDatabaseManager.getAllPlayerIDs();
         int userID = 10000000;    // default value if there's no IDs taken yet
 
         if (ids.length>0){      // if there are existing IDs, then we must make sure ours isn't taken
@@ -91,7 +92,7 @@ public class Profile {
 
     public void setUsername(String username) {
         this.username = username;
-        ProfileDatabaseManager.setPlayerUsername(userID, username);
+        profileDatabaseManager.setPlayerUsername(userID, username);
     }
 
     public String getPassword() {
@@ -100,7 +101,7 @@ public class Profile {
 
     public void setPassword(String password) {
         this.password = password;
-        ProfileDatabaseManager.setPlayerPass(userID, password);
+        profileDatabaseManager.setPlayerPass(userID, password);
     }
 
     public String getEmail() {
@@ -117,7 +118,7 @@ public class Profile {
 
     public void setBio(String bio) {
         this.bio = bio;
-        ProfileDatabaseManager.setBio(userID, bio);
+        profileDatabaseManager.setBio(userID, bio);
     }
 
     public ArrayList<Integer> getFriendIDs() {
@@ -126,7 +127,7 @@ public class Profile {
 
     public void addFriendByID(int friendID) {
         friendIDs.add(friendID);
-        ProfileDatabaseManager.addFriend(userID, friendID);
+        profileDatabaseManager.addFriend(userID, friendID);
     }
 
     public int getElo() {
@@ -135,7 +136,7 @@ public class Profile {
 
     public void setElo(int elo, Game game) {
         this.elo = elo;
-        MatchDatabaseManager.setPlayerElo(userID, game, elo);
+        matchDatabaseManager.setMatchGameType(userID, game, elo);
     }
 
     public int getGameWins() {
@@ -152,7 +153,7 @@ public class Profile {
 
     public void setGamesPlayed(int gamesPlayed, Game game) {
         this.gamesPlayed = gamesPlayed;
-        MatchDatabaseManager.setGamesPlayed(userID, gamesPlayed, game);
+        matchDatabaseManager.setGamesPlayed(userID, gamesPlayed, game);
     }
 
     public int getTimePlayed() {
@@ -161,7 +162,7 @@ public class Profile {
 
     public void setTimePlayed(int timePlayed, Game game) {
         this.timePlayed = timePlayed;
-        MatchDatabaseManager.setTimePlayed(userID, timePlayed, game);
+        matchDatabaseManager.setTimePlayed(userID, timePlayed, game);
     }
 
     public String getSalt() {
@@ -170,7 +171,7 @@ public class Profile {
 
     public void setSalt(String salt) {
         this.salt = salt;
-        ProfileDatabaseManager.setPlayerSalt(userID, salt);   // salt is not yet added to database
+        profileDatabaseManager.setPlayerSalt(userID, salt);   // salt is not yet added to database
     }
 
     public int getAvatar() {
@@ -179,37 +180,37 @@ public class Profile {
 
     public void setAvatar(int avatar) {
         this.avatar = avatar;
-        ProfileDatabaseManager.setAvatar(userID, avatar);
+        profileDatabaseManager.setAvatar(userID, avatar);
     }
 
     public void addFriend(int friendID){
         friendIDs.add(friendID);
-        ProfileDatabaseManager.addFriend(userID,friendID);
+        profileDatabaseManager.addFriend(userID,friendID);
     }
 
     public void removeFriend(int friendID){
         friendIDs.remove(friendID);
-        ProfileDatabaseManager.removeFriend(userID,friendID);
+        profileDatabaseManager.removeFriend(userID,friendID);
     }
 
     public void addBlocker(int blockerID){
         blockerIDs.add(blockerID);
-        ProfileDatabaseManager.addBlockedBy(userID,blockerID);
+        profileDatabaseManager.addBlockedBy(userID,blockerID);
     }
 
     public void removeBlocker(int blockerID){
         blockerIDs.remove(blockerID);
-        ProfileDatabaseManager.removeBlockedBy(userID,blockerID);
+        profileDatabaseManager.removeBlockedBy(userID,blockerID);
     }
 
     public void addBlocked(int blockedID){
         blockedIDs.add(blockedID);
-        ProfileDatabaseManager.addHasBlocked(userID,blockedID);
+        profileDatabaseManager.addHasBlocked(userID,blockedID);
     }
 
     public void removeBlocked(int blockedID){
         blockedIDs.remove(blockedID);
-        ProfileDatabaseManager.removeHasBlocked(userID,blockedID);
+        profileDatabaseManager.removeHasBlocked(userID,blockedID);
     }
 
 }

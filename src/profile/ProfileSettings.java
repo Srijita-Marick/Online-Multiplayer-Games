@@ -12,6 +12,8 @@ import java.util.Random;
 
 public class ProfileSettings {
 
+    ProfileDatabaseManager profileDatabaseManager;
+
     private final String PROFILE_FILE = "src/networking/database/player_profile_info.csv";
     private final String TEMP_FILE = "src/networking/database/temp_profile_info.csv";
 
@@ -182,7 +184,7 @@ public class ProfileSettings {
             return false;
         }
 
-        if (ProfileDatabaseManager.setBio(playerID, newBio)) {
+        if (profileDatabaseManager.setBio(playerID, newBio)) {
             //System.out.println("Bio updated successfully.")r
             return true;
         } else {
@@ -218,7 +220,7 @@ public class ProfileSettings {
             return false;
         }
 
-        if (ProfileDataManager.setPlayerUsername(playerID, newUserName)){
+        if (profileDatabaseManager.setPlayerUsername(playerID, newUserName)){
             // System.out.println("Username updatd successfully.")
             return true;
         } else {
@@ -280,8 +282,8 @@ public class ProfileSettings {
         String storedHashedPassword;
         String storedSalt;
         try {
-            storedHashedPassword = ProfileDatabaseManager.getPlayerPass(playerID);
-            storedSalt = ProfileDatabaseManager.getPlayerSalt(playerID); // Ensure getter is implemented
+            storedHashedPassword = profileDatabaseManager.getPlayerPass(playerID);
+            storedSalt = profileDatabaseManager.getPlayerSalt(playerID); // Ensure getter is implemented
         } catch (Exception e) {
             System.out.println("Error retrieving stored password or salt: " + e.getMessage());
             return false;
@@ -336,7 +338,7 @@ public class ProfileSettings {
 
         String storedPassword;
         try {
-            storedPassword = ProfileDatabaseManager.getPlayerPass(playerID);
+            storedPassword = profileDatabaseManager.getPlayerPass(playerID);
         } catch (Exception e) {
             System.out.println("Error retrieving stored password: " + e.getMessage());
             return false;
@@ -383,7 +385,7 @@ public class ProfileSettings {
             return false;
         }
 
-        if(ProfileDatabaseManager.setAvatar(playerID, Avatar)) {
+        if(profileDatabaseManager.setAvatar(playerID, Avatar)) {
             // System.out.println("Avatar updated successfully.");
             return true;
         }else {
