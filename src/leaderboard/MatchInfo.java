@@ -86,5 +86,11 @@ public class MatchInfo {
         player1ID = 1;
         player2ID = 2;
     }
+    public MatchInfo(String matchID, networking.MatchDatabaseManager db) {
+        int winnerID = db.getWinningPlayerOfMatch(matchID);
+        var outComeOfGame = db.getOutcomeOfMatch(matchID);
+        int[] playersOfMatch = db.getPlayersOfMatch(matchID);
+        var typeOfGame = db.getMatchGameType(matchID);
+    }
 
 }
