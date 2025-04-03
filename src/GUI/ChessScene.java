@@ -41,22 +41,25 @@ public class ChessScene extends GameScene {
 
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
-        Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_LENGTH - SIDE_BORDER*2);
 
-        chessPanel = new JPanel(new GridBagLayout());
+        chessPanel = new JPanel(new BorderLayout());
         chessBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
-        roundBorder = new JPanel(new GridLayout(1, 1));
+        roundBorder = new JPanel(new GridLayout(1, 1)) {
+            // Square magic
+            @Override
+            public void doLayout() {
+                int size = Math.min(getWidth(), getHeight());
+                setSize(size, size);
+                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - size) / 2);
+                super.doLayout();
+            }
+        };
 
         chessPanel.setBackground(CustomColor.BLUE_2);
-        chessPanel.setMaximumSize(gridSize);
         chessPanel.setBorder(BorderFactory.createLineBorder(chessPanel.getBackground(), SIDE_BORDER));
 
         chessBoard.setBackground(CustomColor.DARK_BLUE_1);
-        chessBoard.setMaximumSize(gridSize);
-        chessBoard.setMinimumSize(gridSize);
 
-        roundBorder.setMinimumSize(gridSize);
-        roundBorder.setMaximumSize(gridSize);
         roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
         roundBorder.setBackground(null);
 
@@ -64,8 +67,8 @@ public class ChessScene extends GameScene {
         makeBoard(START_BOARD);
 
         roundBorder.add(chessBoard);
-        chessPanel.add(roundBorder);
-        game.add(chessPanel);
+        chessPanel.add(roundBorder, BorderLayout.CENTER);
+        game.add(chessPanel, BorderLayout.CENTER);
     }
 
     /**
@@ -76,7 +79,6 @@ public class ChessScene extends GameScene {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new JButton();
-                grid[i][j].setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 grid[i][j].setFocusable(false);
                 grid[i][j].setRolloverEnabled(false);
                 grid[i][j].setFocusPainted(false);

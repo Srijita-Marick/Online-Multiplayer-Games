@@ -20,34 +20,39 @@ public class ConnectFourScene extends GameScene {
         super(window);
         SQUARE_SIZE = window.getHeight()/(BOARD_HEIGHT + 1);
         SPRITES = initSprites();
-        Dimension gridSize = new Dimension(SQUARE_SIZE*BOARD_WIDTH - SIDE_BORDER*2, SQUARE_SIZE*BOARD_HEIGHT - SIDE_BORDER*2);
 
-        connectFourPanel = new JPanel(new GridBagLayout());
+        connectFourPanel = new JPanel(new BorderLayout());
         connectFourBoard = new JPanel(new GridLayout(BOARD_HEIGHT, BOARD_WIDTH, 5, 5));
-        roundBorder = new JPanel(new GridLayout(1, 1));
+        roundBorder = new JPanel(new GridLayout(1, 1)) {
+            // Square magic
+            @Override
+            public void doLayout() {
+                int size = Math.min(getWidth(), getHeight());
+                setSize(size, size);
+                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - size) / 2);
+                super.doLayout();
+            }
+        };
 
         connectFourPanel.setBackground(CustomColor.BLUE_2);
-        connectFourPanel.setMaximumSize(gridSize);
         connectFourPanel.setBorder(BorderFactory.createLineBorder(connectFourPanel.getBackground(), SIDE_BORDER));
 
         connectFourBoard.setBackground(CustomColor.DARK_BLUE_1);
 
-        roundBorder.setMinimumSize(gridSize);
-        roundBorder.setMaximumSize(gridSize);
         roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
         roundBorder.setBackground(null);
 
         initGrid();
         roundBorder.add(connectFourBoard);
-        connectFourPanel.add(roundBorder);
-        game.add(connectFourPanel);
+        connectFourPanel.add(roundBorder, BorderLayout.CENTER);
+        game.add(connectFourPanel, BorderLayout.CENTER);
     }
 
     private void initGrid() {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {
                 // TODO make button less like a button, no click feedback and no gradient
-                grid[i][j] = new RoundButton(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
+                grid[i][j] = new RoundButton();
                 int finalI = i; int finalJ = j;
                 //grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
                 // TODO show where piece would go when hovering over a spot
