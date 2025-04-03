@@ -400,7 +400,7 @@ public class ProfileSettings {
         }
         // Delete the profile record and, if successful, log out.
         if (deleteProfileRecord(playerID)) {
-            logout(); // Call logout to close the connection.
+            //logout(); // Call logout to close the connection.
             System.out.println("Profile deleted successfully.");
             return true;
         } else {
@@ -443,19 +443,15 @@ public class ProfileSettings {
     /**
      * Method 7: Logout – Closes the user's connection using the ClientHandler's closeEverything() method.
      */
-    public void logout() {
-        // Call the ClientHandler's closeEverything method, passing its Socket, BufferedReader, and BufferedWriter.
-        clientHandler.closeEverything(clientHandler.getSocket(),
-                clientHandler.getBufferedReader(),
-                clientHandler.getBufferedWriter());
-        System.out.println("User logged out successfully.");
-    }
-
-    /**
-     * Helper method to generate a random 6-digit verification code.
-     *
-     * @return a string representing a 6-digit number, padded with zeros if necessary
-     */
+//    public void logout() {
+//        // Call the ClientHandler's closeEverything method, passing its Socket, BufferedReader, and BufferedWriter.
+//        clientHandler.closeEverything();
+//
+//    /**
+//     * Helper method to generate a random 6-digit verification code.
+//     *
+//     * @return a string representing a 6-digit number, padded with zeros if necessary
+//     */
     private String generateVerificationCode() {
         // Create a new Random object.
         Random random = new Random();
