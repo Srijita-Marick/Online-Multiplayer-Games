@@ -19,9 +19,19 @@ public class ChessModel extends GameModel {
      */
     public static final int COLUMNS = 8;
     public static final Class<?> PIECE_CLASS = ChessPiece.class;
+    public ChessPiece[] whitePieceArray = new ChessPiece[16];
+    public ChessPiece[] blackPieceArray = new ChessPiece[16];
 
     public ChessModel() {
         super(new ChessPiece[ROWS][COLUMNS]);
+    }
+
+    protected void initializePieces(){
+        for (int count = 0; count < 8; count++) {
+            for(int col = 0; col < COLUMNS; col++) {
+
+            }
+        }
     }
 
     @Override
