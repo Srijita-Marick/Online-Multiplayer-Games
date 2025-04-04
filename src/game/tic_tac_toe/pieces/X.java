@@ -7,4 +7,8 @@ public class X extends TicTacToePiece {
     public X(int x, int y) {
         super(x, y, TicTacToePiece.SYMBOL_X, TicTacToeModel.TEAM_1);
     }
+
+    public X() {
+        this(-1, -1);
+    }
 }

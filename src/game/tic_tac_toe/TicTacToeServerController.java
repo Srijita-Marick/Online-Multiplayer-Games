@@ -3,6 +3,8 @@ package game.tic_tac_toe;
 import game.GameServerController;
 import game.Piece;
 import game.PlayerController;
+import game.tic_tac_toe.pieces.O;
+import game.tic_tac_toe.pieces.X;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
 
@@ -82,8 +84,9 @@ public class TicTacToeServerController extends GameServerController {
                     var row = action.row();
                     var col = action.col();
                     placePiece(player, row, col);
-                default:
                     break;
+                default:
+                    throw new IllegalArgumentException("Invalid action " + input);
             }
         } catch (Exception e) {
             return getGameState(e);
@@ -92,6 +95,21 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     private void placePiece(Integer player, Integer row, Integer col) {
-
+        if (!player.equals(players.current().playerID())) {
+            throw new IllegalStateException("Current player's turn: " + players.current().playerID() + "");
+        }
+        switch(players.current().ownerID()) {
+            case TEAM_1:
+                model.placePiece(row, col, new X());
+                break;
+            case TEAM_2:
+                model.placePiece(row, col, new O());
+                break;
+            default:
+                /*
+                This case should not be reached.
+                 */
+                throw new IllegalStateException("Anomalous owner ID: " + players.current().ownerID());
+        }
     }
 }
