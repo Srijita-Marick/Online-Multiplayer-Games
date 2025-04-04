@@ -121,7 +121,53 @@ public class ClientHandler implements Runnable {
                         sendResponseToRequester("Missing required fields for registration");
                     }
                     break;
+
                 case "UPDATEPROFILE":
+                    int playerId = Integer.parseInt(dataMap.get("playerID").toString());
+                    String newUsername = dataMap.containsKey("username") ? dataMap.get("username").toString() : null;
+                    String newBio = dataMap.containsKey("bio") ? dataMap.get("bio").toString() : null;
+                    String newEmail = dataMap.containsKey("email") ? dataMap.get("email").toString() : null;
+                    String newPass = dataMap.containsKey("password") ? dataMap.get("password").toString() : null;
+
+                    boolean updateSuccess = true;
+                    StringBuilder responseMessage = new StringBuilder("Profile updated successfully for player " + playerId + ":");
+
+                    if (newUsername != null && !newUsername.isEmpty()) {
+                        int result = profileDbManager.setPlayerUsername(playerId, newUsername);
+                        if (result != 1) {
+                            updateSuccess = false;
+                            responseMessage.append(" Failed to update username.");
+                        }
+                    }
+
+                    if (newBio != null && !newBio.isEmpty()) {
+                        int result = profileDbManager.setBio(playerId, newBio);
+                        if (result != 1) {
+                            updateSuccess = false;
+                            responseMessage.append(" Failed to update bio.");
+                        }
+                    }
+
+                    if (newEmail != null && !newEmail.isEmpty()) {
+                        int result = profileDbManager.setEmail(playerId, newEmail);
+                        if (result != 1) {
+                            updateSuccess = false;
+                            responseMessage.append(" Failed to update email.");
+                        }
+                    }
+
+                    if (newPass != null && !newPass.isEmpty()) {
+                        int result = profileDbManager.setPlayerPass(playerId, newPass);
+                        if (result != 1) {
+                            updateSuccess = false;
+                            responseMessage.append(" Failed to update password.");
+                        }
+                    }
+
+                    sendResponseToRequester(updateSuccess ? responseMessage.toString() : "Update failed for player " + playerId);
+                    break;
+
+
                 case "LBBYFRIENDS":
                     int accountIDFriends = dataObject.getInt("accountID");
                     String gameNameFriends = dataObject.getString("gameName");
