@@ -11,6 +11,7 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 public class GameServerManager extends AbstractNetworkManager{
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
@@ -122,10 +123,42 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
 
-    public boolean unhostMatch(int hostID) {
-        // TODO: unhost match in the matchmaker
-        return true;
+    public void unhostMatch(String gameName, int playerID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name is null or empty");
+        }
+        try {
+            switch (gameName.toLowerCase()) {
+                case "tic-tac-toe":
+                    if (ticTacToeMatchMaker != null) {
+                        ticTacToeMatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("TicTacToe match maker is not available.");
+                    }
+                    break;
+                case "chess":
+                    if (chessMatchMaker != null) {
+                        chessMatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("Chess match maker is not available.");
+                    }
+                    break;
+                case "connect4":
+                case "connect-four":
+                    if (connect4MatchMaker != null) {
+                        connect4MatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("Connect4 match maker is not available.");
+                    }
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unsupported game: " + gameName);
+            }
+        } catch (Exception e) {
+            System.out.println("Exception in unhostMatch: " + e.getMessage());
+        }
     }
+
 
     /**
      *
