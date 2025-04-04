@@ -65,21 +65,14 @@ public class ClientHandler implements Runnable {
                     case RequestLeaderboard m:
                         Game game = m.game();
                         if (game != null) {
-                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
-                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
-
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
-                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
-                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
-
-                            String sortedResponse = formatLeaderboardData(sortedStats);
-                            String filteredResponse = formatLeaderboardData(filteredStats);
-                            sendMessage("Sorted by Wins: " + sortedResponse);
-                            sendMessage("Filtered by Friends: " + filteredResponse);
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDbManager, profileDbManager);
+                            String leaderboardData = formatLeaderboardData(leaderboard.getFilteredByFriends());
+                            sendMessage(leaderboardData);
                         } else {
                             sendMessage("Invalid request: Game is null.");
                         }
                         break;
+
 
                     case FindGame m:
                         Integer playerID = m.playerID();
@@ -230,15 +223,15 @@ public class ClientHandler implements Runnable {
     }
 
     private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
-        StringBuilder builder = new StringBuilder();
+        StringBuilder response = new StringBuilder();
         for (GameStatistics stat : stats) {
-            builder.append("Player ID: ").append(stat.getAccountID())
+            response.append("Player ID: ").append(stat.getAccountID())
                     .append(", Wins: ").append(stat.getWins())
-                    .append(", ELO: ").append(stat.getELO())
+                    .append(", Games Played: ").append(stat.getGamesPlayed())
                     .append(", Win Rate: ").append(stat.getWinRate())
                     .append("\n");
         }
-        return builder.toString();
+        return response.toString();
     }
 
 
