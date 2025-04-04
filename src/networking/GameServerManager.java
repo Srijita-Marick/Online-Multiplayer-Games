@@ -1,7 +1,6 @@
 package networking;
 
 import game.GameServerController;
-import game.Piece;
 import match_making.Game;
 import match_making.MatchChallenge;
 import match_making.MatchMaker;
@@ -11,9 +10,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.List;
 
 public class GameServerManager extends AbstractNetworkManager{
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
@@ -124,7 +121,7 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
     public void deregisterChallenge(MatchChallenge m) {
-        matchMaker.deregisterChallenge(m);
+        matchMaker.unregisterChallenge(m);
     }
 
     public boolean acceptChallenge(MatchChallenge challenge) {

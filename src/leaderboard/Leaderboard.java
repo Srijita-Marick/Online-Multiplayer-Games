@@ -23,7 +23,7 @@ public class Leaderboard {
         var players = profileDB.getFriendList(accountID); // TODO: Currently just using the friends list since that's all the database provides. Hopefully we'll get a method to get all players
         playerStats = new ArrayList<>();
         for (int player : players) {
-            playerStats.add(new GameStatistics(player, game)); // TODO: If a player hasn't played a game before what do we put here instead?
+            playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?
         }
     }
 

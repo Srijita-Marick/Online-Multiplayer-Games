@@ -2,6 +2,7 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.Arrays;
 
 import leaderboard.Leaderboard;
 import match_making.Game;
@@ -10,7 +11,7 @@ import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 
-import java.util.ArrayList;
+import static networking.AbstractDatabaseManager.getAllPlayerIDs;
 
 public class ClientHandler implements Runnable {
     private Socket socket;
@@ -41,12 +42,17 @@ public class ClientHandler implements Runnable {
 
     @Override
     public void run() {
-        String messageFromClient;
+        Object messageFromClient;
 
         while (socket.isConnected()) {
             try {
-                messageFromClient = bufferedReader.readLine();
-                handleRequest(messageFromClient);
+                try {
+                    messageFromClient = bufferedReader.readObject();
+                    handleRequest(messageFromClient);
+                } catch (ClassNotFoundException e) {
+                    // TODO: Perhaps send the client a note that their message was not valid
+                    break;
+                }
             } catch (IOException e) {
                 closeEverything(socket, bufferedReader, bufferedWriter);
                 break;
@@ -71,12 +77,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateEmail m:
-                        String userId = m.userId();
                         String newEmail = m.newEmail();
                         String verificationCode = m.verificationCodeProvided();
 
-                        if (userId != null && newEmail != null && verificationCode != null) {
-                            boolean emailUpdated = updateEmail(userId, newEmail, verificationCode);
+                        if (newEmail != null && verificationCode != null) {
+                            boolean emailUpdated = updateEmail(clientID, newEmail, verificationCode);
                             sendMessage(new BooleanResponse(emailUpdated));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
@@ -85,16 +90,15 @@ public class ClientHandler implements Runnable {
 
 
                     case UpdatePassword m:
-                        String userIdPw = m.userId();
                         String currentPassword = m.currentPassword();
                         String newPassword = m.newPassword();
                         String retypeNewPassword = m.retypeNewPassword();
 
-                        if (userIdPw != null && currentPassword != null && newPassword != null && retypeNewPassword != null) {
+                        if (currentPassword != null && newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
                                 sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
                             } else {
-                                boolean passwordUpdated = updatePassword(userIdPw, currentPassword, newPassword, retypeNewPassword);
+                                boolean passwordUpdated = updatePassword(clientID, currentPassword, newPassword, retypeNewPassword);
                                 sendMessage(new BooleanResponse(passwordUpdated));
                             }
                         } else {
@@ -103,11 +107,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateUsername m:
-                        String userIdUsername = m.userId();
-                        String newUsername = m.newUserName();
+                        String oldUsername = m.oldUsername();
+                        String newUsername = m.newUsername();
 
-                        if (userIdUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
-                            boolean success = updateUsername(userIdUsername, newUsername);
+                        if (oldUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
+                            boolean success = updateUsername(oldUsername, newUsername);
                             if (success) {
                                 sendMessage(new BooleanResponse(success));
                             } else {
@@ -119,11 +123,10 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateAvatar m:
-                        userId = m.userId();
                         String newAvatar = m.newAvatar();
 
-                        if (userId != null && newAvatar != null && !newAvatar.trim().isEmpty()) {
-                            boolean updateSuccess = updateAvatar(userId, newAvatar);
+                        if (newAvatar != null && !newAvatar.trim().isEmpty()) {
+                            boolean updateSuccess = updateAvatar(clientID, newAvatar);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
@@ -142,10 +145,9 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case FindGame m:
-                        Integer playerID = m.playerID();
                         game = m.game();
-                        if (playerID != null && game != null) {
-                            boolean success = manager.requestMatch(playerID, game);
+                        if (game != null) {
+                            boolean success = manager.requestMatch(clientID, game);
                             sendMessage(new BooleanResponse(success));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
@@ -185,17 +187,21 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case RegisterChallenge m:
-                        Integer challengerID = m.challengerID();
-                        Integer challengedID = m.challengedID();
+                        String challengedUsername = m.challengedUsername();
+                        // TODO: This is an ugly solution, it'd be nice if we had a database method for this
+                        int challenged = Arrays.stream(getAllPlayerIDs())
+                                                .filter(x -> profileDb.getPlayerUsername(x).equals(challengedUsername))
+                                                .findFirst()
+                                                .orElse(-1);
                         game = m.game();
-                        if (challengerID != null && challengedID != null && game != null) {
-                            manager.registerChallenge(game, challengerID, challengedID);
+                        if (challenged != -1 && game != null) {
+                            manager.registerChallenge(game, clientID, challenged);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
                         }
                         break;
 
-                    case DeregisterChallenge m:
+                    case UnregisterChallenge m:
                         // if (challengerID2 != null && challengedID2 != null && game != null) {
                         manager.deregisterChallenge(m.challenge());
                         sendMessage("Challenge deregistered successfully");
@@ -207,22 +213,18 @@ public class ClientHandler implements Runnable {
                     case AcceptChallenge m:
                         //if (challengerID3 != null && challengedID3 != null && game != null) {
                         boolean accepted = manager.acceptChallenge(m.challenge());
-                        sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+                        sendMessage(new BooleanResponse(accepted));
 //                        } else {
 //                            sendMessage("Invalid accept challenge request. Missing required fields.");
 //                        }
                         break;
 
                     case MovePiece m:
-                        if (m.playerID().equals(clientID)) {
                         match.makeMove(m);
-                        }
                         break;
 
                     case PlacePiece m:
-                        if (m.playerID().equals(clientID)) {
-                            match.makeMove(m);
-                        }
+                        match.makeMove(m);
                         break;
 
                     case ForfeitMatch m:
@@ -282,7 +284,6 @@ public class ClientHandler implements Runnable {
            sendMessage("Failed to handle client request: " + e.getMessage());
         }
     }
-
 
     public void setMatch(Match match) {
         this.match = match;
@@ -357,7 +358,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
+    public boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
         // Call the profile update method for update email
         // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
         return true;
@@ -371,7 +372,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
+    public boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
         return true;
@@ -385,7 +386,7 @@ public class ClientHandler implements Runnable {
      */
     public boolean updateUsername(String userId, String newUserName){
         // Call the profile update method for update username
-        // boolean result = ProfileSettings.editUsername(userId, newUserName);
+        // boolean result = ProfileSettings.editUsername(userId, newUsername);
         return true;
     }
 
@@ -395,7 +396,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    public boolean updateAvatar(String userId, String newAvatar){
+    public boolean updateAvatar(Integer userId, String newAvatar){
         // Call the profile update method for update avatar
         // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
         return true;

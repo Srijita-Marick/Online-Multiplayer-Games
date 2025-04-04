@@ -194,7 +194,7 @@ public class MatchMaker {
         challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
-    public void deregisterChallenge(MatchChallenge challenge) {
+    public void unregisterChallenge(MatchChallenge challenge) {
         challenges.remove(challenge);
     }
 

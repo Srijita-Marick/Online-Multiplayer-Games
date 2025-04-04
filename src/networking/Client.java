@@ -17,8 +17,8 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class Client {
     private Socket socket;
-    private ObjectInputStream bufferedReader;
-    private ObjectOutputStream bufferedWriter;
+    private ObjectInputStream streamReader;
+    private ObjectOutputStream streamWriter;
     private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
     private ArrayList<ServerEventListener> eventListeners = new ArrayList<>();
     EventObject event;
@@ -29,13 +29,13 @@ public class Client {
      * @param socket client socket
      */
     public Client(Socket socket) {
-        try{
+        try {
             this.socket = socket;
-            this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
-            this.bufferedReader = new ObjectInputStream(socket.getInputStream());
+            this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
+            this.streamReader = new ObjectInputStream(socket.getInputStream());
         }
         catch (IOException e) {
-            closeEverything(socket, bufferedReader, bufferedWriter);
+            closeEverything(socket, streamReader, streamWriter);
         }
     }
 
@@ -56,12 +56,12 @@ public class Client {
     private void sendMessage(Object message) {
         try {
             if (socket.isConnected()) {
-                bufferedWriter.writeObject(message);
-                bufferedWriter.flush();
+                streamWriter.writeObject(message);
+                streamWriter.flush();
             }
         }
         catch (IOException e){
-            closeEverything(socket, bufferedReader, bufferedWriter);
+            closeEverything(socket, streamReader, streamWriter);
         }
     }
 
@@ -75,12 +75,12 @@ public class Client {
                 while (socket.isConnected()) {
                     try{
                         Object message;
-                        while ((message = bufferedReader.readObject()) != null) {
+                        while ((message = streamReader.readObject()) != null) {
                             analyzeMessage(message);
                         }
                     }
                     catch (IOException | ClassNotFoundException e) {
-                        closeEverything(socket, bufferedReader, bufferedWriter);
+                        closeEverything(socket, streamReader, streamWriter);
                     }
                 }
             }
@@ -193,12 +193,12 @@ public class Client {
     /**
      * User wants to delete the current account from the whole system
      *
-     * @param userId User ID
-     * @param currentPassword Current Password to verify
+     * @param username The username of the account to delete
+     * @param password The password of the account to delete
      * @return boolean value whether the request is successful or not
      */
-    public boolean deleteProfile(String userId, String currentPassword){
-        DeleteProfile deleteProfile = new DeleteProfile(userId, currentPassword);
+    public boolean deleteProfile(String username, String password){
+        DeleteProfile deleteProfile = new DeleteProfile(username, password);
         sendMessage(deleteProfile);
         BooleanResponse booleanResponse;
         try {
@@ -231,12 +231,12 @@ public class Client {
     /**
      * User wants to update its username
      *
-     * @param userId UserID
-     * @param newUserName New Username
+     * @param oldUsername The user's old username
+     * @param newUsername The user's new username
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateUsername(String userId, String newUserName){
-        UpdateUsername updateUsername = new UpdateUsername(userId, newUserName);
+    public boolean updateUsername(String oldUsername, String newUsername){
+        UpdateUsername updateUsername = new UpdateUsername(oldUsername, newUsername);
         sendMessage(updateUsername);
         BooleanResponse booleanResponse;
         try {
@@ -250,14 +250,13 @@ public class Client {
     /**
      * User wants to update the password
      *
-     * @param userId UserID
      * @param currentPassword CurrentPassword
      * @param newPassword New Password
      * @param retypeNewPassword Confirmed New Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
-        UpdatePassword updatePassword = new UpdatePassword(userId, currentPassword, newPassword, retypeNewPassword);
+    public boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
+        UpdatePassword updatePassword = new UpdatePassword(currentPassword, newPassword, retypeNewPassword);
         sendMessage(updatePassword);
         BooleanResponse booleanResponse;
         try {
@@ -269,15 +268,14 @@ public class Client {
     }
 
     /**
-     * User wants to update its email
+     * User wants to update their email
      *
-     * @param userId UserID
      * @param newEmail New Email
      * @param verificationCodeProvided 2-Factor Authentication
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
-        UpdateEmail updateEmail = new UpdateEmail(userId, newEmail, verificationCodeProvided);
+    public boolean updateEmail(String newEmail, String verificationCodeProvided){
+        UpdateEmail updateEmail = new UpdateEmail(newEmail, verificationCodeProvided);
         sendMessage(updateEmail);
         BooleanResponse booleanResponse;
         try {
@@ -291,12 +289,11 @@ public class Client {
     /**
      * User wants to update its avatar
      *
-     * @param userId User ID
      * @param newAvatar New Avatar
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateAvatar(String userId, String newAvatar){
-        UpdateAvatar updateAvatar = new UpdateAvatar(userId, newAvatar);
+    public boolean updateAvatar(String newAvatar){
+        UpdateAvatar updateAvatar = new UpdateAvatar(newAvatar);
         sendMessage(updateAvatar);
         BooleanResponse booleanResponse;
         try {
@@ -310,26 +307,13 @@ public class Client {
     /**
      * User wants to find a game to play in the system
      *
-     * @param playerID Player ID
      * @param game Game Name
      * @return boolean value whether the request is successful or not
      */
-    public boolean findGame(int playerID, Game game){
-        switch (game) {
-            case Game.TicTacToe -> {
-                FindGame findGame = new FindGame(playerID, Game.TicTacToe);
-                sendMessage(findGame);
-            }
-            case Game.Chess -> {
-                FindGame findGame = new FindGame(playerID, Game.Chess);
-                sendMessage(findGame);
-            }
-            case Game.ConnectFour -> {
-                FindGame findGame = new FindGame(playerID, Game.ConnectFour);
-                sendMessage(findGame);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+    public boolean findGame(Game game){
+        FindGame findGame = new FindGame(game);
+        sendMessage(findGame);
+
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
@@ -342,60 +326,33 @@ public class Client {
     /**
      * User wants to host a match in the system
      *
-     * @param playerID Player ID
      * @param game Game Name
      */
+    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
     public void hostMatch(int playerID, Game game){
-        switch (game) {
-            case Game.TicTacToe -> {
-                HostMatch hostMatch = new HostMatch(playerID, Game.TicTacToe);
-                sendMessage(hostMatch);
-            }
-            case Game.Chess -> {
-                HostMatch hostMatch = new HostMatch(playerID, Game.Chess);
-                sendMessage(hostMatch);
-            }
-            case Game.ConnectFour -> {
-                HostMatch hostMatch = new HostMatch(playerID, Game.ConnectFour);
-                sendMessage(hostMatch);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+        HostMatch hostMatch = new HostMatch(playerID, Game.TicTacToe);
+        sendMessage(hostMatch);
     }
 
     /**
      * User wants to unhost a match
      *
-     * @param playerID Player ID
      * @param game Game Name
      */
+    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
     public void unhostMatch(int playerID, Game game){
-        switch (game) {
-            case Game.TicTacToe -> {
-                UnhostMatch unhostMatch = new UnhostMatch(playerID, Game.TicTacToe);
-                sendMessage(unhostMatch);
-            }
-            case Game.Chess -> {
-                UnhostMatch unhostMatch = new UnhostMatch(playerID, Game.Chess);
-                sendMessage(unhostMatch);
-            }
-            case Game.ConnectFour -> {
-                UnhostMatch unhostMatch = new UnhostMatch(playerID, Game.ConnectFour);
-                sendMessage(unhostMatch);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+        UnhostMatch unhostMatch = new UnhostMatch(playerID, Game.TicTacToe);
+        sendMessage(unhostMatch);
     }
 
     /**
      * User wants to join a game in the current system
      *
-     * @param playerID Player ID
-     * @param hostID Host ID
      * @param game Game Name
      */
+    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
     public void joinMatch(int playerID, int hostID, Game game){
         JoinMatch joinMatch = new JoinMatch(playerID, hostID, game);
@@ -403,15 +360,13 @@ public class Client {
     }
 
     /**
-     * User wants to accept a challenge
+     * Accept the selected challenge.
      *
-     * @param game Game Name
-     * @param challengerID Challenger ID
-     * @param challengedID Challenged ID
+     * @param challenge The challenge being accepted
      * @return boolean value whether the request is successful or not
      */
-    public boolean acceptChallenge(Game game, int challengerID, int challengedID) {
-        AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID, game);
+    public boolean acceptChallenge(MatchChallenge challenge) {
+        AcceptChallenge acceptChallenge = new AcceptChallenge(challenge);
         sendMessage(acceptChallenge);
         BooleanResponse booleanResponse;
         try {
@@ -423,73 +378,43 @@ public class Client {
     }
 
     /**
-     * User wants to request a leaderboard
+     * Request a leaderboard from the server.
      *
-     * @param game Game Name
+     * @param game Game with which the leaderboard is associated
      * @return a Leaderboard object
      */
     public Leaderboard requestLeaderboard(Game game) {
-        switch (game) {
-            case Game.TicTacToe -> {
-                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.TicTacToe);
-                sendMessage(requestLeaderboard);
+        RequestLeaderboard requestLeaderboard = new RequestLeaderboard(game);
+        sendMessage(requestLeaderboard);
 
-                ObjectResponse objectResponse;
-                try {
-                    objectResponse = (ObjectResponse) responseQueue.take();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                return (Leaderboard) objectResponse.data();
-            }
-            case Game.Chess -> {
-                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.Chess);
-                sendMessage(requestLeaderboard);
-
-                ObjectResponse objectResponse;
-                try {
-                    objectResponse = (ObjectResponse) responseQueue.take();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                return (Leaderboard) objectResponse.data();
-            }
-            case Game.ConnectFour -> {
-                RequestLeaderboard requestLeaderboard = new RequestLeaderboard(Game.ConnectFour);
-                sendMessage(requestLeaderboard);
-
-                ObjectResponse objectResponse;
-                try {
-                    objectResponse = (ObjectResponse) responseQueue.take();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                return (Leaderboard) objectResponse.data();
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
+        ObjectResponse objectResponse;
+        try {
+            objectResponse = (ObjectResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
+        return (Leaderboard) objectResponse.data();
     }
 
     /**
-     * User sends a chat message to other players
+     * User sends a chat message to other players in the same game
      *
-     * @param playerID Player ID
      * @param message Chat Message Content
      */
-    public void chatMessage(int playerID, String message){
-        ChatMessage chatMessage =  new ChatMessage(playerID, message);
+    public void chatMessage(String message){
+        ChatMessage chatMessage =  new ChatMessage(message);
         sendMessage(chatMessage);
     }
 
     /**
      * User wants to deregister from a challenge
      *
-     * @param game Game Name
-     * @param matchChallenge Match that the user wants to challenge
+     * @param game The game in which to register the challenge
+     * @param challengedUsername The username of the player to challenge
      * @return boolean value whether the request is successful or not
      */
-    public boolean registerChallenge(Game game, MatchChallenge matchChallenge, Integer challengerID, Integer challengedID) {
-        RegisterChallenge registerChallenge = new RegisterChallenge(matchChallenge, challengerID, challengedID, game);
+    public boolean registerChallenge(Game game, String challengedUsername) {
+        RegisterChallenge registerChallenge = new RegisterChallenge(challengedUsername, game);
         sendMessage(registerChallenge);
         BooleanResponse booleanResponse;
         try {
@@ -501,16 +426,14 @@ public class Client {
     }
 
     /**
-     * User wants to deregister from a challenge
+     * User unregisters challenge
      *
-     * @param game Game Name
-     * @param challengerID Challenger ID
-     * @param challengedID Challenged ID
+     * @param challenge The challenge to unregister.
      * @return boolean value whether the request is successful or not
      */
-    public boolean deregisterChallenge(Game game, int challengerID, int challengedID) {
-        DeregisterChallenge deregisterChallenge = new DeregisterChallenge(challengerID, challengedID, game);
-        sendMessage(deregisterChallenge);
+    public boolean unregisterChallenge(MatchChallenge challenge) {
+        var unregisterChallenge = new UnregisterChallenge(challenge);
+        sendMessage(unregisterChallenge);
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
@@ -521,13 +444,12 @@ public class Client {
     }
 
     /**
-     * User wants to forfeit a match
+     * Forfeit the current match the user is in.
      *
-     * @param playerID Player ID
      * @return boolean value whether the request is successful or not
      */
-    public boolean forfeitMatch(int playerID){
-        ForfeitMatch forfeitMatch = new ForfeitMatch(playerID);
+    public boolean forfeitMatch(){
+        ForfeitMatch forfeitMatch = new ForfeitMatch();
         sendMessage(forfeitMatch);
         BooleanResponse booleanResponse;
         try {
@@ -539,28 +461,26 @@ public class Client {
     }
 
     /**
-     * Player wants to move a piece in the game
+     * Player moves a piece in the game
      *
-     * @param playerID Player ID
      * @param fromRow Initial Row
      * @param fromCol Initial Column
      * @param toCol Destination Column
      * @param toRow Destination Row
      */
-    public void movePiece(int playerID, int fromRow, int fromCol, int toCol, int toRow) {
-        MovePiece movePiece = new MovePiece(playerID, fromRow, fromCol, toCol, toRow);
+    public void movePiece(int fromRow, int fromCol, int toCol, int toRow) {
+        MovePiece movePiece = new MovePiece(fromRow, fromCol, toCol, toRow);
         sendMessage(movePiece);
     }
 
     /**
      * User wants to place a piece in the game (Tic-tac-toe)
      *
-     * @param playerID Player ID
      * @param row Row
      * @param col Column
      */
-    public void placePiece(int playerID, int row, int col) {
-        PlacePiece placePiece = new PlacePiece(playerID, row, col);
+    public void placePiece(int row, int col) {
+        PlacePiece placePiece = new PlacePiece(row, col);
         sendMessage(placePiece);
     }
 

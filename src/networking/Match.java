@@ -41,7 +41,6 @@ public class Match {
     }
 
     public void sendInGameMessage(int playerID, ChatMessage m) {
-        // TODO: Send message to opponent
         for (var client : clients) {
             if (client.clientID != playerID){
                 ChatMessageResponse chatMessageResponse = new ChatMessageResponse(m.message());
