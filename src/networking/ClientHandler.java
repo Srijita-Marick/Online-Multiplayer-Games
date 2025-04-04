@@ -64,23 +64,22 @@ public class ClientHandler implements Runnable {
 
                     case RequestLeaderboard m:
                         Game game = m.game();
-                        if (game != null && accountID != -1) {
-                            MatchDatabaseManager matchDB = this.matchDbManager;
-                            ProfileDatabaseManager profileDB = this.profileDbManager;
+                        if (game != null) {
+                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
+                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
 
-                            Leaderboard leaderboard = new Leaderboard(accountID, game, matchDB, profileDB);
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
+                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
+                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
 
-                            ArrayList<GameStatistics> leaderboardData = leaderboard.getSortedByWins(true);
-
-                            String formattedLeaderboard = formatLeaderboardData(leaderboardData);
-                            sendMessage(formattedLeaderboard);
+                            String sortedResponse = formatLeaderboardData(sortedStats);
+                            String filteredResponse = formatLeaderboardData(filteredStats);
+                            sendMessage("Sorted by Wins: " + sortedResponse);
+                            sendMessage("Filtered by Friends: " + filteredResponse);
                         } else {
-                            sendMessage("Invalid request: Game is null or user not logged in.");
+                            sendMessage("Invalid request: Game is null.");
                         }
                         break;
-
-
-
 
                     case FindGame m:
                         Integer playerID = m.playerID();
@@ -92,6 +91,7 @@ public class ClientHandler implements Runnable {
                             sendMessage("Invalid request: Player ID or game is null.");
                         }
                         break;
+
 
 
                     case HostMatch m:
@@ -106,11 +106,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UnhostMatch m:
-                        Integer playerID = m.playerID();
+                        Integer playerID2 = m.playerID();
                         Object gameObj2 = m.game();
-                        if (playerID != null && gameObj2 != null) {
+                        if (playerID2 != null && gameObj2 != null) {
                             String gameName = gameObj2.toString().toLowerCase();
-                            manager.unhostMatch(gameName, playerID);
+                            manager.unhostMatch(gameName, playerID2);
                         } else {
                             sendMessage("Invalid unhost match request. Missing player ID or game.");
                         }
@@ -119,22 +119,22 @@ public class ClientHandler implements Runnable {
                     case JoinMatch m:
                         Integer joiningPlayerID = m.playerID();
                         Integer hostID = m.hostID();
-                        Object gameObj3 = m.game();
-                        if (joiningPlayerID != null && hostID != null && gameObj3 != null) {
-                            String gameName = gameObj3.toString().toLowerCase();
+                        String gameName = m.game().toLowerCase();
+                        if (joiningPlayerID != null && hostID != null && gameName != null && !gameName.isEmpty()) {
                             manager.joinMatch(gameName, joiningPlayerID, hostID);
                         } else {
                             sendMessage("Invalid join match request. Missing required fields.");
                         }
                         break;
 
+
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
                         Object gameObj4 = m.game();
                         if (challengerID != null && challengedID != null && gameObj4 != null) {
-                            String gameName = gameObj4.toString().toLowerCase();
-                            boolean success = manager.registerChallenge(gameName, challengerID, challengedID);
+                            String gameName2 = gameObj4.toString().toLowerCase();
+                            boolean success = manager.registerChallenge(gameName2, challengerID, challengedID);
                             sendMessage(success ? "Challenge registered successfully" : "Failed to register challenge");
                         } else {
                             sendMessage("Invalid register challenge request. Missing required fields.");
@@ -146,8 +146,8 @@ public class ClientHandler implements Runnable {
                         Integer challengedID2 = m.challengedID();
                         Object gameObj5 = m.game();
                         if (challengerID2 != null && challengedID2 != null && gameObj5 != null) {
-                            String gameName = gameObj5.toString().toLowerCase();
-                            boolean success = manager.deregisterChallenge(gameName, challengerID2, challengedID2);
+                            String gameName3 = gameObj5.toString().toLowerCase();
+                            boolean success = manager.deregisterChallenge(gameName3, challengerID2, challengedID2);
                             sendMessage(success ? "Challenge deregistered successfully" : "Failed to deregister challenge");
                         } else {
                             sendMessage("Invalid deregister challenge request. Missing required fields.");
@@ -160,8 +160,8 @@ public class ClientHandler implements Runnable {
                         Integer challengedID3 = m.challengedID();
                         Object gameObj6 = m.game();
                         if (challengerID3 != null && challengedID3 != null && gameObj6 != null) {
-                            String gameName = gameObj6.toString().toLowerCase();
-                            boolean accepted = manager.acceptChallenge(gameName, challengerID3, challengedID3);
+                            String gameName4 = gameObj6.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(gameName4, challengerID3, challengedID3);
                             sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
                         } else {
                             sendMessage("Invalid accept challenge request. Missing required fields.");
@@ -232,18 +232,17 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private String formatLeaderboardData(ArrayList<GameStatistics> data) {
-        // Convert your leaderboard data to a JSON or any other format you use
+    private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
         StringBuilder builder = new StringBuilder();
-        for (GameStatistics stats : data) {
-            builder.append("Player ID: ").append(stats.getAccountID())
-                    .append(", Wins: ").append(stats.getWins())
-                    .append(", Win Rate: ").append(stats.getWinRate())
+        for (GameStatistics stat : stats) {
+            builder.append("Player ID: ").append(stat.getAccountID())
+                    .append(", Wins: ").append(stat.getWins())
+                    .append(", ELO: ").append(stat.getELO())
+                    .append(", Win Rate: ").append(stat.getWinRate())
                     .append("\n");
         }
         return builder.toString();
     }
-
 
 
     public void setMatch(Match match) {
@@ -266,21 +265,13 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public String handleLeaderboardRequest(int accountID, Game game, boolean orderByWins, boolean includeFriends) {
-        MatchDatabaseManager matchDb = new MatchDatabaseManager(); // Assume these managers are initialized somewhere else if necessary.
-        ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
-
-        Leaderboard leaderboard = new Leaderboard(accountID, game, matchDb, profileDb);
-        ArrayList<GameStatistics> stats;
-        if (includeFriends) {
-            stats = leaderboard.getFilteredByFriends(); // Get only friends' stats
-        } else {
-            stats = leaderboard.getSortedByWins(orderByWins); // Get stats sorted by wins
-        }
-
-        return formatLeaderboardData(stats); // Convert data to JSON or another suitable format
+    public boolean handleLeaderboardRequest (Game game){
+        // Call method from leader board
+        // Data type is meant to be Leaderboard
+        // Parameters change too
+        // use this constructor  public Leaderboard(int accountID, Game game, DatabaseManager db)
+        return true;
     }
-
 
     public boolean handleFindGameRequest (Integer playerID, Game game){
         // Call method from match making
