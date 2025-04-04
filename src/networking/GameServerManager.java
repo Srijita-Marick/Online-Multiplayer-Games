@@ -11,6 +11,7 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 public class GameServerManager extends AbstractNetworkManager{
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
@@ -91,36 +92,168 @@ public class GameServerManager extends AbstractNetworkManager{
         return true;
     }
 
-    public boolean hostMatch(int hostID) {
-        // TODO: Call hostMatch in match maker, get the GameController
-
-        return true;
+    public void hostMatch(String gameName, int playerID) {
+        Game game;
+        switch (gameName) {
+            case "tic-tac-toe":
+                game = Game.TicTacToe;
+                break;
+            case "chess":
+                game = Game.Chess;
+                break;
+            case "connect4":
+                game = Game.ConnectFour;
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        GameServerController controller = matchMaker.hostMatch(playerID, game);
+        if (controller == null) {
+            System.out.println("hostMatch failed: Could not create a match for player " + playerID);
+            return;
+        }
+        ClientHandler hostHandler = loggedInClients.get(playerID);
+        if (hostHandler == null) {
+            System.out.println("hostMatch failed: No client handler found for player " + playerID);
+            return;
+        }
+        List<ClientHandler> players = new ArrayList<>();
+        players.add(hostHandler);
+        new Match(controller, players);
     }
 
-    public boolean unhostMatch(int hostID) {
-        // TODO: unhost match in the matchmaker
-        return true;
+
+    public void unhostMatch(String gameName, int playerID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name is null or empty");
+        }
+        try {
+            switch (gameName.toLowerCase()) {
+                case "tic-tac-toe":
+                    if (ticTacToeMatchMaker != null) {
+                        ticTacToeMatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("TicTacToe match maker is not available.");
+                    }
+                    break;
+                case "chess":
+                    if (chessMatchMaker != null) {
+                        chessMatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("Chess match maker is not available.");
+                    }
+                    break;
+                case "connect4":
+                case "connect-four":
+                    if (connect4MatchMaker != null) {
+                        connect4MatchMaker.unhostMatch(playerID);
+                    } else {
+                        System.out.println("Connect4 match maker is not available.");
+                    }
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unsupported game: " + gameName);
+            }
+        } catch (Exception e) {
+            System.out.println("Exception in unhostMatch: " + e.getMessage());
+        }
     }
+
 
     /**
      *
      * @param playerID ID of match host.
      * @return
      */
-    public boolean joinMatch(int playerID) {
-        // TODO: Join match in matchmaker, send message to players?
-        return true;
+    public void joinMatch(String gameName, int playerID, int hostID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        Game game;
+        switch (gameName.toLowerCase()) {
+            case "tic-tac-toe":
+                game = Game.TicTacToe;
+                break;
+            case "chess":
+                game = Game.Chess;
+                break;
+            case "connect4":
+                game = Game.ConnectFour;
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        GameServerController controller = switch (game) {
+            case TicTacToe -> ticTacToeMatchMaker.joinMatch(playerID, hostID);
+            case Chess -> chessMatchMaker.joinMatch(playerID, hostID);
+            case ConnectFour -> connect4MatchMaker.joinMatch(playerID, hostID);
+            default -> null;
+        };
+        if (controller == null) {
+            System.out.println("joinMatch failed: Could not join match for player " + playerID + " with host " + hostID);
+            return;
+        }
+        ClientHandler joiningHandler = loggedInClients.get(playerID);
+        ClientHandler hostHandler = loggedInClients.get(hostID);
+        List<ClientHandler> players = new ArrayList<>();
+        if (hostHandler != null) {
+            players.add(hostHandler);
+        }
+        if (joiningHandler != null) {
+            players.add(joiningHandler);
+        }
+        new Match(controller, players);
     }
 
-    public boolean registerChallenge(int playerID) {
-        // TODO: Register challenge
-        return true;
+
+    public boolean registerChallenge(String gameName, int challengerID, int challengedID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        boolean result;
+        switch (gameName.toLowerCase()) {
+            case "tic-tac-toe":
+                result = ticTacToeMatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            case "chess":
+                result = chessMatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            case "connect4":
+                result = connect4MatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        return result;
     }
 
-    public boolean deregisterChallenge(int clientID) {
-        // TODO: Deregister match in matchmaker
-        return true;
+
+    public boolean deregisterChallenge(String gameName, int challengerID, int challengedID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        boolean result;
+        try {
+            switch (gameName.toLowerCase()) {
+                case "tic-tac-toe":
+                    result = ticTacToeMatchMaker.deregisterChallenge(challengerID, challengedID);
+                    break;
+                case "chess":
+                    result = chessMatchMaker.deregisterChallenge(challengerID, challengedID);
+                    break;
+                case "connect4":
+                    result = connect4MatchMaker.deregisterChallenge(challengerID, challengedID);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unsupported game: " + gameName);
+            }
+        } catch (Exception e) {
+            System.out.println("Exception in deregisterChallenge: " + e.getMessage());
+            result = false;
+        }
+        return result;
     }
+
 
     // TODO: Needs all arguments
     public boolean acceptChallenge(int challengerID) {
