@@ -64,17 +64,9 @@ public class ClientHandler implements Runnable {
                     case RequestLeaderboard m:
                         Game game = m.game();
                         if (game != null) {
-                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
-                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
-
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
-                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
-                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
-
-                            String sortedResponse = formatLeaderboardData(sortedStats);
-                            String filteredResponse = formatLeaderboardData(filteredStats);
-                            sendMessage("Sorted by Wins: " + sortedResponse);
-                            sendMessage("Filtered by Friends: " + filteredResponse);
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDbManager, profileDbManager);
+                            String leaderboardData = formatLeaderboardData(leaderboard.getFilteredByFriends());
+                            sendMessage(leaderboardData);
                         } else {
                             sendMessage("Invalid request: Game is null.");
                         }
@@ -127,10 +119,10 @@ public class ClientHandler implements Runnable {
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
-                        Object gameObj4 = m.game();
-                        if (challengerID != null && challengedID != null && gameObj4 != null) {
-                            String gameName2 = gameObj4.toString().toLowerCase();
-                            manager.registerChallenge(gameName2, challengerID, challengedID);
+                        game = m.game();
+                        if (challengerID != null && challengedID != null && game != null) {
+                            String gameName2 = game.toString().toLowerCase();
+                            manager.registerChallenge(game, challengerID, challengedID);
                             sendMessage("Challenge registered successfully");
                         } else {
                             sendMessage("Invalid register challenge request. Missing required fields.");

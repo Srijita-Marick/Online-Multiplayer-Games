@@ -35,4 +35,12 @@ public class TicTacToeModel extends GameModel {
                 getForwardSlashLineLength(fromX, fromY, piece) >= 3
                 );
     }
+
+    @Override
+    public void placePiece(int atRow, int atCol, Piece piece) {
+        if (getPieceAt(atRow, atCol) != NO_PIECE) {
+            throw new IllegalArgumentException(atRow + ", " + atCol + " is already occupied by a " + getPieceAt(atRow, atCol));
+        }
+        super.placePiece(atRow, atCol, piece);
+    }
 }
