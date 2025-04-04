@@ -35,5 +35,15 @@ public abstract class ChessPiece extends Piece {
 
     public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
 
-    public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
+    //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!isValid(startRow, startCol, endRow, endCol, game)) {
+            return false;
+        }
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+        return true;
+    }
 }
