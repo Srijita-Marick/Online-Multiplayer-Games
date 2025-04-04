@@ -398,21 +398,8 @@ public class Client {
      */
     // TODO: void might be changed into boolean
     public void joinMatch(int playerID, int hostID, Game game){
-        switch (game) {
-            case Game.TicTacToe -> {
-                JoinMatch joinMatch = new JoinMatch(playerID, hostID);
-                sendMessage(joinMatch);
-            }
-            case Game.Chess -> {
-                JoinMatch joinMatch = new JoinMatch(playerID, hostID);
-                sendMessage(joinMatch);
-            }
-            case Game.ConnectFour -> {
-                JoinMatch joinMatch = new JoinMatch(playerID, hostID);
-                sendMessage(joinMatch);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+        JoinMatch joinMatch = new JoinMatch(playerID, hostID, game);
+        sendMessage(joinMatch);
     }
 
     /**
@@ -423,23 +410,9 @@ public class Client {
      * @param challengedID Challenged ID
      * @return boolean value whether the request is successful or not
      */
-    public boolean acceptChallenge(Game game, int challengerID, int challengedID) {
-        switch (game) {
-            // TODO: acceptChallenge might have game as a new parameter
-            case Game.TicTacToe -> {
-                AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID);
-                sendMessage(acceptChallenge);
-            }
-            case Game.Chess -> {
-                AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID);
-                sendMessage(acceptChallenge);
-            }
-            case Game.ConnectFour -> {
-                AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID);
-                sendMessage(acceptChallenge);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+    public boolean acceptChallenge(String game, int challengerID, int challengedID) {
+        AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID, game);
+        sendMessage(acceptChallenge);
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
@@ -515,23 +488,9 @@ public class Client {
      * @param matchChallenge Match that the user wants to challenge
      * @return boolean value whether the request is successful or not
      */
-    public boolean registerChallenge(Game game, MatchChallenge matchChallenge) {
-        switch (game) {
-            // TODO: acceptChallenge might have game as a new parameter
-            case Game.TicTacToe -> {
-                RegisterChallenge registerChallenge = new RegisterChallenge(matchChallenge);
-                sendMessage(registerChallenge);
-            }
-            case Game.Chess -> {
-                RegisterChallenge registerChallenge = new RegisterChallenge(matchChallenge);
-                sendMessage(registerChallenge);
-            }
-            case Game.ConnectFour -> {
-                RegisterChallenge registerChallenge = new RegisterChallenge(matchChallenge);
-                sendMessage(registerChallenge);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+    public boolean registerChallenge(Game game, MatchChallenge matchChallenge, Integer challengerID, Integer challengedID) {
+        RegisterChallenge registerChallenge = new RegisterChallenge(matchChallenge, challengerID, challengedID, game);
+        sendMessage(registerChallenge);
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
@@ -550,22 +509,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean deregisterChallenge(Game game, int challengerID, int challengedID) {
-        switch (game) {
-            // TODO: acceptChallenge might have game as a new parameter
-            case Game.TicTacToe -> {
-                DeregisterChallenge deregisterChallenge = new DeregisterChallenge(challengerID, challengedID);
-                sendMessage(deregisterChallenge);
-            }
-            case Game.Chess -> {
-                DeregisterChallenge deregisterChallenge = new DeregisterChallenge(challengerID, challengedID);
-                sendMessage(deregisterChallenge);
-            }
-            case Game.ConnectFour -> {
-                DeregisterChallenge deregisterChallenge = new DeregisterChallenge(challengerID, challengedID);
-                sendMessage(deregisterChallenge);
-            }
-            default -> throw new IllegalStateException("Unexpected value: " + game);
-        }
+        DeregisterChallenge deregisterChallenge = new DeregisterChallenge(challengerID, challengedID, game);
+        sendMessage(deregisterChallenge);
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
