@@ -166,9 +166,9 @@ public class GameServerManager extends AbstractNetworkManager{
             default -> throw new IllegalArgumentException("Unsupported game: " + gameName);
         };
         GameServerController controller = switch (game) {
-            case TicTacToe -> ticTacToeMatchMaker.joinMatch(playerID, hostID);
-            case Chess -> chessMatchMaker.joinMatch(playerID, hostID);
-            case ConnectFour -> connect4MatchMaker.joinMatch(playerID, hostID);
+            case TicTacToe -> MatchMaker.joinMatch(playerID, hostID, game);
+            case Chess -> MatchMaker.joinMatch(playerID, hostID, game);
+            case ConnectFour -> MatchMaker.joinMatch(playerID, hostID, game);
             default -> null;
         };
         if (controller == null) {
@@ -224,8 +224,6 @@ public class GameServerManager extends AbstractNetworkManager{
                 throw new IllegalArgumentException("Unsupported game: " + gameName);
         }
     }
-
-
 
     // TODO: Needs all arguments
     public boolean acceptChallenge(String gameName, int challengerID, int challengedID) {

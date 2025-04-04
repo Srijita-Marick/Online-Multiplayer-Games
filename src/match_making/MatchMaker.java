@@ -16,7 +16,7 @@ import static networking.MatchDatabaseManager.getPlayerELO;
 import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
-    private ArrayList<Integer> hosts;
+    private static ArrayList<Integer> hosts;
     private static ArrayList<MatchChallenge> challenges;
 
     /**
@@ -146,7 +146,7 @@ public class MatchMaker {
      * @return status
      *      return a boolean statement to networking
      */
-    public GameServerController joinMatch(int playerID, int hostID, Game game){
+    public static GameServerController joinMatch(int playerID, int hostID, Game game){
         if (!hosts.contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
             throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
@@ -189,7 +189,6 @@ public class MatchMaker {
 
     /**
      * Creates the GameServerController to host the match between two players.
-     * @param challenge The challenge being accepted.
      * @return A GameServerController that hosts the match for the two players.
      */
     public static GameServerController acceptChallenge(int challengerID, int challengedID) {
