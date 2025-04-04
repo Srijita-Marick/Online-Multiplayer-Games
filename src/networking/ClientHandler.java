@@ -59,19 +59,20 @@ public class ClientHandler implements Runnable {
                         updateProfile(m.username(), m.bio());
 
                     case RequestLeaderboard m:
+
+
+
+                    case FindGame m:
+                        Integer playerID = m.playerID();
                         Game game = m.game();
-                        if (game != null) {
-                            handleLeaderboardRequest(m.game());
+                        if (playerID != null && game != null) {
+                            boolean success = manager.requestMatch(playerID, game);
+                            sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
+                        } else {
+                            sendMessage("Invalid request: Player ID or game is null.");
                         }
                         break;
 
-                    case FindGame m:
-                        Integer playerid = m.playerID();
-                        Game findgame = m.game();
-                        if (playerid != null && findgame != null) {
-                            handleFindGameRequest(m.playerID(), m.game());
-                        }
-                        break;
 
                     case HostMatch m:
                         Integer hostPlayerID = m.playerID();
