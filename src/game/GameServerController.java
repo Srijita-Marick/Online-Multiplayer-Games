@@ -21,9 +21,9 @@ public abstract class GameServerController {
      */
     protected final long timeStart;
     /**
-     * Boolean that is true while the game is in play.
+     * Enum representing the current status of the game.
      */
-    protected boolean playing;
+    protected GameStatus status;
     /**
      * The amount of turns played in this game.
      */
@@ -39,15 +39,7 @@ public abstract class GameServerController {
         this.players = new PlayerControllerList(maxPlayers);
         this.turnsPlayed = 0;
         this.timeStart = System.currentTimeMillis();
-    }
-
-    /**
-     * Is the game still being played? I.e., is the game not over?
-     * @return True, iff the game is ongoing.
-     */
-    @Deprecated
-    public boolean isPlaying() {
-        return playing;
+        this.status = GameStatus.PLAYING;
     }
 
     /**
@@ -64,7 +56,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(model.getBoard(), players.current().playerID());
+        return new GameState(model.getBoard(), players.current(), status);
     }
 
     /**
@@ -76,7 +68,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     protected GameState getGameState(Exception error) {
-        return new GameState(model.getBoard(), players.current().playerID(), error);
+        return new GameState(model.getBoard(), players.current(), status, error);
     }
 
     /**
