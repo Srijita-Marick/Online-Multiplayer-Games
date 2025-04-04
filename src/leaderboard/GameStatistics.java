@@ -4,10 +4,8 @@ import match_making.Game; // This isn't where I'd like it to be, perhaps we move
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-
-import static networking.MatchDatabaseManager.getGameWins;
-import static networking.MatchDatabaseManager.getPlayerELO;
 
 public class GameStatistics {
     private final Integer accountID;
@@ -16,6 +14,7 @@ public class GameStatistics {
     private final Integer gamesPlayed;
     private final Integer timePlayed;
     private float winRate;
+    private final ArrayList<Integer> friendIDs;
 
     /**
      * Construct based on account ID and game. This should only be used on the server side since
@@ -23,12 +22,16 @@ public class GameStatistics {
      * @param accountID Globally unique identifier of a user's account.
      * @param game Identifier of a game.
      */
-    public GameStatistics(Integer accountID, Game game) {
+    public GameStatistics(Integer accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        this.wins = getGameWins(accountID, game);
-        this.elo = getPlayerELO(accountID, game);
-        this.gamesPlayed = MatchDatabaseManager.getGamesPlayed(accountID, game);
-        this.timePlayed = MatchDatabaseManager.getTimePlayed(accountID, game);
+        this.wins = matchDB.getGameWins(accountID, game);
+        this.elo = matchDB.getPlayerELO(accountID, game);
+        this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
+        this.timePlayed = matchDB.getTimePlayed(accountID, game);
+        this.friendIDs = new ArrayList<>();
+        for (var ID : profileDB.getFriendList(accountID)) {
+            this.friendIDs.add(ID);
+        }
     }
 
     public Integer getWins() {
@@ -41,8 +44,7 @@ public class GameStatistics {
      * @return Whether the other user is the friend of the owner of this GameStatistics object.
      */
     public boolean isFriend(int otherUserID) {
-        int[] friends = ProfileDatabaseManager.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
-        return Arrays.stream(friends).anyMatch(id -> id == otherUserID);
+        return friendIDs.contains(otherUserID);
     }
 
     public Integer getGamesPlayed() {
