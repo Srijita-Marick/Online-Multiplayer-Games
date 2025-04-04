@@ -121,10 +121,10 @@ public class ClientHandler implements Runnable {
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
-                        Object gameObj4 = m.game();
-                        if (challengerID != null && challengedID != null && gameObj4 != null) {
-                            String gameName2 = gameObj4.toString().toLowerCase();
-                            manager.registerChallenge(gameName2, challengerID, challengedID);
+                        game = m.game();
+                        if (challengerID != null && challengedID != null && game != null) {
+                            String gameName2 = game.toString().toLowerCase();
+                            manager.registerChallenge(game, challengerID, challengedID);
                             sendMessage("Challenge registered successfully");
                         } else {
                             sendMessage("Invalid register challenge request. Missing required fields.");
