@@ -1,8 +1,6 @@
 package profile;
 
-// Import necessary classes for networking and I/O operations.
 import networking.AbstractDatabaseManager;
-import networking.ClientHandler;
 import networking.ProfileDatabaseManager;
 import profile.EmailManager;
 import profile.PasswordManager;
@@ -58,94 +56,7 @@ public class ProfileSettings {
         // Save the passed ClientHandler for later use (e.g., in logout).
     }
 
-    /**
-     * Helper method to check if a given new username is unique in the CSV database.
-     *
-     * @param currentPlayerID the player's current ID
-     * @param newUserName the new username to be checked
-     * @return true if the username is unique; false otherwise
-     */
-    private boolean isUsernameUnique(int currentPlayerID, String newUserName) {
-        String[] holder = AbstractDatabaseManager.getAllUsernames();
-        for (String username : holder) {
-            if (username.equals(newUserName)) {
-                return false; // Username already exists
-            }
-        }
-        return true; // Username is unique
-    }
 
-//    private boolean isUsernameUnique(int currentPlayerID, String newUserName) {
-//        // Open the profile CSV file for reading using try-with-resources.
-//        try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
-//            String line;
-//            // Read the file line by line.
-//            while ((line = br.readLine()) != null) {
-//                // Split the CSV line into fields.
-//                String[] fields = line.split("~");
-//                // Ensure the record has the required number of fields.
-//                if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-//                    fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
-//                }
-//                // If record is complete, check the username.
-//                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-//                    int id = Integer.parseInt(fields[0]); // Player ID from CSV.
-//                    String username = fields[1];           // Username from CSV.
-//                    // If the id is not the current user's and the username matches (ignoring case), return false.
-//                    if (id != currentPlayerID && username.equalsIgnoreCase(newUserName)) {
-//                        return false;
-//                    }
-//                }
-//            }
-//        } catch (IOException e) {
-//            // If an error occurs during file reading, log it and return false.
-//            System.out.println("Error reading username for uniqueness check: " + e.getMessage());
-//            return false;
-//        }
-//        // If no matching username is found, return true.
-//        return true;
-//    }
-
-    /**
-     * Helper method to check if a given new email is unique in the CSV database.
-     *
-     * @param currentPlayerID the player's current ID
-     * @param newEmail the new email to be checked
-     * @return true if the email is unique; false otherwise
-     */
-    private boolean isEmailUnique(int currentPlayerID, String newEmail){
-        String[] holder = AbstractDatabaseManager.getAllEmails();
-
-    }
-//    private boolean isEmailUnique(int currentPlayerID, String newEmail) {
-//        // Open the profile CSV file for reading.
-//        try (BufferedReader br = new BufferedReader(new FileReader(PROFILE_FILE))) {
-//            String line;
-//            // Read the CSV file line by line.
-//            while ((line = br.readLine()) != null) {
-//                String[] fields = line.split("~");
-//                // Ensure that we have the required number of fields.
-//                if (fields.length < ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-//                    fields = Arrays.copyOf(fields, ProfileDatabaseManager.TOTAL_VALUES_PROFILE);
-//                }
-//                // Check the email field if record is complete.
-//                if (fields.length == ProfileDatabaseManager.TOTAL_VALUES_PROFILE) {
-//                    int id = Integer.parseInt(fields[0]);
-//                    String email = fields[3];
-//                    // If the id is not current and the email matches (ignoring case), return false.
-//                    if (id != currentPlayerID && email.equalsIgnoreCase(newEmail)) {
-//                        return false;
-//                    }
-//                }
-//            }
-//        } catch (IOException e) {
-//            // Print any IOException error message.
-//            System.out.println("Error reading email for uniqueness check: " + e.getMessage());
-//            return false;
-//        }
-//        // Return true if no duplicate email is found.
-//        return true;
-//    }
 
     /**
      * Helper method that deletes a profile record from the CSV file for a given player.
@@ -268,7 +179,7 @@ public class ProfileSettings {
             return false;
         }
         // Check if the new username is unique.
-        if (!isUsernameUnique(playerID, newUserName)) {
+        if (!AbstractDatabaseManager.isUsernameUnique(playerID, newUserName)) {
             return false;
         }
         // Update the username in the database and return the success status.
@@ -298,7 +209,7 @@ public class ProfileSettings {
             return false;
         }
         // Check if the email is unique.
-        if (!isEmailUnique(playerID, newEmail)) {
+        if (!AbstractDatabaseManager.isEmailUnique(playerID, newEmail)) {
             return false;
         }
         // If no verification code is provided, generate one and send it.
