@@ -121,7 +121,18 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case DeregisterChallenge m:
-                        manager.deregisterChallenge(clientID);
+                        Integer challengerID = m.challengerID();
+                        Integer challengedID = m.challengedID();
+                        Object gameObj = m.game();
+                        if (challengerID != null && challengedID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            boolean success = manager.deregisterChallenge(gameName, challengerID, challengedID);
+                            sendMessage(success ? "Challenge deregistered successfully" : "Failed to deregister challenge");
+                        } else {
+                            sendMessage("Invalid deregister challenge request. Missing required fields.");
+                        }
+                        break;
+
 
                     case AcceptChallenge m:
                         manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
