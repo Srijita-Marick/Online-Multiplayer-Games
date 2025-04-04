@@ -16,8 +16,8 @@ import static networking.MatchDatabaseManager.getPlayerELO;
 import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
-    private ArrayList<Integer> hosts;
-    private ArrayList<MatchChallenge> challenges;
+    private static ArrayList<Integer> hosts;
+    private static ArrayList<MatchChallenge> challenges;
 
     /**
      * Adds the requesting player to the queue and searches for a match. Returns immediately if
@@ -105,7 +105,7 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
+    public static GameServerController getGameController(int player1ID, int player2ID, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
@@ -146,7 +146,7 @@ public class MatchMaker {
      * @return status
      *      return a boolean statement to networking
      */
-    public GameServerController joinMatch(int playerID, int hostID, Game game){
+    public static GameServerController joinMatch(int playerID, int hostID, Game game){
         if (!hosts.contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
             throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
@@ -166,11 +166,11 @@ public class MatchMaker {
      * @param challengerID ID of the challenging player.
      * @param challengedID ID of the player being challenged.
      */
-    public void registerChallenge(int challengerID, int challengedID) {
+    public static void registerChallenge(int challengerID, int challengedID) {
         challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
-    public void deregisterChallenge(int challengerID, int challengedID) {
+    public static void deregisterChallenge(int challengerID, int challengedID) {
         challenges.removeIf(c
                 -> c.getChallengerID() == challengerID && c.getChallengedID() == challengedID);
     }
@@ -189,19 +189,22 @@ public class MatchMaker {
 
     /**
      * Creates the GameServerController to host the match between two players.
-     * @param challenge The challenge being accepted.
      * @return A GameServerController that hosts the match for the two players.
      */
-    public GameServerController acceptChallenge(MatchChallenge challenge) {
-        if (!challenges.contains(challenge))
-            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
-
+    public static GameServerController acceptChallenge(int challengerID, int challengedID) {
+        Optional<MatchChallenge> optChallenge = challenges.stream()
+                .filter(ch -> ch.getChallengerID() == challengerID && ch.getChallengedID() == challengedID)
+                .findFirst();
+        if (!optChallenge.isPresent()) {
+            throw new MatchNotFoundException("Failed to find challenge from player ID " + challengerID + " to " + challengedID, challengerID);
+        }
+        MatchChallenge challenge = optChallenge.get();
         GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
         if (controller == null) {
             return null;
         }
-
         challenges.remove(challenge);
         return controller;
     }
+
 }

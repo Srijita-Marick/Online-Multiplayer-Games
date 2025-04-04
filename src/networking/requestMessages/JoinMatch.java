@@ -7,5 +7,6 @@ import java.io.Serializable;
  * @param playerID ID of the player requesting to join
  * @param hostID ID of the player who they are attempting to join
  */
-public record JoinMatch(Integer playerID, Integer hostID) implements Serializable {
+public record JoinMatch(Integer playerID, Integer hostID, String game) implements Serializable {
+
 }

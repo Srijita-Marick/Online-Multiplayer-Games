@@ -3,8 +3,13 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
+import leaderboard.GameStatistics;
+import leaderboard.Leaderboard;
+import match_making.Game;
 import networking.requestMessages.*;
 import org.json.JSONObject;
+
+import java.util.ArrayList;
 import java.util.Map;
 
 public class ClientHandler implements Runnable {
@@ -54,73 +59,188 @@ public class ClientHandler implements Runnable {
         try {
             if (loggedIn) {
                 switch (message) {
-                    case UpdateProfile m:
+                    case UpdateBio m:
                         updateProfile(m.username(), m.bio());
+
                     case RequestLeaderboard m:
+                        Game game = m.game();
+                        if (game != null) {
+                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
+                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
+                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
+                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
+
+                            String sortedResponse = formatLeaderboardData(sortedStats);
+                            String filteredResponse = formatLeaderboardData(filteredStats);
+                            sendMessage("Sorted by Wins: " + sortedResponse);
+                            sendMessage("Filtered by Friends: " + filteredResponse);
+                        } else {
+                            sendMessage("Invalid request: Game is null.");
+                        }
+                        break;
+
                     case FindGame m:
-                        manager.requestMatch(clientID, (String) msg.dataMap().get("Game"));
+                        Integer playerID = m.playerID();
+                        Game game3 = m.game();
+                        if (playerID != null && game3 != null) {
+                            boolean success = manager.requestMatch(playerID, game3);
+                            sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
+                        } else {
+                            sendMessage("Invalid request: Player ID or game is null.");
+                        }
+                        break;
+
                     case HostMatch m:
-                        manager.hostMatch(clientID);
+                        Integer hostPlayerID = m.playerID();
+                        Object gameObj = m.game();
+                        if (hostPlayerID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            manager.hostMatch(gameName, hostPlayerID);
+                        } else {
+                            sendMessage("Invalid host match request. Missing game or player ID.");
+                        }
+                        break;
+
                     case UnhostMatch m:
-                        manager.unhostMatch(clientID);
+                        Integer playerID2 = m.playerID();
+                        Object gameObj2 = m.game();
+                        if (playerID2 != null && gameObj2 != null) {
+                            String gameName = gameObj2.toString().toLowerCase();
+                            manager.unhostMatch(gameName, playerID2);
+                        } else {
+                            sendMessage("Invalid unhost match request. Missing player ID or game.");
+                        }
+                        break;
+
                     case JoinMatch m:
-                        manager.joinMatch((Integer) msg.dataMap().get("HostID"));
+                        Integer joiningPlayerID = m.playerID();
+                        Integer hostID = m.hostID();
+                        String gameName = m.game().toLowerCase();
+                        if (joiningPlayerID != null && hostID != null && gameName != null && !gameName.isEmpty()) {
+                            manager.joinMatch(gameName, joiningPlayerID, hostID);
+                        } else {
+                            sendMessage("Invalid join match request. Missing required fields.");
+                        }
+                        break;
+
                     case RegisterChallenge m:
-                        manager.registerChallenge(clientID);
+                        Integer challengerID = m.challengerID();
+                        Integer challengedID = m.challengedID();
+                        Object gameObj4 = m.game();
+                        if (challengerID != null && challengedID != null && gameObj4 != null) {
+                            String gameName2 = gameObj4.toString().toLowerCase();
+                            manager.registerChallenge(gameName2, challengerID, challengedID);
+                            sendMessage("Challenge registered successfully");
+                        } else {
+                            sendMessage("Invalid register challenge request. Missing required fields.");
+                        }
+                        break;
+
                     case DeregisterChallenge m:
-                        manager.deregisterChallenge(clientID);
+                        Integer challengerID2 = m.challengerID();
+                        Integer challengedID2 = m.challengedID();
+                        Object gameObj5 = m.game();
+                        if (challengerID2 != null && challengedID2 != null && gameObj5 != null) {
+                            String gameName3 = gameObj5.toString().toLowerCase();
+                            manager.deregisterChallenge(gameName3, challengerID2, challengedID2);
+                            sendMessage("Challenge deregistered successfully");
+                        } else {
+                            sendMessage("Invalid deregister challenge request. Missing required fields.");
+                        }
+                        break;
+
+
                     case AcceptChallenge m:
-                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                        Integer challengerID3 = m.challengerID();
+                        Integer challengedID3 = m.challengedID();
+                        Object gameObj6 = m.game();
+                        if (challengerID3 != null && challengedID3 != null && gameObj6 != null) {
+                            String gameName4 = gameObj6.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(gameName4, challengerID3, challengedID3);
+                            sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+                        } else {
+                            sendMessage("Invalid accept challenge request. Missing required fields.");
+                        }
+                        break;
+
+
                     case MovePiece m:
                         match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
                         break;
+
                     case PlacePiece m:
+
                     case ForfeitMatch m:
                         match.forfeitMatch(clientID);
+
                     case ChatMessage m:
                         match.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
                         break;
+
                     default:
                         sendMessage("Invalid action: " + msg.type());
                         break;
                 }
             }
             else {
-                /*switch (message) {
-                    case "LOGIN":
-                        if (msg.dataMap().containsKey("username") && msg.dataMap().containsKey("password")) {
-                            String username = (String) msg.dataMap().get("username");
-                            String password = (String) msg.dataMap().get("password");
-                            if (username != null && password != null) {
-                                boolean loginSuccess = userLogin(username, password);
-                                if (loginSuccess) { loggedIn = true; }
-                                // TODO: The following sending message line to be updated
-                                sendMessage(loginSuccess ? "Login successful" : "Login failed");
-                            } else {
-                                // TODO: The following sending message line to be updated
-                                sendMessage("Invalid data types for login");
+                switch (message) {
+                    case LogIn m:
+                        String loginUsername = m.username();
+                        String loginPassword = m.password();
+
+                        if (loginUsername != null && loginPassword != null) {
+                            boolean loginSuccess = userLogin(loginUsername, loginPassword);
+                            if (loginSuccess) {
+                                loggedIn = true;
                             }
+                            sendMessage(loginSuccess ? "Login successful" : "Login failed");
                         } else {
-                            sendMessage("Missing required fields for login");
+                            sendMessage("Invalid login request. Username or password cannot be null.");
                         }
                         break;
-                    case "REGISTER":
-                        boolean registerSuccess = userRegister(msg.dataMap());
-                        if (registerSuccess) { loggedIn = true; }
-                        // TODO: The following sending message line to be updated
-                        sendMessage(registerSuccess ? "Register successful" : "Register failed");
+
+                    case Register m:
+                        String email = m.email();
+                        String password = m.password();
+                        String username = m.user();
+                        String confirmPass = m.confirmPass();
+
+                        if (email != null && password != null && username != null && confirmPass != null) {
+                            if (!password.equals(confirmPass)) {
+                                sendMessage("Registration failed: Passwords do not match.");
+                            } else {
+                                boolean registrationSuccess = userRegister(email, password, username, confirmPass);
+                                sendMessage(registrationSuccess ? "Registration successful" : "Registration failed");
+                            }
+                        } else {
+                            sendMessage("Invalid registration request. All fields must be provided.");
+                        }
                         break;
                     default:
-                        throw new IllegalStateException("Cannot handle " + msg.type() + ". Not logged in.");
-                }*/
+                        sendMessage("Not logged in, Please log in first.");
+                        break;
+                }
             }
+
         } catch (Exception e) {
-            JSONObject errorResponse = new JSONObject();
-            errorResponse.put("responseType", "ERROR");
-            errorResponse.put("message", "Failed to handle client request: " + e.getMessage());
-            sendMessage(errorResponse.toString());
+           sendMessage("Failed to handle client request: " + e.getMessage());
         }
     }
+
+    private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
+        StringBuilder builder = new StringBuilder();
+        for (GameStatistics stat : stats) {
+            builder.append("Player ID: ").append(stat.getAccountID())
+                    .append(", Wins: ").append(stat.getWins())
+                    .append(", ELO: ").append(stat.getELO())
+                    .append(", Win Rate: ").append(stat.getWinRate())
+                    .append("\n");
+        }
+        return builder.toString();
+    }
+
 
     public void setMatch(Match match) {
         this.match = match;
@@ -136,25 +256,47 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean userRegister(Map<String, Object> dataMap) {
-        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
-            String email = (String) dataMap.get("email");
-            String user = (String) dataMap.get("username");
-            String pass = (String) dataMap.get("password");
-            String confirmPass = (String) dataMap.get("confirmPass");
-
-            if (email != null && user != null && pass != null && confirmPass != null) {
-                // TODO: Do registration here
-                boolean registerSuccess = true;
-                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
-            } else {
-                sendMessage("Invalid data types for registration");
-            }
-        } else {
-            sendMessage("Missing required fields for registration");
-        }
+    public boolean userRegister(String email, String password, String user, String confirmPass) {
+        // Calls authentication methods for register
+        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
         return true;
     }
+
+    public boolean handleLeaderboardRequest (Game game){
+        // Call method from leader board
+        // Data type is meant to be Leaderboard
+        // Parameters change too
+        // use this constructor  public Leaderboard(int accountID, Game game, DatabaseManager db)
+        return true;
+    }
+
+    public boolean handleFindGameRequest (Integer playerID, Game game){
+        // Call method from match making
+        // boolean result = MatchMaking.findMatch(int player1ID, Game game)
+        // Return type in match making class is GameServerController, but we're using boolean
+        // Need to look into that
+        return true;
+    }
+
+//    public boolean userRegister(Map<String, Object> dataMap) {
+//        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
+//            String email = (String) dataMap.get("email");
+//            String user = (String) dataMap.get("username");
+//            String pass = (String) dataMap.get("password");
+//            String confirmPass = (String) dataMap.get("confirmPass");
+//
+//            if (email != null && user != null && pass != null && confirmPass != null) {
+//                // TODO: Do registration here
+//                boolean registerSuccess = true;
+//                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
+//            } else {
+//                sendMessage("Invalid data types for registration");
+//            }
+//        } else {
+//            sendMessage("Missing required fields for registration");
+//        }
+//        return true;
+//    }
 
     public boolean updateProfile(String username, String newBio) {
         // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);

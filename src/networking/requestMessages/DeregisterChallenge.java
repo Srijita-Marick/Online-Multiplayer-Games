@@ -7,5 +7,5 @@ import java.io.Serializable;
  * @param challengerID the challenger ID
  * @param challengedID the challenged ID
  */
-public record DeregisterChallenge(Integer challengerID, Integer challengedID) implements Serializable {
+public record DeregisterChallenge(Integer challengerID, Integer challengedID, String game) implements Serializable {
 }
