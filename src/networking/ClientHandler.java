@@ -289,10 +289,19 @@ public class ClientHandler implements Runnable {
         }
     }
 
+
     public void setMatch(Match match) {
         this.match = match;
     }
 
+
+    /**
+     ** Authenticates the user based on username and password.
+     * This method calls the authentication methods from UserAuthentication class
+     * @param username User entered name
+     * @param password User entered password
+     * @return true if the user is successfully authenticated and logged in, false otherwise.
+     */
     public boolean userLogin(String username, String password) {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
@@ -303,6 +312,15 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
+    /**
+     * Registers a new user
+     * Calls the registration method to register the new user
+     * @param email The email of the new user
+     * @param password User entered a password
+     * @param user User entered a username
+     * @param confirmPass User enters password to confirm
+     * @return True is signup was successful, otherwise false
+     */
     // TODO: Done, just need merging to integrate
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
@@ -310,6 +328,13 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
+
+    /**
+     *Will try to find a game match based on the player ID
+     * @param playerID PlayerID of the player that is requesting the match
+     * @param game The game the player plays
+     * @return true if successfully found playerID in matching making, otherwise false
+     */
     public boolean handleFindGameRequest (Integer playerID, Game game){
         // Call method from match making
         // boolean result = MatchMaking.findMatch(int player1ID, Game game)
@@ -318,7 +343,12 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-
+    /**
+     * Update the user profile bio
+     * @param username Username of the user
+     * @param newBio The new changed Bio of the user
+     * @return True when successfully changed the bio of the user profile, otherwise false
+     */
     // TODO: Done, just need merging to integrate
     public boolean updateBio(String username, String newBio) {
         // Call the profile update method for update bio
@@ -326,25 +356,51 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
+    /**
+     * Updates the email of the user profile
+     * @param userId The current userID of the user
+     * @param newEmail The new email the user
+     * @param verificationCodeProvided Verification code sent to the user to authenticate
+     * @return True when successfully changed the profile setting of the new email, otherwise false
+     */
     public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
         // Call the profile update method for update email
         // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
         return true;
     }
 
+    /**
+     * Updated password of the user
+     * @param userId The current userID of the user
+     * @param currentPassword The current password of the user
+     * @param newPassword The new password the user
+     * @param retypeNewPassword Retyping the new password of the user
+     * @return True when password has been successfully changed in the user profile
+     */
     public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
         return true;
     }
 
-
+    /**
+     * Updates the username of the user
+     * @param userId The current userID
+     * @param newUserName The new UserName of the user
+     * @return True when successfully changed the username of the user profile
+     */
     public boolean updateUsername(String userId, String newUserName){
         // Call the profile update method for update username
         // boolean result = ProfileSettings.editUsername(userId, newUserName);
         return true;
     }
 
+    /**
+     * Updating the user Avatar
+     * @param userId The current userID
+     * @param newAvatar The new Avatar of the user
+     * @return True when avatar has been successfully changed in user profile settign
+     */
     public boolean updateAvatar(String userId, String newAvatar){
         // Call the profile update method for update avatar
         // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
