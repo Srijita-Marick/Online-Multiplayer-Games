@@ -107,7 +107,8 @@ class MatchMakerTest {
 
     @Test
     void getOpponentTest_EmptyQueueList_ExpectNegative1Return(){
-        
+
     }
+
 
 }
