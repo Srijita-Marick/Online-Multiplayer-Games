@@ -17,7 +17,7 @@ public class ProfileDatabaseManagerTest {
     private final int testPlayerId2 = 222222222;
     private final int fakePlayerID = 333333333;
 
-
+    ProfileDatabaseManager manager = new ProfileDatabaseManager();
     @BeforeAll
     static void setUpBeforeClass() throws Exception {
         AbstractDatabaseManager.backupAndClearDatabase();
@@ -39,154 +39,244 @@ public class ProfileDatabaseManagerTest {
 
     @Test
     public void getAndSetPlayerUsername() {
-        ProfileDatabaseManager.setPlayerUsername(testPlayerId1,"Player1");
-        assertEquals("Player1", ProfileDatabaseManager.getPlayerUsername(testPlayerId1));
+        manager.setPlayerUsername(testPlayerId1,"Player1");
+        assertEquals("Player1", manager.getPlayerUsername(testPlayerId1));
     }
     @Test
     public void defaultPlayerUsername() {
-        assertNull(ProfileDatabaseManager.getPlayerUsername(testPlayerId1));
+        assertNull(manager.getPlayerUsername(testPlayerId1));
     }
     @Test
     public void setUsernameWithNoPlayer() {
-        assertEquals(-1, ProfileDatabaseManager.setPlayerUsername(fakePlayerID, "NoPlayer"));
+        assertEquals(-1, manager.setPlayerUsername(fakePlayerID, "NoPlayer"));
     }
 
 
     @Test
     public void getAndSetPlayerPass() throws Exception {
-        ProfileDatabaseManager.setPlayerPass(testPlayerId1,"Player1Pass");
-        assertEquals("Player1Pass", ProfileDatabaseManager.getPlayerPass(testPlayerId1));
+        manager.setPlayerPass(testPlayerId1,"Player1Pass");
+        assertEquals("Player1Pass", manager.getPlayerPass(testPlayerId1));
     }
     @Test
     public void defaultPlayerPass() throws Exception {
-        System.out.println(ProfileDatabaseManager.getPlayerPass(testPlayerId1));
-        assertNull(ProfileDatabaseManager.getPlayerPass(testPlayerId1));
+        System.out.println(manager.getPlayerPass(testPlayerId1));
+        assertNull(manager.getPlayerPass(testPlayerId1));
     }
     @Test
     public void setPassWithNoPlayer() {
-        assertEquals(-1, ProfileDatabaseManager.setPlayerPass(fakePlayerID, "NoPass"));
+        assertEquals(-1, manager.setPlayerPass(fakePlayerID, "NoPass"));
     }
 
 
     @Test
     public void getAndSetEmail() throws Exception {
-        ProfileDatabaseManager.setEmail(testPlayerId1,"Player1@gmail.com");
-        assertEquals("Player1@gmail.com", ProfileDatabaseManager.getEmail(testPlayerId1));
+        manager.setEmail(testPlayerId1,"Player1@gmail.com");
+        assertEquals("Player1@gmail.com", manager.getEmail(testPlayerId1));
     }
     @Test
     public void defaultEmail() throws Exception {
-        assertNull(ProfileDatabaseManager.getEmail(testPlayerId1));
+        assertNull(manager.getEmail(testPlayerId1));
     }
     @Test
     public void setEmailWithNoPlayer() {
-        assertEquals(-1, ProfileDatabaseManager.setEmail(fakePlayerID, "NoEmail@gmail.com"));
+        assertEquals(-1, manager.setEmail(fakePlayerID, "NoEmail@gmail.com"));
     }
 
 
     @Test
     public void getAndSetBio() throws Exception {
-        ProfileDatabaseManager.setBio(testPlayerId1,"This is my bio");
-        assertEquals("This is my bio", ProfileDatabaseManager.getBio(testPlayerId1));
+        manager.setBio(testPlayerId1,"This is my bio");
+        assertEquals("This is my bio", manager.getBio(testPlayerId1));
     }
     @Test
     public void defaultBio() throws Exception {
-        assertNull(ProfileDatabaseManager.getBio(testPlayerId1));
+        assertNull(manager.getBio(testPlayerId1));
     }
     @Test
     public void setBioWithNoPlayer() {
-        assertEquals(-1, ProfileDatabaseManager.setBio(fakePlayerID, "No bio"));
+        assertEquals(-1, manager.setBio(fakePlayerID, "No bio"));
+    }
+
+    @Test
+    public void getAndSetAvatar() throws Exception {
+        manager.setAvatar(testPlayerId1,1);
+        assertEquals(1, manager.getAvatar(testPlayerId1));
+    }
+    @Test
+    public void defaultAvatar() throws Exception {
+        assertEquals(-1, manager.getAvatar(testPlayerId1));;
+    }
+    @Test
+    public void setAvatarWithNoPlayer() {
+        assertEquals(-1, manager.setAvatar(fakePlayerID, 1));
     }
 
 
     @Test
     public void getAndSetFriendsList() throws Exception {
-        ProfileDatabaseManager.setFriendList(testPlayerId1,new int[]{122334455,988776655});
-        assertEquals(122334455, ProfileDatabaseManager.getFriendList(testPlayerId1)[0]);
-        assertEquals(988776655, ProfileDatabaseManager.getFriendList(testPlayerId1)[1]);
+        manager.setFriendList(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, manager.getFriendList(testPlayerId1)[0]);
+        assertEquals(988776655, manager.getFriendList(testPlayerId1)[1]);
 
     }
     @Test
     public void defaultFriendsList() throws Exception {
-        assertEquals(0,ProfileDatabaseManager.getFriendList(testPlayerId1).length);
+        assertEquals(0,manager.getFriendList(testPlayerId1).length);
     }
 
     @Test
     public void setFriendListWithNoPlayer() {
-        assertEquals(-1,ProfileDatabaseManager.setFriendList(fakePlayerID, new int[]{}));
+        assertEquals(-1,manager.setFriendList(fakePlayerID, new int[]{}));
     }
 
     @Test
     public void addFriendToFriendsList() {
-        ProfileDatabaseManager.setFriendList(testPlayerId1, new int[]{122334455});
-        assertEquals(1, ProfileDatabaseManager.getFriendList(testPlayerId1).length);
+        manager.setFriendList(testPlayerId1, new int[]{122334455});
+        assertEquals(1, manager.getFriendList(testPlayerId1).length);
 
-        ProfileDatabaseManager.addFriend(testPlayerId1, 988776655);
-        assertEquals(2, ProfileDatabaseManager.getFriendList(testPlayerId1).length);
-        assertEquals(988776655, ProfileDatabaseManager.getFriendList(testPlayerId1)[1]);
-        assertEquals(122334455, ProfileDatabaseManager.getFriendList(testPlayerId1)[0]);
+        manager.addFriend(testPlayerId1, 988776655);
+        assertEquals(2, manager.getFriendList(testPlayerId1).length);
+        assertEquals(988776655, manager.getFriendList(testPlayerId1)[1]);
+        assertEquals(122334455, manager.getFriendList(testPlayerId1)[0]);
     }
 
     @Test
     public void removeFriendFromFriendsList() {
-        ProfileDatabaseManager.setFriendList(testPlayerId1, new int[]{122334455,988776655});
-        assertEquals(2, ProfileDatabaseManager.getFriendList(testPlayerId1).length);
-        ProfileDatabaseManager.removeFriend(testPlayerId1, 988776655);
-        assertEquals(1, ProfileDatabaseManager.getFriendList(testPlayerId1).length);
-        assertEquals(122334455, ProfileDatabaseManager.getFriendList(testPlayerId1)[0]);
+        manager.setFriendList(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, manager.getFriendList(testPlayerId1).length);
+        manager.removeFriend(testPlayerId1, 988776655);
+        assertEquals(1, manager.getFriendList(testPlayerId1).length);
+        assertEquals(122334455, manager.getFriendList(testPlayerId1)[0]);
     }
 
     @Test
     public void getAndSetSalt() throws Exception {
-        ProfileDatabaseManager.setPlayerSalt(testPlayerId1,"bc12");
-        assertEquals("bc12", ProfileDatabaseManager.getPlayerSalt(testPlayerId1));
+        manager.setPlayerSalt(testPlayerId1,"bc12");
+        assertEquals("bc12", manager.getPlayerSalt(testPlayerId1));
     }
     @Test
     public void defaultSalt() throws Exception {
-        assertNull(ProfileDatabaseManager.getPlayerSalt(testPlayerId1));
+        assertNull(manager.getPlayerSalt(testPlayerId1));
     }
     @Test
     public void setSaltWithNoPlayer() {
-        assertEquals(-1, ProfileDatabaseManager.setPlayerSalt(fakePlayerID, "ac23"));
+        assertEquals(-1, manager.setPlayerSalt(fakePlayerID, "ac23"));
     }
 
     @Test
     public void getAndSetFriendsRequests() throws Exception {
-        ProfileDatabaseManager.setFriendsRequests(testPlayerId1,new int[]{122334455,988776655});
-        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
-        assertEquals(988776655, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[1]);
+        manager.setFriendsRequests(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, manager.getFriendsRequests(testPlayerId1)[0]);
+        assertEquals(988776655, manager.getFriendsRequests(testPlayerId1)[1]);
 
     }
     @Test
     public void defaultFriendsRequests() throws Exception {
-        assertEquals(0,ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+        assertEquals(0,manager.getFriendsRequests(testPlayerId1).length);
     }
 
     @Test
     public void setFriendsRequestsWithNoPlayer() {
-        assertEquals(-1,ProfileDatabaseManager.setFriendsRequests(fakePlayerID, new int[]{}));
+        assertEquals(-1,manager.setFriendsRequests(fakePlayerID, new int[]{}));
     }
 
     @Test
     public void addFriendToFriendsRequests() {
-        ProfileDatabaseManager.setFriendsRequests(testPlayerId1, new int[]{122334455});
-        assertEquals(1, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
+        manager.setFriendsRequests(testPlayerId1, new int[]{122334455});
+        assertEquals(1, manager.getFriendsRequests(testPlayerId1).length);
 
-        ProfileDatabaseManager.addRequest(testPlayerId1, 988776655);
-        assertEquals(2, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
-        assertEquals(988776655, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[1]);
-        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
+        manager.addRequest(testPlayerId1, 988776655);
+        assertEquals(2, manager.getFriendsRequests(testPlayerId1).length);
+        assertEquals(988776655, manager.getFriendsRequests(testPlayerId1)[1]);
+        assertEquals(122334455, manager.getFriendsRequests(testPlayerId1)[0]);
     }
 
     @Test
     public void removeFriendFromFriendsRequests() {
-        ProfileDatabaseManager.setFriendsRequests(testPlayerId1, new int[]{122334455,988776655});
-        assertEquals(2, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
-        ProfileDatabaseManager.removeFriendRequest(testPlayerId1, 988776655);
-        assertEquals(1, ProfileDatabaseManager.getFriendsRequests(testPlayerId1).length);
-        assertEquals(122334455, ProfileDatabaseManager.getFriendsRequests(testPlayerId1)[0]);
+        manager.setFriendsRequests(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, manager.getFriendsRequests(testPlayerId1).length);
+        manager.removeFriendRequest(testPlayerId1, 988776655);
+        assertEquals(1, manager.getFriendsRequests(testPlayerId1).length);
+        assertEquals(122334455, manager.getFriendsRequests(testPlayerId1)[0]);
     }
 
 
+    @Test
+    public void getAndSetHasBlocked() throws Exception {
+        manager.setHasBlocked(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, manager.getHasBlocked(testPlayerId1)[0]);
+        assertEquals(988776655, manager.getHasBlocked(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultHasBlocked() throws Exception {
+        assertEquals(0,manager.getHasBlocked(testPlayerId1).length);
+    }
+
+    @Test
+    public void setHasBlockedWithNoPlayer() {
+        assertEquals(-1,manager.setHasBlocked(fakePlayerID, new int[]{}));
+    }
+
+    @Test
+    public void addToHasBlocked() {
+        manager.setHasBlocked(testPlayerId1, new int[]{122334455});
+        assertEquals(1, manager.getHasBlocked(testPlayerId1).length);
+
+        manager.addHasBlocked(testPlayerId1, 988776655);
+        assertEquals(2, manager.getHasBlocked(testPlayerId1).length);
+        assertEquals(988776655, manager.getHasBlocked(testPlayerId1)[1]);
+        assertEquals(122334455, manager.getHasBlocked(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeFromHasBlocked() {
+        manager.setHasBlocked(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, manager.getHasBlocked(testPlayerId1).length);
+        manager.removeHasBlocked(testPlayerId1, 988776655);
+        assertEquals(1, manager.getHasBlocked(testPlayerId1).length);
+        assertEquals(122334455, manager.getHasBlocked(testPlayerId1)[0]);
+    }
+
+
+
+
+    @Test
+    public void getAndSetBlockedBy() throws Exception {
+        manager.setBlockedBy(testPlayerId1,new int[]{122334455,988776655});
+        assertEquals(122334455, manager.getBlockedBy(testPlayerId1)[0]);
+        assertEquals(988776655, manager.getBlockedBy(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultBlockedBy() throws Exception {
+        assertEquals(0,manager.getBlockedBy(testPlayerId1).length);
+    }
+
+    @Test
+    public void setBlockedByWithNoPlayer() {
+        assertEquals(-1,manager.setBlockedBy(fakePlayerID, new int[]{}));
+    }
+
+    @Test
+    public void addToBlockedBy() {
+        manager.setBlockedBy(testPlayerId1, new int[]{122334455});
+        assertEquals(1, manager.getBlockedBy(testPlayerId1).length);
+
+        manager.addBlockedBy(testPlayerId1, 988776655);
+        assertEquals(2, manager.getBlockedBy(testPlayerId1).length);
+        assertEquals(988776655, manager.getBlockedBy(testPlayerId1)[1]);
+        assertEquals(122334455, manager.getBlockedBy(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeFromBlockedBy() {
+        manager.setBlockedBy(testPlayerId1, new int[]{122334455,988776655});
+        assertEquals(2, manager.getBlockedBy(testPlayerId1).length);
+        manager.removeBlockedBy(testPlayerId1, 988776655);
+        assertEquals(1, manager.getBlockedBy(testPlayerId1).length);
+        assertEquals(122334455, manager.getBlockedBy(testPlayerId1)[0]);
+    }
 
 
 }

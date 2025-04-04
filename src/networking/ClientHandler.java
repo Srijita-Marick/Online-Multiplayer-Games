@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Map;
 
 public class ClientHandler implements Runnable {
-
     private Socket socket;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
@@ -229,17 +228,6 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
-        StringBuilder builder = new StringBuilder();
-        for (GameStatistics stat : stats) {
-            builder.append("Player ID: ").append(stat.getAccountID())
-                    .append(", Wins: ").append(stat.getWins())
-                    .append(", ELO: ").append(stat.getELO())
-                    .append(", Win Rate: ").append(stat.getWinRate())
-                    .append("\n");
-        }
-        return builder.toString();
-    }
 
 
     public void setMatch(Match match) {

@@ -564,6 +564,32 @@ public class Client {
         sendMessage(placePiece);
     }
 
+    /*public ArrayList<GameStatistics> retrieveLeaderboardByWin(int accountID, String game, boolean greatestToLeast) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("accountID", accountID);
+        data.put("game", game);
+        data.put("greatestToLeast", greatestToLeast);
+        String jsonString = convertToJSON("LBBYFRIENDS", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return (ArrayList<GameStatistics>) json.get("data");
+    }*/
+
+    /*public ArrayList<GameStatistics> retrieveLeaderboardByFriends(int accountID, String game, boolean greatestToLeast) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("accountID", accountID);
+        data.put("game", game);
+        data.put("greatestToLeast", greatestToLeast);
+        String jsonString = convertToJSON("LBBYWIN", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return (ArrayList<GameStatistics>) json.get("data");
+    }*/
+
     public static void main(String[] args) throws IOException {
         // This is to create a client socket and connect to the server
         Socket socket = new Socket("localhost", 12345);
