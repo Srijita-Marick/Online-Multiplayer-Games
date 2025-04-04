@@ -136,7 +136,18 @@ public class ClientHandler implements Runnable {
 
 
                     case AcceptChallenge m:
-                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                        Integer challengerID = m.challengerID();
+                        Integer challengedID = m.challengedID();
+                        Object gameObj = m.game();
+                        if (challengerID != null && challengedID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(gameName, challengerID, challengedID);
+                            sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+                        } else {
+                            sendMessage("Invalid accept challenge request. Missing required fields.");
+                        }
+                        break;
+
 
                     case MovePiece m:
                         match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
@@ -215,38 +226,47 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean userRegister(String email, String password, String user, String confirmPass) implements Serializable {
+    public boolean userRegister(String email, String password, String user, String confirmPass) {
+        // Calls authentication methods for register
+        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
+        return true;
     }
 
     public boolean handleLeaderboardRequest (Game game){
-
-        return false;
+        // Call method from leader board
+        // Data type is meant to be Leaderboard
+        // Parameters change too
+        // use this constructor  public Leaderboard(int accountID, Game game, DatabaseManager db)
+        return true;
     }
 
     public boolean handleFindGameRequest (Integer playerID, Game game){
-
-        return false;
-    }
-
-    public boolean userRegister(Map<String, Object> dataMap) {
-        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
-            String email = (String) dataMap.get("email");
-            String user = (String) dataMap.get("username");
-            String pass = (String) dataMap.get("password");
-            String confirmPass = (String) dataMap.get("confirmPass");
-
-            if (email != null && user != null && pass != null && confirmPass != null) {
-                // TODO: Do registration here
-                boolean registerSuccess = true;
-                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
-            } else {
-                sendMessage("Invalid data types for registration");
-            }
-        } else {
-            sendMessage("Missing required fields for registration");
-        }
+        // Call method from match making
+        // boolean result = MatchMaking.findMatch(int player1ID, Game game)
+        // Return type in match making class is GameServerController, but we're using boolean
+        // Need to look into that
         return true;
     }
+
+//    public boolean userRegister(Map<String, Object> dataMap) {
+//        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
+//            String email = (String) dataMap.get("email");
+//            String user = (String) dataMap.get("username");
+//            String pass = (String) dataMap.get("password");
+//            String confirmPass = (String) dataMap.get("confirmPass");
+//
+//            if (email != null && user != null && pass != null && confirmPass != null) {
+//                // TODO: Do registration here
+//                boolean registerSuccess = true;
+//                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
+//            } else {
+//                sendMessage("Invalid data types for registration");
+//            }
+//        } else {
+//            sendMessage("Missing required fields for registration");
+//        }
+//        return true;
+//    }
 
     public boolean updateProfile(String username, String newBio) {
         // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);

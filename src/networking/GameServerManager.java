@@ -256,8 +256,52 @@ public class GameServerManager extends AbstractNetworkManager{
 
 
     // TODO: Needs all arguments
-    public boolean acceptChallenge(int challengerID) {
-        // TODO: Join match in matchmaker and send message to both players
+    public boolean acceptChallenge(String gameName, int challengerID, int challengedID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        Game gameType;
+        try {
+            gameType = Game.valueOf(gameName.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            System.err.println("Unknown game: " + gameName);
+            return false;
+        }
+        GameServerController controller = null;
+        switch (gameType) {
+            case TICTACTOE:
+                controller = ticTacToeMatchMaker.acceptChallenge(challengerID, challengedID);
+                break;
+            case CHESS:
+                controller = chessMatchMaker.acceptChallenge(challengerID, challengedID);
+                break;
+            case CONNECTFOUR:
+                controller = connect4MatchMaker.acceptChallenge(challengerID, challengedID);
+                break;
+            default:
+                System.err.println("No matchmaker for game: " + gameType);
+                return false;
+        }
+        if (controller == null) {
+            System.out.println("MatchMaker failed to create a game session.");
+            return false;
+        }
+        ClientHandler challengerHandler = loggedInClients.get(challengerID);
+        ClientHandler challengedHandler = loggedInClients.get(challengedID);
+        if (challengerHandler == null || challengedHandler == null) {
+            System.out.println("One or both players are not online.");
+            return false;
+        }
+        List<ClientHandler> players = new ArrayList<>();
+        players.add(challengerHandler);
+        players.add(challengedHandler);
+        new Match(gameType, controller, players);
+        activeMatches.add(new Match(gameType, controller, players));
+        challengerHandler.setCurrentMatch(activeMatches.get(activeMatches.size() - 1));
+        challengedHandler.setCurrentMatch(activeMatches.get(activeMatches.size() - 1));
+        challengerHandler.send(new GameStartMessage(gameName, challengedID));
+        challengedHandler.send(new GameStartMessage(gameName, challengerID));
         return true;
     }
+
 }
