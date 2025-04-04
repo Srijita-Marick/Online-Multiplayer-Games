@@ -74,9 +74,9 @@ public class ClientHandler implements Runnable {
 
                     case FindGame m:
                         Integer playerID = m.playerID();
-                        Game game3 = m.game();
-                        if (playerID != null && game3 != null) {
-                            boolean success = manager.requestMatch(playerID, game3);
+                        game = m.game();
+                        if (playerID != null && game != null) {
+                            boolean success = manager.requestMatch(playerID, game);
                             sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
                         } else {
                             sendMessage("Invalid request: Player ID or game is null.");
@@ -85,10 +85,9 @@ public class ClientHandler implements Runnable {
 
                     case HostMatch m:
                         Integer hostPlayerID = m.playerID();
-                        Object gameObj = m.game();
-                        if (hostPlayerID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
-                            manager.hostMatch(gameName, hostPlayerID);
+                        game = m.game();
+                        if (hostPlayerID != null && game != null) {
+                            manager.hostMatch(game, hostPlayerID);
                         } else {
                             sendMessage("Invalid host match request. Missing game or player ID.");
                         }
@@ -96,10 +95,10 @@ public class ClientHandler implements Runnable {
 
                     case UnhostMatch m:
                         Integer playerID2 = m.playerID();
-                        Object gameObj2 = m.game();
-                        if (playerID2 != null && gameObj2 != null) {
-                            String gameName = gameObj2.toString().toLowerCase();
-                            manager.unhostMatch(gameName, playerID2);
+                        game = m.game();
+                        if (playerID2 != null && game != null) {
+                            String gameName = game.toString().toLowerCase();
+                            manager.unhostMatch(game, playerID2);
                         } else {
                             sendMessage("Invalid unhost match request. Missing player ID or game.");
                         }
@@ -145,10 +144,10 @@ public class ClientHandler implements Runnable {
                     case AcceptChallenge m:
                         Integer challengerID3 = m.challengerID();
                         Integer challengedID3 = m.challengedID();
-                        Object gameObj6 = m.game();
-                        if (challengerID3 != null && challengedID3 != null && gameObj6 != null) {
-                            String gameName4 = gameObj6.toString().toLowerCase();
-                            boolean accepted = manager.acceptChallenge(gameName4, challengerID3, challengedID3);
+                        game = m.game();
+                        if (challengerID3 != null && challengedID3 != null && game != null) {
+                            String gameName4 = game.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(game, challengerID3, challengedID3);
                             sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
                         } else {
                             sendMessage("Invalid accept challenge request. Missing required fields.");
