@@ -16,7 +16,7 @@ public class MatchMaker {
     private MatchDatabaseManager matchDB;
     private QueueDatabaseManager queueDB;
     private ProfileDatabaseManager profileDB;
-    private ArrayList<Integer> hosts = new ArrayList<>();
+    private Map<Game, ArrayList<Integer>> hosts = new HashMap<>();
     private ArrayList<MatchChallenge> challenges = new ArrayList<>();
 
     /**
@@ -134,17 +134,17 @@ public class MatchMaker {
     }
 
     public void hostMatch(int playerID, Game game) {
-        hosts.add(playerID);
+        hosts.get(game).add(playerID);
     }
 
     public void unhostMatch(int playerID, Game game) {
-        hosts.remove(playerID);
+        hosts.get(game).remove(playerID);
     }
 
     // Ideally this would be accessed via another class that builds itself
     // by accessing the database
     public List<Integer> getHosts(Game game) {
-        return hosts;
+        return hosts.get(game);
     }
 
     /**
@@ -160,7 +160,7 @@ public class MatchMaker {
      *      return a boolean statement to networking
      */
     public GameServerController joinMatch(int playerID, int hostID, Game game){
-        if (!hosts.contains(hostID)) {
+        if (!hosts.get(game).contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
             throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
         }
