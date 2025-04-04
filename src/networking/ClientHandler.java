@@ -96,7 +96,16 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case JoinMatch m:
-                        manager.joinMatch((Integer) msg.dataMap().get("HostID"));
+                        Integer joiningPlayerID = m.playerID();
+                        Integer hostID = m.hostID();
+                        Object gameObj = m.game();
+                        if (joiningPlayerID != null && hostID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            manager.joinMatch(gameName, joiningPlayerID, hostID);
+                        } else {
+                            sendMessage("Invalid join match request. Missing required fields.");
+                        }
+                        break;
 
                     case RegisterChallenge m:
                         manager.registerChallenge(clientID);

@@ -165,10 +165,46 @@ public class GameServerManager extends AbstractNetworkManager{
      * @param playerID ID of match host.
      * @return
      */
-    public boolean joinMatch(int playerID) {
-        // TODO: Join match in matchmaker, send message to players?
-        return true;
+    public void joinMatch(String gameName, int playerID, int hostID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        Game game;
+        switch (gameName.toLowerCase()) {
+            case "tic-tac-toe":
+                game = Game.TicTacToe;
+                break;
+            case "chess":
+                game = Game.Chess;
+                break;
+            case "connect4":
+                game = Game.ConnectFour;
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        GameServerController controller = switch (game) {
+            case TicTacToe -> ticTacToeMatchMaker.joinMatch(playerID, hostID);
+            case Chess -> chessMatchMaker.joinMatch(playerID, hostID);
+            case ConnectFour -> connect4MatchMaker.joinMatch(playerID, hostID);
+            default -> null;
+        };
+        if (controller == null) {
+            System.out.println("joinMatch failed: Could not join match for player " + playerID + " with host " + hostID);
+            return;
+        }
+        ClientHandler joiningHandler = loggedInClients.get(playerID);
+        ClientHandler hostHandler = loggedInClients.get(hostID);
+        List<ClientHandler> players = new ArrayList<>();
+        if (hostHandler != null) {
+            players.add(hostHandler);
+        }
+        if (joiningHandler != null) {
+            players.add(joiningHandler);
+        }
+        new Match(controller, players);
     }
+
 
     public boolean registerChallenge(int playerID) {
         // TODO: Register challenge
