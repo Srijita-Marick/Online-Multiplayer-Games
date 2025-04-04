@@ -7,7 +7,9 @@ import java.io.Serializable;
 
 /**
  * A record object for requests to register a challenge.
- * @param matchChallenge request info
+ * @param challengerID The challenger.
+ * @param challengedID The player challenged.
+ * @param game The game in which the challenger is challenging another player.
  */
-public record RegisterChallenge(MatchChallenge matchChallenge, Integer challengerID, Integer challengedID, Game game) implements Serializable {
+public record RegisterChallenge(Integer challengerID, Integer challengedID, Game game) implements Serializable {
 }

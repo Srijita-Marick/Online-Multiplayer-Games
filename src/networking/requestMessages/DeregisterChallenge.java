@@ -1,13 +1,13 @@
 package networking.requestMessages;
 
 import match_making.Game;
+import match_making.MatchChallenge;
 
 import java.io.Serializable;
 
 /**
  * A record object for requests to deregister a challenge.
- * @param challengerID the challenger ID
- * @param challengedID the challenged ID
+ * @param challenge The challenge being deregistered.
  */
-public record DeregisterChallenge(Integer challengerID, Integer challengedID, Game game) implements Serializable {
+public record DeregisterChallenge(MatchChallenge challenge) implements Serializable {
 }

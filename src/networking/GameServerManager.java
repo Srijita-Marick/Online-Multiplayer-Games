@@ -29,7 +29,7 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
     public void startServer() {
-        try{
+        try {
             while(!serverSocket.isClosed()){
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("A new client has connected");
@@ -115,15 +115,20 @@ public class GameServerManager extends AbstractNetworkManager{
 
     // WE MIGHT DELETE THE GAME PARAMETER
     public void registerChallenge(Game game, int challengerID, int challengedID) {
-        matchMaker.registerChallenge(challengerID,challengedID,game);
+        try {
+            matchMaker.registerChallenge(challengerID,challengedID,game);
+        }
+        catch (IllegalArgumentException e) {
+            // TODO: Send message to client that the challenge failed to register
+        }
     }
 
-    public void deregisterChallenge(Game game, int challengerID, int challengedID) {
-        matchMaker.deregisterChallenge(challengerID,challengedID,game);
+    public void deregisterChallenge(MatchChallenge m) {
+        matchMaker.deregisterChallenge(m);
     }
 
-    public boolean acceptChallenge(Game game, MatchChallenge challenge) {
-        GameServerController controller = matchMaker.acceptChallenge(challenge, game);
+    public boolean acceptChallenge(MatchChallenge challenge) {
+        GameServerController controller = matchMaker.acceptChallenge(challenge);
         if (controller == null) {
             System.out.println("MatchMaker failed to create a game session.");
             return false;

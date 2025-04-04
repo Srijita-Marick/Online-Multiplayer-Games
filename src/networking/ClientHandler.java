@@ -196,27 +196,21 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case DeregisterChallenge m:
-                        Integer challengerID2 = m.challengerID();
-                        Integer challengedID2 = m.challengedID();
-                        game = m.game();
-                        if (challengerID2 != null && challengedID2 != null && game != null) {
-                            manager.deregisterChallenge(game, challengerID2, challengedID2);
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid deregister challenge request. Missing required fields."));
-                        }
+                        // if (challengerID2 != null && challengedID2 != null && game != null) {
+                        manager.deregisterChallenge(m.challenge());
+                        sendMessage("Challenge deregistered successfully");
+//                        } else {
+//                            sendMessage("Invalid deregister challenge request. Missing required fields.");
+//                        }
                         break;
 
                     case AcceptChallenge m:
-                        Integer challengerID3 = m.challengerID();
-                        Integer challengedID3 = m.challengedID();
-                        game = m.game();
-                        if (challengerID3 != null && challengedID3 != null && game != null) {
-                            String gameName4 = game.toString().toLowerCase();
-                            boolean accepted = manager.acceptChallenge(game, challengerID3, challengedID3);
-                            sendMessage(new BooleanResponse(accepted));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid accept challenge request. Missing required fields."));
-                        }
+                        //if (challengerID3 != null && challengedID3 != null && game != null) {
+                        boolean accepted = manager.acceptChallenge(m.challenge());
+                        sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+//                        } else {
+//                            sendMessage("Invalid accept challenge request. Missing required fields.");
+//                        }
                         break;
 
                     case MovePiece m:

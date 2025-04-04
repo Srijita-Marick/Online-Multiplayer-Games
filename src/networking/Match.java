@@ -22,11 +22,11 @@ public class Match {
     }
 
     public boolean makeMove(Object object) {
-        Map<long[], Piece[][]> data = gameController.handleInput(board);
-        Map<String, Object> map = new HashMap<>();
-        map.put("newBoard", data);
+//        Map<long[], Piece[][]> data = gameController.handleInput(board);
+//        Map<String, Object> map = new HashMap<>();
+//        map.put("newBoard", data);
 
-        var updateMsg = ClientHandler.convertDataToJson("UPDATEGAMESTATE", map);
+        var updateMsg = new Object(); // TODO: Get the update message by trying to make a move with the game controller
 
         for (var client : clients) {
             client.sendMessage(updateMsg);

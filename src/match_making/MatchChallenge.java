@@ -29,4 +29,14 @@ public class MatchChallenge {
         this.challengedID = challengedID;
         this.date = getDate();
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        return (obj instanceof MatchChallenge m &&
+                m.getChallengerID() == getChallengerID() &&
+                m.getChallengedID() == getChallengedID() &&
+                m.getDate() == getDate() &&
+                m.getGame() == getGame()) ||
+                super.equals(obj);
+    }
 }
