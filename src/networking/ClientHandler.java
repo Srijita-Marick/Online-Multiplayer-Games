@@ -76,11 +76,10 @@ public class ClientHandler implements Runnable {
                         String verificationCode = m.verificationCodeProvided();
 
                         if (userId != null && newEmail != null && verificationCode != null) {
-                            // You might want to validate the email format and check the code here
                             boolean emailUpdated = updateEmail(userId, newEmail, verificationCode);
-                            sendMessage(emailUpdated ? "Email updated successfully." : "Failed to update email. Invalid verification or other error.");
+                            sendMessage(new BooleanResponse(emailUpdated));
                         } else {
-                            sendMessage("Invalid update email request. All fields (user ID, new email, and verification code) are required.");
+                            sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
                         }
                         break;
 
@@ -93,15 +92,13 @@ public class ClientHandler implements Runnable {
 
                         if (userIdPw != null && currentPassword != null && newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
-                                sendMessage("Password update failed: New passwords do not match.");
-                            } else if (newPassword.length() < 6) {
-                                sendMessage("Password update failed: New password must be at least 6 characters long.");
+                                sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
                             } else {
                                 boolean passwordUpdated = updatePassword(userIdPw, currentPassword, newPassword, retypeNewPassword);
-                                sendMessage(passwordUpdated ? "Password updated successfully." : "Password update failed: Incorrect current password or other error.");
+                                sendMessage(new BooleanResponse(passwordUpdated));
                             }
                         } else {
-                            sendMessage("Invalid password update request. All fields are required.");
+                            sendMessage(new ExceptionResponse("Invalid password update request. All fields are required."));
                         }
                         break;
 
@@ -112,12 +109,12 @@ public class ClientHandler implements Runnable {
                         if (userIdUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
                             boolean success = updateUsername(userIdUsername, newUsername);
                             if (success) {
-                                sendMessage("Username updated successfully.");
+                                sendMessage(new BooleanResponse(success));
                             } else {
-                                sendMessage("Username update failed. The username might already be taken or invalid.");
+                                sendMessage(new ExceptionResponse("Username update failed. The username might already be taken or invalid."));
                             }
                         } else {
-                            sendMessage("Invalid username update request. User ID and new username are required.");
+                            sendMessage(new ExceptionResponse("Invalid username update request. User ID and new username are required."));
                         }
                         break;
 
@@ -127,9 +124,9 @@ public class ClientHandler implements Runnable {
 
                         if (userId != null && newAvatar != null && !newAvatar.trim().isEmpty()) {
                             boolean updateSuccess = updateAvatar(userId, newAvatar);
-                            sendMessage(updateSuccess ? "Avatar updated successfully." : "Failed to update avatar.");
+                            sendMessage(new BooleanResponse(updateSuccess));
                         } else {
-                            sendMessage("Invalid avatar update request. Make sure user ID and new avatar are provided.");
+                            sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
                         }
                         break;
 
@@ -149,9 +146,9 @@ public class ClientHandler implements Runnable {
                         game = m.game();
                         if (playerID != null && game != null) {
                             boolean success = manager.requestMatch(playerID, game);
-                            sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
+                            sendMessage(new BooleanResponse(success));
                         } else {
-                            sendMessage("Invalid request: Player ID or game is null.");
+                            sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
                         }
                         break;
 
@@ -161,7 +158,7 @@ public class ClientHandler implements Runnable {
                         if (hostPlayerID != null && game != null) {
                             manager.hostMatch(game, hostPlayerID);
                         } else {
-                            sendMessage("Invalid host match request. Missing game or player ID.");
+                            sendMessage(new ExceptionResponse("Invalid host match request. Missing game or player ID."));
                         }
                         break;
 
@@ -172,7 +169,7 @@ public class ClientHandler implements Runnable {
                             String gameName = game.toString().toLowerCase();
                             manager.unhostMatch(game, playerID2);
                         } else {
-                            sendMessage("Invalid unhost match request. Missing player ID or game.");
+                            sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
                         break;
 
@@ -183,7 +180,7 @@ public class ClientHandler implements Runnable {
                         if (joiningPlayerID != null && hostID != null && gameName != null) {
                             manager.joinMatch(gameName, joiningPlayerID, hostID);
                         } else {
-                            sendMessage("Invalid join match request. Missing required fields.");
+                            sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
                         }
                         break;
 
@@ -192,11 +189,9 @@ public class ClientHandler implements Runnable {
                         Integer challengedID = m.challengedID();
                         game = m.game();
                         if (challengerID != null && challengedID != null && game != null) {
-                            String gameName2 = game.toString().toLowerCase();
                             manager.registerChallenge(game, challengerID, challengedID);
-                            sendMessage("Challenge registered successfully");
                         } else {
-                            sendMessage("Invalid register challenge request. Missing required fields.");
+                            sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
                         }
                         break;
 
@@ -206,9 +201,8 @@ public class ClientHandler implements Runnable {
                         game = m.game();
                         if (challengerID2 != null && challengedID2 != null && game != null) {
                             manager.deregisterChallenge(game, challengerID2, challengedID2);
-                            sendMessage("Challenge deregistered successfully");
                         } else {
-                            sendMessage("Invalid deregister challenge request. Missing required fields.");
+                            sendMessage(new ExceptionResponse("Invalid deregister challenge request. Missing required fields."));
                         }
                         break;
 
@@ -219,9 +213,9 @@ public class ClientHandler implements Runnable {
                         if (challengerID3 != null && challengedID3 != null && game != null) {
                             String gameName4 = game.toString().toLowerCase();
                             boolean accepted = manager.acceptChallenge(game, challengerID3, challengedID3);
-                            sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+                            sendMessage(new BooleanResponse(accepted));
                         } else {
-                            sendMessage("Invalid accept challenge request. Missing required fields.");
+                            sendMessage(new ExceptionResponse("Invalid accept challenge request. Missing required fields."));
                         }
                         break;
 
