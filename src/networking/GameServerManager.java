@@ -127,7 +127,6 @@ public class GameServerManager extends AbstractNetworkManager{
         new Match(controller, players);
     }
 
-
     public void unhostMatch(String gameName, int playerID) {
         if (gameName == null || gameName.isEmpty()) {
             throw new IllegalArgumentException("Game name is null or empty");
@@ -164,12 +163,6 @@ public class GameServerManager extends AbstractNetworkManager{
         }
     }
 
-
-    /**
-     *
-     * @param playerID ID of match host.
-     * @return
-     */
     public void joinMatch(String gameName, int playerID, int hostID) {
         if (gameName == null || gameName.isEmpty()) {
             throw new IllegalArgumentException("Game name cannot be null or empty");

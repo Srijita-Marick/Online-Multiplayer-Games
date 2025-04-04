@@ -125,7 +125,6 @@ public class ClientHandler implements Runnable {
                         }
                         break;
 
-
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
