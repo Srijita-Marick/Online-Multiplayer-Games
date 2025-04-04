@@ -1,9 +1,13 @@
-package match_making;
+package leaderboard;
 
-import game.GameServerController;
-import leaderboard.GameStatistics;
+import match_making.Game;
+import match_making.InvalidPlayerIDException;
+import match_making.MatchMaker;
 import networking.*;
 import org.junit.jupiter.api.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -91,7 +95,7 @@ class MatchMakerTest {
 
     @Test
     void findMatchTest_InvalidID_ExpectInvalidPlayerIDException(){
-        assertThrows(InvalidPlayerIDException.class , () -> {
+        Assertions.assertThrows(InvalidPlayerIDException.class , () -> {
             MATCHMAKER.findMatch(INVALIDID,CHESS);
         }, "Expected InvalidPlayerIDException");
     }
@@ -115,16 +119,41 @@ class MatchMakerTest {
     }
 
     @Test
-    void findMatchTest_SuitableOpponentAvailableChess_ExpectNotNullReturns(){
+    void findMatchTest_SuitableOpponentAvailable_ExpectNotNullReturns(){
         MATCHDB.setPlayerELO(VALIDID2, CHESS, 351);
+        MATCHDB.setPlayerELO(VALIDID2, TICTACTOE, 1904);
+        MATCHDB.setPlayerELO(VALIDID2, CONNECTFOUR, 1090);
+
+        //Currently we cannot create GameServerController for Tictactoe and connect four
         assertNotNull(MATCHMAKER.findMatch(VALIDID1,CHESS));
+        assertNotNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
+        //assertNotNull(MATCHMAKER.findMatch(VALIDID1,CONNECTFOUR));
     }
 
     @Test
-    void findMatchTest_SuitableOpponentAvailableTictactoe_ExpectNotNullReturns(){
-        MATCHDB.setPlayerELO(VALIDID2, TICTACTOE, 1904);
-        assertNotNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
+    void hostMatchTest_AddingAnUnknownPlayerToHost_ExpectsInvalidPlayerIDException(){
+        assertThrows(InvalidPlayerIDException.class, () -> {
+            MATCHMAKER.hostMatch(INVALIDID,CHESS);
+        });
+        assertThrows(InvalidPlayerIDException.class, () -> {
+            MATCHMAKER.hostMatch(INVALIDID,TICTACTOE);
+        });
+        assertThrows(InvalidPlayerIDException.class, () -> {
+            MATCHMAKER.hostMatch(INVALIDID,CONNECTFOUR);
+        });
     }
+
+    @Test
+    void hostMatchTest_AddingAPlayerToHost(){
+        List<Integer> testList = new ArrayList<>();
+        testList.add(VALIDID1);
+        MATCHMAKER.hostMatch(VALIDID1,CHESS);
+
+        assertEquals(testList,MATCHMAKER.getHosts(CHESS));
+    }
+
+    @Test
+    void 
 
 
 }

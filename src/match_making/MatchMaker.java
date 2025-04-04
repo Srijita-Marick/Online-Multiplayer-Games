@@ -156,10 +156,18 @@ public class MatchMaker {
     }
 
     public void hostMatch(int playerID, Game game) {
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(playerID)){
+            throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
+        }
         hosts.add(playerID);
     }
 
     public void unhostMatch(int playerID, Game game) {
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(playerID)){
+            throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
+        }
         hosts.remove(playerID);
     }
 
