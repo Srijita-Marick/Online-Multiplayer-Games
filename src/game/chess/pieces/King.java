@@ -22,7 +22,7 @@ public class King extends ChessPiece {
     @Override
     public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) return false;
-
+        hasMoved = true;
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         ChessPiece originalPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
 

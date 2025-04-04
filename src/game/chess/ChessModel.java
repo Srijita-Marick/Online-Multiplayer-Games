@@ -2,6 +2,7 @@ package game.chess;
 
 import game.GameModel;
 import game.Piece;
+import game.chess.pieces.King;
 
 public class ChessModel extends GameModel {
     /**
@@ -33,6 +34,9 @@ public class ChessModel extends GameModel {
         We should make a separate helper method for determining if a piece can be attacked from some position.
          */
         super.movePiece(toRow, toCol, piece);
+        if (piece instanceof King) {
+            //In here call the logic for castling
+        }
     }
 
     public boolean isKingUnderAttack(long ownerID) {
