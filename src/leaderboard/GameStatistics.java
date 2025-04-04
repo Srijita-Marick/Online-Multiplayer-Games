@@ -99,7 +99,7 @@ public class GameStatistics {
         this.elo = newElo;  // Update the local field
     }
 
-    protected Integer getAccountID() {
+    public Integer getAccountID() {
         return accountID;
     }
 

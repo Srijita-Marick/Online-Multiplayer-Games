@@ -63,9 +63,12 @@ public class MatchMaker {
         int[] playersIDList = queueDB.getAllPlayersInQueue(game);
 
         //Check if the queue is 0 and returning null and adding 1 to match making attempts
-        if (playersIDList.length == 0) {
+        if (playersIDList.length == 1 && playersIDList[0] == player1ID) {
+            System.out.println("Empty queue");
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
+        } else if (playersIDList.length == 0){
+            queueDB.addPlayerToQueue(player1ID,game);
         }
 
         System.out.println("Finding Match");
@@ -114,16 +117,18 @@ public class MatchMaker {
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
     private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
-        if (playersIDList.length == 0) {
+        if (playersIDList.length == 1) {
             return -1;
         }
         else {
             int opponentID = playersIDList[0];
             boolean opponentFound = false;
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
-                int currentOpponentID = playersIDList[i];
-                opponentID = currentOpponentID;
-                opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
+                if(playersIDList[i] != player1.getAccountID()){
+                    int currentOpponentID = playersIDList[i];
+                    opponentID = currentOpponentID;
+                    opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
+                }
             }
 
             if (opponentFound)

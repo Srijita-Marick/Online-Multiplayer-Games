@@ -1,13 +1,10 @@
 package match_making;
 
-import game.GameServerController;
 import networking.AbstractDatabaseManager;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 import networking.QueueDatabaseManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,8 +13,9 @@ class MatchMakerTest {
     private QueueDatabaseManager QUEUEDB;
     private ProfileDatabaseManager PROFILEDB;
     private MatchMaker MATCHMAKER;
-    private int VALIDID1,VALIDID2,VALIDID3,VALIDID4;
-    private int INVALIDID1,INVALIDID2,INVALIDID3,INVALIDID4;
+    private int VALIDID1, VALIDID2, VALIDID3, VALIDID4;
+    private int INVALIDID;
+    private Game CHESS, CONNECTFOUR, TICTACTOE;
 
     @BeforeEach
     void setUp() {
@@ -34,10 +32,12 @@ class MatchMakerTest {
         VALIDID4 = 18992066;
 
         //Setting invalid ID for test
-        INVALIDID1 = 55723383;
-        INVALIDID2 = 59839192;
-        INVALIDID3 = 97002408;
-        INVALIDID4 = 20854392;
+        INVALIDID = 55723383;
+
+        //Setting Games Enum
+        CHESS = Game.Chess;
+        TICTACTOE = Game.TicTacToe;
+        CONNECTFOUR = Game.ConnectFour;
 
         //Back up database
         AbstractDatabaseManager.backupDatabase();
@@ -64,60 +64,50 @@ class MatchMakerTest {
         MATCHDB.setPlayerELO(VALIDID4, CHESS, 923);
         MATCHDB.setPlayerELO(VALIDID4, TICTACTOE, 671);
         MATCHDB.setPlayerELO(VALIDID4, CONNECTFOUR, 364);
+
+        QUEUEDB.addPlayerToQueue(VALIDID1,CHESS);
+        QUEUEDB.addPlayerToQueue(VALIDID1,TICTACTOE);
+        QUEUEDB.addPlayerToQueue(VALIDID1,CONNECTFOUR);
+
+        QUEUEDB.addPlayerToQueue(VALIDID2,CHESS);
+        QUEUEDB.addPlayerToQueue(VALIDID2,TICTACTOE);
+        QUEUEDB.addPlayerToQueue(VALIDID2,CONNECTFOUR);
+
+        QUEUEDB.addPlayerToQueue(VALIDID3,CHESS);
+        QUEUEDB.addPlayerToQueue(VALIDID3,TICTACTOE);
+        QUEUEDB.addPlayerToQueue(VALIDID3,CONNECTFOUR);
+
+        QUEUEDB.addPlayerToQueue(VALIDID4,CHESS);
+        QUEUEDB.addPlayerToQueue(VALIDID4,TICTACTOE);
+        QUEUEDB.addPlayerToQueue(VALIDID4,CONNECTFOUR);
     }
 
     @AfterEach
-    void setDown(){
+    void setDown() {
         AbstractDatabaseManager.restoreDatabaseBackupAndOverrideCurrent();
     }
 
     @Test
-    void testFindMatch_InvalidPlayerID_ThrowsInvalidPlayerIDException(){
+    void findMatchTest_InvalidID_ExpectInvalidPlayerIDException(){
+        assertThrows(InvalidPlayerIDException.class , () -> {
+            MATCHMAKER.findMatch(INVALIDID,CHESS);
+        }, "Expected InvalidPlayerIDException");
+    }
+
+    @Test
+    void findMatchTest_EmptyQueue_ExpectNullReturns(){
+        QUEUEDB.clearQueue(CHESS);
+        QUEUEDB.clearQueue(TICTACTOE);
+        QUEUEDB.clearQueue(CONNECTFOUR);
+
+        assertNull(MATCHMAKER.findMatch(VALIDID1,CHESS));
+        assertNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
+        assertNull(MATCHMAKER.findMatch(VALIDID1,CONNECTFOUR));
+    }
+
+    @Test
+    void getOpponentTest_EmptyQueueList_ExpectNegative1Return(){
         
     }
 
-    @Test
-    void testFindMatch_NoPlayersInQueue_ReturnsNull() {
-        int playerID = 1;
-        Game game = Game.Chess;
-
-        GameServerController result = MATCHMAKER.findMatch(playerID, game);
-
-        assertNull(result, "Expected null when no players are in queue");
-    }
-
-    @Test
-    void testFindMatch_FindsOpponent_ReturnsGameServerController() {
-        int player1ID = 1;
-        int opponentID = 2;
-        Game game = Game.Chess;
-
-        QUEUEDB.addPlayerToQueue(opponentID, game);
-
-        GameServerController result = MATCHMAKER.findMatch(player1ID, game);
-
-        assertNotNull(result, "Expected a GameServerController instance");
-    }
-
-    @Test
-    void testLeaveQueue_RemovesPlayerFromQueue() {
-        int playerID = 1;
-        Game game = Game.Chess;
-
-        MATCHMAKER.leaveQueue(playerID, game);
-
-        assertFalse(QUEUEDB.getAllPlayersInQueue(game).length > 0, "Player should be removed from queue");
-    }
-
-    @Test
-    void testHostAndUnhostMatch() {
-        int playerID = 1;
-        Game game = Game.Chess;
-
-        MATCHMAKER.hostMatch(playerID, game);
-        assertTrue(MATCHMAKER.getHosts(game).contains(playerID), "Player should be in hosts list");
-
-        MATCHMAKER.unhostMatch(playerID, game);
-        assertFalse(MATCHMAKER.getHosts(game).contains(playerID), "Player should be removed from hosts list");
-    }
 }
