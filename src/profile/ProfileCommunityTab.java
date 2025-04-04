@@ -128,6 +128,8 @@ public class ProfileCommunityTab {
                     profileDatabaseManager.addBlockedBy(blockedID, playerID);
                     profileDatabaseManager.addHasBlocked(playerID, blockedID);
                     removeFriend(playerID,blockedID);
+                    declineFriendRequest(playerID,blockedID);
+                    declineFriendRequest(blockedID,playerID);
                     return true;
                 }
             }
