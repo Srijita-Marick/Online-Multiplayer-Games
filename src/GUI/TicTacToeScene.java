@@ -1,8 +1,10 @@
 package GUI;
 
+import game.Piece;
+import game.tic_tac_toe.TicTacToePiece;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.geom.AffineTransform;
 
 public class TicTacToeScene extends GameScene {
 
@@ -39,7 +41,7 @@ public class TicTacToeScene extends GameScene {
 
         ticTacToeBoard.setBackground(CustomColor.DARK_BLUE_1);
 
-        roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 15, true));
+        roundBorder.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 5, true));
         roundBorder.setBackground(null);
 
         initGrid();
@@ -83,5 +85,40 @@ public class TicTacToeScene extends GameScene {
             sprites[i] = new ImageIcon(new ImageIcon("resources/tic_tac_toe/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
+    }
+
+    private void updateBoard(int[][] board) {
+        for (int i = 0; i < BOARD_LENGTH; i++) {
+            for (int j = 0; j < BOARD_LENGTH; j++) {
+                if (board[i][j] >= 0) {
+                    grid[i][j].setIcon((SPRITES[board[i][j]]));
+                } else {
+                    grid[i][j].setIcon(null);
+                }
+            }
+        }
+    }
+
+    /**
+     * Should convert Piece[][] to int[][]
+     * Needs to be tested
+     * @param board the board in a Piece[][]
+     * @return the board in an int[][]
+     */
+    private int[][] boardConvert(Piece[][] board) {
+        int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
+        for (Piece[] i : board) {
+            for (Piece j : i) {
+                switch (j.getSymbol()) {
+                    case TicTacToePiece.SYMBOL_X:
+                        intBoard[j.getRow()][j.getCol()] = 0;
+                        break;
+                    case TicTacToePiece.SYMBOL_O:
+                        intBoard[j.getRow()][j.getCol()] = 1;
+                        break;
+                }
+            }
+        }
+        return intBoard;
     }
 }

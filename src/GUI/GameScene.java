@@ -28,6 +28,7 @@ abstract class GameScene extends Scene {
     private JButton sendMessageButton = new JButton();
     private JTextPane chatMessages = new JTextPane();
     private JPanel communicationPanel = new JPanel(new BorderLayout());
+    private final String FONT = "";
 
     protected final int SIDE_BORDER = 10;
 
@@ -99,6 +100,7 @@ abstract class GameScene extends Scene {
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
+        opponentName.setFont(new Font(FONT, Font.PLAIN, window.getHeight() / 50));
 
         textPane.setAlignmentX(Component.LEFT_ALIGNMENT);
         textPane.setBorder(BorderFactory.createLineBorder(textPane.getBackground(), 5));
@@ -107,10 +109,8 @@ abstract class GameScene extends Scene {
 
         botOfGame.setBackground(topOfGame.getBackground());
 
-        opponent.setMinimumSize(new Dimension(-1, window.getHeight()/30 - 8));
-
-        messageInput.setPreferredSize(new Dimension(Math.abs(splitPane.getDividerLocation() - window.getWidth()), 30));
         messageInput.setBackground(CustomColor.WHITE_1);
+        messageInput.setFont(new Font(FONT, Font.PLAIN, window.getHeight() / 50));
         messageInput.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -127,7 +127,6 @@ abstract class GameScene extends Scene {
         sendMessageButton.addActionListener(e -> sendMessage());
 
         chatMessages.setFocusable(false);
-        // TODO make text bigger
 
         chatPane = new JScrollPane(chatMessages);
 
@@ -166,13 +165,30 @@ abstract class GameScene extends Scene {
     }
 
     /**
+     * for error messages
+     * @param message the message to send
+     */
+    public void addMessage(String message) {
+        try {
+            // TODO make centered?
+            StyledDocument doc = chatMessages.getStyledDocument();
+            // Bolds message
+            Style boldStyle = chatMessages.addStyle("Bold", null);
+            StyleConstants.setBold(boldStyle, true);
+            doc.insertString(doc.getLength(), message, boldStyle);
+        } catch(BadLocationException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * Submits text from messageInput is the field is not empty
      */
     private void sendMessage() {
         if (!messageInput.getText().isEmpty()) {
             // TODO send message to networking? Someone lol
             addMessage(messageInput.getText(), "Player");
-            messageInput.setText("");
+            messageInput.setText(null);
         }
     }
 }

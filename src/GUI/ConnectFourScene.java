@@ -1,5 +1,9 @@
 package GUI;
 
+import game.Piece;
+import game.connect_four.ConnectFourPiece;
+import game.tic_tac_toe.TicTacToePiece;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
@@ -102,6 +106,7 @@ public class ConnectFourScene extends GameScene {
     }
 
     private ImageIcon[] initSprites() {
+        // TODO temp icons
         String[] fileNames = {
                 "x", "o"
         };
@@ -112,4 +117,32 @@ public class ConnectFourScene extends GameScene {
         return sprites;
     }
 
+    private void updateBoard(int[][] board) {
+        for (int i = 0; i < BOARD_HEIGHT; i++) {
+            for (int j = 0; j < BOARD_WIDTH; j++) {
+                if (board[i][j] >= 0) {
+                    grid[i][j].setIcon((SPRITES[board[i][j]]));
+                } else {
+                    grid[i][j].setIcon(null);
+                }
+            }
+        }
+    }
+
+    private int[][] boardConvert(Piece[][] board) {
+        int[][] intBoard = new int[BOARD_HEIGHT][BOARD_WIDTH];
+        for (Piece[] i : board) {
+            for (Piece j : i) {
+                switch (j.getSymbol()) {
+                    case ConnectFourPiece.HOLLOW_CIRCLE:
+                        intBoard[j.getRow()][j.getCol()] = 0;
+                        break;
+                    case ConnectFourPiece.SOLID_CIRCLE:
+                        intBoard[j.getRow()][j.getCol()] = 1;
+                        break;
+                }
+            }
+        }
+        return intBoard;
+    }
 }

@@ -1,5 +1,8 @@
 package GUI;
 
+import game.Piece;
+import game.connect_four.ConnectFourPiece;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
@@ -64,11 +67,26 @@ public class ChessScene extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        makeBoard(START_BOARD);
+        //updateBoard(START_BOARD);
+        updateBoard(flipGrid(START_BOARD));
 
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
         game.add(chessPanel, BorderLayout.CENTER);
+    }
+
+    private int[][] flipGrid(int[][] board) {
+        int [][] flippedGrid = new int[BOARD_LENGTH][BOARD_LENGTH];
+        for (int i = 0; i < BOARD_LENGTH; i++) {
+            for (int j = 0; j < BOARD_LENGTH; j++) {
+                flippedGrid[flipCoordinate(i)][flipCoordinate(j)] = board[i][j];
+            }
+        }
+        return flippedGrid;
+    }
+
+    private int flipCoordinate(int i) {
+        return BOARD_LENGTH - i - 1;
     }
 
     /**
@@ -151,6 +169,8 @@ public class ChessScene extends GameScene {
                 grid[tappedXY[0]][tappedXY[1]].setIcon(null);
             }
 
+            System.out.println("From: (" + tappedXY[0] + ", " + tappedXY[1] + ")" + " To: (" + i + ", " + j + ")\n");
+            System.out.println("From: (" + (flipCoordinate(tappedXY[0])) + ", " + (flipCoordinate(tappedXY[1])) + ")" + " To: (" + (flipCoordinate(i)) + ", " + (flipCoordinate(j)) + ")\n");
             resetPieceTapped();
         } else {
             tappedXY = new int[]{i, j};
@@ -191,7 +211,7 @@ public class ChessScene extends GameScene {
      * Makes Board bassed off START_BOARD
      * Can be made to work with an input board
      */
-    private void makeBoard(int[][] board) {
+    private void updateBoard(int[][] board) {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 if (board[i][j] >= 0) {
@@ -203,4 +223,24 @@ public class ChessScene extends GameScene {
         }
     }
 
+    /*
+    TODO NEED TO FINISHED SWITCH
+    private int[][] boardConvert(Piece[][] board) {
+        int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
+        for (Piece[] i : board) {
+            for (Piece j : i) {
+                switch (j.getSymbol()) {
+                    case :
+                        intBoard[j.getRow()][j.getCol()] = 0;
+                        break;
+                    case :
+                        intBoard[j.getRow()][j.getCol()] = 1;
+                        break;
+                }
+            }
+        }
+        return intBoard;
+    }
+
+     */
 }
