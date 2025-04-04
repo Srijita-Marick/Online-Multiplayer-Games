@@ -7,6 +7,7 @@ import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
+import networking.responseMessages.ObjectResponse;
 
 import java.util.ArrayList;
 
@@ -137,8 +138,7 @@ public class ClientHandler implements Runnable {
                         Game game = m.game();
                         if (game != null) {
                             Leaderboard leaderboard = new Leaderboard(clientID, game, matchDbManager, profileDbManager);
-                            String leaderboardData = formatLeaderboardData(leaderboard.getFilteredByFriends());
-                            sendMessage(leaderboardData);
+                            sendMessage(new ObjectResponse(leaderboard));
                         } else {
                             sendMessage("Invalid request: Game is null.");
                         }
@@ -180,8 +180,8 @@ public class ClientHandler implements Runnable {
                     case JoinMatch m:
                         Integer joiningPlayerID = m.playerID();
                         Integer hostID = m.hostID();
-                        String gameName = m.game().toLowerCase();
-                        if (joiningPlayerID != null && hostID != null && gameName != null && !gameName.isEmpty()) {
+                        Game gameName = m.game();
+                        if (joiningPlayerID != null && hostID != null && gameName != null) {
                             manager.joinMatch(gameName, joiningPlayerID, hostID);
                         } else {
                             sendMessage("Invalid join match request. Missing required fields.");
@@ -204,10 +204,9 @@ public class ClientHandler implements Runnable {
                     case DeregisterChallenge m:
                         Integer challengerID2 = m.challengerID();
                         Integer challengedID2 = m.challengedID();
-                        Object gameObj5 = m.game();
-                        if (challengerID2 != null && challengedID2 != null && gameObj5 != null) {
-                            String gameName3 = gameObj5.toString().toLowerCase();
-                            manager.deregisterChallenge(gameName3, challengerID2, challengedID2);
+                        game = m.game();
+                        if (challengerID2 != null && challengedID2 != null && game != null) {
+                            manager.deregisterChallenge(game, challengerID2, challengedID2);
                             sendMessage("Challenge deregistered successfully");
                         } else {
                             sendMessage("Invalid deregister challenge request. Missing required fields.");
@@ -241,13 +240,14 @@ public class ClientHandler implements Runnable {
 
                     case ForfeitMatch m:
                         match.forfeitMatch(clientID);
+                        break;
 
                     case ChatMessage m:
                         match.sendInGameMessage(clientID, m);
                         break;
 
                     default:
-                        sendMessage("Invalid action: " + m.type());
+                        sendMessage(new ObjectResponse("Invalid request: "));
                         break;
                 }
             }
@@ -296,19 +296,6 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
-        StringBuilder response = new StringBuilder();
-        for (GameStatistics stat : stats) {
-            response.append("Player ID: ").append(stat.getAccountID())
-                    .append(", Wins: ").append(stat.getWins())
-                    .append(", Games Played: ").append(stat.getGamesPlayed())
-                    .append(", Win Rate: ").append(stat.getWinRate())
-                    .append("\n");
-        }
-        return response.toString();
-    }
-
-
     public void setMatch(Match match) {
         this.match = match;
     }
@@ -323,17 +310,10 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
+    // TODO: Done, just need merging to integrate
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
-        return true;
-    }
-
-    public boolean handleLeaderboardRequest (Game game){
-        // Call method from leader board
-        // Data type is meant to be Leaderboard
-        // Parameters change too
-        // use this constructor  public Leaderboard(int accountID, Game game, DatabaseManager db)
         return true;
     }
 
@@ -346,6 +326,7 @@ public class ClientHandler implements Runnable {
     }
 
 
+    // TODO: Done, just need merging to integrate
     public boolean updateBio(String username, String newBio) {
         // Call the profile update method for update bio
         // boolean result = ProfileSettings.editBio(username, newBio);
