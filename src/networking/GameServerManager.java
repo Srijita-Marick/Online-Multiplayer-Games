@@ -191,12 +191,12 @@ public class GameServerManager extends AbstractNetworkManager{
             default -> null;
         };
         if (controller == null) {
-            System.out.println("joinMatch failed: Could not join match for player " + playerID + " with host " + hostID);
+            System.out.println("joinMatch failed for player " + playerID + " with host " + hostID);
             return;
         }
-        ClientHandler joiningHandler = loggedInClients.get(playerID);
+        ArrayList<ClientHandler> players = new ArrayList<>();
         ClientHandler hostHandler = loggedInClients.get(hostID);
-        List<ClientHandler> players = new ArrayList<>();
+        ClientHandler joiningHandler = loggedInClients.get(playerID);
         if (hostHandler != null) {
             players.add(hostHandler);
         }
@@ -205,6 +205,9 @@ public class GameServerManager extends AbstractNetworkManager{
         }
         new Match(controller, players);
     }
+
+
+
 
 
     public boolean registerChallenge(String gameName, int challengerID, int challengedID) {
