@@ -1,6 +1,7 @@
 package game.tic_tac_toe;
 
 import game.GameServerController;
+import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
@@ -84,6 +85,12 @@ public class TicTacToeServerController extends GameServerController {
                     var row = action.row();
                     var col = action.col();
                     placePiece(player, row, col);
+                    TicTacToeModel m = (TicTacToeModel) model;
+                    if (m.isWin(row, col)) {
+                        status = GameStatus.WIN;
+                        break;
+                    }
+                    players.next();
                     break;
                 default:
                     throw new IllegalArgumentException("Invalid action " + input);
@@ -96,7 +103,7 @@ public class TicTacToeServerController extends GameServerController {
 
     private void placePiece(Integer player, Integer row, Integer col) {
         if (!player.equals(players.current().playerID())) {
-            throw new IllegalStateException("Current player's turn: " + players.current().playerID() + "");
+            throw new IllegalStateException("Current player's turn: " + players.current().playerID());
         }
         switch(players.current().ownerID()) {
             case TEAM_1:

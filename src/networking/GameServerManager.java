@@ -68,21 +68,17 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
     public boolean requestMatch(int playerID, Game game) {
-
         var controller = matchMaker.findMatch(playerID, game);
         if (controller == null) {
             // TODO: Tell the client handler no match found
             throw new IllegalStateException();
         }
-
         var clients = new ArrayList<ClientHandler>();
         for (var ID : controller.getPlayerIDs()) {
             var client = loggedInClients.get(ID);
             clients.add(client);
         }
-
         new Match(controller, clients);
-
         return true;
     }
 
