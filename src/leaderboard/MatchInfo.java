@@ -2,6 +2,9 @@ package leaderboard;
 
 import match_making.Game;
 
+import java.security.SecureRandom;
+import java.util.Random;
+
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
  */
@@ -83,6 +86,16 @@ public class MatchInfo {
         this.game = game;
         player1ID = 1;
         player2ID = 2;
+    }
+
+     public static String matchIDGenetor(){
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder sb = new StringBuilder();
+        SecureRandom random = new SecureRandom();
+        for (int i=0;i<13;i++){
+            sb.append(characters.charAt(random.nextInt(characters.length())));
+        }
+        return sb.toString();
     }
 
 }
