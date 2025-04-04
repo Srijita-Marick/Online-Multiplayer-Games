@@ -64,24 +64,20 @@ public class ClientHandler implements Runnable {
 
                     case RequestLeaderboard m:
                         Game game = m.game();
-                        if (game != null) {
-                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
-                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+                        if (game != null && accountID != -1) {
+                            MatchDatabaseManager matchDB = this.matchDbManager;
+                            ProfileDatabaseManager profileDB = this.profileDbManager;
 
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
-                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
-                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
+                            Leaderboard leaderboard = new Leaderboard(accountID, game, matchDB, profileDB);
 
-                            String sortedResponse = formatLeaderboardData(sortedStats);
-                            String filteredResponse = formatLeaderboardData(filteredStats);
-                            sendMessage("Sorted by Wins: " + sortedResponse);
-                            sendMessage("Filtered by Friends: " + filteredResponse);
+                            ArrayList<GameStatistics> leaderboardData = leaderboard.getSortedByWins(true);
+
+                            String formattedLeaderboard = formatLeaderboardData(leaderboardData);
+                            sendMessage(formattedLeaderboard);
                         } else {
-                            sendMessage("Invalid request: Game is null.");
+                            sendMessage("Invalid request: Game is null or user not logged in.");
                         }
                         break;
-
-
 
 
 
@@ -96,7 +92,6 @@ public class ClientHandler implements Runnable {
                             sendMessage("Invalid request: Player ID or game is null.");
                         }
                         break;
-
 
 
                     case HostMatch m:
@@ -237,13 +232,13 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
+    private String formatLeaderboardData(ArrayList<GameStatistics> data) {
+        // Convert your leaderboard data to a JSON or any other format you use
         StringBuilder builder = new StringBuilder();
-        for (GameStatistics stat : stats) {
-            builder.append("Player ID: ").append(stat.getAccountID())
-                    .append(", Wins: ").append(stat.getWins())
-                    .append(", ELO: ").append(stat.getELO())
-                    .append(", Win Rate: ").append(stat.getWinRate())
+        for (GameStatistics stats : data) {
+            builder.append("Player ID: ").append(stats.getAccountID())
+                    .append(", Wins: ").append(stats.getWins())
+                    .append(", Win Rate: ").append(stats.getWinRate())
                     .append("\n");
         }
         return builder.toString();
@@ -270,13 +265,21 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-    public boolean handleLeaderboardRequest (Game game){
-        // Call method from leader board
-        // Data type is meant to be Leaderboard
-        // Parameters change too
-        // use this constructor  public Leaderboard(int accountID, Game game, DatabaseManager db)
-        return true;
+    public String handleLeaderboardRequest(int accountID, Game game, boolean orderByWins, boolean includeFriends) {
+        MatchDatabaseManager matchDb = new MatchDatabaseManager(); // Assume these managers are initialized somewhere else if necessary.
+        ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+
+        Leaderboard leaderboard = new Leaderboard(accountID, game, matchDb, profileDb);
+        ArrayList<GameStatistics> stats;
+        if (includeFriends) {
+            stats = leaderboard.getFilteredByFriends(); // Get only friends' stats
+        } else {
+            stats = leaderboard.getSortedByWins(orderByWins); // Get stats sorted by wins
+        }
+
+        return formatLeaderboardData(stats); // Convert data to JSON or another suitable format
     }
+
 
     public boolean handleFindGameRequest (Integer playerID, Game game){
         // Call method from match making
