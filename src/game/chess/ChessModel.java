@@ -41,26 +41,55 @@ public class ChessModel extends GameModel {
                 super.movePiece(toRow, toCol, piece);
             }
         }
-        if (piece instanceof King){
+        else if (piece instanceof King){
             King King = (King) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             boolean castle = Math.abs(toCol - startCol) == 2;
             if (castle){
-                //move the rook and king here
+                if (startRow - toRow == 0){ // this will work no matter if the board is flipped
+                    //move the rook and king here
+                }
             }else{
                 if (King.isValid(startRow, startCol, toRow, toCol, this)){
                     super.movePiece(toRow, toCol, piece);
                 }
             }
         }
-        if (piece instanceof Knight){
+        else if (piece instanceof Knight){
             Knight Knight = (Knight) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (Knight.isValid(startRow, startCol, toRow, toCol, this)) {
                 super.movePiece(toRow, toCol, piece);
             }
+        }
+        else if (piece instanceof Pawn){
+            Pawn Pawn = (Pawn) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            if (Pawn.isValid(startRow, startCol, toRow, toCol, this)) {
+                super.movePiece(toRow, toCol, piece);
+            }
+        }
+        else if (piece instanceof Queen){
+            Queen Queen = (Queen) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            if (Queen.isValid(startRow, startCol, toRow, toCol, this)) {
+                super.movePiece(toRow, toCol, piece);
+            }
+        }
+        else if (piece instanceof Rook){
+            Rook Rook = (Rook) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            if (Rook.isValid(startRow, startCol, toRow, toCol, this)) {
+                super.movePiece(toRow, toCol, piece);
+            }
+        }
+        else {
+            System.out.print("error in 'ChessModel.java' ");
         }
     }
 

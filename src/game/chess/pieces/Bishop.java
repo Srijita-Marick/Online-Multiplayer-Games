@@ -10,6 +10,18 @@ public class Bishop extends ChessPiece {
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!game.isValidCoordinate(endRow, endCol)) {
+            return false;
+        }
+        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        if (piece == null || piece.getOwnerID() != this.getOwnerID()) {
+            return false;
+        }
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()) {
+            return capture(startRow, startCol, endRow, endCol, game);
+        }
+
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -45,42 +57,9 @@ public class Bishop extends ChessPiece {
 
         return true;
     }
-
-
-
-//    @Override
-//    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-//        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-//            return false;
-//        }
-//        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-//        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
-//            return false;
-//        }
-//        game.setPieceAt(endRow, endCol, this);
-//        game.setPieceAt(startRow, startCol, null);
-//
-//        return true;
-//    }
-
     @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
-        ChessPiece originalPiece = null;
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece != null ){
-            originalPiece = targetPiece;
-        }
-        game.setPieceAt(endRow, endCol, this);
-        game.setPieceAt(startRow, startCol, null);
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
 
-        if(game.isKingUnderAttack(this.getOwnerID())){
-            game.setPieceAt(startRow, startCol, this);
-            game.setPieceAt(endRow, endCol, originalPiece);
-            return false;
-        }
         return true;
     }
 }
