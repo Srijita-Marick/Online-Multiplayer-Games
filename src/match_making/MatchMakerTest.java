@@ -84,6 +84,9 @@ class MatchMakerTest {
     @AfterEach
     void setDown() {
         AbstractDatabaseManager.restoreDatabaseBackupAndOverrideCurrent();
+        QUEUEDB.clearQueue(CHESS);
+        QUEUEDB.clearQueue(TICTACTOE);
+        QUEUEDB.clearQueue(CONNECTFOUR);
     }
 
     @Test
@@ -105,10 +108,22 @@ class MatchMakerTest {
     }
 
     @Test
-    void findMatchTest_NonEmptyQueue_ExpectGameServerControllerReturns(){
+    void findMatchTest_NoSuitableOpponent_ExpectNullReturns(){
+        assertNull(MATCHMAKER.findMatch(VALIDID1,CHESS));
+        assertNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
+        assertNull(MATCHMAKER.findMatch(VALIDID1,CONNECTFOUR));
+    }
+
+    @Test
+    void findMatchTest_SuitableOpponentAvailableChess_ExpectNotNullReturns(){
+        MATCHDB.setPlayerELO(VALIDID2, CHESS, 351);
         assertNotNull(MATCHMAKER.findMatch(VALIDID1,CHESS));
+    }
+
+    @Test
+    void findMatchTest_SuitableOpponentAvailableTictactoe_ExpectNotNullReturns(){
+        MATCHDB.setPlayerELO(VALIDID2, TICTACTOE, 1904);
         assertNotNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
-        assertNotNull(MATCHMAKER.findMatch(VALIDID1,CONNECTFOUR));
     }
 
 

@@ -93,7 +93,6 @@ public class MatchMaker {
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
         if (opponentID == -1) {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
-            System.out.println("No suitable opponent found");
             return null;
         }
 
@@ -116,6 +115,7 @@ public class MatchMaker {
      */
     private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
         if (playersIDList.length == 1) {
+            System.out.println("Empty queue");
             return -1;
         }
         else {
@@ -129,10 +129,14 @@ public class MatchMaker {
                 }
             }
 
-            if (opponentFound)
+            if (opponentFound){
+                System.out.println("Opponent found");
                 return opponentID;
-            else
+            }
+            else {
+                System.out.println("No suitable opponent found");
                 return -1;
+            }
         }
     }
 
