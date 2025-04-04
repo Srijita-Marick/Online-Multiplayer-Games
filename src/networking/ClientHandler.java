@@ -345,50 +345,35 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-//    public boolean userRegister(Map<String, Object> dataMap) {
-//        if (dataMap.containsKey("email") && dataMap.containsKey("password") && dataMap.containsKey("username") && dataMap.containsKey("confirmPass")) {
-//            String email = (String) dataMap.get("email");
-//            String user = (String) dataMap.get("username");
-//            String pass = (String) dataMap.get("password");
-//            String confirmPass = (String) dataMap.get("confirmPass");
-//
-//            if (email != null && user != null && pass != null && confirmPass != null) {
-//                // TODO: Do registration here
-//                boolean registerSuccess = true;
-//                sendMessage(registerSuccess ? "Registration successful" : "Registration failed");
-//            } else {
-//                sendMessage("Invalid data types for registration");
-//            }
-//        } else {
-//            sendMessage("Missing required fields for registration");
-//        }
-//        return true;
-//    }
 
     public boolean updateBio(String username, String newBio) {
-        // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);
-        //return true; // Stub: assume profile update is successful
+        // Call the profile update method for update bio
+        // boolean result = ProfileSettings.editBio(username, newBio);
         return true;
     }
 
     public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
-
+        // Call the profile update method for update email
+        // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
         return true;
     }
 
     public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
-
+        // Call the profile update method for update password
+        // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
         return true;
     }
 
 
     public boolean updateUsername(String userId, String newUserName){
-
+        // Call the profile update method for update username
+        // boolean result = ProfileSettings.editUsername(userId, newUserName);
         return true;
     }
 
     public boolean updateAvatar(String userId, String newAvatar){
-
+        // Call the profile update method for update avatar
+        // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
         return true;
     }
 
