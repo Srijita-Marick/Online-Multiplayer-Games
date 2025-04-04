@@ -3,10 +3,7 @@ import leaderboard.Leaderboard;
 import match_making.Game;
 import match_making.MatchChallenge;
 import networking.requestMessages.*;
-import networking.responseMessages.BooleanResponse;
-import networking.responseMessages.ChatMessageResponse;
-import networking.responseMessages.GameStateResponse;
-import networking.responseMessages.ObjectResponse;
+import networking.responseMessages.*;
 import networking.server_events.ChatMessageEvent;
 import networking.server_events.GameStateEvent;
 import networking.server_events.ServerEventListener;
@@ -132,6 +129,9 @@ public class Client {
                 for (var listener : eventListeners) {
                     listener.gameStateChanged((GameStateEvent) event);
                 }
+                break;
+            case ExceptionResponse m:
+                // TODO: Do something please
                 break;
             default:
                 responseQueue.add(message);

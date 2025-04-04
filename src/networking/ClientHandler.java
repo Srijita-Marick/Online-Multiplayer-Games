@@ -7,6 +7,7 @@ import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
+import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 
 import java.util.ArrayList;
@@ -65,7 +66,7 @@ public class ClientHandler implements Runnable {
                             boolean updateSuccess = updateBio(username, bio);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
-                            sendMessage(new ObjectResponse("Invalid update request: username and bio must not be null."));
+                            sendMessage(new ExceptionResponse("Invalid update request: username and bio must not be null."));
                         }
                         break;
 
@@ -139,7 +140,7 @@ public class ClientHandler implements Runnable {
                             Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
                             sendMessage(new ObjectResponse(leaderboard));
                         } else {
-                            sendMessage("Invalid request: Game is null.");
+                            sendMessage(new ExceptionResponse("Invalid request: Game is null."));
                         }
                         break;
 
