@@ -3,7 +3,6 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 
-import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
@@ -16,23 +15,23 @@ public class ClientHandler implements Runnable {
     private Socket socket;
     private ObjectInputStream bufferedReader;
     private ObjectOutputStream bufferedWriter;
-    private ProfileDatabaseManager profileDbManager;
-    private MatchDatabaseManager matchDbManager;
-    private QueueDatabaseManager queueDbManager;
+    private ProfileDatabaseManager profileDb;
+    private MatchDatabaseManager matchDb;
+    private QueueDatabaseManager queueDb;
     private GameServerManager manager;
     private Match match;
     private boolean loggedIn;
     protected int clientID;
 
 
-    public ClientHandler(Socket socket, GameServerManager manager) {
+    public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
             this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
             this.bufferedReader = new ObjectInputStream(socket.getInputStream());
-            this.profileDbManager = new ProfileDatabaseManager();
-            this.matchDbManager = new MatchDatabaseManager();
-            this.queueDbManager = new QueueDatabaseManager();
+            this.matchDb = matchDb;
+            this.profileDb = profileDb;
+            this.queueDb = queueDb;
             this.manager = manager;
         } catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
@@ -137,7 +136,7 @@ public class ClientHandler implements Runnable {
                     case RequestLeaderboard m:
                         Game game = m.game();
                         if (game != null) {
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDbManager, profileDbManager);
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
                             sendMessage(new ObjectResponse(leaderboard));
                         } else {
                             sendMessage("Invalid request: Game is null.");
