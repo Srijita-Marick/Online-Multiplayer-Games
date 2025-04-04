@@ -19,6 +19,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
     public static final int TOTAL_VALUES_FRIEND_REQUESTS = 2;
     public static final int TOTAL_VALUES_QUEUE = 2;
     public static final int TOTAL_VALUES_HOST_IDS = 1;
+    public static final int TOTAL_VALUES_PLAYER_NOTIFICATIONS = 2;
 
     protected static String[] readDatabaseFileForPlayerID(String filename, int playerID, int total_values_const) {
         readLock.lock();
@@ -211,7 +212,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         String fileMatchHistory = "src/networking/database/player_match_history.csv";
         String fileFriendRequests = "src/networking/database/friend_requests.csv";
         String fileBlockHistory = "src/networking/database/block_history.csv";
-        if (readDatabaseFileForPlayerID(fileProfile, playerID, TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats, playerID, TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory, playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0 && readDatabaseFileForPlayerID(fileFriendRequests, playerID, TOTAL_VALUES_FRIEND_REQUESTS).length > 0 && readDatabaseFileForPlayerID(fileBlockHistory, playerID, TOTAL_VALUES_BLOCK_HISTORY).length > 0) {
+        String fileNotifications = "src/networking/database/player_notifications.csv";
+        if (readDatabaseFileForPlayerID(fileProfile, playerID, TOTAL_VALUES_PROFILE).length > 0 && readDatabaseFileForPlayerID(fileStats, playerID, TOTAL_VALUES_PLAYER_GAME_STATS).length > 0 && readDatabaseFileForPlayerID(fileMatchHistory, playerID, TOTAL_VALUES_PLAYER_MATCH_HISTORY).length > 0 && readDatabaseFileForPlayerID(fileFriendRequests, playerID, TOTAL_VALUES_FRIEND_REQUESTS).length > 0 && readDatabaseFileForPlayerID(fileBlockHistory, playerID, TOTAL_VALUES_BLOCK_HISTORY).length > 0 && readDatabaseFileForPlayerID(fileNotifications, playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS).length > 0) {
             return true;
         }
         return false;
@@ -273,6 +275,9 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
 
         String playerProfileInfoFile = "src/networking/database/player_profile_info.csv";
         addLineToFile(playerProfileInfoFile, String.format("%d~null~null~null~null~null~0~-1",playerID));
+
+        String playerNotificationsFile = "src/networking/database/player_notifications.csv";
+        addLineToFile(playerNotificationsFile,String.format("%d~null",playerID));
 
         return 1;
     }
@@ -399,6 +404,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         removePlayerFromFile("src/networking/database/player_match_history.csv", playerID);
         removePlayerFromFile("src/networking/database/friend_requests.csv", playerID);
         removePlayerFromFile("src/networking/database/block_history.csv", playerID);
+        removePlayerFromFile("src/networking/database/player_notifications.csv", playerID);
     }
 
     protected static void removePlayerFromFile(String filename, int playerID) {
@@ -445,6 +451,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         backupDatabaseFile("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
         backupDatabaseFile("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
         backupDatabaseFile("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
+        backupDatabaseFile("src/networking/database/player_notifications.csv", "src/networking/database_backup/player_notifications_backup.csv");
     }
 
     private static void backupDatabaseFile(String filename, String fileBackupName){
@@ -486,6 +493,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         clearDatabaseFile("src/networking/database/friend_requests.csv");
         clearDatabaseFile("src/networking/database/block_history.csv");
         clearDatabaseFile("src/networking/database/match_history.csv");
+        clearDatabaseFile("src/networking/database/player_notifications.csv");
     }
 
     private static void clearDatabaseFile(String filename) {
@@ -511,6 +519,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         backupAndClearDatabaseFile("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
         backupAndClearDatabaseFile("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
         backupAndClearDatabaseFile("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
+        backupAndClearDatabaseFile("src/networking/database/player_notifications.csv", "src/networking/database_backup/player_notifications_backup.csv");
+
     }
 
     private static void backupAndClearDatabaseFile(String filename, String fileBackupName) {
@@ -541,6 +551,8 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/match_history.csv", "src/networking/database_backup/match_history_backup.csv");
         restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/friend_requests.csv", "src/networking/database_backup/friend_requests_backup.csv");
         restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/block_history.csv", "src/networking/database_backup/block_history_backup.csv");
+        restoreDatabaseFileBackupAndOverrideCurrent("src/networking/database/player_notifications.csv", "src/networking/database_backup/player_notifications_backup.csv");
+
     }
 
     private static void restoreDatabaseFileBackupAndOverrideCurrent(String filename, String backupFileName) {
