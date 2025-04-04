@@ -206,10 +206,27 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
 
-    public boolean registerChallenge(int playerID) {
-        // TODO: Register challenge
-        return true;
+    public boolean registerChallenge(String gameName, int challengerID, int challengedID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        boolean result;
+        switch (gameName.toLowerCase()) {
+            case "tic-tac-toe":
+                result = ticTacToeMatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            case "chess":
+                result = chessMatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            case "connect4":
+                result = connect4MatchMaker.registerChallenge(challengerID, challengedID);
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
+        }
+        return result;
     }
+
 
     public boolean deregisterChallenge(int clientID) {
         // TODO: Deregister match in matchmaker
