@@ -135,7 +135,18 @@ public class ClientHandler implements Runnable {
 
 
                     case AcceptChallenge m:
-                        manager.acceptChallenge((Integer) msg.dataMap().get("ChallengerID"));
+                        Integer challengerID = m.challengerID();
+                        Integer challengedID = m.challengedID();
+                        Object gameObj = m.game();
+                        if (challengerID != null && challengedID != null && gameObj != null) {
+                            String gameName = gameObj.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(gameName, challengerID, challengedID);
+                            sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
+                        } else {
+                            sendMessage("Invalid accept challenge request. Missing required fields.");
+                        }
+                        break;
+
 
                     case MovePiece m:
                         match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
