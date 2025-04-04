@@ -68,6 +68,7 @@ public class MatchMaker {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
         } else if (playersIDList.length == 0){
+            System.out.println("Something went wrong, adding player to queue");
             queueDB.addPlayerToQueue(player1ID,game);
         }
 
@@ -77,32 +78,29 @@ public class MatchMaker {
         int ELODifference;
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
         else if (matchingAttempts <= 10) {
             ELODifference = 100 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
         else {
             ELODifference = 1000 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
 
 
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
         if (opponentID == -1) {
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
+            System.out.println("No suitable opponent found");
             return null;
         }
 
         queueDB.removePlayerFromQueue(player1ID, game);
         queueDB.removePlayerFromQueue(opponentID, game);
-        queueDB.setPlayerMatchmakingAttempts(player1ID, game, 0);
-        queueDB.setPlayerMatchmakingAttempts(opponentID, game, 0);
 
         return getGameController(player1ID, opponentID, game);
-    }
-
-    public void leaveQueue(int playerID, Game game) {
-        queueDB.removePlayerFromQueue(playerID, game);
-        queueDB.setPlayerMatchmakingAttempts(playerID, game, 0);
     }
 
     /**

@@ -1,9 +1,8 @@
 package match_making;
 
-import networking.AbstractDatabaseManager;
-import networking.MatchDatabaseManager;
-import networking.ProfileDatabaseManager;
-import networking.QueueDatabaseManager;
+import game.GameServerController;
+import leaderboard.GameStatistics;
+import networking.*;
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -106,8 +105,10 @@ class MatchMakerTest {
     }
 
     @Test
-    void getOpponentTest_EmptyQueueList_ExpectNegative1Return(){
-
+    void findMatchTest_NonEmptyQueue_ExpectGameServerControllerReturns(){
+        assertNotNull(MATCHMAKER.findMatch(VALIDID1,CHESS));
+        assertNotNull(MATCHMAKER.findMatch(VALIDID1,TICTACTOE));
+        assertNotNull(MATCHMAKER.findMatch(VALIDID1,CONNECTFOUR));
     }
 
 
