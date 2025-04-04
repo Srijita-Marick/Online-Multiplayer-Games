@@ -1,5 +1,7 @@
 package networking.requestMessages;
 
+import match_making.Game;
+
 import java.io.Serializable;
 
 /**
@@ -7,5 +9,5 @@ import java.io.Serializable;
  * @param challengerID ID of the challenger
  * @param challengedID ID of the challenged
  */
-public record AcceptChallenge(Integer challengerID, Integer challengedID, String game) implements Serializable {
+public record AcceptChallenge(Integer challengerID, Integer challengedID, Game game) implements Serializable {
 }

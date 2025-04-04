@@ -410,7 +410,7 @@ public class Client {
      * @param challengedID Challenged ID
      * @return boolean value whether the request is successful or not
      */
-    public boolean acceptChallenge(String game, int challengerID, int challengedID) {
+    public boolean acceptChallenge(Game game, int challengerID, int challengedID) {
         AcceptChallenge acceptChallenge = new AcceptChallenge(challengerID, challengedID, game);
         sendMessage(acceptChallenge);
         BooleanResponse booleanResponse;

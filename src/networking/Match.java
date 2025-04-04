@@ -2,6 +2,8 @@ package networking;
 
 import game.GameServerController;
 import game.Piece;
+import networking.requestMessages.ChatMessage;
+import networking.responseMessages.ChatMessageResponse;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,7 +21,7 @@ public class Match {
         }
     }
 
-    public boolean makeMove(int playerID, long[] board) {
+    public boolean makeMove(Object object) {
         Map<long[], Piece[][]> data = gameController.handleInput(board);
         Map<String, Object> map = new HashMap<>();
         map.put("newBoard", data);
@@ -38,8 +40,13 @@ public class Match {
         return true;
     }
 
-    public boolean sendInGameMessage(int playerID, String msg) {
+    public void sendInGameMessage(int playerID, ChatMessage m) {
         // TODO: Send message to opponent
-        return true;
+        for (var client : clients) {
+            if (client.clientID != playerID){
+                ChatMessageResponse chatMessageResponse = new ChatMessageResponse(m.message());
+                client.sendMessage(chatMessageResponse);
+            }
+        }
     }
 }

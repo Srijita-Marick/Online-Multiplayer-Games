@@ -7,16 +7,14 @@ import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 public class ClientHandler implements Runnable {
 
     private Socket socket;
-    private BufferedReader bufferedReader;
-    private BufferedWriter bufferedWriter;
+    private ObjectInputStream bufferedReader;
+    private ObjectOutputStream bufferedWriter;
     private ProfileDatabaseManager profileDbManager;
     private MatchDatabaseManager matchDbManager;
     private QueueDatabaseManager queueDbManager;
@@ -29,8 +27,8 @@ public class ClientHandler implements Runnable {
     public ClientHandler(Socket socket, GameServerManager manager) {
         try {
             this.socket = socket;
-            this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
-            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
+            this.bufferedReader = new ObjectInputStream(socket.getInputStream());
             this.profileDbManager = new ProfileDatabaseManager();
             this.matchDbManager = new MatchDatabaseManager();
             this.queueDbManager = new QueueDatabaseManager();
@@ -60,32 +58,98 @@ public class ClientHandler implements Runnable {
             if (loggedIn) {
                 switch (message) {
                     case UpdateBio m:
-                        updateProfile(m.username(), m.bio());
+                        String username = m.username();
+                        String bio = m.bio();
+
+                        if (username != null) {
+                            boolean updateSuccess = updateBio(username, bio);
+                            sendMessage(updateSuccess ? "Profile bio updated successfully." : "Failed to update profile bio.");
+                        } else {
+                            sendMessage("Invalid update request: username and bio must not be null.");
+                        }
+                        break;
+
+                    case UpdateEmail m:
+                        String userId = m.userId();
+                        String newEmail = m.newEmail();
+                        String verificationCode = m.verificationCodeProvided();
+
+                        if (userId != null && newEmail != null && verificationCode != null) {
+                            // You might want to validate the email format and check the code here
+                            boolean emailUpdated = updateEmail(userId, newEmail, verificationCode);
+                            sendMessage(emailUpdated ? "Email updated successfully." : "Failed to update email. Invalid verification or other error.");
+                        } else {
+                            sendMessage("Invalid update email request. All fields (user ID, new email, and verification code) are required.");
+                        }
+                        break;
+
+
+                    case UpdatePassword m:
+                        String userIdPw = m.userId();
+                        String currentPassword = m.currentPassword();
+                        String newPassword = m.newPassword();
+                        String retypeNewPassword = m.retypeNewPassword();
+
+                        if (userIdPw != null && currentPassword != null && newPassword != null && retypeNewPassword != null) {
+                            if (!newPassword.equals(retypeNewPassword)) {
+                                sendMessage("Password update failed: New passwords do not match.");
+                            } else if (newPassword.length() < 6) {
+                                sendMessage("Password update failed: New password must be at least 6 characters long.");
+                            } else {
+                                boolean passwordUpdated = updatePassword(userIdPw, currentPassword, newPassword, retypeNewPassword);
+                                sendMessage(passwordUpdated ? "Password updated successfully." : "Password update failed: Incorrect current password or other error.");
+                            }
+                        } else {
+                            sendMessage("Invalid password update request. All fields are required.");
+                        }
+                        break;
+
+                    case UpdateUsername m:
+                        String userIdUsername = m.userId();
+                        String newUsername = m.newUserName();
+
+                        if (userIdUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
+                            boolean success = updateUsername(userIdUsername, newUsername);
+                            if (success) {
+                                sendMessage("Username updated successfully.");
+                            } else {
+                                sendMessage("Username update failed. The username might already be taken or invalid.");
+                            }
+                        } else {
+                            sendMessage("Invalid username update request. User ID and new username are required.");
+                        }
+                        break;
+
+                    case UpdateAvatar m:
+                        userId = m.userId();
+                        String newAvatar = m.newAvatar();
+
+                        if (userId != null && newAvatar != null && !newAvatar.trim().isEmpty()) {
+                            boolean updateSuccess = updateAvatar(userId, newAvatar);
+                            sendMessage(updateSuccess ? "Avatar updated successfully." : "Failed to update avatar.");
+                        } else {
+                            sendMessage("Invalid avatar update request. Make sure user ID and new avatar are provided.");
+                        }
+                        break;
+
 
                     case RequestLeaderboard m:
                         Game game = m.game();
                         if (game != null) {
-                            MatchDatabaseManager matchDb = new MatchDatabaseManager();
-                            ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
-
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
-                            ArrayList<GameStatistics> sortedStats = leaderboard.getSortedByWins(true); // Example sorting
-                            ArrayList<GameStatistics> filteredStats = leaderboard.getFilteredByFriends(); // Example filtering
-
-                            String sortedResponse = formatLeaderboardData(sortedStats);
-                            String filteredResponse = formatLeaderboardData(filteredStats);
-                            sendMessage("Sorted by Wins: " + sortedResponse);
-                            sendMessage("Filtered by Friends: " + filteredResponse);
+                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDbManager, profileDbManager);
+                            String leaderboardData = formatLeaderboardData(leaderboard.getFilteredByFriends());
+                            sendMessage(leaderboardData);
                         } else {
                             sendMessage("Invalid request: Game is null.");
                         }
                         break;
 
+
                     case FindGame m:
                         Integer playerID = m.playerID();
-                        Game game3 = m.game();
-                        if (playerID != null && game3 != null) {
-                            boolean success = manager.requestMatch(playerID, game3);
+                        game = m.game();
+                        if (playerID != null && game != null) {
+                            boolean success = manager.requestMatch(playerID, game);
                             sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
                         } else {
                             sendMessage("Invalid request: Player ID or game is null.");
@@ -94,10 +158,9 @@ public class ClientHandler implements Runnable {
 
                     case HostMatch m:
                         Integer hostPlayerID = m.playerID();
-                        Object gameObj = m.game();
-                        if (hostPlayerID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
-                            manager.hostMatch(gameName, hostPlayerID);
+                        game = m.game();
+                        if (hostPlayerID != null && game != null) {
+                            manager.hostMatch(game, hostPlayerID);
                         } else {
                             sendMessage("Invalid host match request. Missing game or player ID.");
                         }
@@ -105,10 +168,10 @@ public class ClientHandler implements Runnable {
 
                     case UnhostMatch m:
                         Integer playerID2 = m.playerID();
-                        Object gameObj2 = m.game();
-                        if (playerID2 != null && gameObj2 != null) {
-                            String gameName = gameObj2.toString().toLowerCase();
-                            manager.unhostMatch(gameName, playerID2);
+                        game = m.game();
+                        if (playerID2 != null && game != null) {
+                            String gameName = game.toString().toLowerCase();
+                            manager.unhostMatch(game, playerID2);
                         } else {
                             sendMessage("Invalid unhost match request. Missing player ID or game.");
                         }
@@ -128,10 +191,10 @@ public class ClientHandler implements Runnable {
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
-                        Object gameObj4 = m.game();
-                        if (challengerID != null && challengedID != null && gameObj4 != null) {
-                            String gameName2 = gameObj4.toString().toLowerCase();
-                            manager.registerChallenge(gameName2, challengerID, challengedID);
+                        game = m.game();
+                        if (challengerID != null && challengedID != null && game != null) {
+                            String gameName2 = game.toString().toLowerCase();
+                            manager.registerChallenge(game, challengerID, challengedID);
                             sendMessage("Challenge registered successfully");
                         } else {
                             sendMessage("Invalid register challenge request. Missing required fields.");
@@ -151,36 +214,40 @@ public class ClientHandler implements Runnable {
                         }
                         break;
 
-
                     case AcceptChallenge m:
                         Integer challengerID3 = m.challengerID();
                         Integer challengedID3 = m.challengedID();
-                        Object gameObj6 = m.game();
-                        if (challengerID3 != null && challengedID3 != null && gameObj6 != null) {
-                            String gameName4 = gameObj6.toString().toLowerCase();
-                            boolean accepted = manager.acceptChallenge(gameName4, challengerID3, challengedID3);
+                        game = m.game();
+                        if (challengerID3 != null && challengedID3 != null && game != null) {
+                            String gameName4 = game.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(game, challengerID3, challengedID3);
                             sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
                         } else {
                             sendMessage("Invalid accept challenge request. Missing required fields.");
                         }
                         break;
 
-
                     case MovePiece m:
-                        match.makeMove(clientID, (long[]) msg.dataMap().get("Move"));
+                        if (m.playerID().equals(clientID)) {
+                        match.makeMove(m);
+                        }
                         break;
 
                     case PlacePiece m:
+                        if (m.playerID().equals(clientID)) {
+                            match.makeMove(m);
+                        }
+                        break;
 
                     case ForfeitMatch m:
                         match.forfeitMatch(clientID);
 
                     case ChatMessage m:
-                        match.sendInGameMessage(clientID, (String) msg.dataMap().get("Message"));
+                        match.sendInGameMessage(clientID, m);
                         break;
 
                     default:
-                        sendMessage("Invalid action: " + msg.type());
+                        sendMessage("Invalid action: " + m.type());
                         break;
                 }
             }
@@ -230,15 +297,15 @@ public class ClientHandler implements Runnable {
     }
 
     private String formatLeaderboardData(ArrayList<GameStatistics> stats) {
-        StringBuilder builder = new StringBuilder();
+        StringBuilder response = new StringBuilder();
         for (GameStatistics stat : stats) {
-            builder.append("Player ID: ").append(stat.getAccountID())
+            response.append("Player ID: ").append(stat.getAccountID())
                     .append(", Wins: ").append(stat.getWins())
-                    .append(", ELO: ").append(stat.getELO())
+                    .append(", Games Played: ").append(stat.getGamesPlayed())
                     .append(", Win Rate: ").append(stat.getWinRate())
                     .append("\n");
         }
-        return builder.toString();
+        return response.toString();
     }
 
 
@@ -298,19 +365,38 @@ public class ClientHandler implements Runnable {
 //        return true;
 //    }
 
-    public boolean updateProfile(String username, String newBio) {
+    public boolean updateBio(String username, String newBio) {
         // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);
         //return true; // Stub: assume profile update is successful
         return true;
     }
 
+    public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
+
+        return true;
+    }
+
+    public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
+
+        return true;
+    }
+
+
+    public boolean updateUsername(String userId, String newUserName){
+
+        return true;
+    }
+
+    public boolean updateAvatar(String userId, String newAvatar){
+
+        return true;
+    }
 
 
     // Send response to the requester only
-    protected void sendMessage(String jsonString) {
+    protected void sendMessage(Object object) {
         try {
-            bufferedWriter.write(jsonString);
-            bufferedWriter.newLine();
+            bufferedWriter.writeObject(object);
             bufferedWriter.flush();
         } catch (IOException e) {
             e.printStackTrace();
@@ -318,7 +404,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
+    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         manager.removeClientHandler(clientID);
         try {
             if (bufferedReader != null) {
@@ -334,31 +420,4 @@ public class ClientHandler implements Runnable {
             e.printStackTrace();
         }
     }
-    
-    /*public static void main(String[] args) {
-        // Test case for authentication conversion.
-        Map<String, Object> authData = Map.of(
-            "username", "user1",
-            "password", "pass123",
-            "email", "user1@example.com"
-        );
-        String authJson = convertDataToJson("authentication", authData);
-        System.out.println("Authentication JSON: " + authJson);
-
-        // Test case for leaderboard conversion.
-        Map<String, Object> leaderboardData = Map.of(
-            "action", "getTopPlayers",
-            "limit", 10
-        );
-        String leaderboardJson = convertDataToJson("leaderboard", leaderboardData);
-        System.out.println("Leaderboard JSON: " + leaderboardJson);
-
-        // Test case for game logic conversion.
-        Map<String, Object> gameLogicData = Map.of(
-            "gameId", 123,
-            "move", "e2e4"
-        );
-        String gameLogicJson = convertDataToJson("game_logic", gameLogicData);
-        System.out.println("Game Logic JSON: " + gameLogicJson);
-    }*/
 }
