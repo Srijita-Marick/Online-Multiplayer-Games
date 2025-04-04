@@ -102,6 +102,13 @@ public class UserAuthentication {
      * @return true if signup was successful, false otherwise
      */
     public static boolean signup(String email, String password, String user, String confirmPass) {
+        // Check if any args contains '~'; cannot be stored in database
+        char invalidChar = '~';
+        if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
+            System.err.println("Invalid character in use: '~'");
+            return false;
+        } 
+        
         // Check to see user email is a valid email address
         if (!EmailManager.validateEmail(email)) {
             System.err.println("Invalid email entered");
