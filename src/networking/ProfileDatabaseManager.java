@@ -446,7 +446,7 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
                 }
             }
             String[] newNotifications = newNotifsArray.toArray(new String[newNotifsArray.size()]);
-            setNotifications(playerID, newNotifications);
+            return setNotifications(playerID, newNotifications);
         }
         return -1;
     }

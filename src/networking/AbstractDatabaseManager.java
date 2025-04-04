@@ -340,6 +340,26 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         return getAllOfOneValueTypeFromFile("src/networking/database/player_profile_info.csv",3,TOTAL_VALUES_PROFILE);
     }
 
+    public static boolean isUsernameUnique(String usernameToCheck) {
+        String[] usernames = getAllUsernames();
+        for (String username : usernames) {
+            if (username.equals(usernameToCheck)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean isEmailUnique(String emailToCheck) {
+        String[] emails = getAllEmails();
+        for (String email: emails) {
+            if (email.equals(emailToCheck)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 //    public static int[] getAllUsernames() {
 //        readLock.lock();
 //        try {
