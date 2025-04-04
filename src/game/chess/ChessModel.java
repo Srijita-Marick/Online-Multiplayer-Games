@@ -2,6 +2,7 @@ package game.chess;
 
 import game.GameModel;
 import game.Piece;
+import game.chess.pieces.*;
 
 public class ChessModel extends GameModel {
     /**
@@ -32,7 +33,35 @@ public class ChessModel extends GameModel {
         The King should not be able to make moves that will force it into check.
         We should make a separate helper method for determining if a piece can be attacked from some position.
          */
-        super.movePiece(toRow, toCol, piece);
+        if (piece instanceof Bishop){
+            Bishop Bishop = (Bishop) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            if (Bishop.isValid(startRow, startCol, toRow, toCol, this)) {
+                super.movePiece(toRow, toCol, piece);
+            }
+        }
+        if (piece instanceof King){
+            King King = (King) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            boolean castle = Math.abs(toCol - startCol) == 2;
+            if (castle){
+                //move the rook and king here
+            }else{
+                if (King.isValid(startRow, startCol, toRow, toCol, this)){
+                    super.movePiece(toRow, toCol, piece);
+                }
+            }
+        }
+        if (piece instanceof Knight){
+            Knight Knight = (Knight) piece;
+            int startCol = piece.getCol();
+            int startRow = piece.getRow();
+            if (Knight.isValid(startRow, startCol, toRow, toCol, this)) {
+                super.movePiece(toRow, toCol, piece);
+            }
+        }
     }
 
     public boolean isKingUnderAttack(long ownerID) {
