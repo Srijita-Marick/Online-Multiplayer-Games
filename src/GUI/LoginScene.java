@@ -6,34 +6,41 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+
 public class LoginScene extends Scene {
 
-    private JPanel loginPanel;
-    private JPanel divLoginPanel;
-    private JPanel divUserInfoPanel;
-    private JLabel loginTitle;
-    private JButton createAccountButton;
-    private JButton submitButton;
-    private JPasswordField passwordField;
-    private JTextField usernameField;
-    private JLabel labelToCreateAccount;
+    private JPanel loginPanel;  //Jpanel for the background image layer
+    private JPanel divLoginPanel;       //JPanel for the login square on the login scene
+    private JPanel divUserInfoPanel;    //JPanel for the Username label and field and password label and field
+    private JLabel loginTitle;      // the title of the login scene
+    private JButton createAccountButton;        //Button to create an account
+    private JButton submitButton;       //Button to submit the login information
+    private JPasswordField passwordField;       //Password field for the password
+    private JTextField usernameField;       //Username field for the username
+    private JLabel labelToCreateAccount;        //the create account text
     private int width = 1000;
     private int height = 1000;
-    private JLabel usernameLabel;
-    private JLabel passwordLabel;
-    private ImageIcon backgroundImage;
+    private JLabel usernameLabel;       // label for username
+    private JLabel passwordLabel;       //label for password
+    private ImageIcon backgroundImage;         //Background image for the login scene
 
+
+    /**
+     * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
+     * @param window
+     */
     public LoginScene(Window window) {
-        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
+        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
 
         //Custom JPanel for Background Image
         loginPanel = new JPanel(new GridBagLayout()) {
+            //Override the paintComponent method of the JPanel in order to draw the background image of our program
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;
-                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2;
-                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this);
+                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
+                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
+                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
         loginPanel.setBackground(CustomColor.DARK_BLUE_2);
@@ -41,9 +48,9 @@ public class LoginScene extends Scene {
 //        loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel(new BorderLayout());
         divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
+
+
         divUserInfoPanel = new JPanel();
-
-
 
         loginTitle = new JLabel("LOGIN");
         loginTitle.setFont(new Font("Arial", Font.BOLD, 50));
@@ -172,16 +179,21 @@ public class LoginScene extends Scene {
         });
 
         submitButton.addActionListener(new ActionListener() {
-            String uname = usernameField.getText();
-            char[] pword = passwordField.getPassword();
 
-            //Implement logic that checks if the username entered exists in our database and if the password stored in the database matches to the username as well
             @Override
             public void actionPerformed(ActionEvent e) {
+                final String uname = usernameField.getText();
+                char[] pword = passwordField.getPassword();
+                final String password = String.valueOf(pword);
+
+                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
                 loginPanel.setVisible(false);
                 new GameLibraryScene(window);
+
+
             }
         });
+
 
         divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
         divLoginPanel.add(divUserInfoPanel);
