@@ -17,7 +17,7 @@ import static networking.QueueDatabaseManager.*;
 
 public class MatchMaker {
     private ArrayList<Integer> hosts;
-    private ArrayList<MatchChallenge> challenges;
+    private static ArrayList<MatchChallenge> challenges;
 
     /**
      * Adds the requesting player to the queue and searches for a match. Returns immediately if
@@ -166,11 +166,11 @@ public class MatchMaker {
      * @param challengerID ID of the challenging player.
      * @param challengedID ID of the player being challenged.
      */
-    public void registerChallenge(int challengerID, int challengedID) {
+    public static void registerChallenge(int challengerID, int challengedID) {
         challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
-    public void deregisterChallenge(int challengerID, int challengedID) {
+    public static void deregisterChallenge(int challengerID, int challengedID) {
         challenges.removeIf(c
                 -> c.getChallengerID() == challengerID && c.getChallengedID() == challengedID);
     }

@@ -203,57 +203,44 @@ public class GameServerManager extends AbstractNetworkManager{
         new Match(controller, players);
     }
 
-
-
-
-
-    public boolean registerChallenge(String gameName, int challengerID, int challengedID) {
+    public void registerChallenge(String gameName, int challengerID, int challengedID) {
         if (gameName == null || gameName.isEmpty()) {
             throw new IllegalArgumentException("Game name cannot be null or empty");
         }
-        boolean result;
         switch (gameName.toLowerCase()) {
             case "tic-tac-toe":
-                result = ticTacToeMatchMaker.registerChallenge(challengerID, challengedID);
+                MatchMaker.registerChallenge(challengerID, challengedID);
                 break;
             case "chess":
-                result = chessMatchMaker.registerChallenge(challengerID, challengedID);
+                MatchMaker.registerChallenge(challengerID, challengedID);
                 break;
             case "connect4":
-                result = connect4MatchMaker.registerChallenge(challengerID, challengedID);
+                MatchMaker.registerChallenge(challengerID, challengedID);
                 break;
             default:
                 throw new IllegalArgumentException("Unsupported game: " + gameName);
         }
-        return result;
     }
 
-
-    public boolean deregisterChallenge(String gameName, int challengerID, int challengedID) {
+    public void deregisterChallenge(String gameName, int challengerID, int challengedID) {
         if (gameName == null || gameName.isEmpty()) {
             throw new IllegalArgumentException("Game name cannot be null or empty");
         }
-        boolean result;
-        try {
-            switch (gameName.toLowerCase()) {
-                case "tic-tac-toe":
-                    result = ticTacToeMatchMaker.deregisterChallenge(challengerID, challengedID);
-                    break;
-                case "chess":
-                    result = chessMatchMaker.deregisterChallenge(challengerID, challengedID);
-                    break;
-                case "connect4":
-                    result = connect4MatchMaker.deregisterChallenge(challengerID, challengedID);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Unsupported game: " + gameName);
-            }
-        } catch (Exception e) {
-            System.out.println("Exception in deregisterChallenge: " + e.getMessage());
-            result = false;
+        switch (gameName.toLowerCase()) {
+            case "tic-tac-toe":
+                MatchMaker.deregisterChallenge(challengerID, challengedID);
+                break;
+            case "chess":
+                MatchMaker.deregisterChallenge(challengerID, challengedID);
+                break;
+            case "connect4":
+                MatchMaker.deregisterChallenge(challengerID, challengedID);
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported game: " + gameName);
         }
-        return result;
     }
+
 
 
     // TODO: Needs all arguments
