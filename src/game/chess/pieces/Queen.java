@@ -10,6 +10,19 @@ public class Queen extends ChessPiece {
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
+            return false;
+        }
+
+        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Queen)) {
+            return false;
+        }
+
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
         return (deltaRow == 0 || deltaCol == 0 || deltaRow == deltaCol);

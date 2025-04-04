@@ -13,7 +13,7 @@ public class King extends ChessPiece {
             return false;
         }
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        if (piece == null || piece.getOwnerID() != this.getOwnerID()) {
+        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof King)) {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
