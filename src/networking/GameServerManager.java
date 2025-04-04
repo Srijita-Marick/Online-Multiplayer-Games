@@ -94,8 +94,12 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
     public void hostMatch(String gameName, int playerID) {
+        if (gameName == null || gameName.isEmpty()) {
+            throw new IllegalArgumentException("Game name cannot be null or empty");
+        }
+        matchMaker.hostMatch(playerID);
         Game game;
-        switch (gameName) {
+        switch (gameName.toLowerCase()) {
             case "tic-tac-toe":
                 game = Game.TicTacToe;
                 break;
@@ -108,7 +112,7 @@ public class GameServerManager extends AbstractNetworkManager{
             default:
                 throw new IllegalArgumentException("Unsupported game: " + gameName);
         }
-        GameServerController controller = matchMaker.hostMatch(playerID, game);
+        GameServerController controller = matchMaker.getGameController(playerID, playerID, game);
         if (controller == null) {
             System.out.println("hostMatch failed: Could not create a match for player " + playerID);
             return;
@@ -118,7 +122,7 @@ public class GameServerManager extends AbstractNetworkManager{
             System.out.println("hostMatch failed: No client handler found for player " + playerID);
             return;
         }
-        List<ClientHandler> players = new ArrayList<>();
+        ArrayList<ClientHandler> players = new ArrayList<>();
         players.add(hostHandler);
         new Match(controller, players);
     }

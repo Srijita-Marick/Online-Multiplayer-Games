@@ -83,16 +83,14 @@ public class ClientHandler implements Runnable {
 
                     case FindGame m:
                         Integer playerID = m.playerID();
-                        Game game = m.game();
-                        if (playerID != null && game != null) {
-                            boolean success = manager.requestMatch(playerID, game);
+                        Game game3 = m.game();
+                        if (playerID != null && game3 != null) {
+                            boolean success = manager.requestMatch(playerID, game3);
                             sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
                         } else {
                             sendMessage("Invalid request: Player ID or game is null.");
                         }
                         break;
-
-
 
                     case HostMatch m:
                         Integer hostPlayerID = m.playerID();

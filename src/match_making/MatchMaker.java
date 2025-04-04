@@ -105,7 +105,7 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
+    public GameServerController getGameController(int player1ID, int player2ID, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
