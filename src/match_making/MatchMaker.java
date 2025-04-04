@@ -105,7 +105,7 @@ public class MatchMaker {
         }
     }
 
-    public GameServerController getGameController(int player1ID, int player2ID, Game game) {
+    public static GameServerController getGameController(int player1ID, int player2ID, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
@@ -192,16 +192,20 @@ public class MatchMaker {
      * @param challenge The challenge being accepted.
      * @return A GameServerController that hosts the match for the two players.
      */
-    public GameServerController acceptChallenge(MatchChallenge challenge) {
-        if (!challenges.contains(challenge))
-            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
-
+    public static GameServerController acceptChallenge(int challengerID, int challengedID) {
+        Optional<MatchChallenge> optChallenge = challenges.stream()
+                .filter(ch -> ch.getChallengerID() == challengerID && ch.getChallengedID() == challengedID)
+                .findFirst();
+        if (!optChallenge.isPresent()) {
+            throw new MatchNotFoundException("Failed to find challenge from player ID " + challengerID + " to " + challengedID, challengerID);
+        }
+        MatchChallenge challenge = optChallenge.get();
         GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
         if (controller == null) {
             return null;
         }
-
         challenges.remove(challenge);
         return controller;
     }
+
 }
