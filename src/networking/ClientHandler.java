@@ -60,7 +60,80 @@ public class ClientHandler implements Runnable {
             if (loggedIn) {
                 switch (message) {
                     case UpdateBio m:
-                        updateProfile(m.username(), m.bio());
+                        String username = m.username();
+                        String bio = m.bio();
+
+                        if (username != null) {
+                            boolean updateSuccess = updateBio(username, bio);
+                            sendMessage(updateSuccess ? "Profile bio updated successfully." : "Failed to update profile bio.");
+                        } else {
+                            sendMessage("Invalid update request: username and bio must not be null.");
+                        }
+                        break;
+
+                    case UpdateEmail m:
+                        String userId = m.userId();
+                        String newEmail = m.newEmail();
+                        String verificationCode = m.verificationCodeProvided();
+
+                        if (userId != null && newEmail != null && verificationCode != null) {
+                            // You might want to validate the email format and check the code here
+                            boolean emailUpdated = updateEmail(userId, newEmail, verificationCode);
+                            sendMessage(emailUpdated ? "Email updated successfully." : "Failed to update email. Invalid verification or other error.");
+                        } else {
+                            sendMessage("Invalid update email request. All fields (user ID, new email, and verification code) are required.");
+                        }
+                        break;
+
+
+                    case UpdatePassword m:
+                        String userIdPw = m.userId();
+                        String currentPassword = m.currentPassword();
+                        String newPassword = m.newPassword();
+                        String retypeNewPassword = m.retypeNewPassword();
+
+                        if (userIdPw != null && currentPassword != null && newPassword != null && retypeNewPassword != null) {
+                            if (!newPassword.equals(retypeNewPassword)) {
+                                sendMessage("Password update failed: New passwords do not match.");
+                            } else if (newPassword.length() < 6) {
+                                sendMessage("Password update failed: New password must be at least 6 characters long.");
+                            } else {
+                                boolean passwordUpdated = updatePassword(userIdPw, currentPassword, newPassword, retypeNewPassword);
+                                sendMessage(passwordUpdated ? "Password updated successfully." : "Password update failed: Incorrect current password or other error.");
+                            }
+                        } else {
+                            sendMessage("Invalid password update request. All fields are required.");
+                        }
+                        break;
+
+                    case UpdateUsername m:
+                        String userIdUsername = m.userId();
+                        String newUsername = m.newUserName();
+
+                        if (userIdUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
+                            boolean success = updateUsername(userIdUsername, newUsername);
+                            if (success) {
+                                sendMessage("Username updated successfully.");
+                            } else {
+                                sendMessage("Username update failed. The username might already be taken or invalid.");
+                            }
+                        } else {
+                            sendMessage("Invalid username update request. User ID and new username are required.");
+                        }
+                        break;
+
+                    case UpdateAvatar m:
+                        userId = m.userId();
+                        String newAvatar = m.newAvatar();
+
+                        if (userId != null && newAvatar != null && !newAvatar.trim().isEmpty()) {
+                            boolean updateSuccess = updateAvatar(userId, newAvatar);
+                            sendMessage(updateSuccess ? "Avatar updated successfully." : "Failed to update avatar.");
+                        } else {
+                            sendMessage("Invalid avatar update request. Make sure user ID and new avatar are provided.");
+                        }
+                        break;
+
 
                     case RequestLeaderboard m:
                         Game game = m.game();
@@ -83,9 +156,9 @@ public class ClientHandler implements Runnable {
 
                     case FindGame m:
                         Integer playerID = m.playerID();
-                        Game game3 = m.game();
-                        if (playerID != null && game3 != null) {
-                            boolean success = manager.requestMatch(playerID, game3);
+                        game = m.game();
+                        if (playerID != null && game != null) {
+                            boolean success = manager.requestMatch(playerID, game);
                             sendMessage(success ? "Game found for player " + playerID : "No game found for player " + playerID);
                         } else {
                             sendMessage("Invalid request: Player ID or game is null.");
@@ -298,11 +371,33 @@ public class ClientHandler implements Runnable {
 //        return true;
 //    }
 
-    public boolean updateProfile(String username, String newBio) {
+    public boolean updateBio(String username, String newBio) {
         // Call the profile update method, e.g., ProfileSettings.editBio(username, newBio);
         //return true; // Stub: assume profile update is successful
         return true;
     }
+
+    public boolean updateEmail(String userId, String newEmail, String verificationCodeProvided){
+
+        return true;
+    }
+
+    public boolean updatePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword){
+
+        return true;
+    }
+
+
+    public boolean updateUsername(String userId, String newUserName){
+
+        return true;
+    }
+
+    public boolean updateAvatar(String userId, String newAvatar){
+
+        return true;
+    }
+
 
 
 
