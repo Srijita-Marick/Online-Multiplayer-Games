@@ -388,6 +388,23 @@ public class ProfileSettings {
      * @return true if the profile was deleted successfully; false otherwise
      */
     public boolean deleteProfile(int userId, String currentPassword) {
+        String storedHashedPassword;
+        String storedSalt;
+        try {
+            // Retrieve the stored password and salt.
+            storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
+            storedSalt = profileDatabaseManager.getPlayerSalt(userId);
+        } catch (Exception e) {
+            System.out.println("Error retrieving stored password: " + e.getMessage());
+            return false;
+        }
+        // Verify the current password.
+        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
+            System.out.println("Incorrect password.");
+            return false;
+        }
+        // Delete the profile record and, if successful, log out.
+
         if (AbstractDatabaseManager.playerExists(userId)){
             for (int friendId: profileDatabaseManager.getFriendList(userId)){
                 profileDatabaseManager.removeFriend(friendId,userId);
