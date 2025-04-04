@@ -112,9 +112,9 @@ public class ClientHandler implements Runnable {
 
                     case UnhostMatch m:
                         Integer playerID = m.playerID();
-                        Object gameObj = m.game();
-                        if (playerID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
+                        Object gameObj2 = m.game();
+                        if (playerID != null && gameObj2 != null) {
+                            String gameName = gameObj2.toString().toLowerCase();
                             manager.unhostMatch(gameName, playerID);
                         } else {
                             sendMessage("Invalid unhost match request. Missing player ID or game.");
@@ -124,9 +124,9 @@ public class ClientHandler implements Runnable {
                     case JoinMatch m:
                         Integer joiningPlayerID = m.playerID();
                         Integer hostID = m.hostID();
-                        Object gameObj = m.game();
-                        if (joiningPlayerID != null && hostID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
+                        Object gameObj3 = m.game();
+                        if (joiningPlayerID != null && hostID != null && gameObj3 != null) {
+                            String gameName = gameObj3.toString().toLowerCase();
                             manager.joinMatch(gameName, joiningPlayerID, hostID);
                         } else {
                             sendMessage("Invalid join match request. Missing required fields.");
@@ -136,9 +136,9 @@ public class ClientHandler implements Runnable {
                     case RegisterChallenge m:
                         Integer challengerID = m.challengerID();
                         Integer challengedID = m.challengedID();
-                        Object gameObj = m.game();
-                        if (challengerID != null && challengedID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
+                        Object gameObj4 = m.game();
+                        if (challengerID != null && challengedID != null && gameObj4 != null) {
+                            String gameName = gameObj4.toString().toLowerCase();
                             boolean success = manager.registerChallenge(gameName, challengerID, challengedID);
                             sendMessage(success ? "Challenge registered successfully" : "Failed to register challenge");
                         } else {
@@ -147,12 +147,12 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case DeregisterChallenge m:
-                        Integer challengerID = m.challengerID();
-                        Integer challengedID = m.challengedID();
-                        Object gameObj = m.game();
-                        if (challengerID != null && challengedID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
-                            boolean success = manager.deregisterChallenge(gameName, challengerID, challengedID);
+                        Integer challengerID2 = m.challengerID();
+                        Integer challengedID2 = m.challengedID();
+                        Object gameObj5 = m.game();
+                        if (challengerID2 != null && challengedID2 != null && gameObj5 != null) {
+                            String gameName = gameObj5.toString().toLowerCase();
+                            boolean success = manager.deregisterChallenge(gameName, challengerID2, challengedID2);
                             sendMessage(success ? "Challenge deregistered successfully" : "Failed to deregister challenge");
                         } else {
                             sendMessage("Invalid deregister challenge request. Missing required fields.");
@@ -161,12 +161,12 @@ public class ClientHandler implements Runnable {
 
 
                     case AcceptChallenge m:
-                        Integer challengerID = m.challengerID();
-                        Integer challengedID = m.challengedID();
-                        Object gameObj = m.game();
-                        if (challengerID != null && challengedID != null && gameObj != null) {
-                            String gameName = gameObj.toString().toLowerCase();
-                            boolean accepted = manager.acceptChallenge(gameName, challengerID, challengedID);
+                        Integer challengerID3 = m.challengerID();
+                        Integer challengedID3 = m.challengedID();
+                        Object gameObj6 = m.game();
+                        if (challengerID3 != null && challengedID3 != null && gameObj6 != null) {
+                            String gameName = gameObj6.toString().toLowerCase();
+                            boolean accepted = manager.acceptChallenge(gameName, challengerID3, challengedID3);
                             sendMessage(accepted ? "Challenge accepted, match starting" : "Failed to accept challenge");
                         } else {
                             sendMessage("Invalid accept challenge request. Missing required fields.");
