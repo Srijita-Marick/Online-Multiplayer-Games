@@ -35,7 +35,5 @@ public abstract class ChessPiece extends Piece {
 
     public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
 
-    public abstract boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game);
-
     public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
 }
