@@ -21,10 +21,10 @@ public class Window extends JFrame {
             //new LoginScene(this);
             //new CreateAccountScene(this);
             //new GameLibraryScene(this);
-            new ProfileHomepageScene(this);
+            //new ProfileHomepageScene(this);
             //new ProfileSocialScene(this);
             //new ChessScene(this);
-            //new TicTacToeScene(this);
+            new TicTacToeScene(this);
             //new ConnectFourScene(this);
 
 

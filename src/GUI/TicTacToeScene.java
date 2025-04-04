@@ -2,6 +2,7 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 
 public class TicTacToeScene extends GameScene {
 
@@ -13,13 +14,15 @@ public class TicTacToeScene extends GameScene {
     private final ImageIcon[] SPRITES;
     private JButton[][] grid = new JButton[BOARD_LENGTH][BOARD_LENGTH];
 
+    private boolean alternate = true;
+
     public TicTacToeScene(Window window) {
         super(window);
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
         ticTacToePanel = new JPanel(new BorderLayout());
-        ticTacToeBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH));
+        ticTacToeBoard = new JPanel(new GridLayout(BOARD_LENGTH, BOARD_LENGTH, 10, 10));
         roundBorder = new JPanel(new GridLayout(1, 1)) {
             // Square magic
             @Override
@@ -62,12 +65,18 @@ public class TicTacToeScene extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        grid[i][j].setIcon(SPRITES[0]);
+        if (alternate) {
+            grid[i][j].setIcon(SPRITES[0]);
+            alternate = false;
+        } else {
+            grid[i][j].setIcon(SPRITES[1]);
+            alternate = true;
+        }
     }
 
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "x", "o"
+                "star", "shell"
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
