@@ -98,20 +98,12 @@ public class GameServerManager extends AbstractNetworkManager{
             throw new IllegalArgumentException("Game name cannot be null or empty");
         }
         matchMaker.hostMatch(playerID);
-        Game game;
-        switch (gameName.toLowerCase()) {
-            case "tic-tac-toe":
-                game = Game.TicTacToe;
-                break;
-            case "chess":
-                game = Game.Chess;
-                break;
-            case "connect4":
-                game = Game.ConnectFour;
-                break;
-            default:
-                throw new IllegalArgumentException("Unsupported game: " + gameName);
-        }
+        Game game = switch (gameName.toLowerCase()) {
+            case "tic-tac-toe" -> Game.TicTacToe;
+            case "chess" -> Game.Chess;
+            case "connect4" -> Game.ConnectFour;
+            default -> throw new IllegalArgumentException("Unsupported game: " + gameName);
+        };
         GameServerController controller = matchMaker.getGameController(playerID, playerID, game);
         if (controller == null) {
             System.out.println("hostMatch failed: Could not create a match for player " + playerID);
@@ -167,20 +159,12 @@ public class GameServerManager extends AbstractNetworkManager{
         if (gameName == null || gameName.isEmpty()) {
             throw new IllegalArgumentException("Game name cannot be null or empty");
         }
-        Game game;
-        switch (gameName.toLowerCase()) {
-            case "tic-tac-toe":
-                game = Game.TicTacToe;
-                break;
-            case "chess":
-                game = Game.Chess;
-                break;
-            case "connect4":
-                game = Game.ConnectFour;
-                break;
-            default:
-                throw new IllegalArgumentException("Unsupported game: " + gameName);
-        }
+        Game game = switch (gameName.toLowerCase()) {
+            case "tic-tac-toe" -> Game.TicTacToe;
+            case "chess" -> Game.Chess;
+            case "connect4" -> Game.ConnectFour;
+            default -> throw new IllegalArgumentException("Unsupported game: " + gameName);
+        };
         GameServerController controller = switch (game) {
             case TicTacToe -> ticTacToeMatchMaker.joinMatch(playerID, hostID);
             case Chess -> chessMatchMaker.joinMatch(playerID, hostID);
