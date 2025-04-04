@@ -7,6 +7,7 @@ import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.requestMessages.*;
+import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ObjectResponse;
 
 import java.util.ArrayList;
@@ -64,9 +65,9 @@ public class ClientHandler implements Runnable {
 
                         if (username != null) {
                             boolean updateSuccess = updateBio(username, bio);
-                            sendMessage(updateSuccess ? "Profile bio updated successfully." : "Failed to update profile bio.");
+                            sendMessage(new BooleanResponse(updateSuccess));
                         } else {
-                            sendMessage("Invalid update request: username and bio must not be null.");
+                            sendMessage(new ObjectResponse("Invalid update request: username and bio must not be null."));
                         }
                         break;
 
