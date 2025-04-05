@@ -51,7 +51,7 @@ public class ClientHandler implements Runnable {
                     messageFromClient = bufferedReader.readObject();
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
-                    // TODO: Perhaps send the client a note that their message was not valid
+                    sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
                     break;
                 }
             } catch (IOException e) {
@@ -245,9 +245,9 @@ public class ClientHandler implements Runnable {
                             if (loginSuccess) {
                                 loggedIn = true;
                             }
-                            sendMessage(loginSuccess ? "Login successful" : "Login failed");
+                            sendMessage(new BooleanResponse(loginSuccess));
                         } else {
-                            sendMessage("Invalid login request. Username or password cannot be null.");
+                            sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
                         break;
 
@@ -259,23 +259,23 @@ public class ClientHandler implements Runnable {
 
                         if (email != null && password != null && username != null && confirmPass != null) {
                             if (!password.equals(confirmPass)) {
-                                sendMessage("Registration failed: Passwords do not match.");
+                                sendMessage(new ExceptionResponse("Registration failed: Passwords do not match."));
                             } else {
                                 boolean registrationSuccess = userRegister(email, password, username, confirmPass);
-                                sendMessage(registrationSuccess ? "Registration successful" : "Registration failed");
+                                sendMessage(new BooleanResponse(registrationSuccess));
                             }
                         } else {
-                            sendMessage("Invalid registration request. All fields must be provided.");
+                            sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
                         }
                         break;
                     default:
-                        sendMessage("Not logged in, Please log in first.");
+                        sendMessage(new ExceptionResponse("Not logged in, Please log in first."));
                         break;
                 }
             }
 
         } catch (Exception e) {
-           sendMessage("Failed to handle client request: " + e.getMessage());
+           sendMessage(new ExceptionResponse("Failed to handle client request: " + e.getMessage()));
         }
     }
 
