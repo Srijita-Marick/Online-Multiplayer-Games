@@ -2,6 +2,7 @@ package game.chess;
 
 import game.GameServerController;
 import game.Piece;
+import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
 import java.util.HashMap;
@@ -25,7 +26,7 @@ public class ChessServerController extends GameServerController {
     }
 
     @Override
-    public GameState handleInput(Record input) {
+    public GameState handleInput(GameAction input) {
         return null;
         /*
         TODO: implement method

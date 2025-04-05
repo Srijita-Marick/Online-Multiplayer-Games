@@ -220,11 +220,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case MovePiece m:
-                        match.makeMove(m);
+                        match.doAction(new GameAction(m, clientID));
                         break;
 
                     case PlacePiece m:
-                        match.makeMove(m);
+                        match.doAction(new GameAction(m, clientID));
                         break;
 
                     case ForfeitMatch m:

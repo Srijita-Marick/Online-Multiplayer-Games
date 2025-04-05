@@ -1,5 +1,6 @@
 package game;
 
+import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
 import java.util.ArrayList;
@@ -100,7 +101,7 @@ public abstract class GameServerController {
      * @param input a record object representing the input
      * @return The game state after processing the input.
      */
-    public abstract GameState handleInput(Record input);
+    public abstract GameState handleInput(GameAction input);
 
     /**
      * This method is responsible for adding a player to the game.

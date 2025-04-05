@@ -6,6 +6,7 @@ import game.Piece;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
 
@@ -77,11 +78,11 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public GameState handleInput(Object input) {
+    public GameState handleInput(GameAction input) {
         try {
-            switch (input) {
+            switch (input.action()) {
                 case PlacePiece action:
-                    var player = action.playerID();
+                    var player = input.playerID();
                     var row = action.row();
                     var col = action.col();
                     placePiece(player, row, col);
@@ -116,6 +117,7 @@ public class TicTacToeServerController extends GameServerController {
                 /*
                 This case should not be reached.
                  */
+                status = GameStatus.DRAW;
                 throw new IllegalStateException("Anomalous owner ID: " + players.current().ownerID());
         }
     }

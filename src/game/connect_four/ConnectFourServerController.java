@@ -6,6 +6,7 @@ import game.Piece;
 import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
+import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
 import java.util.HashMap;
@@ -257,7 +258,7 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public GameState handleInput(Record input) {
+    public GameState handleInput(GameAction input) {
         /*
         TODO: how to
          */

@@ -1,13 +1,12 @@
 package networking;
 
 import game.GameServerController;
-import game.Piece;
 import networking.requestMessages.ChatMessage;
+import networking.requestMessages.GameAction;
 import networking.responseMessages.ChatMessageResponse;
+import networking.responseMessages.ExceptionResponse;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class Match {
     private GameServerController gameController;
@@ -21,18 +20,23 @@ public class Match {
         }
     }
 
-    public boolean makeMove(Object object) {
-//        Map<long[], Piece[][]> data = gameController.handleInput(board);
-//        Map<String, Object> map = new HashMap<>();
-//        map.put("newBoard", data);
-
-        var updateMsg = new Object(); // TODO: Get the update message by trying to make a move with the game controller
-
-        for (var client : clients) {
-            client.sendMessage(updateMsg);
+    public void doAction(GameAction action) {
+        // TODO: Get the update message by trying to make a move with the game controller
+        /*
+        DONE!!! ... I think
+         */
+        try {
+            var update = gameController.handleInput(action);
+            for (var client : clients) {
+                client.sendMessage(update);
+            }
+        } catch (Exception e) {
+            for (var client : clients) {
+                if (client.clientID == action.playerID()) {
+                    client.sendMessage(new ExceptionResponse(e.getMessage()));
+                }
+            }
         }
-
-        return true;
     }
 
     public boolean forfeitMatch(int playerID) {
