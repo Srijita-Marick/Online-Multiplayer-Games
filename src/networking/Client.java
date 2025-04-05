@@ -497,5 +497,60 @@ public class Client {
         Socket socket = new Socket("localhost", 12345);
         Client client = new Client(socket);
         client.listenForMessages(); // Listen to the messages from the server
+
+        Scanner scanner = new Scanner(System.in);
+
+        boolean invalidInput = true;
+        boolean login = true;
+        while (invalidInput) {
+            System.out.print("Type...\n1. To login\n2. To register\n: ");
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    login = true; invalidInput = false;
+                }
+                case "2" -> {
+                    login = false; invalidInput = false;
+                }
+            }
+        }
+
+        System.out.print("Enter email: ");
+        var email = scanner.nextLine();
+
+        System.out.print("Enter name: ");
+        var name = scanner.nextLine();
+
+        System.out.print("Enter password: ");
+        var password = scanner.nextLine();
+
+        if (login) {
+            client.userLogin(name, password);
+        }
+        else {
+            client.userRegister(email, password, name, password);
+        }
+
+        invalidInput = true;
+        while (invalidInput) {
+            System.out.print("Type...\n1. To host\n2. To join\n: ");
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    invalidInput = false;
+                    client.hostMatch(Game.Chess);
+                    System.out.println("Hosted");
+                }
+                case "2" -> {
+                    invalidInput = false;
+                    var hosts = client.requestHosts(Game.Chess);
+                    client.joinMatch(hosts.getFirst(), Game.Chess);
+                    System.out.println("Joined");
+                }
+            }
+        }
+
+        while (true) {
+            var msg = scanner.nextLine();
+            client.sendMessage(msg);
+        }
     }
 }

@@ -296,6 +296,7 @@ public class ClientHandler implements Runnable {
         //TODO: Need to be able to get player ID from username and password
         int userID = 2;
         manager.registerLoggedInUser(userID, this);
+        loggedIn = true;
 
         return true;
     }
@@ -313,6 +314,8 @@ public class ClientHandler implements Runnable {
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
+        manager.registerLoggedInUser(2, this);
+        loggedIn = true;
         return true;
     }
 
