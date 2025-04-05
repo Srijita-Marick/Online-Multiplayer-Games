@@ -12,7 +12,7 @@ public class Pawn extends ChessPiece {
     public boolean isFirstMove() {
         return switch ((int) getOwnerID()) {
             //TEAM 1 is white
-            //Team 2 is black
+            //TEAM 2 is black
             case (int) TEAM_1 -> getRow() == 6;
             case (int) TEAM_2 -> getRow() == 1;
             default -> false;
