@@ -173,7 +173,7 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case RequestHosts m:
-                        manager.getHosts(m.game());
+                        sendMessage(new ObjectResponse(manager.getHosts(m.game())));
                         System.out.println("Hosts queried");
                         break;
 
@@ -251,6 +251,7 @@ public class ClientHandler implements Runnable {
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
+                        System.out.println("User " + m.username() + " logged in.");
                         break;
 
                     case Register m:
@@ -269,6 +270,7 @@ public class ClientHandler implements Runnable {
                         } else {
                             sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
                         }
+                        System.out.println("User " + username + " registered.");
                         break;
                     default:
                         sendMessage(new ExceptionResponse("Not logged in, Please log in first."));
