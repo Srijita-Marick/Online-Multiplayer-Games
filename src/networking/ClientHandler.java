@@ -323,21 +323,6 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-
-    /**
-     *Will try to find a game match based on the player ID
-     * @param playerID PlayerID of the player that is requesting the match
-     * @param game The game the player plays
-     * @return true if successfully found playerID in matching making, otherwise false
-     */
-    public boolean handleFindGameRequest (Integer playerID, Game game){
-        // Call method from match making
-        // boolean result = MatchMaking.findMatch(int player1ID, Game game)
-        // Return type in match making class is GameServerController, but we're using boolean
-        // Need to look into that
-        return true;
-    }
-
     /**
      * Update the user profile bio
      * @param username Username of the user
