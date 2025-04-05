@@ -29,9 +29,62 @@ public class ChessModel extends GameModel {
     protected void initializePieces(){
         for (int count = 0; count < 8; count++) {
             for(int col = 0; col < COLUMNS; col++) {
-
+                Pawn pawn = new Pawn( 1,col,'B',ChessPiece.TEAM_2 );
+                blackPieceArray[count] = pawn;
+                Pawn pawn2 = new Pawn( 6,col,'W',ChessPiece.TEAM_1 );
+                whitePieceArray[count] = pawn;
             }
         }
+        // Set the array index
+        int count = 8;
+        // Initialize the Rooks for both teams
+        Rook wRook = new Rook( 7,0,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wRook;
+        Rook bRook = new Rook( 0,0,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bRook;
+        count++;
+
+        Rook wRook2 = new Rook( 7,7,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wRook2;
+        Rook bRook2 = new Rook( 0,7,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bRook2;
+        count++;
+
+        // Initialize the Knight for both teams
+        Knight wKnight = new Knight( 7,1, 'W', ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wKnight;
+        Knight bKnight = new Knight( 0,1, 'B', ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bKnight;
+        count++;
+        Knight wKnight2 = new Knight( 7,6, 'W', ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wKnight2;
+        Knight bKnight2 = new Knight( 0,6, 'B', ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bKnight2;
+        count++;
+        // Initialize the bishops for both teams
+        Bishop wBishop = new Bishop( 7,2,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wBishop;
+        Bishop bBishop = new Bishop( 0,2,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bBishop;
+        count++;
+
+        Bishop wBishop2 = new Bishop( 7,5,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wBishop2;
+        Bishop bBishop2 = new Bishop( 0,5,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bBishop2;
+        count++;
+
+        // Initialize the Queens for both teams
+        Queen wQueen = new Queen( 7,3,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wQueen;
+        Queen bQueen = new Queen( 0,3,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bQueen;
+        count++;
+        // Initialize the Kings for both teams
+        King wKing = new King( 7,4,'W',ChessPiece.TEAM_1 );
+        whitePieceArray[count] = wKing;
+        King bKing = new King( 0,4,'B',ChessPiece.TEAM_2 );
+        blackPieceArray[count] = bKing;
     }
 
     @Override
