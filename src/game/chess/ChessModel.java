@@ -112,6 +112,7 @@ public class ChessModel extends GameModel {
             King king = (King) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
+            boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
             if (castle) {
                 //TODO perhaps exceptions is wrong
@@ -125,7 +126,7 @@ public class ChessModel extends GameModel {
                                     Rook rook = (Rook) getPieceAt(toRow, 7);
                                     if (!rook.hasMoved) {
                                         //TODO Logic for checking if the king is in check after the move
-                                        if (!squareUnderAttack(toRow, toCol)) {
+                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
                                             //check that the squares are empty
                                             boolean emptySquares = true;
                                             //TODO Check this logic
@@ -155,7 +156,7 @@ public class ChessModel extends GameModel {
                                     Rook rook = (Rook) getPieceAt(toRow, 0);
                                     if (!rook.hasMoved) {
                                         //TODO Logic for checking if the king is in check after the move
-                                        if (!squareUnderAttack(toRow, toCol)) {
+                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
                                             //check that the squares are empty
                                             boolean emptySquares = true;
                                             //TODO Check this logic
@@ -197,7 +198,7 @@ public class ChessModel extends GameModel {
                                     Rook rook = (Rook) getPieceAt(toRow, 7);
                                     if (!rook.hasMoved) {
                                         //TODO Logic for checking if the king is in check after the move
-                                        if (!squareUnderAttack(toRow, toCol)) {
+                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
                                             //check that the squares are empty
                                             boolean emptySquares = true;
                                             //TODO Check this logic
@@ -227,7 +228,7 @@ public class ChessModel extends GameModel {
                                     Rook rook = (Rook) getPieceAt(toRow, 0);
                                     if (!rook.hasMoved) {
                                         //TODO Logic for checking if the king is in check after the move
-                                        if (!squareUnderAttack(toRow, toCol)) {
+                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
                                             //check that the squares are empty
                                             boolean emptySquares = true;
                                             //TODO Check this logic
@@ -488,6 +489,13 @@ public class ChessModel extends GameModel {
         return isUnderAttack(kingRow, kingCol, ownerID);
     }
 
+    /**
+     * Checks if a location is under attack.
+     * @param row row position
+     * @param col column position
+     * @param ownerID ID of team which would be defending
+     * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
+     */
     public boolean isUnderAttack(int row, int col, long ownerID) {
         ChessPiece[] opponentPieces = (ownerID == TEAM_1) ? blackPieceArray : whitePieceArray;
 
