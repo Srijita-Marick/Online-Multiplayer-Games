@@ -10,6 +10,9 @@ public class Rook extends ChessPiece {
     public boolean hasMoved = false;
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+
+        // TODO when this returns true .... after it has been  remade it needs to set this boolean
+        hasMoved = true;
         return startRow == endRow || startCol == endCol;
     }
 
@@ -18,7 +21,7 @@ public class Rook extends ChessPiece {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
             return false;
         }
-        hasMoved = true;
+
         int rowStep = (endRow > startRow) ? 1 : (endRow < startRow) ? -1 : 0;
         int colStep = (endCol > startCol) ? 1 : (endCol < startCol) ? -1 : 0;
 
@@ -73,7 +76,7 @@ public class Rook extends ChessPiece {
         if (game.isKingUnderAttack(this.getOwnerID())) {
             return false;
         }
-
+        hasMoved = true;
         return true;
     }
 }
