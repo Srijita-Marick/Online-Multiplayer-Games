@@ -12,6 +12,7 @@ import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 
 import static networking.AbstractDatabaseManager.getAllPlayerIDs;
+import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
 
 public class ClientHandler implements Runnable {
     private Socket socket;
@@ -155,32 +156,28 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case HostMatch m:
-                        Integer hostPlayerID = m.playerID();
                         game = m.game();
-                        if (hostPlayerID != null && game != null) {
-                            manager.hostMatch(game, hostPlayerID);
+                        if (game != null) {
+                            manager.hostMatch(game, clientID);
                         } else {
-                            sendMessage(new ExceptionResponse("Invalid host match request. Missing game or player ID."));
+                            sendMessage(new ExceptionResponse("Invalid host match request. Missing game."));
                         }
                         break;
 
                     case UnhostMatch m:
-                        Integer playerID2 = m.playerID();
                         game = m.game();
-                        if (playerID2 != null && game != null) {
-                            String gameName = game.toString().toLowerCase();
-                            manager.unhostMatch(game, playerID2);
+                        if (game != null) {
+                            manager.unhostMatch(game, clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
                         break;
 
                     case JoinMatch m:
-                        Integer joiningPlayerID = m.playerID();
-                        Integer hostID = m.hostID();
-                        Game gameName = m.game();
-                        if (joiningPlayerID != null && hostID != null && gameName != null) {
-                            manager.joinMatch(gameName, joiningPlayerID, hostID);
+                        int hostID = getPlayerIDFromUsername(m.hostUsername());
+                        game = m.game();
+                        if (game != null) {
+                            manager.joinMatch(game, clientID, hostID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
                         }
@@ -189,10 +186,7 @@ public class ClientHandler implements Runnable {
                     case RegisterChallenge m:
                         String challengedUsername = m.challengedUsername();
                         // TODO: This is an ugly solution, it'd be nice if we had a database method for this
-                        int challenged = Arrays.stream(getAllPlayerIDs())
-                                                .filter(x -> profileDb.getPlayerUsername(x).equals(challengedUsername))
-                                                .findFirst()
-                                                .orElse(-1);
+                        int challenged = getPlayerIDFromUsername(challengedUsername);
                         game = m.game();
                         if (challenged != -1 && game != null) {
                             manager.registerChallenge(game, clientID, challenged);
@@ -204,7 +198,7 @@ public class ClientHandler implements Runnable {
                     case UnregisterChallenge m:
                         // if (challengerID2 != null && challengedID2 != null && game != null) {
                         manager.deregisterChallenge(m.challenge());
-                        sendMessage("Challenge deregistered successfully");
+                        sendMessage(new BooleanResponse(true));
 //                        } else {
 //                            sendMessage("Invalid deregister challenge request. Missing required fields.");
 //                        }

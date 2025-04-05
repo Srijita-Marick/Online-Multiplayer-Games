@@ -324,39 +324,34 @@ public class Client {
     }
 
     /**
-     * User wants to host a match in the system
+     * Host a match of the given game, hosted by the player associated with this object.
      *
-     * @param game Game Name
+     * @param game Game of which type the match is to be.
      */
-    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
-    public void hostMatch(int playerID, Game game){
-        HostMatch hostMatch = new HostMatch(playerID, Game.TicTacToe);
-        sendMessage(hostMatch);
+    public void hostMatch(Game game){
+        sendMessage(new HostMatch(game));
     }
 
     /**
-     * User wants to unhost a match
+     * Unhost the match of the given game, hosted by the player associated with this object.
      *
-     * @param game Game Name
+     * @param game Game of which type the match is.
      */
-    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
-    public void unhostMatch(int playerID, Game game){
-        UnhostMatch unhostMatch = new UnhostMatch(playerID, Game.TicTacToe);
-        sendMessage(unhostMatch);
+    public void unhostMatch(Game game){
+        sendMessage(new UnhostMatch(game));
     }
 
     /**
-     * User wants to join a game in the current system
+     * Join the match, of the given game, hosted by the given player.
      *
-     * @param game Game Name
+     * @param hostUsername The username of the host of the match.
+     * @param game Game of which type the match is.
      */
-    // TODO: Remove playerIDs
     // TODO: void might be changed into boolean
-    public void joinMatch(int playerID, int hostID, Game game){
-        JoinMatch joinMatch = new JoinMatch(playerID, hostID, game);
-        sendMessage(joinMatch);
+    public void joinMatch(String hostUsername, Game game){
+        sendMessage(new JoinMatch(hostUsername, game));
     }
 
     /**

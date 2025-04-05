@@ -6,9 +6,9 @@ import java.io.Serializable;
 
 /**
  * A record object for requests to join a match.
- * @param playerID ID of the player requesting to join
- * @param hostID ID of the player who they are attempting to join
+ * @param hostUsername Username of the player who is hosting the match.
+ * @param game The game in which the match to join is.
  */
-public record JoinMatch(Integer playerID, Integer hostID, Game game) implements Serializable {
+public record JoinMatch(String hostUsername, Game game) implements Serializable {
 
 }

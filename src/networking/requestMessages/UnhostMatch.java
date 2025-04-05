@@ -6,7 +6,7 @@ import java.io.Serializable;
 
 /**
  * A record object for requests to "unhost" a match.
- * @param playerID the ID of the player who is in said match
+ * @param game The game for which the match should be unhosted.
  */
-public record UnhostMatch(Integer playerID, Game game) implements Serializable {
+public record UnhostMatch(Game game) implements Serializable {
 }

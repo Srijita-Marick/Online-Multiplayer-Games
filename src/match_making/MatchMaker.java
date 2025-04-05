@@ -143,10 +143,18 @@ public class MatchMaker {
         hosts.get(game).remove(playerID);
     }
 
-    // Ideally this would be accessed via another class that builds itself
-    // by accessing the database
-    public List<Integer> getHosts(Game game) {
-        return hosts.get(game);
+    /**
+     * Gets the list of unique usernames which represent the list of match hosts for the given game.
+     * @param game The game in which the matches are hosted.
+     * @return The list of usernames of hosts.
+     */
+    public ArrayList<String> getHosts(Game game) {
+        var hostIDs = hosts.get(game);
+        var out = new ArrayList<String>(hostIDs.size());
+        for (var hostID : hostIDs) {
+            out.add(profileDB.getPlayerUsername(hostID));
+        }
+        return out;
     }
 
     /**
@@ -171,7 +179,7 @@ public class MatchMaker {
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
-        hosts.remove(hostID);
+        hosts.get(game).remove(hostID);
         return controller;
     }
 

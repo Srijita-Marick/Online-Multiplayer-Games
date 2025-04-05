@@ -6,8 +6,7 @@ import java.io.Serializable;
 
 /**
  * A record object for requests to host a custom match.
- * @param playerID ID of the player requesting to host
  * @param game The type of game that the player would like to host
  */
-public record HostMatch(Integer playerID, Game game) implements Serializable {
+public record HostMatch(Game game) implements Serializable {
 }
