@@ -507,5 +507,50 @@ public class ChessModel extends GameModel {
 
         return false;
     }
+
+    public boolean isDraw() {
+        int whiteKingCount = 0;
+        int blackKingCount = 0;
+        int whiteMinorPieceCount = 0;
+        int blackMinorPieceCount = 0;
+
+        for (ChessPiece piece : whitePieceArray) {
+            if (piece instanceof King) {
+                whiteKingCount++;
+            } else if (piece instanceof Bishop || piece instanceof Knight) {
+                whiteMinorPieceCount++;
+            }
+        }
+
+        for (ChessPiece piece : blackPieceArray) {
+            if (piece instanceof King) {
+                blackKingCount++;
+            } else if (piece instanceof Bishop || piece instanceof Knight) {
+                blackMinorPieceCount++;
+            }
+        }
+
+        if (whiteKingCount == 1 && blackKingCount == 1) {
+            if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||
+                    (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    //im not sure if this is the correct way of doing this but i really need a method like this
+    public long getOpponentOwnerID(long ownerID) {
+        if (ownerID == TEAM_1) {
+            return TEAM_2;
+        } else if (ownerID == TEAM_2) {
+            return TEAM_1;
+        }
+        return -1;
+    }
+
+
 }
 
