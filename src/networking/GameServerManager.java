@@ -60,14 +60,11 @@ public class GameServerManager extends AbstractNetworkManager{
         server.startServer();
     }
 
-    // TODO: Remove this when integrating actual authentication
-    int ID = 0;
-
     protected void registerLoggedInUser(int playerID, ClientHandler handler) {
         // TODO: Remove this when integrating actual authentication
-        loggedInClients.put(ID++, handler);
-        if (loggedInClients.containsKey(ID-1)) {
-            System.out.println("Client " + ID + " logged in");
+        loggedInClients.put(playerID++, handler);
+        if (loggedInClients.containsKey(playerID)) {
+            System.out.println("Client " + playerID + " logged in");
             System.out.println("Clients: " + loggedInClients.values());
         }
 //        loggedInClients.put(playerID, handler);

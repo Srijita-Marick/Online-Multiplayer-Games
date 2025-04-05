@@ -26,6 +26,8 @@ public class ClientHandler implements Runnable {
     private boolean loggedIn;
     protected int clientID;
 
+    // TODO: Remove this when integrating actual authentication
+    static int ID = 0;
 
     public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
@@ -294,9 +296,7 @@ public class ClientHandler implements Runnable {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
-        int userID = 2;
-        manager.registerLoggedInUser(userID, this);
-        loggedIn = true;
+        manager.registerLoggedInUser(ID, this);
 
         return true;
     }
@@ -314,7 +314,8 @@ public class ClientHandler implements Runnable {
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
-        manager.registerLoggedInUser(2, this);
+        clientID = ID++;
+        manager.registerLoggedInUser(ID, this);
         loggedIn = true;
         return true;
     }
