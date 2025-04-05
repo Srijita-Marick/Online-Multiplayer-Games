@@ -64,6 +64,7 @@ public class ClientHandler implements Runnable {
     }
 
     private void handleRequest(Object message) {
+        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
@@ -387,6 +388,7 @@ public class ClientHandler implements Runnable {
 
     // Send response to the requester only
     protected void sendMessage(Object object) {
+        System.out.println(this + " Sent: " + object);
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
