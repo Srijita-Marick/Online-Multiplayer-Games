@@ -104,9 +104,36 @@ public class ChessModel extends GameModel {
         }
     }
 
+
     public boolean isKingUnderAttack(long ownerID) {
+        ChessPiece[] ourPieces = (whitePieceArray[0] != null && whitePieceArray[0].getOwnerID() == ownerID)
+                ? whitePieceArray
+                : blackPieceArray;
+
+        ChessPiece[] opponentPieces = (ourPieces == whitePieceArray) ? blackPieceArray : whitePieceArray;
+
+        int kingRow = -1, kingCol = -1;
+        for (ChessPiece piece : ourPieces) {
+            if (piece instanceof King) {
+                kingRow = piece.getRow();
+                kingCol = piece.getCol();
+                break;
+            }
+        }
+
+        if (kingRow == -1 || kingCol == -1) {
+            System.err.println("King not found for ownerID: " + ownerID);
+            return false;
+        }
+
+        for (ChessPiece piece : opponentPieces) {
+            if (piece != null && piece.isValid(piece.getRow(), piece.getCol(), kingRow, kingCol, this)) {
+                return true;
+            }
+        }
         return false;
     }
+
 
     /**
      * Checks if there is a clear path between two positions
@@ -146,6 +173,62 @@ public class ChessModel extends GameModel {
         return true;
     }
 
+    public boolean isStalemate(long ownerID) {
+        ChessPiece[] ourPieces = (whitePieceArray[0] != null && whitePieceArray[0].getOwnerID() == ownerID)
+                ? whitePieceArray
+                : blackPieceArray;
+
+        ChessPiece[] opponentPieces = (ourPieces == whitePieceArray) ? blackPieceArray : whitePieceArray;
+
+        int totalPieces = 0;
+        int minorPieces = 0;
+
+        for (ChessPiece piece : whitePieceArray) {
+            if (piece != null) {
+                totalPieces++;
+                if (piece instanceof Knight || piece instanceof Bishop) {
+                    minorPieces++;
+                } else if (!(piece instanceof King)) {
+                    minorPieces = Integer.MAX_VALUE;
+                }
+            }
+        }
+
+        for (ChessPiece piece : blackPieceArray) {
+            if (piece != null) {
+                totalPieces++;
+                if (piece instanceof Knight || piece instanceof Bishop) {
+                    minorPieces++;
+                } else if (!(piece instanceof King)) {
+                    minorPieces = Integer.MAX_VALUE;
+                }
+            }
+        }
+
+        if (totalPieces <= 4 && minorPieces <= 2) {
+            return true;
+        }
+
+        for (ChessPiece piece : ourPieces) {
+            if (piece == null) continue;
+            int row = piece.getRow();
+            int col = piece.getCol();
+            for (int r = 0; r < ROWS; r++) {
+                for (int c = 0; c < COLUMNS; c++) {
+                    if (piece.isValid(row, col, r, c, this)) {
+                        if (piece instanceof King && isUnderAttack(r, c, ownerID)) {
+                            continue;
+                        }
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+
 
     /*
     TODO: Helper method for determining if a piece can be attacked if it were at some position.
@@ -155,12 +238,98 @@ public class ChessModel extends GameModel {
     Check the locations where a Knight that could attack the origin may be:
     return true if there is a knight on the opposing team at one of those locations
      */
+
     public boolean isUnderAttack(int row, int col, long ownerID) {
-        /*
-        TODO: fill in code
-         */
+        ChessPiece[] opponentPieces = (whitePieceArray[0] != null && whitePieceArray[0].getOwnerID() == ownerID)
+                ? blackPieceArray
+                : whitePieceArray;
+
+        for (ChessPiece piece : opponentPieces) {
+            if (piece == null) continue;
+
+            if (!(piece instanceof King)) {
+                if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
+                    return true;
+                }
+            } else {
+                int kingRow = piece.getRow();
+                int kingCol = piece.getCol();
+                if (Math.abs(kingRow - row) <= 1 && Math.abs(kingCol - col) <= 1) {
+                    return true;
+                }
+            }
+        }
+
         return false;
     }
 
+    public boolean isCheckmate(long ownerID) {
+        ChessPiece[] ourPieces = (whitePieceArray[0] != null && whitePieceArray[0].getOwnerID() == ownerID) ? whitePieceArray : blackPieceArray;
+        ChessPiece king = null;
+
+        for (ChessPiece piece : ourPieces) {
+            if (piece instanceof King) {
+                king = piece;
+                break;
+            }
+        }
+
+        if (king == null) {
+            return false;
+        }
+
+        if (!isUnderAttack(king.getRow(), king.getCol(), ownerID)) {
+            return false;
+        }
+
+        boolean kingHasValidMove = false;
+
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                if (i == 0 && j == 0) continue;
+                int newRow = king.getRow() + i;
+                int newCol = king.getCol() + j;
+
+                if (newRow >= 0 && newRow < ROWS && newCol >= 0 && newCol < COLUMNS) {
+                    if (getPieceAt(newRow, newCol) == null || getPieceAt(newRow, newCol).getOwnerID() == ownerID) {
+                        if (!isUnderAttack(newRow, newCol, ownerID)) {
+                            kingHasValidMove = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (kingHasValidMove) {
+                break;
+            }
+        }
+
+        if (kingHasValidMove) {
+            return false;
+        }
+
+        for (ChessPiece piece : ourPieces) {
+            if (piece == null) continue;
+            for (int row = 0; row < ROWS; row++) {
+                for (int col = 0; col < COLUMNS; col++) {
+                    if (piece instanceof King) continue;
+                    if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
+                        ChessPiece tempPiece = (ChessPiece) getPieceAt(row, col);
+                        setPieceAt(row, col, piece);
+                        setPieceAt(piece.getRow(), piece.getCol(), null);
+                        if (!isUnderAttack(king.getRow(), king.getCol(), ownerID)) {
+                            setPieceAt(piece.getRow(), piece.getCol(), piece);
+                            setPieceAt(row, col, tempPiece);
+                            return false;
+                        }
+                        setPieceAt(piece.getRow(), piece.getCol(), piece);
+                        setPieceAt(row, col, tempPiece);
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
 
 }
