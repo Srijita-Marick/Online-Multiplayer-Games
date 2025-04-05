@@ -470,7 +470,6 @@ public class ChessModel extends GameModel {
 
     public boolean isKingUnderAttack(long ownerID) {
         ChessPiece[] ourPieces = (ownerID == TEAM_1) ? whitePieceArray : blackPieceArray;
-        ChessPiece[] opponentPieces = (ownerID == TEAM_1) ? blackPieceArray : whitePieceArray;
 
         int kingRow = -1, kingCol = -1;
         for (ChessPiece piece : ourPieces) {
@@ -508,6 +507,5 @@ public class ChessModel extends GameModel {
 
         return false;
     }
-
 }
 
