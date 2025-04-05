@@ -67,6 +67,8 @@ public class Bishop extends ChessPiece {
         return true;
     }
 
+    /*
+
     @Override
     public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!isValid(startRow, startCol, endRow, endCol, game)) {
@@ -84,5 +86,5 @@ public class Bishop extends ChessPiece {
         return true;
     }
 
-
+     */
 }
