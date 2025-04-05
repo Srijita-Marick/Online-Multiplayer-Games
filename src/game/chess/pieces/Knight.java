@@ -48,23 +48,5 @@ public class Knight extends ChessPiece {
         return isKingSafe;
     }
 
-    @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
 
-        ChessPiece originalPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        game.movePiece(endRow, endCol, this);
-
-        boolean isKingSafe = !game.isKingUnderAttack(this.getOwnerID());
-
-        if (!isKingSafe) {
-            game.movePiece(startRow, startCol, this);
-            game.setPieceAt(endRow, endCol, originalPiece);
-            return false;
-        }
-
-        return true;
-    }
 }

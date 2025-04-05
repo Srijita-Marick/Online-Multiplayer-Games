@@ -47,32 +47,4 @@ public class Bishop extends ChessPiece {
     }
 
 
-
-    @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
-        ChessPiece originalPiece = null;
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece != null ){
-            originalPiece = targetPiece;
-        }
-        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        game.setPieceAt(endRow, endCol, piece);
-        game.setPieceAt(startRow, startCol, null);
-
-        if(game.isKingUnderAttack(this.
-
-
-
-                getOwnerID())){
-            game.setPieceAt(startRow, startCol, piece);
-            if (targetPiece != null ) {
-                game.setPieceAt(endRow, endCol, originalPiece);
-            }
-            return false;
-        }
-        return true;
-    }
 }

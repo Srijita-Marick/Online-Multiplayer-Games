@@ -55,37 +55,37 @@ public class Pawn extends ChessPiece {
         };
     }
 
-    @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!game.isValidCoordinate(endRow, endCol)) {
-            return false;
-        }
-
-        int deltaRow = endRow - startRow;
-        int deltaCol = endCol - startCol;
-        int rankAdvancingDirection = getRankAdvancingDirection();
-        int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
-        int fileChangingDistance = Math.abs(deltaCol);
-
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-
-        if (fileChangingDistance == 0) {
-            if (rankAdvancingDisplacement == 1 && targetPiece == null) {
-                return !game.isKingUnderAttack(this.getOwnerID());
-            }
-            if (rankAdvancingDisplacement == 2 && isFirstMove() && targetPiece == null &&
-                    game.getPieceAt(startRow + rankAdvancingDirection, startCol) == null) {
-                return !game.isKingUnderAttack( this.getOwnerID());
-            }
-        }
-
-        if (rankAdvancingDisplacement == 1 && fileChangingDistance == 1 && targetPiece != null &&
-                targetPiece.getOwnerID() != this.getOwnerID()) {
-            return !game.isKingUnderAttack( this.getOwnerID());
-        }
-
-        return false;
-    }
+//    @Override
+//    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+//        if (!game.isValidCoordinate(endRow, endCol)) {
+//            return false;
+//        }
+//
+//        int deltaRow = endRow - startRow;
+//        int deltaCol = endCol - startCol;
+//        int rankAdvancingDirection = getRankAdvancingDirection();
+//        int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
+//        int fileChangingDistance = Math.abs(deltaCol);
+//
+//        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+//
+//        if (fileChangingDistance == 0) {
+//            if (rankAdvancingDisplacement == 1 && targetPiece == null) {
+//                return !game.isKingUnderAttack(this.getOwnerID());
+//            }
+//            if (rankAdvancingDisplacement == 2 && isFirstMove() && targetPiece == null &&
+//                    game.getPieceAt(startRow + rankAdvancingDirection, startCol) == null) {
+//                return !game.isKingUnderAttack( this.getOwnerID());
+//            }
+//        }
+//
+//        if (rankAdvancingDisplacement == 1 && fileChangingDistance == 1 && targetPiece != null &&
+//                targetPiece.getOwnerID() != this.getOwnerID()) {
+//            return !game.isKingUnderAttack( this.getOwnerID());
+//        }
+//
+//        return false;
+//    }
 
     @Override
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
