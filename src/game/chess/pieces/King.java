@@ -7,6 +7,8 @@ public class King extends ChessPiece {
     public King(int x, int y, char symbol, long ownerID) {
         super( x, y, symbol, ownerID );
     }
+    public boolean hasMove = false;
+
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(endRow, endCol)) {
@@ -23,6 +25,7 @@ public class King extends ChessPiece {
             }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()) {
                 return capture(startRow, startCol, endRow, endCol, game);
             }else {
+                hasMove = true;
                 return true;
             }
         }
@@ -41,6 +44,7 @@ public class King extends ChessPiece {
             System.out.println("Capture not allowed: King is under attack!");
             return false;
         }
+        hasMove = true;
         return true;
     }
 
