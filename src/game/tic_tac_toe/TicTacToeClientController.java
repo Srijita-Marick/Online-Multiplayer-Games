@@ -2,6 +2,7 @@ package game.tic_tac_toe;
 
 import game.GameClientController;
 
+@Deprecated
 public class TicTacToeClientController extends GameClientController {
     public TicTacToeClientController(long playerID) {
         super(playerID);
