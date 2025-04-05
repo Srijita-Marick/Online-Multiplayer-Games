@@ -294,25 +294,17 @@ public class ProfileSettings {
     /**
      * Method 5: Delete Profile – Verifies the current password, deletes the profile record, and logs out.
      *
-     * @param userId the user ID as a string
+     * @param userId the user ID as an int
      * @param currentPassword the user's current password for verification
      * @return true if the profile was deleted successfully; false otherwise
      */
-    public boolean deleteProfile(String userId, String currentPassword) {
-        int playerID;
-        try {
-            // Convert the userId to an integer.
-            playerID = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
-            return false;
-        }
+    public boolean deleteProfile(int userId, String currentPassword) {
         String storedHashedPassword;
         String storedSalt;
         try {
             // Retrieve the stored password and salt.
-            storedHashedPassword = profileDatabaseManager.getPlayerPass(playerID);
-            storedSalt = profileDatabaseManager.getPlayerSalt(playerID);
+            storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
+            storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
             System.out.println("Error retrieving stored password: " + e.getMessage());
             return false;
@@ -323,14 +315,20 @@ public class ProfileSettings {
             return false;
         }
         // Delete the profile record and, if successful, log out.
-        if (deleteProfileRecord(playerID)) {
-            //logout(); // Call logout to close the connection.
-            System.out.println("Profile deleted successfully.");
+
+        if (AbstractDatabaseManager.playerExists(userId)){
+            for (int friendId: profileDatabaseManager.getFriendList(userId)){
+                profileDatabaseManager.removeFriend(friendId,userId);
+            }
+            for (int blockId: profileDatabaseManager.getBlockedBy(userId)){
+                profileDatabaseManager.removeHasBlocked(blockId,userId);
+            }
+            for (int blockId: profileDatabaseManager.getHasBlocked(userId)){
+                profileDatabaseManager.removeBlockedBy(blockId,userId);
+            }
             return true;
-        } else {
-            System.out.println("Failed to delete profile.");
-            return false;
         }
+        return false;
     }
 
     /**

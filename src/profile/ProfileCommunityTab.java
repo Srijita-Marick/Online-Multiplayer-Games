@@ -26,7 +26,7 @@ public class ProfileCommunityTab {
      * @return whether it was successful
      */
     public boolean sendFriendRequest(int senderID, int receiverID){
-        if (usersExist(senderID,receiverID)){
+        if (usersValid(senderID,receiverID)){
             boolean receiverBlocked = isOnList(profileDatabaseManager.getHasBlocked(receiverID),senderID);
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
@@ -49,7 +49,7 @@ public class ProfileCommunityTab {
      */
 
     public boolean acceptFriendRequest(int userID, int friendID){
-        if (usersExist(userID,friendID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),friendID)){
+        if (usersValid(userID,friendID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),friendID)){
             profileDatabaseManager.removeFriendRequest(userID, friendID);
             profileDatabaseManager.addFriend(userID,friendID);
             profileDatabaseManager.addFriend(friendID,userID);
@@ -67,7 +67,7 @@ public class ProfileCommunityTab {
      * @return whether it was successful
      */
     public boolean declineFriendRequest(int userID, int senderID){
-        if (usersExist(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
+        if (usersValid(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
             profileDatabaseManager.removeFriendRequest(userID, senderID);
             Notification notification = new Notification(userID,senderID,NotifType.FRIEND);
             profileDatabaseManager.removeNotification(userID,notification.toString());
@@ -84,7 +84,7 @@ public class ProfileCommunityTab {
      */
 
     public boolean removeFriend(int userID, int friendID){
-        if (usersExist(userID,friendID) && isOnList(profileDatabaseManager.getFriendList(userID),friendID)){
+        if (usersValid(userID,friendID) && isOnList(profileDatabaseManager.getFriendList(userID),friendID)){
             profileDatabaseManager.removeFriend(userID, friendID);
             profileDatabaseManager.removeFriend(friendID,userID);
             return true;
@@ -119,7 +119,7 @@ public class ProfileCommunityTab {
      */
 
     public boolean blockUser(int playerID, int blockedID){
-        if (usersExist(playerID,blockedID)) {
+        if (usersValid(playerID,blockedID)) {
             int[] blockedList = profileDatabaseManager.getHasBlocked(playerID);
             for (int i = 0; i < blockedList.length; i++) {
                 if (blockedList[i] == blockedID){
@@ -128,6 +128,8 @@ public class ProfileCommunityTab {
                     profileDatabaseManager.addBlockedBy(blockedID, playerID);
                     profileDatabaseManager.addHasBlocked(playerID, blockedID);
                     removeFriend(playerID,blockedID);
+                    declineFriendRequest(playerID,blockedID);
+                    declineFriendRequest(blockedID,playerID);
                     return true;
                 }
             }
@@ -143,7 +145,7 @@ public class ProfileCommunityTab {
      */
 
     public boolean unBlockUser(int userID, int blockedID){
-        if (usersExist(userID,blockedID) && isOnList(profileDatabaseManager.getHasBlocked(userID),blockedID)){
+        if (usersValid(userID,blockedID) && isOnList(profileDatabaseManager.getHasBlocked(userID),blockedID)){
             profileDatabaseManager.removeHasBlocked(userID,blockedID);
             profileDatabaseManager.removeBlockedBy(blockedID,userID);
             return true;
@@ -190,7 +192,7 @@ public class ProfileCommunityTab {
      * @return whether both users exist
      */
 
-    private boolean usersExist(int id1, int id2){
-        return AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2);
+    private boolean usersValid(int id1, int id2){
+        return AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2;
     }
 }
