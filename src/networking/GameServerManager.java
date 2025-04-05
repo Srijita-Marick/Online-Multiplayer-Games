@@ -91,6 +91,10 @@ public class GameServerManager extends AbstractNetworkManager{
         matchMaker.unhostMatch(playerID, game);
     }
 
+    protected ArrayList<String> getHosts(Game game) {
+        return matchMaker.getHosts(game);
+    }
+
     public void joinMatch(Game game, int playerID, int hostID) {
         var controller = matchMaker.joinMatch(playerID, hostID, game);
         if (controller == null) {

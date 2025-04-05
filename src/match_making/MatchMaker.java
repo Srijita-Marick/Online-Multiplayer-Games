@@ -32,6 +32,9 @@ public class MatchMaker {
         this.matchDB = matchDB;
         this.queueDB = queueDB;
         this.profileDB = profileDB;
+        for (var game : Game.values()) {
+            hosts.put(game, new ArrayList<>());
+        }
     }
 
     /**

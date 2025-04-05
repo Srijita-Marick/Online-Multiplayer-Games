@@ -134,11 +134,9 @@ public class ClientHandler implements Runnable {
                         }
                         break;
 
-
                     case RequestLeaderboard m:
-                        Game game = m.game();
-                        if (game != null) {
-                            Leaderboard leaderboard = new Leaderboard(clientID, game, matchDb, profileDb);
+                        if (m.game() != null) {
+                            Leaderboard leaderboard = new Leaderboard(clientID, m.game(), matchDb, profileDb);
                             sendMessage(new ObjectResponse(leaderboard));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid request: Game is null."));
@@ -146,9 +144,8 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case FindGame m:
-                        game = m.game();
-                        if (game != null) {
-                            boolean success = manager.requestMatch(clientID, game);
+                        if (m.game() != null) {
+                            boolean success = manager.requestMatch(clientID, m.game());
                             sendMessage(new BooleanResponse(success));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
@@ -156,28 +153,32 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case HostMatch m:
-                        game = m.game();
-                        if (game != null) {
-                            manager.hostMatch(game, clientID);
+                        if (m.game() != null) {
+                            manager.hostMatch(m.game(), clientID);
+                            System.out.println("Match hosted by " + clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid host match request. Missing game."));
                         }
                         break;
 
                     case UnhostMatch m:
-                        game = m.game();
-                        if (game != null) {
-                            manager.unhostMatch(game, clientID);
+                        if (m.game() != null) {
+                            manager.unhostMatch(m.game(), clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
                         break;
 
+                    case RequestHosts m:
+                        manager.getHosts(m.game());
+                        System.out.println("Hosts queried");
+                        break;
+
                     case JoinMatch m:
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
-                        game = m.game();
-                        if (game != null) {
-                            manager.joinMatch(game, clientID, hostID);
+                        if (m.game() != null) {
+                            manager.joinMatch(m.game(), clientID, hostID);
+                            System.out.println("Client " + clientID + " joined a match with " + hostID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
                         }
@@ -185,18 +186,16 @@ public class ClientHandler implements Runnable {
 
                     case RegisterChallenge m:
                         String challengedUsername = m.challengedUsername();
-                        // TODO: This is an ugly solution, it'd be nice if we had a database method for this
                         int challenged = getPlayerIDFromUsername(challengedUsername);
-                        game = m.game();
-                        if (challenged != -1 && game != null) {
-                            manager.registerChallenge(game, clientID, challenged);
+                        if (challenged != -1 && m.game() != null) {
+                            manager.registerChallenge(m.game(), clientID, challenged);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
                         }
                         break;
 
                     case UnregisterChallenge m:
-                        // if (challengerID2 != null && challengedID2 != null && game != null) {
+                        // if (challengerID2 != null && challengedID2 != null && m.game() != null) {
                         manager.deregisterChallenge(m.challenge());
                         sendMessage(new BooleanResponse(true));
 //                        } else {
@@ -205,7 +204,7 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case AcceptChallenge m:
-                        //if (challengerID3 != null && challengedID3 != null && game != null) {
+                        //if (challengerID3 != null && challengedID3 != null && m.game() != null) {
                         boolean accepted = manager.acceptChallenge(m.challenge());
                         sendMessage(new BooleanResponse(accepted));
 //                        } else {
@@ -230,7 +229,7 @@ public class ClientHandler implements Runnable {
                         break;
 
                     default:
-                        sendMessage(new ObjectResponse("Invalid request: "));
+                        sendMessage(new ExceptionResponse("Invalid request: "));
                         break;
                 }
             }

@@ -12,6 +12,7 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.EventObject;
+import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -341,6 +342,18 @@ public class Client {
     // TODO: void might be changed into boolean
     public void unhostMatch(Game game){
         sendMessage(new UnhostMatch(game));
+    }
+
+    public ArrayList<String> requestHosts(Game game) {
+        sendMessage(new RequestHosts(game));
+        ArrayList<String> result;
+        try {
+            result = (ArrayList<String>) (((ObjectResponse) responseQueue.take()).data());
+        }
+        catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return result;
     }
 
     /**
