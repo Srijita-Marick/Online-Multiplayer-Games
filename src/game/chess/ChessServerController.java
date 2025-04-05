@@ -25,7 +25,7 @@ public class ChessServerController extends GameServerController {
     }
 
     @Override
-    public GameState handleInput(Object input) {
+    public GameState handleInput(Record input) {
         return null;
         /*
         TODO: implement method

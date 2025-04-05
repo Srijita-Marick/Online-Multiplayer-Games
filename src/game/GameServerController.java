@@ -100,7 +100,7 @@ public abstract class GameServerController {
      * @param input a record object representing the input
      * @return The game state after processing the input.
      */
-    public abstract GameState handleInput(Object input);
+    public abstract GameState handleInput(Record input);
 
     /**
      * This method is responsible for adding a player to the game.

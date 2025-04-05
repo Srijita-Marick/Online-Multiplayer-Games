@@ -1,6 +1,7 @@
 package game.connect_four;
 
 import game.GameServerController;
+import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
@@ -59,7 +60,7 @@ public class ConnectFourServerController extends GameServerController {
                     array[0] = action;
                     array[1] = playerID;
                     dictionary.put(array, model.getBoard());
-                    playing = false;
+                    status = GameStatus.WIN;
                     return dictionary;
                 }
                 else if (model.draw()) {
@@ -67,7 +68,7 @@ public class ConnectFourServerController extends GameServerController {
                     playerID = 0; //no winner
                     array[0] = action;
                     array[1] = playerID;
-                    playing = false;
+                    status = GameStatus.DRAW;
                     return dictionary;
                 }
                 else{
@@ -96,14 +97,14 @@ public class ConnectFourServerController extends GameServerController {
                     array[0] = action;
                     array[1] = playerID;
                     dictionary.put(array, model.getBoard());
-                    playing = false;
+                    status = GameStatus.WIN;
                     return dictionary;
                 } else if (model.draw()) {
                     action = 3; // action 3 for draw
                     playerID = 0; //no winner id since it a draw
                     array[0] = action;
                     array[1] = playerID;
-                    playing = false;
+                    status = GameStatus.DRAW;
                     return dictionary;
                 } else{
                     playerID = updateTurn(); //Send back the next turn player's ID
@@ -256,7 +257,7 @@ public class ConnectFourServerController extends GameServerController {
     }
 
     @Override
-    public GameState handleInput(Object input) {
+    public GameState handleInput(Record input) {
         /*
         TODO: how to
          */
