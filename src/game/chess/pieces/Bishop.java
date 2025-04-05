@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -43,6 +44,43 @@ public class Bishop extends ChessPiece {
             col += colDirection;
         }
 
+        return targetPiece == null || targetPiece.getOwnerID() != this.getOwnerID();
+    }
+
+    @Override
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!isValid(startRow, startCol, endRow, endCol, game)) {
+            return false;
+        }
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+        game.setPieceAt(endRow, endCol, this);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
+        if (game.isKingUnderAttack(this.getOwnerID())) {
+            game.setPieceAt(startRow, startCol, this);
+            game.setPieceAt(endRow, endCol, targetPiece);
+            System.out.println("Move fails: King is under attack.");
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!isValid(startRow, startCol, endRow, endCol, game)) {
+            return false;
+        }
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        game.setPieceAt(endRow, endCol, this);
+        game.setPieceAt(startRow, startCol, GameModel.NO_PIECE);
+        if (game.isKingUnderAttack(this.getOwnerID())) {
+            game.setPieceAt(startRow, startCol, this);
+            game.setPieceAt(endRow, endCol, targetPiece);
+            System.out.println("Move fails: King is under attack.");
+            return false;
+        }
         return true;
     }
 

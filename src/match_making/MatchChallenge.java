@@ -5,6 +5,7 @@ import java.util.Date;
 public class MatchChallenge {
     private int challengerID;
     private int challengedID;
+    private Game game;
     private Date date;
 
     public int getChallengerID() {
@@ -19,9 +20,23 @@ public class MatchChallenge {
         return date;
     }
 
+    public Game getGame() {
+        return game;
+    }
+
     public MatchChallenge(int challengerID, int challengedID) {
         this.challengerID = challengerID;
         this.challengedID = challengedID;
         this.date = getDate();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return (obj instanceof MatchChallenge m &&
+                m.getChallengerID() == getChallengerID() &&
+                m.getChallengedID() == getChallengedID() &&
+                m.getDate() == getDate() &&
+                m.getGame() == getGame()) ||
+                super.equals(obj);
     }
 }

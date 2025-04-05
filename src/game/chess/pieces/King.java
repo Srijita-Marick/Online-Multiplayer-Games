@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -20,9 +21,9 @@ public class King extends ChessPiece {
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (Math.abs(endRow - startRow) <= 1 && Math.abs(endCol - startCol) <= 1){
-            if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
-            }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()) {
+            }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
                 return capture(startRow, startCol, endRow, endCol, game);
             }else {
                 hasMove = true;
@@ -37,7 +38,7 @@ public class King extends ChessPiece {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
             return false;
         }
         if (game.isKingUnderAttack(this.getOwnerID())) {

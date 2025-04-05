@@ -1,8 +1,14 @@
 package game.tic_tac_toe;
 
 import game.GameServerController;
+import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
+import game.tic_tac_toe.pieces.O;
+import game.tic_tac_toe.pieces.X;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 
 import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
@@ -17,11 +23,11 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public void addPlayer(long playerID) {
+    public void addPlayer(int playerID) {
         if (players.size() > MAX_PLAYERS) {
             throw new IllegalStateException("No more players may join the game.");
         }
-        long team;
+        int team;
         if (players.size() % 2 == 0) {
             team = TEAM_1;
         } else {
@@ -35,34 +41,10 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     @Override
-    public void removePlayer(long playerID) {
+    public void removePlayer(int playerID) {
         players.removeIf(player -> player.playerID() == playerID);
     }
 
-    @Deprecated
-    public void gameInit() {
-        /*
-        Network code to initialize server
-         */
-        /*
-        Wait for players to join
-         */
-    }
-
-    @Deprecated
-    public void gameEnd() {
-        /*
-        Communicate to players that the game is over.
-         */
-        /*
-        Upload game statistics.
-         */
-        /*
-        Shutdown server.
-         */
-    }
-
-    @Override
     public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         /*
         Send game state to players.
@@ -93,5 +75,50 @@ public class TicTacToeServerController extends GameServerController {
         to send the dictionary to the clients?
          */
         return dictionary;
+    }
+
+    @Override
+    public GameState handleInput(GameAction input) {
+        try {
+            switch (input.action()) {
+                case PlacePiece action:
+                    var player = input.playerID();
+                    var row = action.row();
+                    var col = action.col();
+                    placePiece(player, row, col);
+                    TicTacToeModel m = (TicTacToeModel) model;
+                    if (m.isWin(row, col)) {
+                        status = GameStatus.WIN;
+                        break;
+                    }
+                    players.next();
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid action " + input);
+            }
+        } catch (Exception e) {
+            return getGameState(e);
+        }
+        return getGameState();
+    }
+
+    private void placePiece(Integer player, Integer row, Integer col) {
+        if (!player.equals(players.current().playerID())) {
+            throw new IllegalStateException("Current player's turn: " + players.current().playerID());
+        }
+        switch(players.current().ownerID()) {
+            case TEAM_1:
+                model.placePiece(row, col, new X());
+                break;
+            case TEAM_2:
+                model.placePiece(row, col, new O());
+                break;
+            default:
+                /*
+                This case should not be reached.
+                 */
+                status = GameStatus.DRAW;
+                throw new IllegalStateException("Anomalous owner ID: " + players.current().ownerID());
+        }
     }
 }

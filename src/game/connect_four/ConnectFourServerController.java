@@ -1,11 +1,13 @@
 package game.connect_four;
 
 import game.GameServerController;
+import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
-import game.tic_tac_toe.TicTacToeModel;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -47,7 +49,7 @@ public class ConnectFourServerController extends GameServerController {
         //initialize dictionary;
         dictionary.put( array, model.getBoard() );
         //Logic for placing a red piece
-        if(getCurrentPlayer().ownerID() == TEAM_1){
+        if(players.current().ownerID() == TEAM_1){
             if(!model.checkFull(col)) {
                 //Create a new piece if the column isn't full
                 int newRow = model.dropPiece(col);
@@ -59,7 +61,7 @@ public class ConnectFourServerController extends GameServerController {
                     array[0] = action;
                     array[1] = playerID;
                     dictionary.put(array, model.getBoard());
-                    playing = false;
+                    status = GameStatus.WIN;
                     return dictionary;
                 }
                 else if (model.draw()) {
@@ -67,7 +69,7 @@ public class ConnectFourServerController extends GameServerController {
                     playerID = 0; //no winner
                     array[0] = action;
                     array[1] = playerID;
-                    playing = false;
+                    status = GameStatus.DRAW;
                     return dictionary;
                 }
                 else{
@@ -80,7 +82,7 @@ public class ConnectFourServerController extends GameServerController {
             else{
                 //Send back error
                 array[0] = 2; //This row column is full
-                array[1] = getCurrentPlayer().playerID();  //Still the same players turn
+                array[1] = players.current().playerID();  //Still the same players turn
                 dictionary.put(array, model.getBoard());
                 return dictionary;
             }
@@ -96,14 +98,14 @@ public class ConnectFourServerController extends GameServerController {
                     array[0] = action;
                     array[1] = playerID;
                     dictionary.put(array, model.getBoard());
-                    playing = false;
+                    status = GameStatus.WIN;
                     return dictionary;
                 } else if (model.draw()) {
                     action = 3; // action 3 for draw
                     playerID = 0; //no winner id since it a draw
                     array[0] = action;
                     array[1] = playerID;
-                    playing = false;
+                    status = GameStatus.DRAW;
                     return dictionary;
                 } else{
                     playerID = updateTurn(); //Send back the next turn player's ID
@@ -115,7 +117,7 @@ public class ConnectFourServerController extends GameServerController {
                 //Send back error
 
                 array[0] = 2;  //This row column is full
-                array[1] = getCurrentPlayer().playerID();  //Still the same players turn
+                array[1] = players.current().playerID();  //Still the same players turn
                 dictionary.put(array, model.getBoard());
                 return dictionary;
             }
@@ -148,14 +150,14 @@ public class ConnectFourServerController extends GameServerController {
      * @return long player ID
      */
     private long returnWinner(){
-        return getCurrentPlayer().playerID();
+        return players.current().playerID();
     }
     /**
      * This function is used to check if it is the right p turn
      * @return long of new player ID
      */
     private boolean turn(long playerID) {
-        if(getCurrentPlayer().playerID() == playerID){
+        if(players.current().playerID() == playerID){
             return true;
         }
         return false; // change
@@ -166,7 +168,7 @@ public class ConnectFourServerController extends GameServerController {
      * @return long of new player ID
      */
     private long updateTurn() {
-        if (players.getFirst().playerID() == getCurrentPlayer().playerID()){
+        if (players.getFirst().playerID() == players.current().playerID()){
             return players.getLast().playerID();
         }else{
             return players.getFirst().playerID();
@@ -181,7 +183,7 @@ public class ConnectFourServerController extends GameServerController {
         //whatever the lose outcome int is
         int count = -1; //initiate this value
         for (int i = 0; i < players.size() ; i++) {
-            if (players.get( i ).playerID() != getCurrentPlayer().playerID()) {
+            if (players.get( i ).playerID() != players.current().playerID()) {
                  //lose
                 count = i; // get correct ID of winner
             }
@@ -189,16 +191,12 @@ public class ConnectFourServerController extends GameServerController {
         return players.get(count).playerID();
     }
 
-    /**
-     * This is to add a player to the game
-     * @param playerID takes in a long of that players ID
-     */
     @Override
-    public void addPlayer(long playerID) {
+    public void addPlayer(int playerID) {
         if (players.size() > 2) {
             throw new IllegalStateException("No more players may join the game.");
         }
-        long team;
+        int team;
         if (players.size() % 2 == 0) {
             team = TEAM_1;
         } else {
@@ -211,12 +209,9 @@ public class ConnectFourServerController extends GameServerController {
         players.add(player);
 
     }
-    /**
-     * This is to remove a player to the game
-     * @param playerID takes in a long of that players ID
-     */
+
     @Override
-    public void removePlayer(long playerID) {
+    public void removePlayer(int playerID) {
         for (int i = 0; i < players.size() ; i++) {
             if(players.get(i).playerID() == playerID){
                 players.remove(i);
@@ -224,14 +219,6 @@ public class ConnectFourServerController extends GameServerController {
         }
     }
 
-    /**
-     * This function is for the other code to access the game, basically the game loop that is calls all the logic
-     * @param inputArray this is a long array that passes the playerID of the player trying to interact with the game,
-     * what they are trying to do (play or forfeit) and the position if they are trying to place a piece
-     * @return Map<long[], Piece[][]> this returns an array of a playerID, and an action for GUI to make on the clients side,
-     * as well as the updated board
-     */
-    @Override
     public  Map<long[], Piece[][]> handleInput(long[] inputArray) {
         // Call all the game functions, (Maybe)
         Map<long[], Piece[][]> dictionary = new HashMap<>();
@@ -270,4 +257,11 @@ public class ConnectFourServerController extends GameServerController {
 
     }
 
+    @Override
+    public GameState handleInput(GameAction input) {
+        /*
+        TODO: how to
+         */
+        return null;
+    }
 }

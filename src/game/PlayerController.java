@@ -18,4 +18,4 @@ package game;
  *                 ownerID may be used to determine what piece should be placed when a player wants to place a piece.
  *                 </p>
  */
-public record PlayerController(long playerID, long ownerID) {}
+public record PlayerController(int playerID, int ownerID) {}
