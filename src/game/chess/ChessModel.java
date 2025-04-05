@@ -117,12 +117,35 @@ public class ChessModel extends GameModel {
      * @param toCol destination column
      * @return True, iff there is a clear path along the line between the two positions.
      */
-    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol) {
+    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         int deltaRow = toRow - fromRow;
         int deltaCol = toCol - fromCol;
-        // TODO: fill in algorithm for checking if there is a clear path
-        return false;
+
+        int rowStep = Integer.compare(deltaRow, 0);
+        int colStep = Integer.compare(deltaCol, 0);
+
+        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+        boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+        if (!(isDiagonal || isHorizontal || isVertical)) {
+            return false;
+        }
+
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+
+        while (row != toRow || col != toCol) {
+            if (game.getPieceAt(row, col) != null) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
+        }
+
+        return true;
     }
+
 
     /*
     TODO: Helper method for determining if a piece can be attacked if it were at some position.
