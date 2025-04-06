@@ -1,8 +1,8 @@
 package game.chess.pieces;
 
-import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
+import game.GameModel;
 
 public class King extends ChessPiece {
     public King(int x, int y, char symbol, long ownerID) {
@@ -21,9 +21,9 @@ public class King extends ChessPiece {
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (Math.abs(endRow - startRow) <= 1 && Math.abs(endCol - startCol) <= 1){
-            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+            if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
-            }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
+            }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()) {
                 return capture(startRow, startCol, endRow, endCol, game);
             }else {
                 hasMove = true;
@@ -34,14 +34,8 @@ public class King extends ChessPiece {
     }
     @Override
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
-            return false;
-        }
-        if (game.isKingUnderAttack(this.getOwnerID())) {
+        if (game.squareUnderAttack(endRow, endCol, targetPiece.getOwnerID())) {
             System.out.println("Capture not allowed: King is under attack!");
             return false;
         }
