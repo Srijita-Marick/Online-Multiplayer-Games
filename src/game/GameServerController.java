@@ -61,18 +61,6 @@ public abstract class GameServerController {
     }
 
     /**
-     * For internal use: Stores an exception with the current game state.
-     * <p>
-     *     This could be useful for allowing the client's to read exception messages.
-     * </p>
-     * @param error an error to send with the game state
-     * @return A record object of the game's current state.
-     */
-    protected GameState getGameState(Exception error) {
-        return new GameState(model.getBoard(), players.current(), status, error);
-    }
-
-    /**
      * Get the IDs of all players in this game.
      * @return An array list of all player IDs.
      */
