@@ -110,12 +110,17 @@ public class Pawn extends ChessPiece {
             case 2:return new Bishop(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
             case 3:return new Rook(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
             case 4:return new Knight(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
+            default:return null;
         }
-        return null; //no choice was made
     }
     public void promote(ChessModel model,int choice){
         //depending on what they want to promote to, call the helper method to choose a piece
         ChessPiece promotionPiece = choosePromotionPiece(choice);
+        try{
+            model.setPieceAt(promotionPiece.getRow(), promotionPiece.getCol(), promotionPiece);
+        }catch (Exception e){
+            System.out.println("could not update piece"+e.getMessage());
+        }
 
     }
 

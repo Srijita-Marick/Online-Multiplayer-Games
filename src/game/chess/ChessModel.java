@@ -234,7 +234,7 @@ public class ChessModel extends GameModel {
     }
     public int getPromotionChoice(){
         //not sure how to handle the user's input for which piece they want to promote to
-        return -1
+        return -1;
     }
 
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
