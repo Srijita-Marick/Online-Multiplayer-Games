@@ -86,13 +86,15 @@ public abstract class GameModel {
      * @param toCol column position
      * @param piece the piece to move
      */
-    public void movePiece(int toRow, int toCol, Piece piece) {
+    public boolean movePiece(int toRow, int toCol, Piece piece) {
         int oldRow = piece.getRow();
         int oldCol = piece.getCol();
-        setPieceAt(toRow, toCol, piece);
-        if (isValidCoordinate(oldRow, oldCol)) {
+        if (isValidCoordinate(toRow, toCol)) {
+            setPieceAt(toRow, toCol, piece);
             board[oldRow][oldCol] = NO_PIECE;
+            return true;
         }
+        return false;
     }
 
     /**

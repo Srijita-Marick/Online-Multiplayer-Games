@@ -193,7 +193,7 @@ public class ConnectFourServerController extends GameServerController {
 
     @Override
     public void addPlayer(int playerID) {
-        if (players.size() >= 2) {
+        if (players.size() > 2) {
             throw new IllegalStateException("No more players may join the game.");
         }
         int team;

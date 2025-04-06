@@ -101,7 +101,7 @@ public class ConnectFourModel extends GameModel {
      * @return String returns a string representation of the board
      */
    // @Override
-   // public String toString(){
+  // public String toString(){
    //        StringBuilder printout = new StringBuilder( "/n CONNECT4 GAME BOARD\n" );
    //        for (int i = 0; i < this.board.length; i++) {
    //            for (int j = 0; j < this.board[i].length; j++) {
@@ -110,5 +110,5 @@ public class ConnectFourModel extends GameModel {
   //            printout.append( "\n" );
   //        }
   //        return printout.toString();
-  //    }
+    // }
 }
