@@ -1,1 +1,1 @@
-<playerID>,<username>,<password>,<email>,<bio>,<privacyLevel>,<Friend>-<Friend>-<Friend>,<avatar>,<salt>
+<playerID>~<username>~<password>~<email>~<bio>~<salt>~<Friend>-<Friend>-<Friend>~<avatar>~<privacyLevel>

@@ -2,8 +2,6 @@ package leaderboard;
 
 import match_making.Game;
 
-import static networking.MatchDatabaseManager.getPlayersOfMatch;
-
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
  */

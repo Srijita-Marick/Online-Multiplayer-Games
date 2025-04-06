@@ -10,8 +10,8 @@ public class TicTacToeModel extends GameModel {
     public static final int ROWS = 3;
     public static final int COLUMNS = 3;
 
-    public static final long TEAM_1 = 1;
-    public static final long TEAM_2 = 2;
+    public static final int TEAM_1 = 1;
+    public static final int TEAM_2 = 2;
 
     public TicTacToeModel() {
         super(new TicTacToePiece[ROWS][COLUMNS]);
@@ -37,7 +37,10 @@ public class TicTacToeModel extends GameModel {
     }
 
     @Override
-    public boolean isKingUnderAttack(long ownerID) {
-        return false;
+    public void placePiece(int atRow, int atCol, Piece piece) {
+        if (getPieceAt(atRow, atCol) != NO_PIECE) {
+            throw new IllegalArgumentException(atRow + ", " + atCol + " is already occupied by a " + getPieceAt(atRow, atCol));
+        }
+        super.placePiece(atRow, atCol, piece);
     }
 }

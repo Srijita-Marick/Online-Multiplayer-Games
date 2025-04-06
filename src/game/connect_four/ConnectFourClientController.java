@@ -2,6 +2,7 @@ package game.connect_four;
 
 import game.GameClientController;
 
+@Deprecated
 public class ConnectFourClientController extends GameClientController {
     public ConnectFourClientController(long playerID) {
         super( playerID );

@@ -2,6 +2,8 @@ package game.chess;
 
 import game.GameServerController;
 import game.Piece;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,26 +16,23 @@ public class ChessServerController extends GameServerController {
     }
 
     @Override
-    public void addPlayer(long playerID) {
+    public void addPlayer(int playerID) {
 
     }
 
     @Override
-    public void removePlayer(long playerID) {
-
-    }
-
-    @Deprecated
-    public void gameInit() {
-
-    }
-
-    @Deprecated
-    public void gameEnd() {
+    public void removePlayer(int playerID) {
 
     }
 
     @Override
+    public GameState handleInput(GameAction input) {
+        return null;
+        /*
+        TODO: implement method
+         */
+    }
+
     public Map<long[], Piece[][]> handleInput(long[] inputArray) {
         //This is for Networking
         Map<long[], Piece[][]> dictionary = new HashMap<>();

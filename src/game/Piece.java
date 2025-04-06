@@ -55,4 +55,9 @@ public abstract class Piece {
     public long getOwnerID() {
         return ownerID;
     }
+
+    @Override
+    public String toString() {
+        return String.valueOf(this.symbol);
+    }
 }

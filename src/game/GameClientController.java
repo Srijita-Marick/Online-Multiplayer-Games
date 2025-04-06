@@ -1,5 +1,6 @@
 package game;
 
+@Deprecated
 public abstract class GameClientController {
     private long playerID;
     private String MatchID;

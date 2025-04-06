@@ -35,7 +35,6 @@ public class ChessModel extends GameModel {
         super.movePiece(toRow, toCol, piece);
     }
 
-    @Override
     public boolean isKingUnderAttack(long ownerID) {
         return false;
     }

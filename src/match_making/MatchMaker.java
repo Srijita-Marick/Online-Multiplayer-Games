@@ -12,28 +12,29 @@ import networking.QueueDatabaseManager;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static networking.MatchDatabaseManager.getPlayerELO;
-import static networking.QueueDatabaseManager.*;
+import static networking.AbstractDatabaseManager.getAllPlayerIDs;
 
 public class MatchMaker {
-    protected Game game;
     private MatchDatabaseManager matchDB;
     private QueueDatabaseManager queueDB;
     private ProfileDatabaseManager profileDB;
-    private ArrayList<Integer> hosts;
-    private ArrayList<MatchChallenge> challenges;
+    private Map<Game, ArrayList<Integer>> hosts = new HashMap<>();
+    private ArrayList<MatchChallenge> challenges = new ArrayList<>();
 
     /**
      * Basic constructor for MatchMaker
      *
-     * @param game
-     *      The game that they are playing
+     * @param matchDB Database of match statistics.
+     * @param queueDB Database representing the queue for matchmaking.
+     * @param profileDB Database of player profiles.
      */
-    MatchMaker(Game game, MatchDatabaseManager matchDB, QueueDatabaseManager queueDB, ProfileDatabaseManager profileDB){
-        this.game = game;
+    public MatchMaker(MatchDatabaseManager matchDB, QueueDatabaseManager queueDB, ProfileDatabaseManager profileDB){
         this.matchDB = matchDB;
         this.queueDB = queueDB;
         this.profileDB = profileDB;
+        for (var game : Game.values()) {
+            hosts.put(game, new ArrayList<>());
+        }
     }
 
     /**
@@ -47,15 +48,15 @@ public class MatchMaker {
      *      The GameServerController with both player1 and an opponent. Null if no reasonable
      *      opponent could be found.
      */
-    public GameServerController findMatch(int player1ID) {
-        int matchingAttempts = getPlayerMatchmakingAttempts(player1ID, game);
+    public GameServerController findMatch(int player1ID, Game game) {
+        int matchingAttempts = queueDB.getPlayerMatchmakingAttempts(player1ID, game);
         GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
 
-        int[] playersIDList = getAllPlayersInQueue(this.game);
-        addPlayerToQueue(player1ID,this.game);
+        int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+        queueDB.addPlayerToQueue(player1ID, game);
 
         if (playersIDList.length == 0) {
-            addPlayerMatchmakingAttempt(player1ID, game);
+            queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
         }
 
@@ -72,23 +73,23 @@ public class MatchMaker {
             ELODifference = 1000 * matchingAttempts;
         }
 
-        int opponentID = getOpponent(player1, playersIDList, ELODifference);
+        int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
         if (opponentID == -1) {
-            addPlayerMatchmakingAttempt(player1ID, game);
+            queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
         }
 
-        removePlayerFromQueue(player1ID, game);
-        removePlayerFromQueue(opponentID, game);
-        setPlayerMatchmakingAttempts(player1ID, game, 0);
-        setPlayerMatchmakingAttempts(opponentID, game, 0);
+        queueDB.removePlayerFromQueue(player1ID, game);
+        queueDB.removePlayerFromQueue(opponentID, game);
+        queueDB.setPlayerMatchmakingAttempts(player1ID, game, 0);
+        queueDB.setPlayerMatchmakingAttempts(opponentID, game, 0);
 
-        return getGameController(player1ID, opponentID);
+        return getGameController(player1ID, opponentID, game);
     }
 
-    public void leaveQueue(int playerID) {
-        removePlayerFromQueue(playerID, game);
-        setPlayerMatchmakingAttempts(playerID, game, 0);
+    public void leaveQueue(int playerID, Game game) {
+        queueDB.removePlayerFromQueue(playerID, game);
+        queueDB.setPlayerMatchmakingAttempts(playerID, game, 0);
     }
 
     /**
@@ -102,7 +103,7 @@ public class MatchMaker {
      *      The allowed ELO difference between the opponent and the searching player
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
-    private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference) {
+    private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
         if (playersIDList.length == 0) {
             return -1;
         }
@@ -112,7 +113,7 @@ public class MatchMaker {
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
                 int currentOpponentID = playersIDList[i];
                 opponentID = currentOpponentID;
-                opponentFound = Math.abs(getPlayerELO(currentOpponentID, this.game) - player1.getELO()) <= ELODifference;
+                opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
             }
 
             if (opponentFound)
@@ -122,7 +123,7 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID) {
+    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
@@ -137,18 +138,26 @@ public class MatchMaker {
         return controller;
     }
 
-    public void hostMatch(int playerID) {
-        hosts.add(playerID);
+    public void hostMatch(int playerID, Game game) {
+        hosts.get(game).add(playerID);
     }
 
-    public void unhostMatch(int playerID) {
-        hosts.remove(playerID);
+    public void unhostMatch(int playerID, Game game) {
+        hosts.get(game).remove(playerID);
     }
 
-    // Ideally this would be accessed via another class that builds itself
-    // by accessing the database
-    public List<Integer> getHosts() {
-        return hosts;
+    /**
+     * Gets the list of unique usernames which represent the list of match hosts for the given game.
+     * @param game The game in which the matches are hosted.
+     * @return The list of usernames of hosts.
+     */
+    public ArrayList<String> getHosts(Game game) {
+        var hostIDs = hosts.get(game);
+        var out = new ArrayList<String>(hostIDs.size());
+        for (var hostID : hostIDs) {
+            out.add(profileDB.getPlayerUsername(hostID));
+        }
+        return out;
     }
 
     /**
@@ -163,17 +172,17 @@ public class MatchMaker {
      * @return status
      *      return a boolean statement to networking
      */
-    public GameServerController joinMatch(int playerID, int hostID){
-        if (!hosts.contains(hostID)) {
+    public GameServerController joinMatch(int playerID, int hostID, Game game){
+        if (!hosts.get(game).contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
             throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
         }
 
-        GameServerController controller = getGameController(hostID, playerID);
+        GameServerController controller = getGameController(hostID, playerID, game);
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
-        hosts.remove(hostID);
+        hosts.get(game).remove(hostID);
         return controller;
     }
 
@@ -183,22 +192,30 @@ public class MatchMaker {
      * @param challengerID ID of the challenging player.
      * @param challengedID ID of the player being challenged.
      */
-    public void registerChallenge(int challengerID, int challengedID) {
+    public void registerChallenge(int challengerID, int challengedID, Game game) {
+        var players = getAllPlayerIDs();
+        boolean containsChallenger = Arrays.stream(players).anyMatch(x -> x == challengerID);
+        boolean containsChallenged = Arrays.stream(players).anyMatch(x -> x == challengedID);
+        if (!containsChallenger) {
+            throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
+        }
+        if (!containsChallenged) {
+            throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
+        }
         challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
-    public void deregisterChallenge(int challengerID, int challengedID) {
-        challenges.removeIf(c
-                -> c.getChallengerID() == challengerID && c.getChallengedID() == challengedID);
+    public void unregisterChallenge(MatchChallenge challenge) {
+        challenges.remove(challenge);
     }
 
-    public ArrayList<MatchChallenge> getChallengesFor(int challengedID) {
+    public ArrayList<MatchChallenge> getChallengesFor(int challengedID, Game game) {
         return (ArrayList<MatchChallenge>) challenges.stream()
                 .filter(c -> c.getChallengedID() == challengedID)
                 .collect(Collectors.toList());
     }
 
-    public ArrayList<MatchChallenge> getMatchChallengesFrom(int challengerID) {
+    public ArrayList<MatchChallenge> getMatchChallengesFrom(int challengerID, Game game) {
         return (ArrayList<MatchChallenge>) challenges.stream()
                 .filter(c -> c.getChallengerID() == challengerID)
                 .collect(Collectors.toList());
@@ -213,7 +230,7 @@ public class MatchMaker {
         if (!challenges.contains(challenge))
             throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
 
-        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID());
+        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
         if (controller == null) {
             return null;
         }
