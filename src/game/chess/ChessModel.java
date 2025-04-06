@@ -106,7 +106,7 @@ public class ChessModel extends GameModel {
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (bishop.isValid(startRow, startCol, toRow, toCol, this)) {
-                super.movePiece(toRow, toCol, piece);
+                return super.movePiece(toRow, toCol, piece);
             }
         } else if (piece instanceof King) {
             King king = (King) piece;
@@ -183,9 +183,12 @@ public class ChessModel extends GameModel {
                     return false;
                 }
 
-            } else {
+            }
+            else {
                 if (king.isValid(startRow, startCol, toRow, toCol, this)) {
                     return super.movePiece(toRow, toCol, piece);
+                }else {
+                    return false;
                 }
             }
         } else if (piece instanceof Knight) {
@@ -193,44 +196,48 @@ public class ChessModel extends GameModel {
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (knight.isValid(startRow, startCol, toRow, toCol, this)) {
-                super.movePiece(toRow, toCol, piece);
+                return  super.movePiece(toRow, toCol, piece);
             }
         } else if (piece instanceof Pawn) {
             Pawn pawn = (Pawn) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
-                super.movePiece(toRow, toCol, piece);
+                return super.movePiece(toRow, toCol, piece);
             }
         } else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (queen.isValid(startRow, startCol, toRow, toCol, this)) {
-                super.movePiece(toRow, toCol, piece);
+                return super.movePiece(toRow, toCol, piece);
             }
         } else if (piece instanceof Rook) {
             Rook rook = (Rook) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (rook.isValid(startRow, startCol, toRow, toCol, this)) {
-                super.movePiece(toRow, toCol, piece);
+                return super.movePiece(toRow, toCol, piece);
             }
-        } else {
-            System.out.print("error in 'ChessModel.java' ");
         }
+        System.out.print("error in 'ChessModel.java' ");
+        return false;
     }
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
-        //make ls
-        if (otherPlayer == 1){
-            for (int i = 0; i < whitePieceArray.length; i++) {
-                if (whitePieceArray[i] != null){
-                    //if whitePieceArray == king
-                        //if king isval to move to x, y\
-                            //add to ls
-                }
+        ChessPiece[] opponentPieces;
+        if (TEAM_1 == otherPlayer) {
+            opponentPieces =  whitePieceArray;
+        }else {
+            opponentPieces = blackPieceArray;
+        }
+
+        for (ChessPiece piece : opponentPieces) {
+            if (piece == null) {
+                continue;
             }
-            //comp ele of ls to row, col
+            if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
+                return true;
+            }
         }
         return false;
     }
