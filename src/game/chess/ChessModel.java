@@ -92,7 +92,7 @@ public class ChessModel extends GameModel {
 
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
-    public void movePiece(int toRow, int toCol, Piece piece) {
+    public boolean movePiece(int toRow, int toCol, Piece piece) {
         /*
         TODO: Handle movement validation depending on piece type.
         The Knight does not need an unobstructed path.
@@ -115,157 +115,77 @@ public class ChessModel extends GameModel {
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
             if (castle) {
-                //TODO perhaps exceptions is wrong
-                if (startRow - toRow == 7 && piece.getOwnerID() == TEAM_1) {
+                long teamNum;
+                int kingRow;
+                if(piece.getOwnerID() == TEAM_1){
+                    teamNum = TEAM_1;
+                    kingRow = 7;
+                }
+                else{
+                    teamNum = TEAM_2;
+                    kingRow = 0;
+                }
+                if (toRow== kingRow && piece.getOwnerID() == teamNum) {
                     //Check that the king hasn't moved
-                    if (king.hasMove) {
-                        //TODO how to check if king in check
+                    if (!king.hasMove) {
                         if (!check) {
+                            int direction;
+                            int rookCol;
                             if (toCol == 6) {
-                                if (getPieceAt(toRow, 7) != NO_PIECE && getPieceAt(toRow, 7).getOwnerID() != TEAM_2) {
-                                    Rook rook = (Rook) getPieceAt(toRow, 7);
-                                    if (!rook.hasMoved) {
-                                        //TODO Logic for checking if the king is in check after the move
-                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
-                                            //check that the squares are empty
-                                            boolean emptySquares = true;
-                                            //TODO Check this logic
-                                            for (int i = 1; i < rook.getCol() - king.getCol(); i++) {
-                                                if (getPieceAt(toRow, startCol + i) != NO_PIECE) {
-                                                    emptySquares = false;
-                                                }
-                                            }
-                                            if (emptySquares) {
-                                                movePiece(toRow, toCol, king);
-                                                movePiece(toRow, toCol - 1, rook);
-                                                king.hasMove = true;
-                                                rook.hasMoved = true;
-                                            } else {
-                                                throw new IllegalArgumentException("The king cannot castle because there is a piece in the way");
-                                            }
-                                        } else {
-                                            throw new IllegalArgumentException("The king cannot castle since the moving to the new position " +
-                                                    "puts it in check.");
-                                        }
-                                    } else {
-                                        throw new IllegalArgumentException("The king cannot castle since the rook has moved already.");
-                                    }
-                                }
-                            } else if (toCol == 2) {
-                                if (getPieceAt(toRow, 0) != NO_PIECE && getPieceAt(toRow, 0).getOwnerID() != TEAM_2) {
-                                    Rook rook = (Rook) getPieceAt(toRow, 0);
-                                    if (!rook.hasMoved) {
-                                        //TODO Logic for checking if the king is in check after the move
-                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
-                                            //check that the squares are empty
-                                            boolean emptySquares = true;
-                                            //TODO Check this logic
-                                            for (int i = 1; i < king.getCol() - rook.getCol(); i++) {
-                                                if (getPieceAt(toRow, startCol + i) != NO_PIECE) {
-                                                    emptySquares = false;
-                                                }
-                                            }
-                                            if (emptySquares) {
-                                                movePiece(toRow, toCol, king);
-                                                movePiece(toRow, toCol + 1, rook);
-                                                king.hasMove = true;
-                                                rook.hasMoved = true;
-                                            } else {
-                                                throw new IllegalArgumentException("The king cannot castle because there is a piece in the way");
-                                            }
-                                        } else {
-                                            throw new IllegalArgumentException("The king cannot castle since the moving to the new position " +
-                                                    "puts it in check.");
-                                        }
-                                    } else {
-                                        throw new IllegalArgumentException("The king cannot castle since the rook has moved already.");
-                                    }
-                                }
-                            } else {
-                                throw new IllegalArgumentException("The king cannot move two squares unless castling.");
+                                direction = 1;
+                                rookCol = 7;
                             }
-                        } else {
-                            throw new IllegalArgumentException("The king cannot castle when in check");
-                        }
-                    }
-                } else if (startRow - toRow == 0 && piece.getOwnerID() == TEAM_2) {
-                    //Check that the king hasn't moved
-                    if (king.hasMove) {
-                        //TODO how to check if king in check
-                        if (!check) {
-                            if (toCol == 6) {
-                                if (getPieceAt(toRow, 7) != NO_PIECE && getPieceAt(toRow, 7).getOwnerID() != TEAM_1) {
-                                    Rook rook = (Rook) getPieceAt(toRow, 7);
-                                    if (!rook.hasMoved) {
-                                        //TODO Logic for checking if the king is in check after the move
-                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
-                                            //check that the squares are empty
-                                            boolean emptySquares = true;
-                                            //TODO Check this logic
-                                            for (int i = 1; i < rook.getCol() - king.getCol(); i++) {
-                                                if (getPieceAt(toRow, startCol + i) != NO_PIECE) {
-                                                    emptySquares = false;
-                                                }
-                                            }
-                                            if (emptySquares) {
-                                                movePiece(toRow, toCol, king);
-                                                movePiece(toRow, toCol - 1, rook);
-                                                king.hasMove = true;
-                                                rook.hasMoved = true;
-                                            } else {
-                                                throw new IllegalArgumentException("The king cannot castle because there is a piece in the way");
-                                            }
-                                        } else {
-                                            throw new IllegalArgumentException("The king cannot castle since the moving to the new position " +
-                                                    "puts it in check.");
-                                        }
-                                    } else {
-                                        throw new IllegalArgumentException("The king cannot castle since the rook has moved already.");
-                                    }
+                            else{
+                                 direction = -1;
+                                 rookCol = 0;
                                 }
-                            } else if (toCol == 2) {
-                                if (getPieceAt(toRow, 0) != NO_PIECE && getPieceAt(toRow, 0).getOwnerID() != TEAM_1) {
-                                    Rook rook = (Rook) getPieceAt(toRow, 0);
-                                    if (!rook.hasMoved) {
-                                        //TODO Logic for checking if the king is in check after the move
-                                        if (!isUnderAttack(toRow, toCol, king.getOwnerID())) {
-                                            //check that the squares are empty
-                                            boolean emptySquares = true;
-                                            //TODO Check this logic
-                                            for (int i = 1; i < king.getCol() - rook.getCol(); i++) {
-                                                if (getPieceAt(toRow, startCol + i) != NO_PIECE) {
-                                                    emptySquares = false;
-                                                }
-                                            }
-                                            if (emptySquares) {
-                                                movePiece(toRow, toCol, king);
-                                                movePiece(toRow, toCol + 1, rook);
-                                                king.hasMove = true;
-                                                rook.hasMoved = true;
-                                            } else {
-                                                throw new IllegalArgumentException("The king cannot castle because there is a piece in the way");
-                                            }
-                                        } else {
-                                            throw new IllegalArgumentException("The king cannot castle since the moving to the new position " +
-                                                    "puts it in check.");
+                            if (getPieceAt(toRow, rookCol) != NO_PIECE && getPieceAt(toRow, rookCol).getOwnerID() == teamNum && getPieceAt( toRow, rookCol ) instanceof Rook) {
+                                Rook rook = (Rook) getPieceAt(toRow, rookCol);
+                                if (!rook.hasMoved) {
+                                    //check that the squares are empty
+                                    boolean canCastle = true;
+                                    for (int i = startCol+direction; i < ROWS; i= i+direction) {
+                                        if (getPieceAt(toRow, startCol + i) != NO_PIECE ||isUnderAttack(toRow, i, king.getOwnerID()) ) {
+                                            canCastle = false;
                                         }
-                                    } else {
-                                        throw new IllegalArgumentException("The king cannot castle since the rook has moved already.");
                                     }
-                                }
-                            } else {
-                                throw new IllegalArgumentException("The king cannot move two squares unless castling.");
-                            }
-                        } else {
-                            throw new IllegalArgumentException("The king cannot castle when in check");
-                        }
-                    }
+                                    if ( canCastle) {
+                                        movePiece(toRow, toCol, king);
+                                        movePiece(toRow, toCol - direction, rook);
+                                        king.hasMove = true;
+                                        rook.hasMoved = true;
+                                        return true;
+                                    }
+                                    else {
+                                        return false;
+                                    }
 
+                                }
+                                else {
+                                        return false;
+                                    }
+                            }
+                            else{
+                                return false;
+                            }
+
+                        }
+                        else {
+                            return false;
+                        }
+                    }
+                    else{
+                        return false;
+
+                    }
+                }
+                else{
+                    return false;
                 }
 
             } else {
                 if (king.isValid(startRow, startCol, toRow, toCol, this)) {
-                    super.movePiece(toRow, toCol, piece);
+                    return super.movePiece(toRow, toCol, piece);
                 }
             }
         } else if (piece instanceof Knight) {
