@@ -2,6 +2,8 @@ package game.chess;
 
 import game.GameModel;
 import game.Piece;
+import game.chess.pieces.King;
+import game.chess.pieces.Knight;
 
 public abstract class ChessPiece extends Piece {
     /*
@@ -39,7 +41,7 @@ public abstract class ChessPiece extends Piece {
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
             return false;
         }
         if (this.getOwnerID() == TEAM_1){
@@ -52,6 +54,19 @@ public abstract class ChessPiece extends Piece {
             for (int i = 0; i < game.blackPieceArray.length; i++) {
                 if (game.blackPieceArray[i].getCol() == endCol && game.blackPieceArray[i].getRow() == endRow){
                     game.blackPieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
+                }
+            }
+        }
+        ChessPiece[] opponentPieces;
+        if (TEAM_1 == targetPiece.getOwnerID()) {
+            opponentPieces =  game.whitePieceArray;
+        }else {
+            opponentPieces = game.blackPieceArray;
+        }
+        for (int i = 0; i < opponentPieces.length; i++) {
+            if (opponentPieces[i] == targetPiece) {
+                if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
+                    opponentPieces = no_piece;
                 }
             }
         }

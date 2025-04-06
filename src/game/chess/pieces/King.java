@@ -12,7 +12,7 @@ public class King extends ChessPiece {
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!game.isValidCoordinate(endRow, endCol)) {
+        if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);

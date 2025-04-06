@@ -13,7 +13,6 @@ public class Bishop extends ChessPiece {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
-
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
         if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Bishop)) {
             return false;
@@ -29,28 +28,21 @@ public class Bishop extends ChessPiece {
         if (deltaRow != deltaCol) {
             return false;
         }
-
-        int rowDirection = (endRow - startRow) > 0 ? 1 : -1;
-        int colDirection = (endCol - startCol) > 0 ? 1 : -1;
-        int row = startRow + rowDirection;
-        int col = startCol + colDirection;
-
-        while (row != endRow && col != endCol) {
-            if (game.getPieceAt(row, col) != null) {
+        if (game.isClearPath(startRow, startCol, endRow, endCol, game)){
+            if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
+            }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()){
+                return capture(startRow, startCol, endRow, endCol, game);
+            }else{
+                return true;
             }
-            row += rowDirection;
-            col += colDirection;
         }
-        return true;
+        return  false;
     }
     @Override
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        /*
-        TODO: ???
-        I found the following code below this method:
-        if (isClearPath(piece.getRow(), piece.getCol(), row, col, this)) {}
-         */
-        return true;
+        ChessPiece myPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        boolean kingSafe = game.isKingUnderAttack(myPiece.getOwnerID());
+        return kingSafe;
     }
 }
