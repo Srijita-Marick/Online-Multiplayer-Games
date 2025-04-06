@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 
 public class Window extends JFrame {
+    protected static ImageIcon currentAvatar;
+
     public Window() {
         SwingUtilities.invokeLater(() -> {
             Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -14,7 +16,19 @@ public class Window extends JFrame {
             this.setTitle("OMG!");
             this.setVisible(true);
 
-            new LoginScene(this);
+            currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
+
+            //new LoginScene(this);
+            //new CreateAccountScene(this);
+            //new GameLibraryScene(this);
+            //new ProfileHomepageScene(this);
+            //new ProfileSocialScene(this);
+            //new ChessScene(this);
+            new TicTacToeScene(this);
+            //new ConnectFourScene(this);
+
+
         });
     }
+
 }
