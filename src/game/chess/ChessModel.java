@@ -203,8 +203,11 @@ public class ChessModel extends GameModel {
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
-                return super.movePiece(toRow, toCol, piece);
-            }
+                //do the pawn move firstly so that promotion check can be executed
+                boolean successMove = super.movePiece(toRow, toCol, piece);
+                checkPawnPromotion(pawn,toRow,toCol); //check for promotion now that the pawn has moved
+                return successMove; //true if move was successful, false otherwise
+            }return false; //not a valid move if we get to this point
         } else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
             int startCol = piece.getCol();
@@ -222,6 +225,12 @@ public class ChessModel extends GameModel {
         }
         System.out.print("error in 'ChessModel.java' ");
         return false;
+    }
+    //implement a check promotation that will be called in move for a pawn
+    public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
+        if(pawn.isPromotionRow(toRow)){
+            pawn.promote(this,toRow,toCol); //handle promotion
+        }
     }
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;

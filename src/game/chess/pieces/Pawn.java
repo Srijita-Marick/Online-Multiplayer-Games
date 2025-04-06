@@ -112,4 +112,7 @@ public class Pawn extends ChessPiece {
         }
         return null; //no choice was made
     }
+    public boolean isPromotionRow(int row){
+        return(getOwnerID()==TEAM_1&& row==0)||(getOwnerID()==TEAM_2 && row==7);
+    }
 }
