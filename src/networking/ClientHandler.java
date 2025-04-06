@@ -11,8 +11,7 @@ import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 
-import static networking.AbstractDatabaseManager.getAllPlayerIDs;
-import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
+import static networking.AbstractDatabaseManager.*;
 
 public class ClientHandler implements Runnable {
     private Socket socket;
@@ -228,11 +227,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case ChatMessage m:
-                        match.sendInGameMessage(clientID, m);
+                        match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
                         break;
 
                     default:
-                        sendMessage(new ExceptionResponse("Invalid request: "));
+                        sendMessage(new ExceptionResponse("Invalid request: " + message));
                         break;
                 }
             }
@@ -286,7 +285,6 @@ public class ClientHandler implements Runnable {
     public void setMatch(Match match) {
         this.match = match;
     }
-
 
     /**
      ** Authenticates the user based on username and password.
