@@ -231,6 +231,21 @@ public class ChessModel extends GameModel {
         if(pawn.isPromotionRow(toRow)){
             int choice = getPromotionChoice(); //get input somehow. GUI team???!!
             pawn.promote(this, toRow, toCol, choice);//handle promotion
+            /// I should update the team array with a new piece at the place of the pawn
+            //get the promoted piece
+            ChessPiece promotedPiece= (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
+
+            //Determine array that should be updated based on the team of the pawn
+            ChessPiece[] teamPieces = pawn.getOwnerID()==TEAM_1 ? whitePieceArray : blackPieceArray;
+
+            //find the pawn's index and replace it
+            for (int i = 0; i < teamPieces.length; i++) {//loop through array
+                if (teamPieces[i]==pawn){ //check for this pawn
+                    teamPieces[i] = promotedPiece; //replace the pawn with the new piece
+                    break;  //stop once pawn has been found and replaced
+                }
+            }
+
         }
     }
     public int getPromotionChoice() {
