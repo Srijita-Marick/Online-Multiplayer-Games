@@ -29,59 +29,56 @@ public class CreateAccountScene extends Scene {
     /**
      * Base constructor
      *
-     * @param window: the window to add swing elements to
      */
-    public CreateAccountScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
+    public CreateAccountScene() {
+        initializeComponents();
+        setupListeners();
     }
 
     /**
      * Initializes the base information of components
-     *
-     * @param window: the window to add swing elements to
      */
-    private void initializeComponents(Window window) {
+    private void initializeComponents() {
         createAccountPanel = new JPanel();
-        createAccountPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        createAccountPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         createAccountPanel.setBackground(NAVY_BLUE);
         createAccountPanel.setLayout(null);
 
         // Title Label
         titleLabel = new JLabel("CREATE ACCOUNT", SwingConstants.CENTER);
-        titleLabel.setBounds(0, (int)(window.getHeight() * 0.1), window.getWidth(), 50);
+        titleLabel.setBounds(0, (int)(this.getHeight() * 0.1), this.getWidth(), 50);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 36));
         titleLabel.setForeground(LIGHT_SEAFOAM);
 
         // Calculate field dimensions and positions
-        int fieldWidth = (int)(window.getWidth() * 0.6);
+        int fieldWidth = (int)(this.getWidth() * 0.6);
         int fieldHeight = 40;
-        int startY = (int)(window.getHeight() * 0.25);
+        int startY = (int)(this.getHeight() * 0.25);
         int spacing = 60;
 
         // Name Field
-        nameField = createTextField("Full Name", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        nameField = createTextField("Full Name", (this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         startY += spacing;
 
         // Username Field
-        usernameField = createTextField("Username", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        usernameField = createTextField("Username", (this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         startY += spacing;
 
         // Email Field
-        emailField = createTextField("Email", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        emailField = createTextField("Email", (this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         startY += spacing;
 
         // Password Field
-        passwordField = createPasswordField("Password", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        passwordField = createPasswordField("Password", (this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         startY += spacing;
 
         // Confirm Password Field
-        confirmPasswordField = createPasswordField("Confirm Password", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        confirmPasswordField = createPasswordField("Confirm Password", (this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         startY += spacing + 20;
 
         // Create Account Button
         createAccountButton = new JButton("CREATE ACCOUNT");
-        createAccountButton.setBounds((window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
+        createAccountButton.setBounds((this.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
         createAccountButton.setBackground(MEDIUM_TEAL);
         createAccountButton.setForeground(Color.WHITE);
         createAccountButton.setFont(new Font("Arial", Font.BOLD, 18));
@@ -107,7 +104,7 @@ public class CreateAccountScene extends Scene {
         createAccountPanel.add(createAccountButton);
         createAccountPanel.add(backButton);
 
-        window.add(createAccountPanel);
+        this.add(createAccountPanel);
     }
 
     /**
@@ -185,10 +182,8 @@ public class CreateAccountScene extends Scene {
 
     /**
      * Adds specific listeners to certain swing items
-     *
-     * @param window: the window to add listeners to
      */
-    private void setupListeners(Window window) {
+    private void setupListeners() {
         createAccountButton.addActionListener(e -> {
             // TODO: Add account creation logic
             System.out.println("Create Account button clicked");
@@ -196,7 +191,7 @@ public class CreateAccountScene extends Scene {
             // Validate fields
             if (validateFields()) {
                 // TODO: Proceed with account creation
-                JOptionPane.showMessageDialog(window, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             }
         });
 
@@ -267,7 +262,7 @@ public class CreateAccountScene extends Scene {
         Window testWindow = new Window(); // Your custom Window class
         testWindow.setSize(800, 600);
 
-        new CreateAccountScene(testWindow);
+        new CreateAccountScene();
         testWindow.setVisible(true);
     }
 }

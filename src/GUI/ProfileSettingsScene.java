@@ -5,21 +5,21 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class ProfileSettingsScene {
+public class ProfileSettingsScene extends Scene {
     private JPanel profileSettingsPanel;
     private JButton settingButton;
     private JButton socialButton;
     private JButton profileButton;
     private JButton gameLibraryButton;
 
-    public ProfileSettingsScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
+    public ProfileSettingsScene() {
+        initializeComponents();
+        setupListeners();
     }
 
-    private void initializeComponents(Window window) {
+    private void initializeComponents() {
         profileSettingsPanel = new JPanel();
-        profileSettingsPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        profileSettingsPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSettingsPanel.setBackground(CustomColor.BLUE_2);
         profileSettingsPanel.setLayout(null);
 
@@ -55,15 +55,15 @@ public class ProfileSettingsScene {
         profileSettingsPanel.add(profileButton);
         profileSettingsPanel.add(gameLibraryButton);
 
-        window.add(profileSettingsPanel);
+        this.add(profileSettingsPanel);
     }
 
-    private void setupListeners(Window window) {
+    private void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 profileSettingsPanel.setVisible(false);
-                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -71,7 +71,7 @@ public class ProfileSettingsScene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 profileSettingsPanel.setVisible(false);
-                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -79,7 +79,7 @@ public class ProfileSettingsScene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 profileSettingsPanel.setVisible(false);
-                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -87,7 +87,7 @@ public class ProfileSettingsScene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 profileSettingsPanel.setVisible(false);
-                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
             }
         });
     }

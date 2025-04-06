@@ -27,14 +27,14 @@ public class LeaderboardScene extends Scene {
     private final Color BUTTON_COLOR = CustomColor.BLUE_1;
     private final Color POSITIVE_BUTTON_COLOR = CustomColor.GREEN_2;
 
-    public LeaderboardScene(Window window, String selectedGame) {
-        initializeComponents(window, selectedGame);
-        setupListeners(window, selectedGame);
+    public LeaderboardScene(String selectedGame) {
+        initializeComponents(selectedGame);
+        setupListeners(selectedGame);
         createDummyUsers(20);
         displayUsers(selectedGame);
     }
 
-    private void initializeComponents(Window window, String selectedGame) {
+    private void initializeComponents(String selectedGame) {
         setupMainPanel();
         JPanel headerPanel = createHeaderPanel(selectedGame);
         JPanel containerPanel = createContentContainerPanel(selectedGame);
@@ -45,10 +45,10 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.add(containerPanel, BorderLayout.CENTER);
         leaderboardPanel.add(footerPanel, BorderLayout.SOUTH);
 
-        window.add(leaderboardPanel);
-        window.setPreferredSize(new Dimension(800, 600));
-        window.pack();
-        window.setLocationRelativeTo(null);
+        this.add(leaderboardPanel);
+        this.setPreferredSize(new Dimension(800, 600));
+//        this.pack();
+//        this.setLocationRelativeTo(null);
     }
 
     private void setupMainPanel() {
@@ -225,18 +225,18 @@ public class LeaderboardScene extends Scene {
         });
     }
 
-    private void setupListeners(Window window, String selectedGame) {
+    private void setupListeners(String selectedGame) {
         backButton.addActionListener(e -> {
             leaderboardPanel.setVisible(false);
-            new GameLibraryScene(window);
+            new GameLibraryScene();
         });
 
         startGameButton.addActionListener(e -> {
             leaderboardPanel.setVisible(false);
             switch (selectedGame) {
-                case "Chess" -> new ChessScene(window);
-                case "Tic Tac Toe" -> new TicTacToeScene(window);
-                case "Connect 4" -> new ConnectFourScene(window);
+                case "Chess" -> new ChessScene();
+                case "Tic Tac Toe" -> new TicTacToeScene();
+                case "Connect 4" -> new ConnectFourScene();
             }
         });
     }

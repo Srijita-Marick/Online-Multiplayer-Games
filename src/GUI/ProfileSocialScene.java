@@ -27,22 +27,22 @@ public class ProfileSocialScene extends Scene {
     private int friendCount = 100; // Temp
     private ArrayList<JPanel> friendInfoPanels = new ArrayList<>(); // Temp
 
-    public ProfileSocialScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
+    public ProfileSocialScene() {
+        initializeComponents();
+        setupListeners();
     }
 
     // TODO close this window if you move off the social scene with userSearchWindow.dispose(); may need to check if null in case it's not open
     // TODO consider error handling for opening up missing images
 
-    private void initializeComponents(Window window) {
+    private void initializeComponents() {
         profileSocialPanel = new JPanel();
-        profileSocialPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        profileSocialPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSocialPanel.setBackground(CustomColor.BLUE_2);
         profileSocialPanel.setLayout(null);
 
         ImageIcon originalImage = new ImageIcon("src/GUI/images/ProfileAddFriendButton.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (window.getWidth() * 0.05), (int) (window.getWidth() * 0.05), Image.SCALE_SMOOTH));
+        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (this.getWidth() * 0.05), (int) (this.getWidth() * 0.05), Image.SCALE_SMOOTH));
         lookUpPlayerButton = new JButton(resizedImage);
         lookUpPlayerButton.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
 
@@ -112,10 +112,10 @@ public class ProfileSocialScene extends Scene {
         profileSocialPanel.add(friendsTextField);
         profileSocialPanel.add(friendsScrollPane);
         profileSocialPanel.add(lookUpPlayerButton);
-        window.add(profileSocialPanel);
+        this.add(profileSocialPanel);
     }
 
-    private void setupListeners(Window window) {
+    private void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -124,7 +124,7 @@ public class ProfileSocialScene extends Scene {
                 }
 
                 profileSocialPanel.setVisible(false);
-                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -136,7 +136,7 @@ public class ProfileSocialScene extends Scene {
                 }
 
                 profileSocialPanel.setVisible(false);
-                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -148,7 +148,7 @@ public class ProfileSocialScene extends Scene {
                 }
 
                 profileSocialPanel.setVisible(false);
-                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -160,7 +160,7 @@ public class ProfileSocialScene extends Scene {
                 }
 
                 profileSocialPanel.setVisible(false);
-                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -189,18 +189,20 @@ public class ProfileSocialScene extends Scene {
                 if (playerSearchWindow != null) {
                     playerSearchWindow.dispose();
                 }
-
-                playerSearchWindow = new JFrame();
-                playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                playerSearchWindow.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.5));
-                playerSearchWindow.setTitle("Player Search");
-                playerSearchWindow.setResizable(false);
-                playerSearchWindow.setVisible(true);
-                playerSearchWindow.requestFocusInWindow();
-
+                setupPlayerSearchWindow();
                 new PlayerSearchScene(playerSearchWindow);
             }
         });
+    }
+
+    private void setupPlayerSearchWindow() {
+        playerSearchWindow = new JFrame();
+        playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        playerSearchWindow.setBounds((int) (getParent().getWidth() * 0.25), (int) (getParent().getHeight() * 0.25), (int) (getParent().getWidth() * 0.5), (int) (getParent().getHeight() * 0.5));
+        playerSearchWindow.setTitle("Player Search");
+        playerSearchWindow.setResizable(false);
+        playerSearchWindow.setVisible(true);
+        playerSearchWindow.requestFocusInWindow();
     }
 
     private void createPlayers() {

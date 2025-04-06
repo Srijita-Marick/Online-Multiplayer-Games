@@ -2,9 +2,24 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Window extends JFrame {
     protected static ImageIcon currentAvatar;
+
+    public static String LOGIN = "Login";
+    public static String CREATE_ACCOUNT = "Create Account";
+    public static String GAME_LIBRARY = "Game Library";
+    public static String PROFILE_HOME = "Profile Home";
+    public static String PROFILE_SOCIAL = "Profile Social";
+    public static String CHESS = "Chess";
+    public static String TIC_TAC_TOE = "Tic-Tac-Toe";
+    public static String CONNECT_FOUR = "Connect Four";
+    public static String TEST = "Test";
+
+    private JPanel rootPanel;
+    private CardLayout cardLayout;
+
 
     public Window() {
         SwingUtilities.invokeLater(() -> {
@@ -18,16 +33,33 @@ public class Window extends JFrame {
 
             currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
 
-            //new LoginScene(this);
-            //new CreateAccountScene(this);
-            //new GameLibraryScene(this);
-            //new ProfileHomepageScene(this);
-            //new ProfileSocialScene(this);
-            //new ChessScene(this);
-            new TicTacToeScene(this);
-            //new ConnectFourScene(this);
+            cardLayout = new CardLayout();
+            rootPanel = new JPanel(cardLayout);
+            add(rootPanel);
 
+            JPanel test = new JPanel();
+            test.setBackground(Color.GREEN);
 
+            rootPanel.add(new LoginScene(), LOGIN);
+            rootPanel.add(new CreateAccountScene(), CREATE_ACCOUNT);
+            rootPanel.add(new GameLibraryScene(), GAME_LIBRARY);
+            rootPanel.add(new ProfileHomepageScene(), PROFILE_HOME);
+            rootPanel.add(new ProfileSocialScene(), PROFILE_SOCIAL);
+            rootPanel.add(new ChessScene(), CHESS);
+            rootPanel.add(new TicTacToeScene(), TIC_TAC_TOE);
+            rootPanel.add(new ConnectFourScene(), CONNECT_FOUR);
+            rootPanel.add(test, TEST);
+//            pack();
+//            setLocationRelativeTo(null);
+
+            cardLayout.show(rootPanel, LOGIN);
+
+//            for (Component scene : getComponents()) {
+//                scene.setVisible(false);
+//                if (scene instanceof LoginScene) {
+//                    scene.setVisible(true);
+//                }
+//            }
         });
     }
 

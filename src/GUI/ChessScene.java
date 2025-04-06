@@ -39,10 +39,10 @@ public class ChessScene extends GameScene {
             {1, 2, 3, 5, 4, 3, 2, 1},
     };
 
-    ChessScene(Window window) {
-        super(window);
+    ChessScene() {
+        super();
 
-        SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
+        SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
         chessPanel = new JPanel(new BorderLayout());

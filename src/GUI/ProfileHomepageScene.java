@@ -14,7 +14,6 @@ public class ProfileHomepageScene extends Scene {
     // TODO remove magic numbers :(
     // TODO as profile if char limit for names
 
-
     private JPanel profileHomepagePanel;
     private JButton profileImage;
     private JTextField userNameField;
@@ -30,18 +29,17 @@ public class ProfileHomepageScene extends Scene {
     private JButton profileButton;
     private JButton gameLibraryButton;
 
-
-
-    public ProfileHomepageScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
+    public ProfileHomepageScene() {
+        initializeComponents();
+        setupListeners();
     }
 
-    private void initializeComponents(Window window) {
+    private void initializeComponents() {
         profileHomepagePanel = new JPanel();
-        profileHomepagePanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        profileHomepagePanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileHomepagePanel.setBackground(CustomColor.BLUE_2);
         profileHomepagePanel.setLayout(null);
+        this.getWidth();
 
         profileImage = new JButton();
         profileImage.setBounds((int) (profileHomepagePanel.getWidth() * 0.05), (int) (profileHomepagePanel.getHeight() * 0.02), (int) (profileHomepagePanel.getWidth() * 0.15), (int) (profileHomepagePanel.getWidth() * 0.15));
@@ -136,7 +134,7 @@ public class ProfileHomepageScene extends Scene {
         profileHomepagePanel.add(bioTextArea);
         profileHomepagePanel.add(userNameField);
         profileHomepagePanel.add(profileImage);
-        window.add(profileHomepagePanel);
+        this.add(profileHomepagePanel);
 
 
     }
@@ -145,7 +143,7 @@ public class ProfileHomepageScene extends Scene {
         return "This is my bio. :O";
     }
 
-    private void setupListeners(Window window) {
+    private void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -154,7 +152,7 @@ public class ProfileHomepageScene extends Scene {
                 }
 
                 profileHomepagePanel.setVisible(false);
-                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -166,7 +164,7 @@ public class ProfileHomepageScene extends Scene {
                 }
 
                 profileHomepagePanel.setVisible(false);
-                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -178,7 +176,7 @@ public class ProfileHomepageScene extends Scene {
                 }
 
                 profileHomepagePanel.setVisible(false);
-                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -190,7 +188,7 @@ public class ProfileHomepageScene extends Scene {
                 }
 
                 profileHomepagePanel.setVisible(false);
-                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -201,18 +199,20 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
-
-                avatarSelectWindow = new JFrame();
-                avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                avatarSelectWindow.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.5));
-                avatarSelectWindow.setTitle("Avatar Select");
-                avatarSelectWindow.setResizable(false);
-                avatarSelectWindow.setVisible(true);
-                avatarSelectWindow.requestFocusInWindow();
-
+                setupAvatarSelectWindow();
                 new AvatarSelectScene(avatarSelectWindow, profileImage);
             }
         });
+    }
+
+    private void setupAvatarSelectWindow() {
+        avatarSelectWindow = new JFrame();
+        avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        avatarSelectWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        avatarSelectWindow.setTitle("Avatar Select");
+        avatarSelectWindow.setResizable(false);
+        avatarSelectWindow.setVisible(true);
+        avatarSelectWindow.requestFocusInWindow();
     }
 
 

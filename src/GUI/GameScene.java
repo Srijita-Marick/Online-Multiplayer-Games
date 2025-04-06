@@ -32,9 +32,9 @@ abstract class GameScene extends Scene {
 
     protected final int SIDE_BORDER = 10;
 
-    GameScene (Window window) {
+    GameScene () {
         // TODO fix colours to look nice
-        window.add(gamePanel);
+        this.add(gamePanel);
         gamePanel.setBorder(new MatteBorder(0, SIDE_BORDER, 0, SIDE_BORDER, CustomColor.DARK_BLUE_2));
 
         /*
@@ -80,7 +80,7 @@ abstract class GameScene extends Scene {
         chatMessages.setBackground(CustomColor.WHITE_1);
 
         splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, gameArea, communicationPanel);
-        splitPane.setDividerLocation(window.getWidth() * 7/10);
+        splitPane.setDividerLocation(this.getWidth() * 7/10);
         splitPane.setResizeWeight(1);
         splitPane.setDividerSize(SIDE_BORDER);
         splitPane.setBackground(chatBG);
@@ -93,14 +93,14 @@ abstract class GameScene extends Scene {
             }
         });
 
-        game.setPreferredSize(new Dimension(-1, window.getHeight()));
+        game.setPreferredSize(new Dimension(-1, this.getHeight()));
         game.setLayout(new GridLayout(1, 1));
 
         // TODO get opponents name
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
-        opponentName.setFont(new Font(FONT, Font.PLAIN, window.getHeight() / 50));
+        opponentName.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 50));
 
         textPane.setAlignmentX(Component.LEFT_ALIGNMENT);
         textPane.setBorder(BorderFactory.createLineBorder(textPane.getBackground(), 5));
@@ -110,7 +110,7 @@ abstract class GameScene extends Scene {
         botOfGame.setBackground(topOfGame.getBackground());
 
         messageInput.setBackground(CustomColor.WHITE_1);
-        messageInput.setFont(new Font(FONT, Font.PLAIN, window.getHeight() / 50));
+        messageInput.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 50));
         messageInput.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {

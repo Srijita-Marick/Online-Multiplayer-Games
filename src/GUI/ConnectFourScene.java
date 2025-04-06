@@ -20,9 +20,9 @@ public class ConnectFourScene extends GameScene {
     private final ImageIcon[] SPRITES;
     private JButton[][] grid = new JButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFourScene(Window window) {
-        super(window);
-        SQUARE_SIZE = window.getHeight()/(BOARD_HEIGHT + 1);
+    public ConnectFourScene() {
+        super();
+        SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
         SPRITES = initSprites();
 
         connectFourPanel = new JPanel(new BorderLayout());

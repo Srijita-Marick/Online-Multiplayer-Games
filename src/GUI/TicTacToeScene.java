@@ -18,9 +18,9 @@ public class TicTacToeScene extends GameScene {
 
     private boolean alternate = true;
 
-    public TicTacToeScene(Window window) {
-        super(window);
-        SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
+    public TicTacToeScene() {
+        super();
+        SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
         ticTacToePanel = new JPanel(new BorderLayout());

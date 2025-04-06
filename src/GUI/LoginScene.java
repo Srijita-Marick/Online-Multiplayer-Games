@@ -27,9 +27,8 @@ public class LoginScene extends Scene {
 
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
-     * @param window
      */
-    public LoginScene(Window window) {
+    public LoginScene() {
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
 
         //Custom JPanel for Background Image
@@ -38,8 +37,8 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
-                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
+                int x = (this.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
+                int y = (this.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
                 g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
@@ -97,8 +96,8 @@ public class LoginScene extends Scene {
         submitButton.setBackground(CustomColor.BLUE_1);
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
-        width = Math.min(loginPanel.getWidth(), window.getWidth());
-        height = Math.min(loginPanel.getHeight(), window.getHeight());
+        width = Math.min(loginPanel.getWidth(), this.getWidth());
+        height = Math.min(loginPanel.getHeight(), this.getHeight());
 
         int divWidth = width /2;
         int divHeight = height/2 ;
@@ -174,7 +173,7 @@ public class LoginScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 loginPanel.setVisible(false);
-                new CreateAccountScene(window);
+                new CreateAccountScene();
             }
         });
 
@@ -188,7 +187,7 @@ public class LoginScene extends Scene {
 
                 // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
                 loginPanel.setVisible(false);
-                new GameLibraryScene(window);
+                new GameLibraryScene();
 
 
             }
@@ -200,7 +199,7 @@ public class LoginScene extends Scene {
         loginPanel.add(divLoginPanel);
 //        window.setSize(width, height);  // Set a fixed size
 //        window.setResizable(false); // Optional: Prevent resizing
-        window.add(loginPanel);
+        this.add(loginPanel);
 //        window.setVisible(true);
         loginPanel.revalidate();
         loginPanel.repaint();

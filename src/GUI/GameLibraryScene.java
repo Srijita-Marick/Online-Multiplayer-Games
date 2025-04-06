@@ -27,32 +27,28 @@ public class GameLibraryScene extends Scene {
 
     /**
      * Base constructor
-     *
-     * @param window: the window to add swing elements to
      */
-    public GameLibraryScene(Window window) {
+    public GameLibraryScene() {
         gameNames.add("Chess");
         gameNames.add("TicTacToe");
         gameNames.add("ConnectFour");
         gameNames.add("ComingSoon");
 
-        initializeComponents(window);
-        setupListeners(window);
+        initializeComponents();
+        setupListeners();
     }
 
     /**
      * Initializes the base information of components
-     *
-     * @param window: the window to add swing elements to
      */
-    private void initializeComponents(Window window) {
+    private void initializeComponents() {
         gameLibraryPanel = new JPanel();
-        gameLibraryPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
+        gameLibraryPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         gameLibraryPanel.setBackground(CustomColor.BLUE_2);
         gameLibraryPanel.setLayout(null);
 
         // Games Panel Height = (scroll panel height) * ( top/bot padding + (button height and padding + (number of rows of containing at most 3 buttons)))
-        double gamesPanelHeight = (window.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
+        double gamesPanelHeight = (this.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
         gamesPanel = new JPanel();
         gamesPanel.setBackground(CustomColor.BLUE_1);
         gamesPanel.setLayout(null);
@@ -61,11 +57,11 @@ public class GameLibraryScene extends Scene {
         scrollPane = new JScrollPane(gamesPanel);
         scrollPane.setBorder(null);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        scrollPane.setBounds((int) (window.getWidth() * 0.125), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.75), (int) (window.getHeight() * 0.75)); // Fill the container
+        scrollPane.setBounds((int) (this.getWidth() * 0.125), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.75), (int) (this.getHeight() * 0.75)); // Fill the container
         editUIComponents();
 
         gameSearchArea = new JTextField();
-        gameSearchArea.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.15), (int) (window.getWidth() * 0.50), (int) (window.getHeight() * 0.05));
+        gameSearchArea.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.15), (int) (this.getWidth() * 0.50), (int) (this.getHeight() * 0.05));
         gameSearchArea.setBackground(CustomColor.WHITE_1);
         gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
         gameSearchArea.setForeground(CustomColor.GRAY);
@@ -109,21 +105,19 @@ public class GameLibraryScene extends Scene {
         gameLibraryPanel.add(scrollPane);
         addGameSelectButtons(gameNames);
 
-        window.add(gameLibraryPanel);
+        this.add(gameLibraryPanel);
     }
 
 
     /**
      * Adds specific listeners to certain swing items
-     *
-     * @param window: the window to add listeners to
      */
-    private void setupListeners(Window window) {
+    private void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 gameLibraryPanel.setVisible(false);
-                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -131,7 +125,7 @@ public class GameLibraryScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 gameLibraryPanel.setVisible(false);
-                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -139,7 +133,7 @@ public class GameLibraryScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 gameLibraryPanel.setVisible(false);
-                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -147,7 +141,7 @@ public class GameLibraryScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 gameLibraryPanel.setVisible(false);
-                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
             }
         });
 
@@ -166,7 +160,7 @@ public class GameLibraryScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    findGameSearchResults(window);
+                    findGameSearchResults();
                 }
             }
         });
@@ -175,10 +169,8 @@ public class GameLibraryScene extends Scene {
 
     /**
      * Displays the game select buttons that fit the users search results
-     *
-     * @param window: the window to add info to
      */
-    private void findGameSearchResults(Window window) {
+    private void findGameSearchResults() {
         String enteredText = gameSearchArea.getText();
 
         ArrayList<JButton> visibleButtons = new ArrayList<>();
@@ -191,7 +183,7 @@ public class GameLibraryScene extends Scene {
             }
         }
 
-        double gamesPanelHeight = (window.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) visibleButtons.size() / 3))));
+        double gamesPanelHeight = (this.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) visibleButtons.size() / 3))));
         gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
         displayGameSelectButtons(visibleButtons);
     }
