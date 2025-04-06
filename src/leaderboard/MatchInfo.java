@@ -2,8 +2,6 @@ package leaderboard;
 
 import match_making.Game;
 
-import static networking.MatchDatabaseManager.getPlayersOfMatch;
-
 /**
  * Stores information to create a match and calculate statistics from, after a match is complete.
  */
@@ -12,9 +10,9 @@ public class MatchInfo {
     private final int player1ID;
     private final int player2ID;
     private int winnerID;
-    private boolean completed;
     private int numberMoves;
     private long timePlayed;
+    private String matchID;
 
     /**
      * Gets the system-wide ID of a game. For example Chess would have a separate ID from Checkers.
@@ -36,10 +34,6 @@ public class MatchInfo {
         return winnerID;
     }
 
-    public boolean wasCompleted() {
-        return completed;
-    }
-
     public int getNumberMoves() {
         return numberMoves;
     }
@@ -51,11 +45,6 @@ public class MatchInfo {
     public void setWinnerID(int winnerID) {
         this.winnerID = winnerID;
     }
-
-    public void setCompleted(boolean completed) {
-        this.completed = completed;
-    }
-
     public void setNumberMoves(int numberMoves) {
         this.numberMoves = numberMoves;
     }
@@ -86,5 +75,14 @@ public class MatchInfo {
         player1ID = 1;
         player2ID = 2;
     }
-
+    public MatchInfo(String matchID, networking.MatchDatabaseManager db, Game game) {
+        this.matchID = matchID;
+        this.game = game;
+        int[] playersOfMatch = db.getPlayersOfMatch(matchID);
+        this.player1ID = playersOfMatch[0];
+        this.player2ID = playersOfMatch[1];
+        this.winnerID = db.getWinningPlayerOfMatch(matchID);
+        this.numberMoves = db.getTotalMovesOfMatch(matchID);
+        this.timePlayed = db.getMatchTime(matchID);
+    }
 }

@@ -2,30 +2,31 @@ package networking;
 import java.io.*;
 import java.net.Socket;
 import java.util.*;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import org.json.JSONObject;
 
 public class Client {
     private Socket socket;
-    private ObjectInputStream bufferedReader;
-    private ObjectOutputStream bufferedWriter;
-    private final Object lock = new Object();
-    private Object lastMessage;
+    private BufferedReader bufferedReader;
+    private BufferedWriter bufferedWriter;
+    private BlockingQueue<String> responseQueue = new LinkedBlockingQueue<>();
 
     public Client(Socket socket) {
         try{
             this.socket = socket;
-            this.bufferedReader = new ObjectInputStream(socket.getInputStream());
-            this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
+            this.bufferedWriter = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
+            this.bufferedReader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         }
         catch (IOException e) {
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
 
-    public void sendMessage(Object messageToSend) {
+    public void sendMessage(String jsonString) {
         try {
             if (socket.isConnected()) {
-                bufferedWriter.writeObject(messageToSend);
+                bufferedWriter.write(jsonString);
                 bufferedWriter.flush();
             }
         }
@@ -40,24 +41,20 @@ public class Client {
             public void run() {
                 while (socket.isConnected()) {
                     try{
-                        Object message;
-                        while ((message = bufferedReader.readObject()) != null) {
-                            synchronized (lock) {
-                                lastMessage = message;
-                            }
+                        String jsonString;
+                        while ((jsonString = bufferedReader.readLine()) != null) {
+                            analyzeMessage(jsonString);
                         }
                     }
                     catch (IOException e) {
                         closeEverything(socket, bufferedReader, bufferedWriter);
-                    } catch (ClassNotFoundException e) {
-                        throw new RuntimeException(e);
                     }
                 }
             }
         }).start();
     }
 
-    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
+    public void closeEverything(Socket socket, BufferedReader bufferedReader, BufferedWriter bufferedWriter) {
         try {
             if(bufferedWriter != null) {
                 bufferedWriter.close();
@@ -74,46 +71,112 @@ public class Client {
         }
     }
 
-    // Format the data into Map to be sent via socket
-    private Map<String, Object> formatData(String string, ArrayList<Object> arrayList) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("type", string);
-        for (int i = 0; i < arrayList.size(); i++) {
-            map.put("data" + i+1, arrayList.get(i));
+    public static String convertToJSON(String requestType, Map<String, Object> data) {
+        // Create a new JSON object and record the type of request.
+        try{
+            JSONObject json = new JSONObject();
+            json.put("type", requestType);
+            json.put("data", new JSONObject(data));
+            return json.toString();
         }
-        return map;
+        catch (Exception e){
+            e.printStackTrace();
+        }
+        return null;
     }
 
-    public static String convertToJSON(String type, Map<String, Object> data) {
-        JSONObject json = new JSONObject();
-        json.put("type", type);  // First parameter (request type)
-
-        // Add all other parameters dynamically with generic object support
-        int counter = 1;  // Counter for naming keys like "data1", "data2"
-        for (Map.Entry<String, Object> entry : data.entrySet()) {
-            json.put("data" + counter, entry.getValue());  // Change key format
-            counter++;
-        }
-
-        return json.toString();  // Convert JSONObject to JSON String
-    }
-
-    // FROM JSON TO DATA
-    public static Map<String, Object> convertToData(String jsonString) {
+    // Analyze message
+    public void analyzeMessage(String jsonString) {
         JSONObject json = new JSONObject(jsonString);
-        Map<String, Object> data = new HashMap<>();
 
-        String type = json.getString("type");  // Extract type
-
-        Iterator<String> keys = json.keys();
-        while (keys.hasNext()) {
-            String key = keys.next();
-            if (key.startsWith("data")) {  // Extract dynamic keys
-                data.put(key, json.get(key));
-            }
+        // Ensure the request has an action field
+        if (!json.has("type") || !json.has("data")) {
+            return;
         }
 
-        return data;
+        String type = json.getString("type");  // Extract request type
+        JSONObject dataObject = json.getJSONObject("data"); // Extract data as JSONObject
+        Map<String, Object> dataMap = dataObject.toMap(); // Convert JSONObject to Map
+
+        switch (type) {
+            case "SENDMESSAGE":
+                // Call GUI code to show messages
+            case "UPDATEGAMESTATE":
+                // Call GUI code to update game states in all parties
+            default:
+                responseQueue.offer(jsonString);
+        }
+    }
+
+    // THESE FUNCTIONS ARE TO BE CALLED BY GUI
+    public boolean userLogin(String username, String password) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("username", username);
+        data.put("password", password);
+        String jsonString = convertToJSON("LOGIN", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return json.getBoolean("data");
+    }
+
+    public boolean userRegister(String email, String password, String user, String confirmPass) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("email", email);
+        data.put("password", password);
+        data.put("user", user);
+        data.put("confirmPass", confirmPass);
+        String jsonString = convertToJSON("REGISTER", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return json.getBoolean("data");
+    }
+
+    public boolean updateProfile(String user, String newBio) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("user", user);
+        data.put("newBio", newBio);
+        String jsonString = convertToJSON("UPDATEPROFILE", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return json.getBoolean("data");
+    }
+
+    /*public ArrayList<GameStatistics> retrieveLeaderboardByWin(int accountID, String game, boolean greatestToLeast) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("accountID", accountID);
+        data.put("game", game);
+        data.put("greatestToLeast", greatestToLeast);
+        String jsonString = convertToJSON("LBBYFRIENDS", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return (ArrayList<GameStatistics>) json.get("data");
+    }*/
+
+    /*public ArrayList<GameStatistics> retrieveLeaderboardByFriends(int accountID, String game, boolean greatestToLeast) throws InterruptedException {
+        Map<String, Object> data = new HashMap<>();
+        data.put("accountID", accountID);
+        data.put("game", game);
+        data.put("greatestToLeast", greatestToLeast);
+        String jsonString = convertToJSON("LBBYWIN", data);
+        sendMessage(jsonString);
+
+        String jsonResponse = responseQueue.take();
+        JSONObject json = new JSONObject(jsonResponse);
+        return (ArrayList<GameStatistics>) json.get("data");
+    }*/
+
+    public static void main(String[] args) throws IOException {
+        Socket socket = new Socket("localhost", 12345);
+        Client client = new Client(socket);
+        client.listenForMessages();
     }
 }
 

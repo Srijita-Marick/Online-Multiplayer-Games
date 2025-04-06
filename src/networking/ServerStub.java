@@ -124,12 +124,4 @@ public class ServerStub {
             default -> null;
         };
     }*/
-
-    /*public void ticTacToeAddPlayer(long playerID) {
-        ticTacToeServerController.addPlayer(playerID);
-    }*/
-
-    /*public void ticTacToeRemovePlayer(long playerID) {
-        ticTacToeServerController.removePlayer(playerID);
-    }*/
 }
