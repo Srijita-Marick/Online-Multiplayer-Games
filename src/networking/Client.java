@@ -120,7 +120,7 @@ public class Client {
     public void analyzeMessage(Object message) {
         switch (message){
             case ChatMessageResponse m:
-                event = new ChatMessageEvent(this, m.message());
+                event = new ChatMessageEvent(this, m.from(), m.message());
                 for (var listener : eventListeners) {
                     listener.chatMessageReceived((ChatMessageEvent) event);
                 }
@@ -536,21 +536,49 @@ public class Client {
             switch (scanner.nextLine()) {
                 case "1" -> {
                     invalidInput = false;
-                    client.hostMatch(Game.Chess);
-                    System.out.println("Hosted");
+                    if (client.hostMatch(Game.Chess))
+                        System.out.println("Hosted");
                 }
                 case "2" -> {
                     invalidInput = false;
                     var hosts = client.requestHosts(Game.Chess);
-                    client.joinMatch(hosts.getFirst(), Game.Chess);
-                    System.out.println("Joined");
+                    if (client.joinMatch(hosts.getFirst(), Game.Chess))
+                        System.out.println("Joined");
                 }
             }
         }
 
+        invalidInput = true;
+        while (invalidInput) {
+            System.out.print("Are you sure? Answer (y or n)\n: ");
+            switch (scanner.nextLine()) {
+                case "y" -> {
+                    invalidInput = false;
+                }
+                case "n" -> {
+                    invalidInput = false;
+                    if (client.unhostMatch(Game.Chess))
+                        System.out.println("Unhosted");
+                }
+            }
+        }
+        System.out.println("----- Chat ------");
+        client.addEventListener(
+                new ServerEventListener() {
+                    @Override
+                    public void chatMessageReceived(ChatMessageEvent e) {
+                        System.out.printf("%s: %s\n", e.getSender(), e.getMessage());
+                    }
+
+                    @Override
+                    public void gameStateChanged(GameStateEvent e) {
+
+                    }
+                }
+        );
         while (true) {
             var msg = scanner.nextLine();
-            client.sendMessage(msg);
+            client.sendMessage(new ChatMessage(msg));
         }
     }
 }

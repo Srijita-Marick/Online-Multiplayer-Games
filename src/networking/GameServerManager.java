@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import static networking.AbstractDatabaseManager.clearDatabase;
+
 public class GameServerManager extends AbstractNetworkManager{
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
     private ServerSocket serverSocket;
@@ -56,6 +58,8 @@ public class GameServerManager extends AbstractNetworkManager{
     public static void main(String[] args) throws IOException {
         ServerSocket serverSocket = new ServerSocket(12345);
         GameServerManager server = new GameServerManager(serverSocket);
+        // TODO: Database manipulations here are only for testing purposes, remove later
+        clearDatabase();
         System.out.println("Server started");
         server.startServer();
     }

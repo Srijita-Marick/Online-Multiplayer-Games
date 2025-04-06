@@ -315,10 +315,15 @@ public class ClientHandler implements Runnable {
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
+        // TODO: Remove this code when actually integrating with authentication code
         clientID = ID++;
-        manager.registerLoggedInUser(ID, this);
-        loggedIn = true;
-        return true;
+        if (createNewProfile(clientID)==1) {
+            profileDb.setPlayerUsername(clientID, user);
+            manager.registerLoggedInUser(clientID, this);
+            loggedIn = true;
+            return true;
+        }
+        return false;
     }
 
     /**
