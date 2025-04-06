@@ -100,4 +100,5 @@ public class Pawn extends ChessPiece {
 
         return !game.isKingUnderAttack( this.getOwnerID());
     }
+    public promotion()
 }
