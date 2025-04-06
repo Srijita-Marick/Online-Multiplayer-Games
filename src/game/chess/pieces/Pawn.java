@@ -3,6 +3,8 @@ package game.chess.pieces;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
+import java.awt.*;
+
 public class Pawn extends ChessPiece {
 
     public Pawn(int x, int y, char symbol, long ownerID) {
@@ -100,5 +102,14 @@ public class Pawn extends ChessPiece {
 
         return !game.isKingUnderAttack( this.getOwnerID());
     }
-    public promotion()
+    private ChessPiece choosePromotionPiece(int choice){
+        //choose a piece
+        switch (choice){
+            case 1:return new Queen(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
+            case 2:return new Bishop(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
+            case 3:return new Rook(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
+            case 4:return new Knight(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
+        }
+        return null; //no choice was made
+    }
 }
