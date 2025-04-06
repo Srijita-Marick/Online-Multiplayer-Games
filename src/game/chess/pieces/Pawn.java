@@ -102,6 +102,7 @@ public class Pawn extends ChessPiece {
 
         return !game.isKingUnderAttack( this.getOwnerID());
     }
+    //choose which piece they want
     private ChessPiece choosePromotionPiece(int choice){
         //choose a piece
         switch (choice){
@@ -112,7 +113,15 @@ public class Pawn extends ChessPiece {
         }
         return null; //no choice was made
     }
+    public void promote(ChessModel model,int choice){
+        //depending on what they want to promote to, call the helper method to choose a piece
+        ChessPiece promotionPiece = choosePromotionPiece(choice);
+
+    }
+
+    // Helper method to determine if the pawn is on its promotion row
     public boolean isPromotionRow(int row){
+        //Team1 promotes if they reach the top row (0) and row 7 for team 2
         return(getOwnerID()==TEAM_1&& row==0)||(getOwnerID()==TEAM_2 && row==7);
     }
 }

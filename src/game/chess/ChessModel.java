@@ -229,9 +229,14 @@ public class ChessModel extends GameModel {
     //implement a check promotation that will be called in move for a pawn
     public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
-            pawn.promote(this,toRow,toCol); //handle promotion
+            pawn.promote(this,getPromotionChoice()); //handle promotion
         }
     }
+    public int getPromotionChoice(){
+        //not sure how to handle the user's input for which piece they want to promote to
+        return -1
+    }
+
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;
         if (TEAM_1 == otherPlayer) {
