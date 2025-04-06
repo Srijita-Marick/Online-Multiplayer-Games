@@ -168,7 +168,11 @@ public class MatchMaker {
         if(!AbstractDatabaseManager.playerExists(playerID)){
             throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
         }
-        hosts.remove(playerID);
+        try{
+            hosts.remove(playerID);
+        }catch (RuntimeException e){
+            throw new UnknownMatchException("Player ID " + playerID + " is not hosting a match");
+        }
     }
 
     // Ideally this would be accessed via another class that builds itself

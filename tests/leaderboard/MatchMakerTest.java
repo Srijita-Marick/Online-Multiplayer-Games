@@ -3,6 +3,7 @@ package leaderboard;
 import match_making.Game;
 import match_making.InvalidPlayerIDException;
 import match_making.MatchMaker;
+import match_making.UnknownMatchException;
 import networking.*;
 import org.junit.jupiter.api.*;
 
@@ -153,7 +154,17 @@ class MatchMakerTest {
     }
 
     @Test
-    void 
+    void unhostMatchTest_RemovingAnUnknownPlayerToHost_ExpectsInvalidPlayerIDException(){
+        assertThrows(InvalidPlayerIDException.class, () -> {
+           MATCHMAKER.unhostMatch(INVALIDID,CHESS);
+        });
+    }
 
+    @Test
+    void unhostMatchTest_RemovingAPlayerNotInHost_ExpectsUnknownMatchException(){
+        assertThrows(UnknownMatchException.class, () -> {
+           MATCHMAKER.unhostMatch(VALIDID1,CHESS);
+        });
+    }
 
 }
