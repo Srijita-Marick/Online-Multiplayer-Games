@@ -507,6 +507,12 @@ public class Client {
         sendMessage(placePiece);
     }
 
+    /**
+     * Running main on the client directly will run a command line version of the client.
+     * <p>
+     *     This is primarily for testing.
+     * </p>
+     */
     public static void main(String[] args) throws IOException {
         // This is to create a client socket and connect to the server
         Socket socket = new Socket("localhost", 12345);
