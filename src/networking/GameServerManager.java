@@ -129,12 +129,15 @@ public class GameServerManager extends AbstractNetworkManager{
     // WE MIGHT DELETE THE GAME PARAMETER
     public void registerChallenge(Game game, int challengerID, int challengedID) {
         try {
-            matchMaker.registerChallenge(challengerID,challengedID,game);
-        }
-        catch (IllegalArgumentException e) {
-            // TODO: Send message to client that the challenge failed to register
+            matchMaker.registerChallenge(challengerID, challengedID, game);
+        } catch (IllegalArgumentException e) {
+            ClientHandler handler = loggedInClients.get(challengerID);
+            if (handler != null) {
+                handler.sendMessage("Challenge registration failed: " + e.getMessage());
+            }
         }
     }
+
 
     public void deregisterChallenge(MatchChallenge m) {
         matchMaker.unregisterChallenge(m);
