@@ -157,6 +157,7 @@ public class ClientHandler implements Runnable {
                     case HostMatch m:
                         if (m.game() != null) {
                             manager.hostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Match hosted by " + clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid host match request. Missing game."));
@@ -166,6 +167,7 @@ public class ClientHandler implements Runnable {
                     case UnhostMatch m:
                         if (m.game() != null) {
                             manager.unhostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
@@ -180,6 +182,7 @@ public class ClientHandler implements Runnable {
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
                         if (m.game() != null) {
                             manager.joinMatch(m.game(), clientID, hostID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Client " + clientID + " joined a match with " + hostID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
