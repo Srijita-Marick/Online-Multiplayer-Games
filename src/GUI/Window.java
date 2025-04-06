@@ -34,25 +34,24 @@ public class Window extends JFrame {
             currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
 
             cardLayout = new CardLayout();
-            rootPanel = new JPanel(cardLayout);
-            add(rootPanel);
+            setLayout(cardLayout);
 
             JPanel test = new JPanel();
             test.setBackground(Color.GREEN);
 
-            rootPanel.add(new LoginScene(), LOGIN);
-            rootPanel.add(new CreateAccountScene(), CREATE_ACCOUNT);
-            rootPanel.add(new GameLibraryScene(), GAME_LIBRARY);
-            rootPanel.add(new ProfileHomepageScene(), PROFILE_HOME);
-            rootPanel.add(new ProfileSocialScene(), PROFILE_SOCIAL);
-            rootPanel.add(new ChessScene(), CHESS);
-            rootPanel.add(new TicTacToeScene(), TIC_TAC_TOE);
-            rootPanel.add(new ConnectFourScene(), CONNECT_FOUR);
-            rootPanel.add(test, TEST);
+            add(new LoginScene(), LOGIN);
+            add(new CreateAccountScene(), CREATE_ACCOUNT);
+            add(new GameLibraryScene(), GAME_LIBRARY);
+            add(new ProfileHomepageScene(), PROFILE_HOME);
+            add(new ProfileSocialScene(), PROFILE_SOCIAL);
+            add(new ChessScene(), CHESS);
+            add(new TicTacToeScene(), TIC_TAC_TOE);
+            add(new ConnectFourScene(), CONNECT_FOUR);
+            add(test, TEST);
 //            pack();
 //            setLocationRelativeTo(null);
 
-            cardLayout.show(rootPanel, LOGIN);
+            cardLayout.show(getContentPane(), LOGIN);
 
 //            for (Component scene : getComponents()) {
 //                scene.setVisible(false);
