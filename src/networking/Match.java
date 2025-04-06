@@ -1,0 +1,58 @@
+package networking;
+
+import game.GameServerController;
+import networking.requestMessages.ChatMessage;
+import networking.requestMessages.GameAction;
+import networking.responseMessages.ChatMessageResponse;
+import networking.responseMessages.ExceptionResponse;
+
+import java.util.ArrayList;
+
+public class Match {
+    private GameServerController gameController;
+    private ArrayList<ClientHandler> clients;
+
+    public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
+        this.gameController = gameController;
+        this.clients = clients;
+        for (var client : clients) {
+            client.setMatch(this);
+        }
+    }
+
+    public void doAction(GameAction action) {
+        // TODO: Get the update message by trying to make a move with the game controller
+        /*
+        DONE!!! ... I think
+         */
+        try {
+            var update = gameController.handleInput(action);
+            for (var client : clients) {
+                client.sendMessage(update);
+            }
+        } catch (Exception e) {
+            for (var client : clients) {
+                if (client.clientID == action.playerID()) {
+                    client.sendMessage(new ExceptionResponse(e.getMessage()));
+                }
+            }
+        }
+    }
+
+    public boolean forfeitMatch(int playerID) {
+        // TODO: Forfeit the match and send a message to all clients
+        return true;
+    }
+
+    /**
+     * Send a chat message to the players in a game.
+     * @param username The username of the player sending the message.
+     * @param message The message being sent.
+     */
+    public void sendInGameMessage(String username, String message) {
+        for (var client : clients) {
+            ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
+            client.sendMessage(chatMessageResponse);
+        }
+    }
+}

@@ -15,7 +15,6 @@
 | Amy Wiebe                 | 30212853 |
 | Mamadou Cellou Diallo     | 30191307 |
 | Parker Gueth              | 30207744 |
-| Billy Kreuger             | 30193923 |
 | Mahdiyar Ashrafioun       | 30232243 |
 
 ### GUI
@@ -44,3 +43,8 @@
 | Vanja Salkauskas          | 30142154   |
 | Cole Runions-Kahler       | 30102473   |
 | Minh Vu                   | 30104789   |
+
+### Ex-members
+| Name                      | UCID       |
+|---------------------------|------------|
+| Billy Kreuger             | 30193923   |

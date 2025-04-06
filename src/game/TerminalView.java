@@ -5,6 +5,7 @@ package game;
  * <p> </p>
  * Should be used as a superclass for making specific games run in terminal.
  */
+@Deprecated
 public abstract class TerminalView {
     public static final char HORIZONTAL = '─';
     public static final char VERTICAL = '│';

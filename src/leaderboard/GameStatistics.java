@@ -4,17 +4,17 @@ import match_making.Game; // This isn't where I'd like it to be, perhaps we move
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class GameStatistics {
     private final Integer accountID;
     private final Integer wins;
     private Integer elo;
-    private final MatchDatabaseManager matchDB;
-    private final ProfileDatabaseManager profileDB;
     private final Integer gamesPlayed;
     private final Integer timePlayed;
     private float winRate;
+    private final ArrayList<Integer> friendIDs;
 
     /**
      * Construct based on account ID and game. This should only be used on the server side since
@@ -24,20 +24,13 @@ public class GameStatistics {
      */
     public GameStatistics(Integer accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        this.matchDB = matchDB;
-        this.profileDB = profileDB;
-        if (matchDB != null) {
-            this.wins = matchDB.getGameWins(accountID, game);
-            this.elo = matchDB.getPlayerELO(accountID, game);
-            this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
-            this.timePlayed = matchDB.getTimePlayed(accountID, game);
-        }
-        else{
-            // defaults if the db is null
-            this.wins = 0;
-            this.elo = 1000;
-            this.gamesPlayed = 0;
-            this.timePlayed = 0;
+        this.wins = matchDB.getGameWins(accountID, game);
+        this.elo = matchDB.getPlayerELO(accountID, game);
+        this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
+        this.timePlayed = matchDB.getTimePlayed(accountID, game);
+        this.friendIDs = new ArrayList<>();
+        for (var ID : profileDB.getFriendList(accountID)) {
+            this.friendIDs.add(ID);
         }
     }
 
@@ -51,11 +44,7 @@ public class GameStatistics {
      * @return Whether the other user is the friend of the owner of this GameStatistics object.
      */
     public boolean isFriend(int otherUserID) {
-        if (profileDB != null) {
-            int[] friends = profileDB.getFriendList(accountID);  // Get the player's friend list and search if the other user is friend
-            return Arrays.stream(friends).anyMatch(id -> id == otherUserID);
-        }
-        return false;
+        return friendIDs.contains(otherUserID);
     }
 
     public Integer getGamesPlayed() {
@@ -90,10 +79,6 @@ public class GameStatistics {
         // updates a players elo
         if (newElo == null || newElo < 0) {
             throw new IllegalArgumentException("ELO must be a non-negative.");
-        }
-
-        if (matchDB == null) {
-            throw new IllegalStateException("Database is not initialized.");
         }
 
         this.elo = newElo;  // Update the local field

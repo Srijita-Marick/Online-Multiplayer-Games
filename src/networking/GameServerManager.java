@@ -1,12 +1,27 @@
 package networking;
 
+import game.GameServerController;
+import match_making.Game;
+import match_making.MatchChallenge;
+import match_making.MatchMaker;
+import match_making.MatchNotFoundException;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+import static networking.AbstractDatabaseManager.clearDatabase;
 
 public class GameServerManager extends AbstractNetworkManager{
-    // This is ServerManager Class
+    private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
     private ServerSocket serverSocket;
+    private MatchDatabaseManager matchDb = new MatchDatabaseManager();
+    private ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+    private QueueDatabaseManager queueDb = new QueueDatabaseManager();
+    private MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
 
     public GameServerManager(ServerSocket serverSocket) {  // Constructor
         super();
@@ -14,12 +29,12 @@ public class GameServerManager extends AbstractNetworkManager{
     }
 
     public void startServer() {
-        try{
+        try {
             while(!serverSocket.isClosed()){
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("A new client has connected");
 
-                ClientHandler clientHandler = new ClientHandler(clientSocket);
+                ClientHandler clientHandler = new ClientHandler(clientSocket, this, matchDb, profileDb, queueDb);
 
                 Thread thread = new Thread(clientHandler);
                 thread.start();
@@ -44,7 +59,108 @@ public class GameServerManager extends AbstractNetworkManager{
     public static void main(String[] args) throws IOException {
         ServerSocket serverSocket = new ServerSocket(12345);
         GameServerManager server = new GameServerManager(serverSocket);
+        // TODO: Database manipulations here are only for testing purposes, remove later
+        clearDatabase();
         System.out.println("Server started");
         server.startServer();
     }
+
+    protected void registerLoggedInUser(int playerID, ClientHandler handler) {
+        // TODO: Remove this when integrating actual authentication
+        loggedInClients.put(playerID++, handler);
+        if (loggedInClients.containsKey(playerID)) {
+            System.out.println("Client " + playerID + " logged in");
+            System.out.println("Clients: " + loggedInClients.values());
+        }
+//        loggedInClients.put(playerID, handler);
+    }
+
+    protected void removeClientHandler(int clientID) {
+        loggedInClients.remove(clientID);
+    }
+
+    public boolean requestMatch(int playerID, Game game) {
+        var controller = matchMaker.findMatch(playerID, game);
+        if (controller == null) {
+            ClientHandler handler = loggedInClients.get(playerID);
+            if (handler != null) {
+                handler.sendMessage("No match found.");
+            }
+            return false;
+        }
+        var clients = new ArrayList<ClientHandler>();
+        for (var ID : controller.getPlayerIDs()) {
+            var client = loggedInClients.get(ID);
+            clients.add(client);
+        }
+        new Match(controller, clients);
+        return true;
+    }
+
+    public void hostMatch(Game game, int playerID) {
+        matchMaker.hostMatch(playerID, game);
+    }
+
+    public void unhostMatch(Game game, int playerID) {
+        matchMaker.unhostMatch(playerID, game);
+    }
+
+    protected ArrayList<String> getHosts(Game game) {
+        return matchMaker.getHosts(game);
+    }
+
+    public void joinMatch(Game game, int playerID, int hostID) {
+        var controller = matchMaker.joinMatch(playerID, hostID, game);
+        if (controller == null) {
+            throw new MatchNotFoundException("Join match failed for player " + playerID + " with host " + hostID, playerID);
+        }
+        ArrayList<ClientHandler> players = new ArrayList<>();
+        ClientHandler hostHandler = loggedInClients.get(hostID);
+        ClientHandler joiningHandler = loggedInClients.get(playerID);
+        if (hostHandler != null) {
+            players.add(hostHandler);
+        }
+        if (joiningHandler != null) {
+            players.add(joiningHandler);
+        }
+        new Match(controller, players);
+    }
+
+    // WE MIGHT DELETE THE GAME PARAMETER
+    public void registerChallenge(Game game, int challengerID, int challengedID) {
+        try {
+            matchMaker.registerChallenge(challengerID, challengedID, game);
+        } catch (IllegalArgumentException e) {
+            ClientHandler handler = loggedInClients.get(challengerID);
+            if (handler != null) {
+                handler.sendMessage("Challenge Registration failed: " + e.getMessage());
+            }
+        }
+    }
+
+
+    public void deregisterChallenge(MatchChallenge m) {
+        matchMaker.unregisterChallenge(m);
+    }
+
+    public boolean acceptChallenge(MatchChallenge challenge) {
+        GameServerController controller = matchMaker.acceptChallenge(challenge);
+        if (controller == null) {
+            throw new MatchNotFoundException("MatchMaker failed to create a game session for challenge from player "
+                    + challenge.getChallengerID() + " to " + challenge.getChallengedID(),
+                    challenge.getChallengerID());
+        }
+        ClientHandler challengerHandler = loggedInClients.get(challenge.getChallengerID());
+        ClientHandler challengedHandler = loggedInClients.get(challenge.getChallengedID());
+        if (challengerHandler == null || challengedHandler == null) {
+            throw new IllegalStateException("One or both players are not online for challenge from player "
+                    + challenge.getChallengerID() + " to " + challenge.getChallengedID());
+        }
+        ArrayList<ClientHandler> players = new ArrayList<>();
+        players.add(challengerHandler);
+        players.add(challengedHandler);
+        new Match(controller, players);
+        return true;
+    }
+
 }
