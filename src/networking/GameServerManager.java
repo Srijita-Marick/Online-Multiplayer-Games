@@ -4,6 +4,7 @@ import game.GameServerController;
 import match_making.Game;
 import match_making.MatchChallenge;
 import match_making.MatchMaker;
+import match_making.MatchNotFoundException;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -81,8 +82,11 @@ public class GameServerManager extends AbstractNetworkManager{
     public boolean requestMatch(int playerID, Game game) {
         var controller = matchMaker.findMatch(playerID, game);
         if (controller == null) {
-            // TODO: Tell the client handler no match found
-            throw new IllegalStateException();
+            ClientHandler handler = loggedInClients.get(playerID);
+            if (handler != null) {
+                handler.sendMessage("No match found.");
+            }
+            return false;
         }
         var clients = new ArrayList<ClientHandler>();
         for (var ID : controller.getPlayerIDs()) {
@@ -108,9 +112,7 @@ public class GameServerManager extends AbstractNetworkManager{
     public void joinMatch(Game game, int playerID, int hostID) {
         var controller = matchMaker.joinMatch(playerID, hostID, game);
         if (controller == null) {
-            //TODO: Should throw an exception not just swallow the error
-            System.out.println("joinMatch failed for player " + playerID + " with host " + hostID);
-            return;
+            throw new MatchNotFoundException("Join match failed for player " + playerID + " with host " + hostID, playerID);
         }
         ArrayList<ClientHandler> players = new ArrayList<>();
         ClientHandler hostHandler = loggedInClients.get(hostID);
@@ -141,15 +143,15 @@ public class GameServerManager extends AbstractNetworkManager{
     public boolean acceptChallenge(MatchChallenge challenge) {
         GameServerController controller = matchMaker.acceptChallenge(challenge);
         if (controller == null) {
-            System.out.println("MatchMaker failed to create a game session.");
-            return false;
+            throw new MatchNotFoundException("MatchMaker failed to create a game session for challenge from player "
+                    + challenge.getChallengerID() + " to " + challenge.getChallengedID(),
+                    challenge.getChallengerID());
         }
         ClientHandler challengerHandler = loggedInClients.get(challenge.getChallengerID());
         ClientHandler challengedHandler = loggedInClients.get(challenge.getChallengedID());
         if (challengerHandler == null || challengedHandler == null) {
-            //TODO: Should throw exception
-            System.out.println("One or both players are not online.");
-            return false;
+            throw new IllegalStateException("One or both players are not online for challenge from player "
+                    + challenge.getChallengerID() + " to " + challenge.getChallengedID());
         }
         ArrayList<ClientHandler> players = new ArrayList<>();
         players.add(challengerHandler);
@@ -157,4 +159,5 @@ public class GameServerManager extends AbstractNetworkManager{
         new Match(controller, players);
         return true;
     }
+
 }
