@@ -113,11 +113,11 @@ public class Pawn extends ChessPiece {
             default:return null;
         }
     }
-    public void promote(ChessModel model,int choice){
+    public void promote(ChessModel model,int row,int col,int choice){
         //depending on what they want to promote to, call the helper method to choose a piece
         ChessPiece promotionPiece = choosePromotionPiece(choice);
         try{
-            model.setPieceAt(promotionPiece.getRow(), promotionPiece.getCol(), promotionPiece);
+            model.setPieceAt(row,col, promotionPiece); //replace the piece
         }catch (Exception e){
             System.out.println("could not update piece"+e.getMessage());
         }

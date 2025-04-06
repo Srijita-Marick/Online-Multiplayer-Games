@@ -229,12 +229,14 @@ public class ChessModel extends GameModel {
     //implement a check promotation that will be called in move for a pawn
     public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
-            pawn.promote(this,getPromotionChoice()); //handle promotion
+            int choice = getPromotionChoice(); //get input somehow. GUI team???!!
+            pawn.promote(this, toRow, toCol, choice);//handle promotion
         }
     }
-    public int getPromotionChoice(){
-        //not sure how to handle the user's input for which piece they want to promote to
-        return -1;
+    public int getPromotionChoice() {
+        // This method needs to interact with the GUI to get the actual choice
+        // Return a default choice for now
+        return -1;  // This should be set based on GUI input
     }
 
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
