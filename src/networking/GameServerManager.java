@@ -133,7 +133,7 @@ public class GameServerManager extends AbstractNetworkManager{
         } catch (IllegalArgumentException e) {
             ClientHandler handler = loggedInClients.get(challengerID);
             if (handler != null) {
-                handler.sendMessage("Challenge registration failed: " + e.getMessage());
+                handler.sendMessage("Challenge Registration failed: " + e.getMessage());
             }
         }
     }
