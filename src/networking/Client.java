@@ -120,7 +120,7 @@ public class Client {
     public void analyzeMessage(Object message) {
         switch (message){
             case ChatMessageResponse m:
-                event = new ChatMessageEvent(this, m.message());
+                event = new ChatMessageEvent(this, m.from(), m.message());
                 for (var listener : eventListeners) {
                     listener.chatMessageReceived((ChatMessageEvent) event);
                 }
@@ -330,8 +330,13 @@ public class Client {
      * @param game Game of which type the match is to be.
      */
     // TODO: void might be changed into boolean
-    public void hostMatch(Game game){
+    public boolean hostMatch(Game game){
         sendMessage(new HostMatch(game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -340,8 +345,13 @@ public class Client {
      * @param game Game of which type the match is.
      */
     // TODO: void might be changed into boolean
-    public void unhostMatch(Game game){
+    public boolean unhostMatch(Game game){
         sendMessage(new UnhostMatch(game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public ArrayList<String> requestHosts(Game game) {
@@ -363,8 +373,13 @@ public class Client {
      * @param game Game of which type the match is.
      */
     // TODO: void might be changed into boolean
-    public void joinMatch(String hostUsername, Game game){
+    public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -492,10 +507,99 @@ public class Client {
         sendMessage(placePiece);
     }
 
+    /**
+     * Running main on the client directly will run a command line version of the client.
+     * <p>
+     *     This is primarily for testing.
+     * </p>
+     */
     public static void main(String[] args) throws IOException {
         // This is to create a client socket and connect to the server
         Socket socket = new Socket("localhost", 12345);
         Client client = new Client(socket);
         client.listenForMessages(); // Listen to the messages from the server
+
+        Scanner scanner = new Scanner(System.in);
+
+        boolean invalidInput = true;
+        boolean login = true;
+        while (invalidInput) {
+            System.out.print("Type...\n1. To login\n2. To register\n: ");
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    login = true; invalidInput = false;
+                }
+                case "2" -> {
+                    login = false; invalidInput = false;
+                }
+            }
+        }
+
+        System.out.print("Enter email: ");
+        var email = scanner.nextLine();
+
+        System.out.print("Enter name: ");
+        var name = scanner.nextLine();
+
+        System.out.print("Enter password: ");
+        var password = scanner.nextLine();
+
+        if (login) {
+            client.userLogin(name, password);
+        }
+        else {
+            client.userRegister(email, password, name, password);
+        }
+
+        invalidInput = true;
+        while (invalidInput) {
+            System.out.print("Type...\n1. To host\n2. To join\n: ");
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    invalidInput = false;
+                    if (client.hostMatch(Game.Chess))
+                        System.out.println("Hosted");
+                }
+                case "2" -> {
+                    invalidInput = false;
+                    var hosts = client.requestHosts(Game.Chess);
+                    if (client.joinMatch(hosts.getFirst(), Game.Chess))
+                        System.out.println("Joined");
+                }
+            }
+        }
+
+        invalidInput = true;
+        while (invalidInput) {
+            System.out.print("Are you sure? Answer (y or n)\n: ");
+            switch (scanner.nextLine()) {
+                case "y" -> {
+                    invalidInput = false;
+                }
+                case "n" -> {
+                    invalidInput = false;
+                    if (client.unhostMatch(Game.Chess))
+                        System.out.println("Unhosted");
+                }
+            }
+        }
+        System.out.println("----- Chat ------");
+        client.addEventListener(
+                new ServerEventListener() {
+                    @Override
+                    public void chatMessageReceived(ChatMessageEvent e) {
+                        System.out.printf("%s: %s\n", e.getSender(), e.getMessage());
+                    }
+
+                    @Override
+                    public void gameStateChanged(GameStateEvent e) {
+
+                    }
+                }
+        );
+        while (true) {
+            var msg = scanner.nextLine();
+            client.sendMessage(new ChatMessage(msg));
+        }
     }
 }

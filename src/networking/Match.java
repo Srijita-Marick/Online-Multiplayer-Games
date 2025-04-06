@@ -44,12 +44,15 @@ public class Match {
         return true;
     }
 
-    public void sendInGameMessage(int playerID, ChatMessage m) {
+    /**
+     * Send a chat message to the players in a game.
+     * @param username The username of the player sending the message.
+     * @param message The message being sent.
+     */
+    public void sendInGameMessage(String username, String message) {
         for (var client : clients) {
-            if (client.clientID != playerID){
-                ChatMessageResponse chatMessageResponse = new ChatMessageResponse(m.message());
-                client.sendMessage(chatMessageResponse);
-            }
+            ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
+            client.sendMessage(chatMessageResponse);
         }
     }
 }

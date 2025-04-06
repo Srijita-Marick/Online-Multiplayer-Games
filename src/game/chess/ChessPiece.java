@@ -1,5 +1,6 @@
 package game.chess;
 
+import game.GameModel;
 import game.Piece;
 
 public abstract class ChessPiece extends Piece {
@@ -35,7 +36,25 @@ public abstract class ChessPiece extends Piece {
 
     public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
 
-    public abstract boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game);
-
-    public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
+    //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+            return false;
+        }
+        if (this.getOwnerID() == TEAM_1){
+            for (int i = 0; i < game.whitePieceArray.length; i++) {
+                if (game.whitePieceArray[i].getCol() == endCol && game.whitePieceArray[i].getRow() == endRow){
+                    game.whitePieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
+                }
+            }
+        }else if (this.getOwnerID() == TEAM_2){
+            for (int i = 0; i < game.blackPieceArray.length; i++) {
+                if (game.blackPieceArray[i].getCol() == endCol && game.blackPieceArray[i].getRow() == endRow){
+                    game.blackPieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
+                }
+            }
+        }
+        return true;
+    }
 }

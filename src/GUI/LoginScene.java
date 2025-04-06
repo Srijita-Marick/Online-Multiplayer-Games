@@ -1,17 +1,174 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.Border;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+
 public class LoginScene extends Scene {
 
-    private JPanel loginPanel;
-    private JButton createAccountButton;
-    private JButton submitButton;
+    private JPanel loginPanel;  //Jpanel for the background image layer
+    private JPanel divLoginPanel;       //JPanel for the login square on the login scene
+    private JPanel divUserInfoPanel;    //JPanel for the Username label and field and password label and field
+    private JLabel loginTitle;      // the title of the login scene
+    private JButton createAccountButton;        //Button to create an account
+    private JButton submitButton;       //Button to submit the login information
+    private JPasswordField passwordField;       //Password field for the password
+    private JTextField usernameField;       //Username field for the username
+    private JLabel labelToCreateAccount;        //the create account text
+    private int width = 1000;
+    private int height = 1000;
+    private JLabel usernameLabel;       // label for username
+    private JLabel passwordLabel;       //label for password
+    private ImageIcon backgroundImage;         //Background image for the login scene
 
+
+    /**
+     * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
+     * @param window
+     */
     public LoginScene(Window window) {
-        window.add(loginPanel);
+        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
+
+        //Custom JPanel for Background Image
+        loginPanel = new JPanel(new GridBagLayout()) {
+            //Override the paintComponent method of the JPanel in order to draw the background image of our program
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
+                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
+                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
+            }
+        };
+        loginPanel.setBackground(CustomColor.DARK_BLUE_2);
+
+//        loginPanel.setBounds(0, 0, width, height); // Set full window size
+        divLoginPanel = new JPanel(new BorderLayout());
+        divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
+
+
+        divUserInfoPanel = new JPanel();
+
+        loginTitle = new JLabel("LOGIN");
+        loginTitle.setFont(new Font("Arial", Font.BOLD, 50));
+        loginTitle.setForeground(CustomColor.WHITE_2);
+        loginTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        usernameLabel = new JLabel("Username");
+        usernameLabel.setFont(new Font("Serif", Font.PLAIN,25));
+        usernameLabel.setForeground(CustomColor.WHITE_2);
+        usernameLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
+
+
+        usernameField = new JTextField();
+        usernameField.setPreferredSize(new Dimension(300, 30));
+        usernameField.setMaximumSize(new Dimension(300, 30));
+        usernameField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3)); // 3px black border
+
+
+
+        passwordLabel = new JLabel("Password");
+        passwordLabel.setFont(new Font("Serif", Font.PLAIN,25));
+        passwordLabel.setForeground(CustomColor.WHITE_2);
+        passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
+
+        passwordField = new JPasswordField();
+        passwordField.setPreferredSize(new Dimension(300, 30));
+        passwordField.setMaximumSize(new Dimension(300, 30));
+        passwordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+
+        labelToCreateAccount = new JLabel("If you don't have an account, click here to create one!");
+        labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
+        labelToCreateAccount.setForeground(CustomColor.WHITE_2);
+
+
+        createAccountButton = new JButton("Create Account");
+        createAccountButton.setPreferredSize(new Dimension(100, 30));
+        createAccountButton.setMaximumSize(new Dimension(100, 30));
+        createAccountButton.setBackground(CustomColor.BLUE_1);
+        createAccountButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+
+        submitButton = new JButton("Submit");
+        submitButton.setPreferredSize(new Dimension(100, 30));
+        submitButton.setMaximumSize(new Dimension(100, 30));
+        submitButton.setBackground(CustomColor.BLUE_1);
+        submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+
+        width = Math.min(loginPanel.getWidth(), window.getWidth());
+        height = Math.min(loginPanel.getHeight(), window.getHeight());
+
+        int divWidth = width /2;
+        int divHeight = height/2 ;
+
+        int centreX = width /2;
+        int centreY = height /2;
+
+
+        divLoginPanel.setBounds(centreX - divWidth/2, centreY - divHeight/2, divWidth, divHeight); // Fixed position and size
+        divLoginPanel.setBackground(CustomColor.BLUE_2);
+        divLoginPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK,3));
+
+        divUserInfoPanel.setBackground(CustomColor.BLUE_2);
+
+        divLoginPanel.add(loginTitle);
+        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 10))); // 20px vertical space
+
+        Box verticalLoginTitleBox = Box.createVerticalBox();
+        verticalLoginTitleBox.add(loginTitle);
+        verticalLoginTitleBox.add(Box.createVerticalStrut(10));
+
+
+        Box verticalUsernameBox = Box.createVerticalBox();
+        verticalUsernameBox.add(usernameLabel);
+        verticalUsernameBox.add(usernameField);
+        verticalUsernameBox.add(Box.createVerticalStrut(10));
+        verticalUsernameBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+
+        Box verticalPasswordBox = Box.createVerticalBox();
+        verticalPasswordBox.add(passwordLabel);
+        verticalPasswordBox.add(passwordField);
+        verticalPasswordBox.add(Box.createVerticalStrut(10));
+        verticalPasswordBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+
+        Box submitBox = Box.createVerticalBox();
+        submitBox.add(submitButton);
+        submitBox.add(Box.createVerticalStrut(10));
+        submitBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
+
+        Box createAccountBox = Box.createVerticalBox();
+        createAccountBox.add(createAccountButton);
+        createAccountBox.add(Box.createVerticalStrut(10));
+        createAccountBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
+
+        Box verticalBox = Box.createVerticalBox();
+        verticalBox.setBorder(BorderFactory.createEmptyBorder(0,50,0,0));
+
+
+        verticalBox.add(verticalUsernameBox);
+        verticalBox.add(verticalPasswordBox);
+        verticalBox.add(submitBox);
+        verticalBox.add(Box.createVerticalStrut(10));
+        verticalBox.add(labelToCreateAccount);
+        verticalBox.add(createAccountBox);
+
+        divUserInfoPanel.add(verticalBox);
+
+//        divUserInfoPanel.add(usernameLabel);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(usernameField);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(passwordLabel);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(passwordField);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(submitButton);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
+//        divUserInfoPanel.add(labelToCreateAccount);
+//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
+//        divUserInfoPanel.add(createAccountButton);
 
         createAccountButton.addActionListener(new ActionListener() {
             @Override
@@ -22,12 +179,31 @@ public class LoginScene extends Scene {
         });
 
         submitButton.addActionListener(new ActionListener() {
+
             @Override
             public void actionPerformed(ActionEvent e) {
+                final String uname = usernameField.getText();
+                char[] pword = passwordField.getPassword();
+                final String password = String.valueOf(pword);
+
+                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
                 loginPanel.setVisible(false);
                 new GameLibraryScene(window);
+
+
             }
         });
+
+
+        divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
+        divLoginPanel.add(divUserInfoPanel);
+        loginPanel.add(divLoginPanel);
+//        window.setSize(width, height);  // Set a fixed size
+//        window.setResizable(false); // Optional: Prevent resizing
+        window.add(loginPanel);
+//        window.setVisible(true);
+        loginPanel.revalidate();
+        loginPanel.repaint();
     }
 
 }

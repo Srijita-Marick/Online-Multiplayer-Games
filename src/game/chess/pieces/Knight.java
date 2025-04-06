@@ -10,7 +10,12 @@ public class Knight extends ChessPiece {
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!game.isValidCoordinate(endRow, endCol)) {
+        if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
+            return false;
+        }
+
+        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Knight)) {
             return false;
         }
 
@@ -43,23 +48,5 @@ public class Knight extends ChessPiece {
         return isKingSafe;
     }
 
-    @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
 
-        ChessPiece originalPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        game.movePiece(endRow, endCol, this);
-
-        boolean isKingSafe = !game.isKingUnderAttack(this.getOwnerID());
-
-        if (!isKingSafe) {
-            game.movePiece(startRow, startCol, this);
-            game.setPieceAt(endRow, endCol, originalPiece);
-            return false;
-        }
-
-        return true;
-    }
 }

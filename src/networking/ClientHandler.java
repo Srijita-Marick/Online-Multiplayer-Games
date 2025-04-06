@@ -11,8 +11,7 @@ import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 
-import static networking.AbstractDatabaseManager.getAllPlayerIDs;
-import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
+import static networking.AbstractDatabaseManager.*;
 
 public class ClientHandler implements Runnable {
     private Socket socket;
@@ -26,6 +25,8 @@ public class ClientHandler implements Runnable {
     private boolean loggedIn;
     protected int clientID;
 
+    // TODO: Remove this when integrating actual authentication
+    static int ID = 0;
 
     public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
@@ -62,6 +63,7 @@ public class ClientHandler implements Runnable {
     }
 
     private void handleRequest(Object message) {
+        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
@@ -155,6 +157,7 @@ public class ClientHandler implements Runnable {
                     case HostMatch m:
                         if (m.game() != null) {
                             manager.hostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Match hosted by " + clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid host match request. Missing game."));
@@ -164,13 +167,14 @@ public class ClientHandler implements Runnable {
                     case UnhostMatch m:
                         if (m.game() != null) {
                             manager.unhostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
                         break;
 
                     case RequestHosts m:
-                        manager.getHosts(m.game());
+                        sendMessage(new ObjectResponse(manager.getHosts(m.game())));
                         System.out.println("Hosts queried");
                         break;
 
@@ -178,6 +182,7 @@ public class ClientHandler implements Runnable {
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
                         if (m.game() != null) {
                             manager.joinMatch(m.game(), clientID, hostID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Client " + clientID + " joined a match with " + hostID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
@@ -225,11 +230,11 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case ChatMessage m:
-                        match.sendInGameMessage(clientID, m);
+                        match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
                         break;
 
                     default:
-                        sendMessage(new ExceptionResponse("Invalid request: "));
+                        sendMessage(new ExceptionResponse("Invalid request: " + message));
                         break;
                 }
             }
@@ -248,6 +253,7 @@ public class ClientHandler implements Runnable {
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
+                        System.out.println("User " + m.username() + " logged in.");
                         break;
 
                     case Register m:
@@ -266,6 +272,7 @@ public class ClientHandler implements Runnable {
                         } else {
                             sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
                         }
+                        System.out.println("User " + username + " registered.");
                         break;
                     default:
                         sendMessage(new ExceptionResponse("Not logged in, Please log in first."));
@@ -282,7 +289,6 @@ public class ClientHandler implements Runnable {
         this.match = match;
     }
 
-
     /**
      ** Authenticates the user based on username and password.
      * This method calls the authentication methods from UserAuthentication class
@@ -294,8 +300,7 @@ public class ClientHandler implements Runnable {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
-        int userID = 2;
-        manager.registerLoggedInUser(userID, this);
+        manager.registerLoggedInUser(ID, this);
 
         return true;
     }
@@ -313,7 +318,15 @@ public class ClientHandler implements Runnable {
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
-        return true;
+        // TODO: Remove this code when actually integrating with authentication code
+        clientID = ID++;
+        if (createNewProfile(clientID)==1) {
+            profileDb.setPlayerUsername(clientID, user);
+            manager.registerLoggedInUser(clientID, this);
+            loggedIn = true;
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -383,6 +396,7 @@ public class ClientHandler implements Runnable {
 
     // Send response to the requester only
     protected void sendMessage(Object object) {
+        System.out.println(this + " Sent: " + object);
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
