@@ -37,8 +37,8 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (this.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
-                int y = (this.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
+                int x = (getParent().getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
+                int y = (getParent().getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
                 g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
@@ -96,8 +96,8 @@ public class LoginScene extends Scene {
         submitButton.setBackground(CustomColor.BLUE_1);
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
-        width = Math.min(loginPanel.getWidth(), this.getWidth());
-        height = Math.min(loginPanel.getHeight(), this.getHeight());
+        width = Math.min(loginPanel.getWidth(), width);
+        height = Math.min(loginPanel.getHeight(), width);
 
         int divWidth = width /2;
         int divHeight = height/2 ;
@@ -168,6 +168,8 @@ public class LoginScene extends Scene {
 //        divUserInfoPanel.add(labelToCreateAccount);
 //        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
 //        divUserInfoPanel.add(createAccountButton);
+
+
 
         createAccountButton.addActionListener(new ActionListener() {
             @Override

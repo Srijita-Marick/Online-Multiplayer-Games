@@ -2,10 +2,12 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 
 public class Window extends JFrame {
-    protected static ImageIcon currentAvatar;
+    public static ImageIcon APP_ICON = new ImageIcon("src/GUI/images/avatars/BlueSnorkelAvatar.png");
+    public static String TITLE = "OMG!";
+
+    protected static ImageIcon CURRENT_AVATAR;
 
     public static String LOGIN = "Login";
     public static String CREATE_ACCOUNT = "Create Account";
@@ -17,49 +19,40 @@ public class Window extends JFrame {
     public static String CONNECT_FOUR = "Connect Four";
     public static String TEST = "Test";
 
-    private JPanel rootPanel;
-    private CardLayout cardLayout;
+    private final CardLayout SCENES;
 
 
     public Window() {
-        SwingUtilities.invokeLater(() -> {
-            Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        super(TITLE);
 
-            this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-            this.setExtendedState(JFrame.MAXIMIZED_BOTH);
-            this.setBounds(0, 0, screenSize.width, screenSize.height);
-            this.setTitle("OMG!");
-            this.setVisible(true);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
-            currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
+        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.setBounds(0, 0, screenSize.width, screenSize.height);
+        this.setIconImage(APP_ICON.getImage());
 
-            cardLayout = new CardLayout();
-            setLayout(cardLayout);
+        CURRENT_AVATAR = APP_ICON;
 
-            JPanel test = new JPanel();
-            test.setBackground(Color.GREEN);
+        SCENES = new CardLayout();
+        setLayout(SCENES);
 
-            add(new LoginScene(), LOGIN);
-            add(new CreateAccountScene(), CREATE_ACCOUNT);
-            add(new GameLibraryScene(), GAME_LIBRARY);
-            add(new ProfileHomepageScene(), PROFILE_HOME);
-            add(new ProfileSocialScene(), PROFILE_SOCIAL);
-            add(new ChessScene(), CHESS);
-            add(new TicTacToeScene(), TIC_TAC_TOE);
-            add(new ConnectFourScene(), CONNECT_FOUR);
-            add(test, TEST);
-//            pack();
-//            setLocationRelativeTo(null);
+        JPanel test = new JPanel();
+        test.setBackground(Color.GREEN);
 
-            cardLayout.show(getContentPane(), LOGIN);
+        add(new LoginScene(), LOGIN);
+        add(new CreateAccountScene(), CREATE_ACCOUNT);
+        add(new GameLibraryScene(), GAME_LIBRARY);
+        add(new ProfileHomepageScene(), PROFILE_HOME);
+        add(new ProfileSocialScene(), PROFILE_SOCIAL);
+        add(new ChessScene(), CHESS);
+        add(new TicTacToeScene(), TIC_TAC_TOE);
+        add(new ConnectFourScene(), CONNECT_FOUR);
+        add(test, TEST);
 
-//            for (Component scene : getComponents()) {
-//                scene.setVisible(false);
-//                if (scene instanceof LoginScene) {
-//                    scene.setVisible(true);
-//                }
-//            }
-        });
+        SCENES.show(getContentPane(), LOGIN);
+
+        this.setVisible(true);
     }
 
 }

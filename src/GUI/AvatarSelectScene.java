@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
-import static GUI.Window.currentAvatar;
+import static GUI.Window.CURRENT_AVATAR;
 
 public class AvatarSelectScene extends Scene {
     private JPanel avatarScenePanel;
@@ -99,8 +99,8 @@ public class AvatarSelectScene extends Scene {
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                currentAvatar = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
-                ImageIcon resized = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImageButton.getWidth(), profileImageButton.getWidth(), Image.SCALE_SMOOTH));
+                CURRENT_AVATAR = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
+                ImageIcon resized = new ImageIcon(CURRENT_AVATAR.getImage().getScaledInstance(profileImageButton.getWidth(), profileImageButton.getWidth(), Image.SCALE_SMOOTH));
                 profileImageButton.setIcon(resized);
             }
         });

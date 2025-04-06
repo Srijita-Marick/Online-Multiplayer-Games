@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import static GUI.Window.currentAvatar;
+import static GUI.Window.CURRENT_AVATAR;
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 public class ProfileHomepageScene extends Scene {
@@ -46,7 +46,7 @@ public class ProfileHomepageScene extends Scene {
         profileImage.setFocusable(false);
         profileImage.setName("profileButton");
 
-        ImageIcon resizedAvatar = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImage.getWidth(), profileImage.getWidth(), Image.SCALE_SMOOTH));
+        ImageIcon resizedAvatar = new ImageIcon(CURRENT_AVATAR.getImage().getScaledInstance(profileImage.getWidth(), profileImage.getWidth(), Image.SCALE_SMOOTH));
         profileImage.setIcon(resizedAvatar);
 
 
