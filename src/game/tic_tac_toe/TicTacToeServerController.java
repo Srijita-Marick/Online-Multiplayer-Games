@@ -79,7 +79,6 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public GameState handleInput(GameAction input) {
-        try {
             switch (input.action()) {
                 case PlacePiece action:
                     var player = input.playerID();
@@ -96,9 +95,6 @@ public class TicTacToeServerController extends GameServerController {
                 default:
                     throw new IllegalArgumentException("Invalid action " + input);
             }
-        } catch (Exception e) {
-            return getGameState(e);
-        }
         return getGameState();
     }
 
