@@ -330,8 +330,13 @@ public class Client {
      * @param game Game of which type the match is to be.
      */
     // TODO: void might be changed into boolean
-    public void hostMatch(Game game){
+    public boolean hostMatch(Game game){
         sendMessage(new HostMatch(game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -340,8 +345,13 @@ public class Client {
      * @param game Game of which type the match is.
      */
     // TODO: void might be changed into boolean
-    public void unhostMatch(Game game){
+    public boolean unhostMatch(Game game){
         sendMessage(new UnhostMatch(game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public ArrayList<String> requestHosts(Game game) {
@@ -363,8 +373,13 @@ public class Client {
      * @param game Game of which type the match is.
      */
     // TODO: void might be changed into boolean
-    public void joinMatch(String hostUsername, Game game){
+    public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
+        try {
+            return ((BooleanResponse) responseQueue.take()).bool();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
