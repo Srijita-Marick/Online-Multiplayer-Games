@@ -197,8 +197,8 @@ public class ChessScene extends GameScene {
      */
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "TempWhiteKing","TempWhiteQueen",
-                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "TempBlackKing","TempBlackQueen"
+                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","TempWhiteQueen",
+                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","TempBlackQueen"
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {
