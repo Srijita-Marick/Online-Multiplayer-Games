@@ -46,9 +46,11 @@ public class Bishop extends ChessPiece {
     }
     @Override
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-
+        /*
+        TODO: ???
+        I found the following code below this method:
+        if (isClearPath(piece.getRow(), piece.getCol(), row, col, this)) {}
+         */
         return true;
-    }
-                if (isClearPath(piece.getRow(), piece.getCol(), row, col, this)) {
     }
 }
