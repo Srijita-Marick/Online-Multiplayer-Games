@@ -161,5 +161,10 @@ public class AvatarSelectScene extends Scene {
         to make code neater
          */
     }
+
+    @Override
+    protected void resizeComponents() {
+
+    }
 }
 

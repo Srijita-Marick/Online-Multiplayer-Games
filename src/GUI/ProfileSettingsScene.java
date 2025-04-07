@@ -93,4 +93,9 @@ public class ProfileSettingsScene extends Scene {
             }
         });
     }
+
+    @Override
+    protected void resizeComponents() {
+
+    }
 }

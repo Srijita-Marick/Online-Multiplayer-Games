@@ -197,6 +197,11 @@ public class ProfileSocialScene extends Scene {
         });
     }
 
+    @Override
+    protected void resizeComponents() {
+
+    }
+
     private void setupPlayerSearchWindow() {
         playerSearchWindow = new JFrame();
         playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);

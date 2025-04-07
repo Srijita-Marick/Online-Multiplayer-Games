@@ -207,6 +207,11 @@ public class ProfileHomepageScene extends Scene {
         });
     }
 
+    @Override
+    protected void resizeComponents() {
+
+    }
+
     private void setupAvatarSelectWindow() {
         avatarSelectWindow = new JFrame();
         avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);

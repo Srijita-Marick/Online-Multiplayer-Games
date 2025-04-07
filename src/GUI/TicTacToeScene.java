@@ -50,6 +50,11 @@ public class TicTacToeScene extends GameScene {
         game.add(ticTacToePanel, BorderLayout.CENTER);
     }
 
+    @Override
+    protected void resizeComponents() {
+
+    }
+
     private void initGrid() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {

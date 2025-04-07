@@ -75,6 +75,11 @@ public class ChessScene extends GameScene {
         game.add(chessPanel, BorderLayout.CENTER);
     }
 
+    @Override
+    protected void resizeComponents() {
+
+    }
+
     private int[][] flipGrid(int[][] board) {
         int [][] flippedGrid = new int[BOARD_LENGTH][BOARD_LENGTH];
         for (int i = 0; i < BOARD_LENGTH; i++) {

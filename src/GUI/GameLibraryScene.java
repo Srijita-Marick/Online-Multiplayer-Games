@@ -38,31 +38,45 @@ public class GameLibraryScene extends Scene {
         setupListeners();
     }
 
+    @Override
+    protected void resizeComponents() {
+        gameLibraryPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
+        double gamesPanelHeight = (this.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
+        gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
+        scrollPane.setBounds((int) (this.getWidth() * 0.125), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.75), (int) (this.getHeight() * 0.75)); // Fill the container
+        editUIComponents();
+        gameSearchArea.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.15), (int) (this.getWidth() * 0.50), (int) (this.getHeight() * 0.05));
+        socialButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.87), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        settingButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.925), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        profileButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.815), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        gameLibraryButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.760), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+
+
+    }
+
     /**
      * Initializes the base information of components
      */
     @Override
     protected void initializeComponents() {
         gameLibraryPanel = new JPanel();
-        gameLibraryPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         gameLibraryPanel.setBackground(CustomColor.BLUE_2);
         gameLibraryPanel.setLayout(null);
 
         // Games Panel Height = (scroll panel height) * ( top/bot padding + (button height and padding + (number of rows of containing at most 3 buttons)))
-        double gamesPanelHeight = (this.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) gameNames.size() / 3))));
+
         gamesPanel = new JPanel();
         gamesPanel.setBackground(CustomColor.BLUE_1);
         gamesPanel.setLayout(null);
-        gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
+
 
         scrollPane = new JScrollPane(gamesPanel);
         scrollPane.setBorder(null);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        scrollPane.setBounds((int) (this.getWidth() * 0.125), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.75), (int) (this.getHeight() * 0.75)); // Fill the container
-        editUIComponents();
+
 
         gameSearchArea = new JTextField();
-        gameSearchArea.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.15), (int) (this.getWidth() * 0.50), (int) (this.getHeight() * 0.05));
+
         gameSearchArea.setBackground(CustomColor.WHITE_1);
         gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
         gameSearchArea.setForeground(CustomColor.GRAY);
@@ -70,31 +84,32 @@ public class GameLibraryScene extends Scene {
 
 
         settingButton = new JButton();
-        settingButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.925), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+
+        /*
         ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
         ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
         settingButton.setIcon(resizedSettingButtonImage);
-
+*/
         socialButton = new JButton();
-        socialButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.87), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
-        ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
+
+        /*ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
         ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
         socialButton.setIcon(resizedSocialButtonImage);
-
+*/
         profileButton = new JButton();
-        profileButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.815), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        /*
         ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
         ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
         profileButton.setIcon(resizedProfileButtonImage);
-
+*/
 
         gameLibraryButton = new JButton();
-        gameLibraryButton.setBounds((int) (gameLibraryPanel.getWidth() * 0.760), (int) (gameLibraryPanel.getHeight() * 0.025), (int) (gameLibraryPanel.getWidth() * 0.05), (int) (gameLibraryPanel.getWidth() * 0.05));
+        /*
         ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
         ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
         gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
         gameLibraryButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
-
+*/
 
 
         gameLibraryPanel.add(settingButton);
@@ -104,7 +119,7 @@ public class GameLibraryScene extends Scene {
 
         gameLibraryPanel.add(gameSearchArea);
         gameLibraryPanel.add(scrollPane);
-        addGameSelectButtons(gameNames);
+        //addGameSelectButtons(gameNames);
 
         this.add(gameLibraryPanel);
     }
@@ -167,6 +182,8 @@ public class GameLibraryScene extends Scene {
             }
         });
     }
+
+
 
 
     /**

@@ -31,6 +31,7 @@ public class Window extends JFrame {
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setBounds(0, 0, screenSize.width, screenSize.height);
         this.setIconImage(APP_ICON.getImage());
+        this.setBackground(CustomColor.BLUE_1);
 
         CURRENT_AVATAR = APP_ICON;
 
@@ -50,7 +51,7 @@ public class Window extends JFrame {
         add(new ConnectFourScene(), CONNECT_FOUR);
         add(test, TEST);
 
-        SCENES.show(getContentPane(), LOGIN);
+        SCENES.show(getContentPane(), GAME_LIBRARY);
 
         this.setVisible(true);
     }

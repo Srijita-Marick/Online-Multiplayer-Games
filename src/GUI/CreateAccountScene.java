@@ -203,6 +203,11 @@ public class CreateAccountScene extends Scene {
         });
     }
 
+    @Override
+    protected void resizeComponents() {
+
+    }
+
     /**
      * Validates all input fields
      * @return true if all fields are valid, false otherwise

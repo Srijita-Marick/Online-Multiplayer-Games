@@ -13,6 +13,8 @@ abstract class Scene extends JPanel {
         addComponentListener(new ComponentAdapter() {
             public void componentResized(ComponentEvent e) {
 //                System.out.println("Resized " + e.getComponent().getWidth() + " " + e.getComponent().getHeight());
+                resizeComponents();
+
             }
         });
     }
@@ -34,6 +36,14 @@ abstract class Scene extends JPanel {
      * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
     protected abstract void setupListeners();
+
+    /**
+     * Method for resizing the components for a scene.
+     * <p>
+     *
+     * </p>
+     */
+    protected abstract void resizeComponents();
 
     /*
     TODO: It would be good to add an abstract method for setting the size of scene components
