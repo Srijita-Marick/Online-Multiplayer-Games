@@ -1,5 +1,7 @@
 package GUI;
 
+import match_making.Game;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -18,6 +20,7 @@ public class Window extends JFrame {
     public static String CHESS = "Chess";
     public static String TIC_TAC_TOE = "Tic-Tac-Toe";
     public static String CONNECT_FOUR = "Connect Four";
+    public static String LEADERBOARD = "Leaderboard";
     public static String TEST = "Test";
 
     private final CardLayout SCENES;
@@ -45,6 +48,7 @@ public class Window extends JFrame {
         add(new LoginScene(), LOGIN);
         add(new CreateAccountScene(), CREATE_ACCOUNT);
         add(new GameLibraryScene(), GAME_LIBRARY);
+        add(new LeaderboardScene(Game.TicTacToe), LEADERBOARD);
         add(new ProfileHomepageScene(), PROFILE_HOME);
         add(new ProfileSocialScene(), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(), PROFILE_SETTINGS);
