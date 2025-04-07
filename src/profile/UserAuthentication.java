@@ -53,15 +53,8 @@ public class UserAuthentication {
             boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
 
             if (validPass) {
-                // Generate and send 2FA code
-                String verificationCode = generateVerificationCode();
-                verificationCodes.put(username, verificationCode);
-                sendVerificationEmail(profileDatabaseManager.getEmail(userID), verificationCode);
-
                 // Reset login attempts on successful password
                 loginAttempts.remove(username);
-                System.out.println("Please check your email for verification code");
-
                 return true;
             } else {
                 System.err.println("Username or Password is incorrect");
@@ -85,7 +78,7 @@ public class UserAuthentication {
         String storedCode = verificationCodes.get(username);
         if (storedCode != null && storedCode.equals(code)) {
             verificationCodes.remove(username);
-            System.out.println("Welcome back " + username + "!");
+            System.out.println("Welcome " + username + "!");
             return true;
         }
         System.err.println("Invalid verification code");
@@ -176,8 +169,7 @@ public class UserAuthentication {
      * 
      * @return true if code successfully sent to email, false otherwise
      */
-    public static boolean forgotPassword(String username) {
-        int userID = profileDatabaseManager.getPlayerIDFromUsername(username);
+    public static boolean forgotPassword(int userID) {
         if (!profileDatabaseManager.playerExists(userID)) {
             System.err.println("User does not exist");
             return false;

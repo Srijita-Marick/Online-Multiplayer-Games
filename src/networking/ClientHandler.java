@@ -13,6 +13,7 @@ import networking.responseMessages.ObjectResponse;
 import profile.Profile;
 import profile.ProfileSettings;
 import profile.Notification;
+import profile.UserAuthentication;
 
 import static networking.AbstractDatabaseManager.*;
 
@@ -327,11 +328,12 @@ public class ClientHandler implements Runnable {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
-        manager.registerLoggedInUser(ID, this);
-
-        loggedIn = true;
-
-        return true;
+        boolean result = UserAuthentication.login(username, password);
+        if (result) {
+            manager.registerLoggedInUser(ID, this);
+            return true;
+        }
+        return false;
     }
 
     /**
