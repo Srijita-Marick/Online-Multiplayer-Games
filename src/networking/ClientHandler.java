@@ -2,9 +2,7 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.IdentityHashMap;
 
 import leaderboard.Leaderboard;
 import match_making.Game;
@@ -12,6 +10,8 @@ import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
+import profile.Profile;
+import profile.ProfileSettings;
 import profile.Notification;
 
 import static networking.AbstractDatabaseManager.*;
@@ -27,6 +27,7 @@ public class ClientHandler implements Runnable {
     private Match match;
     private boolean loggedIn;
     protected int clientID;
+    private ProfileSettings profileSettings = new ProfileSettings();
 
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
@@ -95,7 +96,7 @@ public class ClientHandler implements Runnable {
                         String bio = m.bio();
 
                         if (username != null) {
-                            boolean updateSuccess = updateBio(username, bio);
+                            boolean updateSuccess = updateBio(clientID, bio);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update request: username and bio must not be null."));
@@ -137,7 +138,7 @@ public class ClientHandler implements Runnable {
                         String newUsername = m.newUsername();
 
                         if (oldUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
-                            boolean success = updateUsername(oldUsername, newUsername);
+                            boolean success = updateUsername(clientID, newUsername);
                             if (success) {
                                 sendMessage(new BooleanResponse(success));
                             } else {
@@ -353,15 +354,15 @@ public class ClientHandler implements Runnable {
 
     /**
      * Update the user profile bio
-     * @param username Username of the user
+     * @param userId Username of the user
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
     // TODO: Done, just need merging to integrate
-    private boolean updateBio(String username, String newBio) {
+    private boolean updateBio(int userId, String newBio) {
         // Call the profile update method for update bio
-//        boolean result = ProfileSettings.editBio(username, newBio);
-        return true;
+        // boolean result = ProfileSettings.editBio(username, newBio);
+        return profileSettings.editBio(userId,newBio);
     }
 
     /**
@@ -371,10 +372,10 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    private boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(int userId, String newEmail, String verificationCodeProvided){
         // Call the profile update method for update email
         // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
-        return true;
+        return profileSettings.changeEmail(userId,newEmail,verificationCodeProvided);
     }
 
     /**
@@ -385,10 +386,11 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword) {
+        return profileSettings.changePassword(userId,currentPassword,newPassword,retypeNewPassword);
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
-        return true;
+
     }
 
     /**
@@ -397,10 +399,10 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    private boolean updateUsername(String userId, String newUserName){
+    private boolean updateUsername(Integer userId, String newUserName){
         // Call the profile update method for update username
         // boolean result = ProfileSettings.editUsername(userId, newUsername);
-        return true;
+        return profileSettings.editUsername(userId,newUserName);
     }
 
     /**
@@ -412,7 +414,7 @@ public class ClientHandler implements Runnable {
     private boolean updateAvatar(Integer userId, String newAvatar){
         // Call the profile update method for update avatar
         // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
-        return true;
+        return profileSettings.editAvatar(userId,newAvatar);
     }
 
 
