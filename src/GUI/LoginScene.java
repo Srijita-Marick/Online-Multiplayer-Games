@@ -174,8 +174,9 @@ public class LoginScene extends Scene {
         createAccountButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                loginPanel.setVisible(false);
-                new CreateAccountScene();
+//                loginPanel.setVisible(false);
+//                new CreateAccountScene();
+                swapScene(GUI.Window.CREATE_ACCOUNT);
             }
         });
 
@@ -188,9 +189,9 @@ public class LoginScene extends Scene {
                 final String password = String.valueOf(pword);
 
                 // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
-                loginPanel.setVisible(false);
-                new GameLibraryScene();
-
+//                loginPanel.setVisible(false);
+//                new GameLibraryScene();
+                swapScene(GUI.Window.GAME_LIBRARY);
 
             }
         });
