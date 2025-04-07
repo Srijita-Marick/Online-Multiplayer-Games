@@ -22,7 +22,7 @@ public class Rook extends ChessPiece {
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
         if (deltaRow == 0 && deltaCol == 0){
-            if (game.isClearPath(startRow, startCol, endRow, endCol, game)){
+            if (super.isClearPath(startRow, startCol, endRow, endCol, game)){
                 if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                     return false;
                 }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {

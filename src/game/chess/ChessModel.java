@@ -3,9 +3,6 @@ package game.chess;
 import game.GameModel;
 import game.Piece;
 import game.chess.pieces.*;
-import game.chess.pieces.King;
-
-import java.util.PrimitiveIterator;
 
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
@@ -297,7 +294,7 @@ public class ChessModel extends GameModel {
         }
 
         for (ChessPiece piece : opponentPieces) {
-            if (piece == null) {
+            if (piece == NO_PIECE) {
                 continue;
             }
             if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
@@ -307,45 +304,46 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    /**
-     * Checks if there is a clear path between two positions
-     * if they form a horizontal, vertical, or 45 degree diagonal line.
-     *
-     * @param fromRow origin row
-     * @param fromCol origin column
-     * @param toRow   destination row
-     * @param toCol   destination column
-     * @return True, iff there is a clear path along the line between the two positions.
-     */
-    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
-        int deltaRow = toRow - fromRow;
-        int deltaCol = toCol - fromCol;
-
-        int rowStep = Integer.compare(deltaRow, 0);//talk about this
-        int colStep = Integer.compare(deltaCol, 0);
-
-        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
-        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
-        boolean isVertical = deltaCol == 0 && deltaRow != 0;
-
-        if (!(isDiagonal || isHorizontal || isVertical)) {
-            return false;
-        }
-
-        int row = fromRow + rowStep;
-        int col = fromCol + colStep;
-
-        while (row != toRow || col != toCol) {//does this ever run //talk about this
-            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
-            // If there is a piece and it's not the King, the path is blocked
-            if (piece != null && !(piece instanceof King)) {
-                return false;
-            }
-            row += rowStep;
-            col += colStep;
-        }
-        return true;
-    }
+//    /**
+//     * Checks if there is a clear path between two positions
+//     * if they form a horizontal, vertical, or 45 degree diagonal line.
+//     *
+//     * @param fromRow origin row
+//     * @param fromCol origin column
+//     * @param toRow   destination row
+//     * @param toCol   destination column
+//     * @return True, iff there is a clear path along the line between the two positions.
+//     */
+//
+//    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+//        int deltaRow = toRow - fromRow;
+//        int deltaCol = toCol - fromCol;
+//
+//        int rowStep = Integer.compare(deltaRow, 0);//talk about this
+//        int colStep = Integer.compare(deltaCol, 0);
+//
+//        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+//        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+//        boolean isVertical = deltaCol == 0 && deltaRow != 0;
+//
+//        if (!(isDiagonal || isHorizontal || isVertical)) {
+//            return false;
+//        }
+//
+//        int row = fromRow + rowStep;
+//        int col = fromCol + colStep;
+//
+//        while (row != toRow || col != toCol) {//does this ever run //talk about this
+//            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+//            // If there is a piece and it's not the King, the path is blocked
+//            if (piece != NO_PIECE && !(piece instanceof King)) {
+//                return false;
+//            }
+//            row += rowStep;
+//            col += colStep;
+//        }
+//        return true;
+//    }
 
     protected boolean isStalemate() {
         if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
@@ -380,7 +378,7 @@ public class ChessModel extends GameModel {
         if (whiteOtherPieceCount == 0 && blackOtherPieceCount == 0){
             return true;
         }
-        ChessPiece king = null;//talk about this
+        ChessPiece king = (ChessPiece) NO_PIECE;//talk about this
         for (ChessPiece piece : teamPieces) {
             if (piece instanceof King) {
                 king = piece;
@@ -388,7 +386,7 @@ public class ChessModel extends GameModel {
             }
         }
 
-        if (king == null) {
+        if (king == NO_PIECE) {
             return false;
         }
         int kingRow = king.getCol();
@@ -398,7 +396,7 @@ public class ChessModel extends GameModel {
         }
 
         for (ChessPiece piece : teamPieces) {
-            if (piece == null) {
+            if (piece == NO_PIECE) {
                 continue;
             }
             int row = piece.getRow();
@@ -436,14 +434,14 @@ public class ChessModel extends GameModel {
 
         }
 
-        ChessPiece king = null;//talk about this
+        ChessPiece king = (ChessPiece) NO_PIECE;//talk about this
         for (ChessPiece piece : ourPieces) {
             if (piece instanceof King) {
                 king = piece;
                 break;
             }
         }
-        if (king == null || !isKingUnderAttack(ownerID)) {
+        if (king == NO_PIECE || !isKingUnderAttack(ownerID)) {
             return false;
         }
 
@@ -458,7 +456,7 @@ public class ChessModel extends GameModel {
 
                 if (isValidCoordinate(newRow, newCol)) {
                     ChessPiece target = (ChessPiece) getPieceAt(newRow, newCol);
-                    if (target == null || target.getOwnerID() != ownerID) {
+                    if (target == NO_PIECE || target.getOwnerID() != ownerID) {
                         if (!isUnderAttack(newRow, newCol, ownerID)) {
                             return false;
                         }
@@ -468,7 +466,7 @@ public class ChessModel extends GameModel {
         }
         //check if something can block or take
         for (ChessPiece piece : ourPieces) {
-            if (piece == null || piece instanceof King) {
+            if (piece == NO_PIECE || piece instanceof King) {
                 continue;
             }
             int fromRow = piece.getRow();
@@ -539,7 +537,7 @@ public class ChessModel extends GameModel {
         }
 
         for (ChessPiece piece : opponentPieces) {
-            if (piece == null) {
+            if (piece == NO_PIECE) {
                 continue;
             }
             if (piece instanceof King) {
