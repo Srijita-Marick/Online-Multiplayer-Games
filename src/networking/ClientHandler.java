@@ -2,17 +2,13 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.Arrays;
 
 import leaderboard.Leaderboard;
-import match_making.Game;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
-import profile.Profile;
 import profile.ProfileSettings;
-import profile.Notification;
 
 import static networking.AbstractDatabaseManager.*;
 
@@ -116,27 +112,26 @@ public class ClientHandler implements Runnable {
                         break;
 
 
-                    case UpdatePassword m:
-                        String currentPassword = m.currentPassword();
+                    case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
-                        String retypeNewPassword = m.retypeNewPassword();
+                        String retypeNewPassword = m.retypePassword();
 
-                        if (currentPassword != null && newPassword != null && retypeNewPassword != null) {
+                        if (newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
                                 sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
                             } else {
-                                boolean passwordUpdated = updatePassword(clientID, currentPassword, newPassword, retypeNewPassword);
+                                boolean passwordUpdated = verifyPasswordChange(m.code(), clientID, newPassword, retypeNewPassword);
                                 sendMessage(new BooleanResponse(passwordUpdated));
                             }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid password update request. All fields are required."));
                         }
                         break;
-                    case VerifyPasswordChange m:
-                        verifyPasswordChange(m.code());
+                    case UpdatePassword m:
+                        sendMessage(new BooleanResponse(updatePassword()));
                         break;
-                    case VerifySignup m:
-                        verifySignup(m.code());
+                    case Signup m:
+                        sendMessage(new BooleanResponse(userSignup(m.email())));
                         break;
 
                     case UpdateUsername m:
@@ -263,6 +258,11 @@ public class ClientHandler implements Runnable {
                         match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
                         break;
 
+                    case LogOut m:
+                        manager.removeClientHandler(clientID);
+                        clientID = -1;
+                        break;
+
                     default:
                         sendMessage(new ExceptionResponse("Invalid request: " + message));
                         break;
@@ -283,7 +283,7 @@ public class ClientHandler implements Runnable {
                         System.out.println("User " + m.username() + " logged in.");
                         break;
 
-                    case Register m:
+                    case VerifySignup m:
                         String email = m.email();
                         String password = m.password();
                         String username = m.user();
@@ -293,7 +293,7 @@ public class ClientHandler implements Runnable {
                             if (!password.equals(confirmPass)) {
                                 sendMessage(new ExceptionResponse("Registration failed: Passwords do not match."));
                             } else {
-                                boolean registrationSuccess = userRegister(email, password, username, confirmPass);
+                                boolean registrationSuccess = verifySignup(m.code(), email, password, username, confirmPass);
                                 sendMessage(new BooleanResponse(registrationSuccess));
                             }
                         } else {
@@ -335,6 +335,25 @@ public class ClientHandler implements Runnable {
     }
 
     /**
+     * Start the user registration process. Sends 2FA code to the provided email address.
+     * @return Success boolean.
+     */
+    private boolean userSignup(String email) {
+        // Calls authentication methods for register
+        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
+        // TODO: Remove this code when actually integrating with authentication code
+//        clientID = ID++;
+//        if (createNewProfile(clientID)==1) {
+//            profileDb.setPlayerUsername(clientID, user);
+//            manager.registerLoggedInUser(clientID, this);
+//            loggedIn = true;
+//            return true;
+//        }
+//        return false;
+        return true;
+    }
+
+    /**
      * Registers a new user
      * Calls the registration method to register the new user
      * @param email The email of the new user
@@ -343,29 +362,23 @@ public class ClientHandler implements Runnable {
      * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    // TODO: Done, just need merging to integrate
-    private boolean userRegister(String email, String password, String user, String confirmPass) {
-        // Calls authentication methods for register
-        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
-        // TODO: Remove this code when actually integrating with authentication code
-        clientID = ID++;
-        if (createNewProfile(clientID)==1) {
-            profileDb.setPlayerUsername(clientID, user);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
-            return true;
-        }
-        return false;
-    }
-
-    private void verifySignup(String code) {
+    private boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
         // TODO: Verify the user's
         // TODO: create account here
+        return true;
     }
 
-    private void verifyPasswordChange(String code) {
+    /**
+     * Updated password of the user
+     * @param clientID The current userID of the user
+     * @param newPassword The new password the user
+     * @param retypeNewPassword Retyping the new password of the user
+     * @return True when password has been successfully changed in the user profile
+     */
+    private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
+        return true;
     }
 
     /**
@@ -394,19 +407,12 @@ public class ClientHandler implements Runnable {
         return profileSettings.changeEmail(userId,newEmail,verificationCodeProvided);
     }
 
-    /**
-     * Updated password of the user
-     * @param userId The current userID of the user
-     * @param currentPassword The current password of the user
-     * @param newPassword The new password the user
-     * @param retypeNewPassword Retyping the new password of the user
-     * @return True when password has been successfully changed in the user profile
-     */
-    private boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword) {
-        return profileSettings.changePassword(userId,currentPassword,newPassword,retypeNewPassword);
+
+    private boolean updatePassword() {
+//        return profileSettings.changePassword(userId,newPassword,retypeNewPassword);
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
-
+        return true;
     }
 
     /**
