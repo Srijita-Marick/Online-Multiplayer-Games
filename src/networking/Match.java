@@ -30,7 +30,7 @@ public class Match {
      *
      * @param action action of the player
      */
-    public void doAction(GameAction action) {
+    protected void doAction(GameAction action) {
         // TODO: Get the update message by trying to make a move with the game controller
         /*
         DONE!!! ... I think
@@ -55,7 +55,7 @@ public class Match {
      * @param playerID playerID
      * @return boolean value
      */
-    public boolean forfeitMatch(int playerID) {
+    protected boolean forfeitMatch(int playerID) {
         // TODO: Forfeit the match and send a message to all clients
         return true;
     }
@@ -65,7 +65,7 @@ public class Match {
      * @param username The username of the player sending the message.
      * @param message The message being sent.
      */
-    public void sendInGameMessage(String username, String message) {
+    protected void sendInGameMessage(String username, String message) {
         for (var client : clients) {
             ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
             client.sendMessage(chatMessageResponse);
