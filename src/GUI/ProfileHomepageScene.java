@@ -10,31 +10,28 @@ import java.awt.event.ComponentEvent;
 public class ProfileHomepageScene extends Scene {
 
 
-    private JPanel profileHomepagePanel = new JPanel();
-    private JButton profileImage = new JButton();
-
-    private JFrame avatarSelectWindow = new JFrame();
-    private JTextField bioTextField = new JTextField();
-    private JTextArea bioTextArea = new JTextArea();
-    private JTextField playerStatsTextField = new JTextField();
-    private JPanel playerStatsPanel = new JPanel();
-    private JScrollPane playerStatsScrollPane = new JScrollPane();
-
-    private JPanel friendsPanel = new JPanel();
-    private JTextField friendsTitle = new JTextField();
-    private JTextField friendsSearchField = new JTextField();
-    private JPanel friendsBarPanel = new JPanel();
-    private JScrollPane friendsScrollPane = new JScrollPane();
-    private JPanel gamesPanel = new JPanel();
-    private JScrollPane gameScrollPane = new JScrollPane();
-    private JPanel innerFriendsPanel = new JPanel();
 
 
 
-    private JPanel profileTitlePanel = new JPanel();
+
+
+
+
+
+    private JPanel statsPanel = new JPanel();
+    private JTextField statsField = new JTextField();
+    private JPanel statsEntriesPanel = new JPanel();
+    private JScrollPane statsScrollPane = new JScrollPane();
+
+    private JPanel personalizedPanel = new JPanel();
+
+    private JPanel titlePanel = new JPanel();
     private JButton avatarButton = new JButton();
     private JTextField usernameField = new JTextField();
 
+    private JPanel profileBioPanel = new JPanel();
+    private JTextField bioTextField = new JTextField();
+    private JTextArea bioTextArea = new JTextArea();
 
     private JPanel buttonPanel = new JPanel();
     private JButton libraryButton = new JButton();
@@ -63,90 +60,77 @@ public class ProfileHomepageScene extends Scene {
         socialButton = createSquareButton("Social", buttonSize, buttonSize);
         settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
 
-
-
-        buttonSize = (int) (this.getHeight() * 0.30);
-
-        avatarButton = createSquareButton("AvatarSelect", buttonSize, buttonSize);
-
-        profileTitlePanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        profileTitlePanel.setBackground(CustomColor.BLUE_2);
-
-        usernameField.setText("Username_Temp");
-        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.10)));
-        usernameField.setFocusable(false);
-        usernameField.setBorder(null);
-        usernameField.setForeground(CustomColor.WHITE_1);
-        usernameField.setBackground(CustomColor.BLUE_2);
-
-
-        profileTitlePanel.add(avatarButton);
-        profileTitlePanel.add(usernameField);
-
-
-
         buttonPanel.add(libraryButton);
         buttonPanel.add(homepageButton);
         buttonPanel.add(socialButton);
         buttonPanel.add(settingsButton);
 
 
-        friendsPanel.setBackground(CustomColor.BLUE_2);//TODO
-        friendsPanel.setLayout(new BorderLayout());
-        friendsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
+        personalizedPanel.setLayout(new BorderLayout());
 
-        friendsTitle.setText("Friends List");
-        friendsTitle.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
-        friendsTitle.setFocusable(false);
-        friendsTitle.setBorder(null);
-        friendsTitle.setForeground(CustomColor.WHITE_1);
-        friendsTitle.setBackground(CustomColor.BLUE_2);
+        titlePanel.setLayout(new FlowLayout());
+        titlePanel.setBackground(CustomColor.BLUE_2);
 
-        friendsSearchField.setBackground(CustomColor.WHITE_1);
-        friendsSearchField.setForeground(CustomColor.GREEN_2);
-        friendsSearchField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
-        friendsSearchField.setBorder(null);
-        friendsSearchField.setText("search");
+        buttonSize = (int) (this.getHeight() * 0.17);
 
-        gamesPanel.setBackground(CustomColor.BLUE_1);
-        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
-        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
+        avatarButton = createSquareButton("AvatarSelect", buttonSize, buttonSize);
 
-        gameScrollPane = new JScrollPane(gamesPanel);
-        gameScrollPane.setBackground(CustomColor.BLUE_2);
-        gameScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        gameScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        gameScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        usernameField.setText("U");
+        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.035)));
+        usernameField.setFocusable(false);
+        usernameField.setBorder(null);
+        usernameField.setForeground(CustomColor.GREEN_1);
+        usernameField.setBackground(CustomColor.BLUE_2);
+
+        titlePanel.add(avatarButton);
+        titlePanel.add(usernameField);
+
+        bioTextField.setText("Bio");
+        bioTextField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        bioTextField.setFocusable(false);
+        bioTextField.setBorder(null);
+        bioTextField.setForeground(CustomColor.GREEN_1);
+        bioTextField.setBackground(CustomColor.BLUE_2);
+
+        bioTextArea.setForeground(CustomColor.GREEN_2);
+        bioTextArea.setBackground(CustomColor.WHITE_1);
+
+        profileBioPanel.setLayout(new BorderLayout());
+        profileBioPanel.add(bioTextArea, BorderLayout.CENTER);
+        profileBioPanel.add(bioTextField, BorderLayout.NORTH);
+
+        personalizedPanel.add(titlePanel, BorderLayout.NORTH);
+        personalizedPanel.add(profileBioPanel);
+
+
+        statsPanel.setBackground(CustomColor.BLUE_2);//TODO
+        statsPanel.setLayout(new BorderLayout());
+        statsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), 0, (int) (this.getWidth() * 0.02)));
+
+        statsField.setText("Stats");
+        statsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        statsField.setFocusable(false);
+        statsField.setBorder(null);
+        statsField.setForeground(CustomColor.GREEN_2);
+        statsField.setBackground(CustomColor.BLUE_2);
+
+        statsEntriesPanel.setBackground(CustomColor.BLUE_1);
+        statsEntriesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
+        statsEntriesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
+
+        statsScrollPane = new JScrollPane(statsEntriesPanel);
+        statsScrollPane.setBackground(CustomColor.BLUE_2);
+        statsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        statsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        statsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
         editUIComponents();
 
+        statsPanel.add(statsField, BorderLayout.NORTH);
+        statsPanel.add(statsScrollPane, BorderLayout.CENTER);
 
-        //
-        //
-        //
-        //
-        //
-        //NOT SUPPOSED TO BE FRIENDS SUPPOSED TO BE STATS
-        //
-        //
-        //
-        //
-
-        innerFriendsPanel.setLayout(new BorderLayout());
-        innerFriendsPanel.add(friendsSearchField, BorderLayout.NORTH);
-        innerFriendsPanel.add(gameScrollPane, BorderLayout.CENTER);
-
-        friendsPanel.add(friendsTitle, BorderLayout.NORTH);
-        friendsPanel.add(innerFriendsPanel, BorderLayout.CENTER);
-
-        //
-        //friendsPanel.add(friendsScrollPane, BorderLayout.CENTER);
-
-
-        add(friendsPanel, BorderLayout.CENTER);
-        add(profileTitlePanel, BorderLayout.WEST);
         add(buttonPanel, BorderLayout.NORTH);
-
-
+        add(personalizedPanel, BorderLayout.WEST);
+        add(statsPanel, BorderLayout.CENTER);
     }
 
     private static JButton createSquareButton(String name, int width, int height) {
@@ -159,13 +143,7 @@ public class ProfileHomepageScene extends Scene {
 
     @Override
     protected void resizeComponents() {
-        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.10)));
-        friendsTitle.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
-        friendsSearchField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
 
-        int buttonSize = (int) (this.getHeight() * 0.30);
-
-        profileImage.setPreferredSize(new Dimension(buttonSize, buttonSize));
     }
 
     private void assignImages() {
@@ -178,7 +156,7 @@ public class ProfileHomepageScene extends Scene {
             avatarButton.setIcon(getButtonImage("avatars/GreenSnorkelAvatar.png", avatarButton.getWidth(), avatarButton.getHeight()));
 
         } catch (Exception e) {
-            System.out.println("Button too small");
+            System.out.println(e);
         }
     }
 
@@ -195,7 +173,7 @@ public class ProfileHomepageScene extends Scene {
      */
     @Override
     protected void setupListeners() {
-        this.addComponentListener(new ComponentAdapter() {
+        statsScrollPane.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
                 resizeComponents();
@@ -437,10 +415,10 @@ public class ProfileHomepageScene extends Scene {
 */
 
     private void editUIComponents() {
-        gameScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        gameScrollPane.getVerticalScrollBar().setBlockIncrement(32);
+        statsScrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        statsScrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
-        gameScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+        statsScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
             @Override
             protected void configureScrollBarColors() {
                 this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves

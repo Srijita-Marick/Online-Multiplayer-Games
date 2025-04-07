@@ -2,61 +2,38 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import javax.swing.plaf.basic.BasicSplitPaneDivider;
 import javax.swing.plaf.basic.BasicSplitPaneUI;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.Style;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.StyledDocument;
+import javax.swing.text.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 abstract class GameScene extends Scene {
 
-    private JPanel gamePanel = new JPanel(new GridLayout(1, 1));
     protected JSplitPane splitPane;
-    private JPanel opponent = new JPanel(new GridBagLayout());
-    private JPanel textPane = new JPanel(new BorderLayout(5, 0));
-    private JTextField messageInput = new JTextField();
-    private JTextArea opponentName = new JTextArea();
-    private JPanel gameArea = new JPanel(new BorderLayout());
+    protected JPanel game;
+    private JPanel gamePanel;
+    private JPanel opponent;
+    private JPanel textPane;
+    private JTextField messageInput;
+    private JTextArea opponentName;
+    private JPanel gameArea;
     private JScrollPane chatPane;
-    private JPanel topOfGame = new JPanel();
-    private JPanel botOfGame = new JPanel();
-    protected JPanel game = new JPanel(new BorderLayout());
-    private JButton sendMessageButton = new JButton();
-    private JTextPane chatMessages = new JTextPane();
-    private JPanel communicationPanel = new JPanel(new BorderLayout());
-    private final String FONT = "";
+    private JPanel topOfGame;
+    private JPanel botOfGame;
+    private JButton sendMessageButton;
+    private JTextPane chatMessages;
+    private JPanel communicationPanel;
 
     protected final int SIDE_BORDER = 10;
+    private final String FONT = "";
 
     GameScene () {
+        initializeComponents();
         this.add(gamePanel);
         gamePanel.setBorder(new MatteBorder(0, SIDE_BORDER, 0, SIDE_BORDER, CustomColor.DARK_BLUE_2));
-
-        /*
-        BACKGROUND COLOUR INFORMATION
-
-        gamePanel colour not seen
-        splitPane colour not seen
-        game colour not seen
-        chatPane colour not seen
-
-        opponent colours top right behind opponents name, recommend same colour as opponentName
-        opponentName colour of background of the opponents name, recommend same colour as opponent
-        textPane colour is between chat box and send button
-        topOfGame colour is the top bar above the game, recommend same colour as botOfGame
-        botOfGame colour is the bottom bar below the game, recommend same colour as topOfGame
-        messageInput colours the inside of the chat box
-        gameArea colours just below topOfGame and just above botOfGame
-        sendMessageButton colours the inside of the send button
-        chatMessages colours the chat area
-        sendPanel colours around the send button
-        messagePanel colours small areas of message section
-
-         */
 
         // This makes GUI look nice
         try {
@@ -64,7 +41,6 @@ abstract class GameScene extends Scene {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
 
         // Chat Section background
         Color chatBG = CustomColor.DARK_BLUE_2;
@@ -99,7 +75,7 @@ abstract class GameScene extends Scene {
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
-        opponentName.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 50));
+        opponentName.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 60));
 
         textPane.setAlignmentX(Component.LEFT_ALIGNMENT);
         textPane.setBorder(BorderFactory.createLineBorder(textPane.getBackground(), 5));
@@ -109,7 +85,7 @@ abstract class GameScene extends Scene {
         botOfGame.setBackground(topOfGame.getBackground());
 
         messageInput.setBackground(CustomColor.WHITE_1);
-        messageInput.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 50));
+        messageInput.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 60));
         messageInput.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -128,6 +104,7 @@ abstract class GameScene extends Scene {
         chatMessages.setFocusable(false);
 
         chatPane = new JScrollPane(chatMessages);
+        editUIComponents();
 
         gamePanel.add(splitPane);
         communicationPanel.add(opponent, BorderLayout.PAGE_START);
@@ -141,14 +118,64 @@ abstract class GameScene extends Scene {
         gameArea.add(topOfGame, BorderLayout.PAGE_START);
         gameArea.add(game, BorderLayout.CENTER);
         gameArea.add(botOfGame, BorderLayout.PAGE_END);
+
+        addMessage("<Type !help to see commands>\n", Color.RED);
+    }
+
+    /**
+     * Replaces built in scrollbar with custom one.
+     */
+    private void editUIComponents() {
+        BasicScrollBarUI scrollBarUI = new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
+                this.trackColor = CustomColor.BLUE_1; // the track for the bar
+            }
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                // Remove the bottom button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                // Remove the top button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            private JButton setButtonSizeZero() {
+                // Set the button size to 0 so it essentially dne
+                JButton button = new JButton();
+                button.setPreferredSize(new Dimension(0, 0));
+                return button;
+            }
+        };
+
+        chatPane.getVerticalScrollBar().setUnitIncrement(16);
+        chatPane.getVerticalScrollBar().setBlockIncrement(32);
+        chatPane.getVerticalScrollBar().setUI(scrollBarUI);
+
+        chatPane.getHorizontalScrollBar().setUnitIncrement(16);
+        chatPane.getHorizontalScrollBar().setBlockIncrement(32);
+        chatPane.getHorizontalScrollBar().setUI(scrollBarUI);
     }
 
     @Override
     protected void initializeComponents() {
-        /*
-        TODO: optional?
-        to make code neater
-         */
+        gamePanel = new JPanel(new GridLayout(1, 1));
+        opponent = new JPanel(new GridBagLayout());
+        textPane = new JPanel(new BorderLayout(5, 0));
+        messageInput = new JTextField();
+        opponentName = new JTextArea();
+        gameArea = new JPanel(new BorderLayout());
+        topOfGame = new JPanel();
+        botOfGame = new JPanel();
+        game = new JPanel(new BorderLayout());
+        sendMessageButton = new JButton();
+        chatMessages = new JTextPane();
+        chatPane = new JScrollPane(chatMessages);
+        communicationPanel = new JPanel(new BorderLayout());
     }
 
     @Override
@@ -180,17 +207,27 @@ abstract class GameScene extends Scene {
     }
 
     /**
-     * for error messages
-     * @param message the message to send
+     * For system messages
+     * @param message the message to send, \n needed at end
+     * @param color the color of the message
      */
-    public void addMessage(String message) {
+    public void addMessage(String message, Color color) {
         try {
-            // TODO make centered?
             StyledDocument doc = chatMessages.getStyledDocument();
-            // Bolds message
-            Style boldStyle = chatMessages.addStyle("Bold", null);
-            StyleConstants.setBold(boldStyle, true);
-            doc.insertString(doc.getLength(), message, boldStyle);
+            // Bolds and colours message
+            Style style = chatMessages.addStyle("Bold", null);
+            StyleConstants.setBold(style, true);
+            StyleConstants.setForeground(style, color);
+
+            // Centers message
+            SimpleAttributeSet center = new SimpleAttributeSet();
+            StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
+            SimpleAttributeSet left = new SimpleAttributeSet();
+            StyleConstants.setAlignment(left, StyleConstants.ALIGN_LEFT);
+
+            doc.setParagraphAttributes(doc.getLength(), 1, center, false);
+            doc.insertString(doc.getLength(), message, style);
+            doc.setParagraphAttributes(doc.getLength(), 1, left, false);
         } catch(BadLocationException e) {
             e.printStackTrace();
         }
@@ -201,8 +238,14 @@ abstract class GameScene extends Scene {
      */
     private void sendMessage() {
         if (!messageInput.getText().isEmpty()) {
-            // TODO send message to networking? Someone lol
-            addMessage(messageInput.getText(), "Player");
+            if (messageInput.getText().equals("!help")) {
+                addMessage("<Type !draw to ask for a draw>\n<Type !surrender to concede>\n", Color.RED);
+            } else if (messageInput.getText().equals("!draw") || messageInput.getText().equals("!surrender")) {
+                // TODO commands
+            } else {
+                // TODO send message to networking? Someone lol
+                addMessage(messageInput.getText(), "Player");
+            }
             messageInput.setText(null);
         }
     }

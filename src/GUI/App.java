@@ -119,6 +119,7 @@ public class App extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setBounds(0, 0, screenSize.width, screenSize.height);
+        this.setMinimumSize(new Dimension((int) (screenSize.width * 0.50), (int) (screenSize.height * 0.50)));
         this.setIconImage(APP_ICON.getImage());
         this.setBackground(CustomColor.BLUE_1);
         this.setLayout(SCENES);
