@@ -131,7 +131,7 @@ public class ChessModel extends GameModel {
                 }
                 if (toRow== kingRow && piece.getOwnerID() == teamNum) {
                     //Check that the king hasn't moved
-                    if (!king.hasMove) {
+                    if (!king.hasMoved) {
                         if (!check) {
                             int direction;
                             int rookCol;
@@ -156,7 +156,7 @@ public class ChessModel extends GameModel {
                                     if ( canCastle) {
                                         movePiece(toRow, toCol, king);
                                         movePiece(toRow, toCol - direction, rook);
-                                        king.hasMove = true;
+                                        king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
                                     }
@@ -317,7 +317,7 @@ public class ChessModel extends GameModel {
      * @param toCol   destination column
      * @return True, iff there is a clear path along the line between the two positions.
      */
-    protected boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         int deltaRow = toRow - fromRow;
         int deltaCol = toCol - fromCol;
 
@@ -564,7 +564,7 @@ public class ChessModel extends GameModel {
             //1rook
             //queen
             //1pawn
-            //3knight
+            //3knight //
             //1bishop and 1knight //
         int whiteKingCount = 0;
         int blackKingCount = 0;
