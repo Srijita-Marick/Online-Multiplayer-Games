@@ -28,12 +28,15 @@ public class Client {
             if (socket.isConnected()) {
                 bufferedWriter.write(jsonString);
                 bufferedWriter.flush();
+            } else {
+                System.err.println("Failed to send message: Socket is not connected.");
             }
-        }
-        catch (IOException e){
+        } catch (IOException e) {
+            System.err.println("Error sending message: " + e.getMessage());
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
+
 
     public void listenForMessages() {
         new Thread(new Runnable() {
