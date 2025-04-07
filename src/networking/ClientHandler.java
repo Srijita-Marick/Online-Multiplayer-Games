@@ -2,10 +2,8 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.Arrays;
 
 import leaderboard.Leaderboard;
-import match_making.Game;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
@@ -28,6 +26,15 @@ public class ClientHandler implements Runnable {
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
 
+    /**
+     * ClientHandler constructor
+     *
+     * @param socket client socket
+     * @param manager game server manager
+     * @param matchDb match database manager
+     * @param profileDb profile database manager
+     * @param queueDb queue database manager
+     */
     public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
@@ -42,6 +49,9 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Concurrent Socket Listener
+     */
     @Override
     public void run() {
         Object messageFromClient;
@@ -62,6 +72,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Handle the requests from the client side and send the response over the socket
+     *
+     * @param message Incoming Request Object
+     */
     private void handleRequest(Object message) {
         System.out.println(this + " Received: " + message);
         try {
@@ -285,6 +300,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Add players to a match
+     *
+     * @param match match
+     */
     public void setMatch(Match match) {
         this.match = match;
     }
@@ -296,7 +316,7 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    public boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password) {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
@@ -314,8 +334,7 @@ public class ClientHandler implements Runnable {
      * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    // TODO: Done, just need merging to integrate
-    public boolean userRegister(String email, String password, String user, String confirmPass) {
+    private boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
         // TODO: Remove this code when actually integrating with authentication code
@@ -335,8 +354,7 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    // TODO: Done, just need merging to integrate
-    public boolean updateBio(String username, String newBio) {
+    private boolean updateBio(String username, String newBio) {
         // Call the profile update method for update bio
         // boolean result = ProfileSettings.editBio(username, newBio);
         return true;
@@ -349,7 +367,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    public boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
         // Call the profile update method for update email
         // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
         return true;
@@ -363,7 +381,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    public boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
         return true;
@@ -375,7 +393,7 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    public boolean updateUsername(String userId, String newUserName){
+    private boolean updateUsername(String userId, String newUserName){
         // Call the profile update method for update username
         // boolean result = ProfileSettings.editUsername(userId, newUsername);
         return true;
@@ -387,14 +405,17 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    public boolean updateAvatar(Integer userId, String newAvatar){
+    private boolean updateAvatar(Integer userId, String newAvatar){
         // Call the profile update method for update avatar
         // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
         return true;
     }
 
-
-    // Send response to the requester only
+    /**
+     * Sending requests and responses over the socket
+     *
+     * @param object request/ response objects
+     */
     protected void sendMessage(Object object) {
         System.out.println(this + " Sent: " + object);
         try {
@@ -406,7 +427,14 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
+    /**
+     * Close the client socket
+     *
+     * @param socket client socket
+     * @param bufferedReader Object Stream Reader
+     * @param bufferedWriter Object Stream Writer
+     */
+    private void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         manager.removeClientHandler(clientID);
         try {
             if (bufferedReader != null) {

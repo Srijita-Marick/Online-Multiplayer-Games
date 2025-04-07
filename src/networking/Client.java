@@ -45,7 +45,7 @@ public class Client {
      *
      * @param listener an instance of ServerEventListener
      */
-    public void addEventListener(ServerEventListener listener) {
+    private void addEventListener(ServerEventListener listener) {
         this.eventListeners.add(listener);
     }
 
@@ -95,7 +95,7 @@ public class Client {
      * @param bufferedReader Object input reader
      * @param bufferedWriter Object output writer
      */
-    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
+    private void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         try {
             if(bufferedWriter != null) {
                 bufferedWriter.close();
@@ -117,7 +117,7 @@ public class Client {
      *
      * @param message Object received from the server as a response
      */
-    public void analyzeMessage(Object message) {
+    private void analyzeMessage(Object message) {
         switch (message){
             case ChatMessageResponse m:
                 event = new ChatMessageEvent(this, m.from(), m.message());
@@ -354,6 +354,12 @@ public class Client {
         }
     }
 
+    /**
+     * Get the list of hosts
+     *
+     * @param game type of game playing
+     * @return an arraylist of hosts
+     */
     public ArrayList<String> requestHosts(Game game) {
         sendMessage(new RequestHosts(game));
         ArrayList<String> result;
@@ -372,7 +378,6 @@ public class Client {
      * @param hostUsername The username of the host of the match.
      * @param game Game of which type the match is.
      */
-    // TODO: void might be changed into boolean
     public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
         try {
