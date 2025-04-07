@@ -2,8 +2,7 @@ package game.chess;
 
 import game.GameModel;
 import game.Piece;
-import game.chess.pieces.King;
-import game.chess.pieces.Knight;
+import game.chess.pieces.*;
 
 public abstract class ChessPiece extends Piece {
     /*
@@ -59,11 +58,11 @@ public abstract class ChessPiece extends Piece {
         }
         return true;
     }
-    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+    public boolean isClearPathInPiece(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         int deltaRow = toRow - fromRow;
         int deltaCol = toCol - fromCol;
 
-        int rowStep = Integer.compare(deltaRow, 0);//talk about this
+        int rowStep = Integer.compare(deltaRow, 0);
         int colStep = Integer.compare(deltaCol, 0);
 
         boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
@@ -77,10 +76,9 @@ public abstract class ChessPiece extends Piece {
         int row = fromRow + rowStep;
         int col = fromCol + colStep;
 
-        while (row != toRow || col != toCol) {//does this ever run //talk about this
+        while (row != toRow || col != toCol) {
             ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
-            // If there is a piece and it's not the King, the path is blocked
-            if (piece != null && !(piece instanceof King)) {
+            if (piece != GameModel.NO_PIECE) {
                 return false;
             }
             row += rowStep;

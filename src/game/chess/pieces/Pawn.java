@@ -4,6 +4,9 @@ import game.GameModel;
 import game.Piece;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
+import game.chess.ChessServerController;
+
+import java.util.ArrayList;
 
 public class Pawn extends ChessPiece {
 
@@ -82,22 +85,30 @@ public class Pawn extends ChessPiece {
                     return false;
                 }
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
-                    //CHECK FOR PREVIOUS MOVE BY PAWN TODO ENPASSANT
-                    //if(pawnMove twice)
-                    ChessPiece[] opponentPieces;
-                    if (TEAM_1 == targetPiece.getOwnerID()) {
-                        opponentPieces =  game.whitePieceArray;
-                    }else {
-                        opponentPieces = game.blackPieceArray;
-                    }
-                    for (int i = 0; i < opponentPieces.length; i++) {
-                        if (opponentPieces[i] == targetPiece) {
-                            if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
-                                opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                    ArrayList<String> moveList = GameModel.getMoveList();
+                    if (moveList.size() > 3){
+                        String mostReasentMove = moveList.get(moveList.size());
+                        if (mostReasentMove.indexOf("P") == 0 && mostReasentMove.indexOf("o") == 3){
+                            ChessPiece[] opponentPieces;
+                            if (TEAM_1 == targetPiece.getOwnerID()) {
+                                opponentPieces =  game.whitePieceArray;
+                            }else {
+                                opponentPieces = game.blackPieceArray;
                             }
+                            for (int i = 0; i < opponentPieces.length; i++) {
+                                if (opponentPieces[i] == targetPiece) {
+                                    if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
+                                        opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                                    }
+                                }
+                            }
+                            return true;
+                        }else {
+                            return false;
                         }
+                    }else {
+                        return false;
                     }
-                    return true;
                 }
             }
             else{
