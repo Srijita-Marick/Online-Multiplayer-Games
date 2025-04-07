@@ -37,12 +37,6 @@ public class Client {
         }
     }
 
-    public Object getLastMessage() {
-        synchronized (lock) {
-            return lastMessage;
-        }
-    }
-
 
     public void listenForMessages() {
         new Thread(new Runnable() {
