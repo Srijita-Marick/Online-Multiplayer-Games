@@ -187,6 +187,8 @@ public class LoginScene extends Scene {
                 final String password = String.valueOf(pword);
 
                 // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
+                //variable would be returned which is a boolean. If the variable is true then go the next scene else print an error message and ask the user to try signing in again.
+
                 loginPanel.setVisible(false);
                 new GameLibraryScene(window);
 
