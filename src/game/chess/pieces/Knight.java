@@ -40,13 +40,4 @@ public class Knight extends ChessPiece {
         }
         return false;
     }
-
-    @Override
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        ChessPiece myPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        boolean kingSafe = game.isKingUnderAttack(myPiece.getOwnerID());
-        return kingSafe;
-    }
-
-
 }
