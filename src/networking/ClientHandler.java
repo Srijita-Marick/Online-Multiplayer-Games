@@ -2,10 +2,8 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.Arrays;
 
 import leaderboard.Leaderboard;
-import match_making.Game;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
@@ -28,6 +26,15 @@ public class ClientHandler implements Runnable {
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
 
+    /**
+     * ClientHandler constructor
+     *
+     * @param socket client socket
+     * @param manager game server manager
+     * @param matchDb match database manager
+     * @param profileDb profile database manager
+     * @param queueDb queue database manager
+     */
     public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
@@ -42,6 +49,9 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Concurrent Socket Listener
+     */
     @Override
     public void run() {
         Object messageFromClient;
@@ -62,6 +72,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Handle the requests from the client side and send the response over the socket
+     *
+     * @param message Incoming Request Object
+     */
     private void handleRequest(Object message) {
         System.out.println(this + " Received: " + message);
         try {
@@ -285,6 +300,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Add players to a match
+     *
+     * @param match match
+     */
     public void setMatch(Match match) {
         this.match = match;
     }
@@ -314,7 +334,6 @@ public class ClientHandler implements Runnable {
      * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    // TODO: Done, just need merging to integrate
     public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
@@ -335,7 +354,6 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    // TODO: Done, just need merging to integrate
     public boolean updateBio(String username, String newBio) {
         // Call the profile update method for update bio
         // boolean result = ProfileSettings.editBio(username, newBio);
@@ -393,8 +411,11 @@ public class ClientHandler implements Runnable {
         return true;
     }
 
-
-    // Send response to the requester only
+    /**
+     * Sending requests and responses over the socket
+     *
+     * @param object request/ response objects
+     */
     protected void sendMessage(Object object) {
         System.out.println(this + " Sent: " + object);
         try {
@@ -406,6 +427,13 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Close the client socket
+     *
+     * @param socket client socket
+     * @param bufferedReader Object Stream Reader
+     * @param bufferedWriter Object Stream Writer
+     */
     public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         manager.removeClientHandler(clientID);
         try {

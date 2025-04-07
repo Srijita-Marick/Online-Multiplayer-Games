@@ -1,7 +1,6 @@
 package networking;
 
 import game.GameServerController;
-import networking.requestMessages.ChatMessage;
 import networking.requestMessages.GameAction;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
@@ -12,6 +11,12 @@ public class Match {
     private GameServerController gameController;
     private ArrayList<ClientHandler> clients;
 
+    /**
+     * Match constructor
+     *
+     * @param gameController game server controller
+     * @param clients arraylist of clients
+     */
     public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
         this.gameController = gameController;
         this.clients = clients;
@@ -20,6 +25,11 @@ public class Match {
         }
     }
 
+    /**
+     * Make a move or place a piece in game
+     *
+     * @param action action of the player
+     */
     public void doAction(GameAction action) {
         // TODO: Get the update message by trying to make a move with the game controller
         /*
@@ -39,6 +49,12 @@ public class Match {
         }
     }
 
+    /**
+     * THe method if a player forfeits a match
+     *
+     * @param playerID playerID
+     * @return boolean value
+     */
     public boolean forfeitMatch(int playerID) {
         // TODO: Forfeit the match and send a message to all clients
         return true;

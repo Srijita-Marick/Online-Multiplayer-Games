@@ -354,6 +354,12 @@ public class Client {
         }
     }
 
+    /**
+     * Get the list of hosts
+     *
+     * @param game type of game playing
+     * @return an arraylist of hosts
+     */
     public ArrayList<String> requestHosts(Game game) {
         sendMessage(new RequestHosts(game));
         ArrayList<String> result;
@@ -372,7 +378,6 @@ public class Client {
      * @param hostUsername The username of the host of the match.
      * @param game Game of which type the match is.
      */
-    // TODO: void might be changed into boolean
     public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
         try {
