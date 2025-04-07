@@ -29,22 +29,36 @@ class ProfileCommunityTabTest {
             }
 
             @Override
-            public int setPlayerUsername(int playerID, String username) {
-                if (Objects.equals(username, "UnknownPlayer")){
-                   return -1;
-                }
-                return 1;
-            }
-
-            @Override
             public int[] getFriendList(int playerID) {
                 return switch (playerID) {
                     case 1 -> new int[]{2, 3};
                     case 2 -> new int[]{1};
                     case 3 -> new int[]{1, 4, 5};
                     case 4 -> new int[]{3, 5};
-                    case 5 -> new int[]{3, 4};
+                    case 5 -> new int[]{3};
                     default -> new int[0];
+                };
+            }
+
+            @Override
+            public int addFriend(int playerID, int friendID) {
+                return 1;
+            }
+
+            @Override
+            public int removeFriend(int playerID, int friendID) {
+                return 1;
+            }
+
+            @Override
+            public int getAvatar(int playerID) {
+                return switch (playerID) {
+                    case 1 -> 1;
+                    case 2 -> 2;
+                    case 3 -> 3;
+                    case 4 -> 4;
+                    case 5 -> 5;
+                    default -> -1;
                 };
             }
 
@@ -53,43 +67,62 @@ class ProfileCommunityTabTest {
                 return switch (playerID) {
                     case 1 -> new int[]{4};
                     case 2 -> new int[]{3};
-                    case 3 -> new int[]{};
+                    case 3, 5 -> new int[]{};
                     case 4 -> new int[]{2};
                     default -> new int[0];
                 };
             }
 
             @Override
-            public int[] getBlockedBy(int playerID) {
+            public int addHasBlocked(int playerID, int blockedID) {
+                return 1;
+            }
+
+            @Override
+            public int removeHasBlocked(int playerID, int blockedID) {
+                return 1;
+            }
+
+            @Override
+            public int addBlockedBy(int playerID, int blockerID){
+                return 1;
+            }
+
+            @Override
+            public int removeBlockedBy(int playerID, int blockerID){
+                return 1;
+            }
+
+            @Override
+            public int[] getFriendsRequests(int playerID){
                 return switch (playerID) {
-                    case 2 -> new int[]{4};
-                    case 3 -> new int[]{2};
+                    case 1 -> new int[]{5};
+                    case 2 -> new int[]{4, 5};
+                    case 3 -> new int[]{};
                     case 4 -> new int[]{1};
+                    case 5 -> new int[]{1, 2, 4};
                     default -> new int[0];
                 };
             }
 
             @Override
-            public String getBio(int playerID) {
-                return switch (playerID) {
-                    case 1 -> "Lover of corals and code.";
-                    case 2 -> "Whispers to oceans and machines.";
-                    case 3 -> "Surfing tides and debugging bugs.";
-                    case 4 -> "Dives into the deep blue sea of data.";
-                    case 5 -> "I try not to think. It interferes with being nuts";
-                    default -> "";
-                };
+            public int addRequest(int playerID1, int playerID2) {
+                return 1;
             }
 
             @Override
-            public int getAvatar(int playerID) {
-                return switch (playerID) {
-                    case 1 -> 101;
-                    case 2 -> 102;
-                    case 3 -> 103;
-                    case 4 -> 104;
-                    default -> -1;
-                };
+            public int removeFriendRequest(int playerID1, int playerID2){
+                return 1;
+            }
+
+            @Override
+            public int addNotification(int playerID, String notification){
+                return 1;
+            }
+
+            @Override
+            public int removeNotification(int playerID, String notification){
+                return 1;
             }
         };
     }
