@@ -103,20 +103,20 @@ public class Pawn extends ChessPiece {
         return !game.isKingUnderAttack( this.getOwnerID());
     }
     //choose which piece they want
-    private ChessPiece choosePromotionPiece(int choice){
+    private ChessPiece choosePromotionPiece(ChessPiece chosenPiece){ //promotion is now handled according to which piece the gui gives
         //choose a piece
-        switch (choice){
-            case 1:return new Queen(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
-            case 2:return new Bishop(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
-            case 3:return new Rook(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
-            case 4:return new Knight(this.getRow(),this.getCol(),this.getSymbol(),this.getOwnerID());
-            default:return null;
-        }
+        return switch (chosenPiece) {
+            case Queen q -> new Queen(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
+            case Bishop b -> new Bishop(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
+            case Rook r -> new Rook(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
+            case Knight k-> new Knight(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
+            default -> throw new IllegalArgumentException("Invalid piece type for promotion");
+        };
     }
-    public void promote(ChessModel model,int row,int col,int choice){
+    public void promote(ChessModel model,int row,int col, ChessPiece chosenPiece){
         //depending on what they want to promote to, call the helper method to choose a piece
-        ChessPiece promotionPiece = choosePromotionPiece(choice);
         try{
+            ChessPiece promotionPiece = choosePromotionPiece(chosenPiece);
             model.setPieceAt(row,col, promotionPiece); //replace the piece
         }catch (Exception e){
             System.out.println("could not update piece"+e.getMessage());
