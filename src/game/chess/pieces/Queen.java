@@ -31,7 +31,7 @@ public class Queen extends ChessPiece {
         } else if (deltaRow != deltaCol) {
             return false;
         }
-        if (game.isClearPath(startRow, startCol, endRow, endCol, game)){
+        if (super.isClearPath(startRow, startCol, endRow, endCol, game)){
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
             }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){

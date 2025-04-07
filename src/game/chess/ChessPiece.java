@@ -26,11 +26,11 @@ public abstract class ChessPiece extends Piece {
     /**
      * The ID of the team that should start at the bottom of the board and go first.
      */
-    public static final long TEAM_1 = 1;
+    protected static final long TEAM_1 = 1;
     /**
      * The ID of the team that should start at the top of the board and go second.
      */
-    public static final long TEAM_2 = 2;
+    protected static final long TEAM_2 = 2;
 
     public ChessPiece(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
@@ -56,6 +56,35 @@ public abstract class ChessPiece extends Piece {
                     opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
                 }
             }
+        }
+        return true;
+    }
+    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+        int deltaRow = toRow - fromRow;
+        int deltaCol = toCol - fromCol;
+
+        int rowStep = Integer.compare(deltaRow, 0);//talk about this
+        int colStep = Integer.compare(deltaCol, 0);
+
+        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+        boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+        if (!(isDiagonal || isHorizontal || isVertical)) {
+            return false;
+        }
+
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+
+        while (row != toRow || col != toCol) {//does this ever run //talk about this
+            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+            // If there is a piece and it's not the King, the path is blocked
+            if (piece != null && !(piece instanceof King)) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
         }
         return true;
     }
