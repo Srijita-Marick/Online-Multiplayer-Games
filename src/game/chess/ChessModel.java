@@ -564,12 +564,17 @@ public class ChessModel extends GameModel {
             //1pawn
             //3knight //
             //1bishop and 1knight //
+        int blackCount = 0;
+        int whiteCount = 0;
         int whiteKingCount = 0;
         int blackKingCount = 0;
         int whiteMinorPieceCount = 0;
         int blackMinorPieceCount = 0;
 
         for (ChessPiece piece : whitePieceArray) {
+            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
+                whiteCount++;
+            }
             if (piece instanceof King) {
                 whiteKingCount++;
             } else if (piece instanceof Bishop || piece instanceof Knight) {//what about rooks and queens and pawns
@@ -578,17 +583,21 @@ public class ChessModel extends GameModel {
         }
 
         for (ChessPiece piece : blackPieceArray) {
+            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
+                blackCount++;
+            }
             if (piece instanceof King) {
                 blackKingCount++;
             } else if (piece instanceof Bishop || piece instanceof Knight) {
                 blackMinorPieceCount++;
             }
         }
-
-        if (whiteKingCount == 1 && blackKingCount == 1) {//what
-            if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||//what if i have 2 knights
-                    (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) { //what if we both have 1 rook
-                return true;
+        if (whiteCount == 0 && blackCount == 0) {
+            if (whiteKingCount == 1 && blackKingCount == 1) {//what
+                if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||//what if i have 2 knights
+                        (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) { //what if we both have 1 rook
+                    return true;
+                }
             }
         }
         return false;
