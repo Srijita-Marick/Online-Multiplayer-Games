@@ -68,7 +68,7 @@ public class UserAuthentication {
     }
 
     /*
-     * Method compares code stored to user entere code
+     * Compares code stored to user enter code
      * @param username - user entered username
      * @param code - user entered code
      * 
@@ -147,6 +147,24 @@ public class UserAuthentication {
 
         System.out.println("User successfully signed up. Please verify your email.");
         return true;
+    }
+
+    /**
+     * Create new profile after verify 2fa
+     * @param code
+     * @param username
+     * @param hashedPassword
+     * @param salt
+     * @param email
+     * @param avatar
+     * @return true if code match, false otherwise
+     */
+    public static boolean verifySignup (String code, String username, String hashedPassword, String salt, String email, int avatar){
+        if (verify2FA(username, code)){
+            Profile newUser = new Profile(username, hashedPassword, salt, email, avatar);
+            return true;
+        }
+        return false;
     }
 
     /*
