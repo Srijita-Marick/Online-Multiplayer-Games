@@ -11,6 +11,7 @@ public class PlayerControllerList extends ArrayList<PlayerController> {
 
     public PlayerControllerList(int initialCapacity) {
         super(initialCapacity);
+        this.maxPlayers = initialCapacity;
     }
 
     public PlayerController current() {

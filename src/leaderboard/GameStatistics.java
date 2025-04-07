@@ -29,7 +29,7 @@ public class GameStatistics {
         this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
         this.timePlayed = matchDB.getTimePlayed(accountID, game);
         this.friendIDs = new ArrayList<>();
-        for (var ID : profileDB.getFriendList(accountID)) {
+        for (int ID : profileDB.getFriendList(accountID)) {
             this.friendIDs.add(ID);
         }
     }
@@ -75,6 +75,10 @@ public class GameStatistics {
         return elo;
     }
 
+    /**
+     *
+     * @param newElo setting a new elo value for the player, throwing an exception for negative values.
+     */
     public void setELO(Integer newElo) {
         // updates a players elo
         if (newElo == null || newElo < 0) {
@@ -84,7 +88,7 @@ public class GameStatistics {
         this.elo = newElo;  // Update the local field
     }
 
-    protected Integer getAccountID() {
+    public Integer getAccountID() {
         return accountID;
     }
 
