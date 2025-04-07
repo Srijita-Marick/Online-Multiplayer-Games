@@ -238,7 +238,7 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    public boolean checkToUndoMove(int startRow, int startCol, Piece piece, Piece target){
+    private boolean checkToUndoMove(int startRow, int startCol, Piece piece, Piece target){
         if (isKingUnderAttack(piece.getOwnerID())) {
             super.movePiece(startRow, startCol ,piece);
             ChessPiece[] opponentPieces;
@@ -261,7 +261,7 @@ public class ChessModel extends GameModel {
     }
 
     //implement a check promotation that will be called in move for a pawn
-    public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
+    private void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
             ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
             pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
@@ -282,13 +282,13 @@ public class ChessModel extends GameModel {
             }
         }
     }
-    public ChessPiece getPromotionChoice() {
+    private ChessPiece getPromotionChoice() {
         // This method needs to interact with the GUI to get the actual choice
         // Return a default choice for now
         return null;  // This should be set based on GUI input
     }
 
-    public boolean squareUnderAttack(int row, int col, long otherPlayer){
+    private boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;
         if (TEAM_1 == otherPlayer) {
             opponentPieces =  whitePieceArray;
@@ -307,8 +307,6 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-
-
     /**
      * Checks if there is a clear path between two positions
      * if they form a horizontal, vertical, or 45 degree diagonal line.
@@ -319,7 +317,7 @@ public class ChessModel extends GameModel {
      * @param toCol   destination column
      * @return True, iff there is a clear path along the line between the two positions.
      */
-    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+    protected boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         int deltaRow = toRow - fromRow;
         int deltaCol = toCol - fromCol;
 
@@ -349,7 +347,7 @@ public class ChessModel extends GameModel {
         return true;
     }
 
-    public boolean isStalemate() {
+    protected boolean isStalemate() {
         if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
             return true;
         }
@@ -420,8 +418,6 @@ public class ChessModel extends GameModel {
         return true; //no valid move found, then stalemate
     }
 
-
-
     /*
     TODO: Helper method for determining if a piece can be attacked if it were at some position.
     This could probably be made as a recursive algorithm that disperses from an origin.
@@ -430,8 +426,6 @@ public class ChessModel extends GameModel {
     Check the locations where a Knight that could attack the origin may be:
     return true if there is a knight on the opposing team at one of those locations
      */
-
-
 
     public boolean isCheckmate(long ownerID) {
         ChessPiece[] ourPieces;
@@ -501,7 +495,7 @@ public class ChessModel extends GameModel {
         return true;
     }
 
-    public boolean isKingUnderAttack(long ownerID) {
+    protected boolean isKingUnderAttack(long ownerID) {
         ChessPiece[] ourPieces;
         if (TEAM_1 == ownerID) {
             ourPieces =  whitePieceArray;
@@ -536,7 +530,7 @@ public class ChessModel extends GameModel {
      * @param ownerID ID of team which would be defending
      * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
      */
-    public boolean isUnderAttack(int row, int col, long ownerID) {
+    protected boolean isUnderAttack(int row, int col, long ownerID) {
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
             opponentPieces =  whitePieceArray;
@@ -559,7 +553,7 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    public boolean isDraw() {
+    protected boolean isDraw() {
         //talk about this
         //offer a draw
         //3 move rep same piece
