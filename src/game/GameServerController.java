@@ -57,7 +57,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(model.getBoard(), players.current(), status);
+        return new GameState(model.getBoard(), players, status);
     }
 
     /**

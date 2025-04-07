@@ -150,6 +150,7 @@ public class ChessModel extends GameModel {
                                     else {
                                         return false;
                                     }
+
                                 }
                                 else {
                                         return false;
@@ -495,6 +496,7 @@ public class ChessModel extends GameModel {
         }else {
             opponentPieces = blackPieceArray;
         }
+
         for (ChessPiece piece : opponentPieces) {
             if (piece == NO_PIECE) {
                 continue;
@@ -502,6 +504,7 @@ public class ChessModel extends GameModel {
             if (piece instanceof King) {
                 continue;
             }
+
             if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
                 return true;
             }
@@ -510,6 +513,8 @@ public class ChessModel extends GameModel {
     }
 
     protected boolean isDraw() {
+        //talk about this
+        //offer a draw
         //3 move rep same piece
         //50 moves without capture or pawn move
         //if checkmate is impossible
@@ -520,28 +525,38 @@ public class ChessModel extends GameModel {
             //1pawn
             //3knight //
             //1bishop and 1knight //
+        int blackCount = 0;
+        int whiteCount = 0;
         int whiteKingCount = 0;
         int blackKingCount = 0;
         int whiteMinorPieceCount = 0;
         int blackMinorPieceCount = 0;
+
         for (ChessPiece piece : whitePieceArray) {
+            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
+                whiteCount++;
+            }
             if (piece instanceof King) {
                 whiteKingCount++;
-            } else if (piece instanceof Bishop || piece instanceof Knight) {
+            } else if (piece instanceof Bishop || piece instanceof Knight) {//what about rooks and queens and pawns
                 whiteMinorPieceCount++;
             }
         }
+
         for (ChessPiece piece : blackPieceArray) {
+            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
+                blackCount++;
+            }
             if (piece instanceof King) {
                 blackKingCount++;
             } else if (piece instanceof Bishop || piece instanceof Knight) {
                 blackMinorPieceCount++;
             }
         }
-        if (that == 0) {
+        if (whiteCount == 0 && blackCount == 0) {
             if (whiteKingCount == 1 && blackKingCount == 1) {//what
-                if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||
-                        (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) {
+                if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||//what if i have 2 knights
+                        (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) { //what if we both have 1 rook
                     return true;
                 }
             }
