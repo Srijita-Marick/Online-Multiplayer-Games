@@ -16,7 +16,7 @@ public class ELOCalculatorTest {
     private MatchInfo matchInfo;
 
     /**
-     * Set up the
+     * Set up the test variables for ELOCalculator class
      */
     @BeforeEach
     void setUp() {

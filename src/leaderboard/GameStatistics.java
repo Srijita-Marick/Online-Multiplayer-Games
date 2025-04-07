@@ -75,6 +75,10 @@ public class GameStatistics {
         return elo;
     }
 
+    /**
+     *
+     * @param newElo setting a new elo value for the player, throwing an exception for negative values.
+     */
     public void setELO(Integer newElo) {
         // updates a players elo
         if (newElo == null || newElo < 0) {
