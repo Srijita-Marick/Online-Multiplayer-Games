@@ -51,7 +51,11 @@ public class ChessServerController extends GameServerController {
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
         PlayerController player = players.current();
+        input.playerID();
+        if(input.action() instanceof OfferDraw){
 
+        }
+        // Ask about the playerID TURN BASED
         if(!chessModel.isCheckmate(player.ownerID())) {
             if(!chessModel.isStalemate()||! chessModel.isDraw()){
                 if (input.action() instanceof MovePiece) {
