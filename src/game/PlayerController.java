@@ -18,4 +18,8 @@ package game;
  *                 ownerID may be used to determine what piece should be placed when a player wants to place a piece.
  *                 </p>
  */
-public record PlayerController(int playerID, int ownerID) {}
+public record PlayerController(int playerID, int ownerID, boolean wantsToDraw) {
+    public PlayerController(int playerID, int ownerID){
+        this(playerID,ownerID,false);
+    }
+}

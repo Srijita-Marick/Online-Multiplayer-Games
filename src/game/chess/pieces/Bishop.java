@@ -1,14 +1,11 @@
 package game.chess.pieces;
-
 import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
-
 public class Bishop extends ChessPiece {
     public Bishop(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
     }
-
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
@@ -18,12 +15,10 @@ public class Bishop extends ChessPiece {
         if (piece == GameModel.NO_PIECE || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Bishop)) {
             return false;
         }
-
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
             return false;
         }
-
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
         if (deltaRow != deltaCol) {
