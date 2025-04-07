@@ -132,6 +132,12 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid password update request. All fields are required."));
                         }
                         break;
+                    case VerifyPasswordChange m:
+                        verifyPasswordChange(m.code());
+                        break;
+                    case VerifySignup m:
+                        verifySignup(m.code());
+                        break;
 
                     case UpdateUsername m:
                         String oldUsername = m.oldUsername();
@@ -350,6 +356,16 @@ public class ClientHandler implements Runnable {
             return true;
         }
         return false;
+    }
+
+    private void verifySignup(String code) {
+        // TODO: Verify the user's
+        // TODO: create account here
+    }
+
+    private void verifyPasswordChange(String code) {
+        // TODO: Verify the user's code
+        // TODO: change password here
     }
 
     /**

@@ -142,6 +142,24 @@ public class Client {
 
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
 
+    private boolean verifySignup(String code) {
+        sendMessage(new VerifySignup(code));
+        try {
+            return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private boolean verifyPasswordChange(String code) {
+        sendMessage(new VerifyPasswordChange(code));
+        try {
+            return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * User requests to log into the game system
      *
