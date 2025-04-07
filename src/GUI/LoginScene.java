@@ -37,9 +37,9 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (getParent().getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
-                int y = (getParent().getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
-                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
+                //int x = (getParent().getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
+                //int y = (getParent().getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
+                g.drawImage(backgroundImage.getImage(), 0, 0, getParent().getWidth(), getParent().getHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
         loginPanel.setBackground(CustomColor.DARK_BLUE_2);

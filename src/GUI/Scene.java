@@ -17,6 +17,7 @@ abstract class Scene extends JPanel {
 
             }
         });
+        setLayout(new GridLayout(1, 1));
     }
 
     /**

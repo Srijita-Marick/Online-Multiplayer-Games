@@ -33,7 +33,6 @@ abstract class GameScene extends Scene {
     protected final int SIDE_BORDER = 10;
 
     GameScene () {
-        // TODO fix colours to look nice
         this.add(gamePanel);
         gamePanel.setBorder(new MatteBorder(0, SIDE_BORDER, 0, SIDE_BORDER, CustomColor.DARK_BLUE_2));
 
