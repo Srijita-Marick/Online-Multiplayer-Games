@@ -16,6 +16,9 @@ import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
+import static networking.GameServerManager.SERVER_IP;
+import static networking.GameServerManager.SERVER_PORT;
+
 public class Client {
     private Socket socket;
     private ObjectInputStream streamReader;
@@ -36,6 +39,19 @@ public class Client {
             this.streamReader = new ObjectInputStream(socket.getInputStream());
         }
         catch (IOException e) {
+            closeEverything(socket, streamReader, streamWriter);
+        }
+    }
+
+    /**
+     * Construct a client network communicator with default network configurations.
+     */
+    public Client() {
+        try {
+            this.socket = new Socket(SERVER_IP, SERVER_PORT);
+            this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
+            this.streamReader = new ObjectInputStream(socket.getInputStream());
+        } catch (IOException e) {
             closeEverything(socket, streamReader, streamWriter);
         }
     }
