@@ -8,9 +8,11 @@ import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
@@ -262,6 +264,32 @@ public class ConnectFourServerController extends GameServerController {
         /*
         TODO: how to
          */
-        return null;
+        if (input.action() instanceof PlacePiece) {
+            placePiece( ((PlacePiece) input.action()).row(), ((PlacePiece) input.action()).col() );
+        } else if (input.action() instanceof ForfeitMatch){
+            forfeit();
+            status = GameStatus.WIN;
+
+            return
+        }
+        //  throw new IllegalArgumentException( "Invalid action " + input );
+//Parkers
+//        switch (input.action()) {
+//            case PlacePiece action:
+//                var player = input.playerID();
+//                var row = action.row();
+//                var col = action.col();
+//                placePiece(player, row, col);
+//                TicTacToeModel m = (TicTacToeModel) model;
+//                if (m.isWin(row, col)) {
+//                    status = GameStatus.WIN;
+//                    break;
+//                }
+//                players.next();
+//                break;
+//            default:
+              //  throw new IllegalArgumentException("Invalid action " + input);
+ //       }
+//        return getGameState();
     }
 }

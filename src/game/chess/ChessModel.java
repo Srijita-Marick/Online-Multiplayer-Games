@@ -108,7 +108,8 @@ public class ChessModel extends GameModel {
             if (bishop.isValid(startRow, startCol, toRow, toCol, this)) {
                 return super.movePiece(toRow, toCol, piece);
             }
-        } else if (piece instanceof King) {
+        }
+        else if (piece instanceof King) {
             King king = (King) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
@@ -191,14 +192,16 @@ public class ChessModel extends GameModel {
                     return false;
                 }
             }
-        } else if (piece instanceof Knight) {
+        }
+        else if (piece instanceof Knight) {
             Knight knight = (Knight) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (knight.isValid(startRow, startCol, toRow, toCol, this)) {
                 return  super.movePiece(toRow, toCol, piece);
             }
-        } else if (piece instanceof Pawn) {
+        }
+        else if (piece instanceof Pawn) {
             Pawn pawn = (Pawn) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
@@ -208,14 +211,16 @@ public class ChessModel extends GameModel {
                 checkPawnPromotion(pawn,toRow,toCol); //check for promotion now that the pawn has moved
                 return successMove; //true if move was successful, false otherwise
             }return false; //not a valid move if we get to this point
-        } else if (piece instanceof Queen) {
+        }
+        else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
             if (queen.isValid(startRow, startCol, toRow, toCol, this)) {
                 return super.movePiece(toRow, toCol, piece);
             }
-        } else if (piece instanceof Rook) {
+        }
+        else if (piece instanceof Rook) {
             Rook rook = (Rook) piece;
             int startCol = piece.getCol();
             int startRow = piece.getRow();
@@ -524,7 +529,8 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    public boolean isDraw() {//talk about this
+    public boolean isDraw() {
+        //talk about this
         //offer a draw
         //3 move rep same piece
         //50 moves without capture or pawn move
