@@ -35,8 +35,8 @@ The networking package encompasses all classes that create and communicate with 
 
 ## Contributors
 - Owen Hills      (owen.hills1@ucalgary.ca)
-- Rojina Dayhimi ()
-- Saw Daniel Aung Khant Moe ()
-- Dhruv Pujara ()
-- Henis Patel ()
-- Elina Pachhai ()
+- Rojina Dayhimi (rojina.dayhimi@ucalgary.ca)
+- Saw Daniel Aung Khant Moe (sawdanielaungkhant.m@ucalgary.ca)
+- Dhruv Pujara (dhruv.pujara1@ucalgary.ca)
+- Henis Patel (henis.patel@ucalgary.ca)
+- Elina Pachhai (elina.pachhai@ucalgary.ca)
