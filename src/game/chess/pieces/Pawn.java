@@ -67,11 +67,42 @@ public class Pawn extends ChessPiece {
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
             if (targetPiece == GameModel.NO_PIECE) {
-                //TODO En passant
-                //check if pawn beside us
-                // check if previous move was opposite team moving that pawn doubly (firstmove)
-                //attack into normal square and take that pawn beside us
-            }else{
+                ChessPiece rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
+                ChessPiece leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+                //get the square
+                boolean isLeft = false;
+                ChessPiece sidePiece;
+                if(leftPiece != GameModel.NO_PIECE){
+                    isLeft = true;
+                    sidePiece = leftPiece;
+
+                } else if (rightPiece != GameModel.NO_PIECE) {
+                    isLeft = false;
+                    sidePiece = rightPiece;
+                }
+                else{
+                    return false;
+                }
+                if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
+                    //CHECK FOR PREVIOUS MOVE BY PAWN TODO ENPASSANT
+                    //if(pawnMove twice)
+                    ChessPiece[] opponentPieces;
+                    if (TEAM_1 == targetPiece.getOwnerID()) {
+                        opponentPieces =  game.whitePieceArray;
+                    }else {
+                        opponentPieces = game.blackPieceArray;
+                    }
+                    for (int i = 0; i < opponentPieces.length; i++) {
+                        if (opponentPieces[i] == targetPiece) {
+                            if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
+                                opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            }
+            else{
                 if(targetPiece.getOwnerID() != this.getOwnerID()) {
                     return super.capture( startRow,startCol,endRow,endCol, game );
                 }
@@ -87,7 +118,6 @@ public class Pawn extends ChessPiece {
             default -> 0;
         };
     }
-
 
     //choose which piece they want
     private ChessPiece choosePromotionPiece(ChessPiece chosenPiece){
