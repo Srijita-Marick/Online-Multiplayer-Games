@@ -1,9 +1,9 @@
 package game.chess.pieces;
 
+import game.GameModel;
+import game.Piece;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
-
-import java.awt.*;
 
 public class Pawn extends ChessPiece {
 
@@ -23,33 +23,95 @@ public class Pawn extends ChessPiece {
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
+            return false;
+        }
+        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        //Talk about this
+        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Pawn)) {
+            return false;
+        }
+
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
 
         if (deltaCol != 0) {
-            return false;
-        }
+            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game);
+        } else {
+            if(game.getPieceAt((piece.getRow()+1), startCol)== GameModel.NO_PIECE){
+                int rankAdvancingDirection = getRankAdvancingDirection();
+                int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
 
-        int rankAdvancingDirection = getRankAdvancingDirection();
-        int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
+                if (isFirstMove()) {
+                    if(rankAdvancingDisplacement ==1){
+                        return true;
+                    }else if(targetPiece == GameModel.NO_PIECE){
+                        return (rankAdvancingDisplacement == 2);
+                    }else{
+                        return false;
 
-        if (isFirstMove()) {
-            return (rankAdvancingDisplacement == 1 || rankAdvancingDisplacement == 2);
+                    }                }
+                return (rankAdvancingDisplacement == 1);
+            } else{
+                return false;
+            }
         }
-        return (rankAdvancingDisplacement == 1);
     }
 
-    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol) {
+    protected boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
-        int fileChangingDistance = Math.abs(deltaCol);
+        int colChangingDistance = Math.abs(deltaCol);
+        if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
+            if (targetPiece == GameModel.NO_PIECE) {
+                ChessPiece rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
+                ChessPiece leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+                //get the square
+                boolean isLeft = false;
+                ChessPiece sidePiece;
+                if(leftPiece != GameModel.NO_PIECE){
+                    isLeft = true;
+                    sidePiece = leftPiece;
 
-        return (rankAdvancingDisplacement == 1 && fileChangingDistance == 1);
+                } else if (rightPiece != GameModel.NO_PIECE) {
+                    isLeft = false;
+                    sidePiece = rightPiece;
+                }
+                else{
+                    return false;
+                }
+                if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
+                    //CHECK FOR PREVIOUS MOVE BY PAWN TODO ENPASSANT
+                    //if(pawnMove twice)
+                    ChessPiece[] opponentPieces;
+                    if (TEAM_1 == targetPiece.getOwnerID()) {
+                        opponentPieces =  game.whitePieceArray;
+                    }else {
+                        opponentPieces = game.blackPieceArray;
+                    }
+                    for (int i = 0; i < opponentPieces.length; i++) {
+                        if (opponentPieces[i] == targetPiece) {
+                            if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
+                                opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            }
+            else{
+                if(targetPiece.getOwnerID() != this.getOwnerID()) {
+                    return super.capture( startRow,startCol,endRow,endCol, game );
+                }
+            }
+        }
+        return false;
     }
 
-    public int getRankAdvancingDirection() {
+    private int getRankAdvancingDirection() {
         return switch ((int) getOwnerID()) {
             case (int) ChessPiece.TEAM_1 -> -1;
             case (int) ChessPiece.TEAM_2 -> 1;
@@ -57,53 +119,9 @@ public class Pawn extends ChessPiece {
         };
     }
 
-//    @Override
-//    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-//        if (!game.isValidCoordinate(endRow, endCol)) {
-//            return false;
-//        }
-//
-//        int deltaRow = endRow - startRow;
-//        int deltaCol = endCol - startCol;
-//        int rankAdvancingDirection = getRankAdvancingDirection();
-//        int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
-//        int fileChangingDistance = Math.abs(deltaCol);
-//
-//        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-//
-//        if (fileChangingDistance == 0) {
-//            if (rankAdvancingDisplacement == 1 && targetPiece == null) {
-//                return !game.isKingUnderAttack(this.getOwnerID());
-//            }
-//            if (rankAdvancingDisplacement == 2 && isFirstMove() && targetPiece == null &&
-//                    game.getPieceAt(startRow + rankAdvancingDirection, startCol) == null) {
-//                return !game.isKingUnderAttack( this.getOwnerID());
-//            }
-//        }
-//
-//        if (rankAdvancingDisplacement == 1 && fileChangingDistance == 1 && targetPiece != null &&
-//                targetPiece.getOwnerID() != this.getOwnerID()) {
-//            return !game.isKingUnderAttack( this.getOwnerID());
-//        }
-//
-//        return false;
-//    }
-
-    @Override
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValidAttackPattern(startRow, startCol, endRow, endCol)) {
-            return false;
-        }
-
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
-            return false;
-        }
-
-        return !game.isKingUnderAttack( this.getOwnerID());
-    }
     //choose which piece they want
-    private ChessPiece choosePromotionPiece(ChessPiece chosenPiece){ //promotion is now handled according to which piece the gui gives
+    private ChessPiece choosePromotionPiece(ChessPiece chosenPiece){
+        //promotion is now handled according to which piece the gui gives
         //choose a piece
         return switch (chosenPiece) {
             case Queen q -> new Queen(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());

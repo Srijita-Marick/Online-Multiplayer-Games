@@ -113,7 +113,8 @@ public class ChessModel extends GameModel {
                     return true;
                 }
             }
-        } else if (piece instanceof King) {
+        }
+        else if (piece instanceof King) {
             King king = (King) piece;
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
@@ -196,14 +197,16 @@ public class ChessModel extends GameModel {
                     return false;
                 }
             }
-        } else if (piece instanceof Knight) {
+        }
+        else if (piece instanceof Knight) {
             Knight knight = (Knight) piece;
             if (knight.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
                     return true;
                 }
             }
-        } else if (piece instanceof Pawn) {
+        }
+        else if (piece instanceof Pawn) {
             Pawn pawn = (Pawn) piece;
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
                 //do the pawn move firstly so that promotion check can be executed
@@ -214,14 +217,16 @@ public class ChessModel extends GameModel {
                     return true;
                 }
             }return false; //not a valid move if we get to this point
-        } else if (piece instanceof Queen) {
+        }
+        else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
             if (queen.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
                     return true;
                 }
             }
-        } else if (piece instanceof Rook) {
+        }
+        else if (piece instanceof Rook) {
             Rook rook = (Rook) piece;
             if (rook.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
@@ -554,7 +559,8 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    public boolean isDraw() {//talk about this
+    public boolean isDraw() {
+        //talk about this
         //offer a draw
         //3 move rep same piece
         //50 moves without capture or pawn move
