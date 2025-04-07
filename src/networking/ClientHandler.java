@@ -9,6 +9,7 @@ import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
 import profile.ProfileSettings;
+import profile.UserAuthentication;
 
 import static networking.AbstractDatabaseManager.*;
 
@@ -365,7 +366,15 @@ public class ClientHandler implements Runnable {
     private boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
         // TODO: Verify the user's
         // TODO: create account here
-        return true;
+        if (UserAuthentication.verify2FA(user, code)){
+            boolean result = UserAuthentication.signup(email, password, user, confirmPass);
+            if (result){
+                manager.registerLoggedInUser(ID, this);
+            }else {
+                return false;
+            }
+        }
+        return false;
     }
 
     /**

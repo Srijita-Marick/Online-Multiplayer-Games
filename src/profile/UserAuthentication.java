@@ -222,7 +222,7 @@ public class UserAuthentication {
 
     /*
      * Method updates the number of login attempts
-     * @param username - user that is attempting to login
+     * @param username - user that is attempting to logign
      */
     private static void updateLoginAttempts(String username) {
         int attempts = loginAttempts.getOrDefault(username, 0) + 1;
