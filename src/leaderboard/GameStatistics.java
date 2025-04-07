@@ -29,7 +29,7 @@ public class GameStatistics {
         this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
         this.timePlayed = matchDB.getTimePlayed(accountID, game);
         this.friendIDs = new ArrayList<>();
-        for (var ID : profileDB.getFriendList(accountID)) {
+        for (int ID : profileDB.getFriendList(accountID)) {
             this.friendIDs.add(ID);
         }
     }

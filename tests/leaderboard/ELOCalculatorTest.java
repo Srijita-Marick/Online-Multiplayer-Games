@@ -15,14 +15,17 @@ public class ELOCalculatorTest {
     private GameStatistics player2;
     private MatchInfo matchInfo;
 
+    /**
+     * Set up the
+     */
     @BeforeEach
     void setUp() {
         // initialize ELOCalculator
         eloCalculator = new ELOCalculator(Game.Chess);
 
         // initialize database managers
-        var matchDB = new MatchDatabaseManager();
-        var profileDB = new ProfileDatabaseManager();
+        MatchDatabaseManager matchDB = new MatchDatabaseManager();
+        ProfileDatabaseManager profileDB = new ProfileDatabaseManager();
 
         // create GameStats
         player1 = new GameStatistics(1, Game.Chess, matchDB, profileDB);

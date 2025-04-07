@@ -25,7 +25,7 @@ public class Leaderboard {
      */
     public Leaderboard(int accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        var players = getAllPlayerIDs();
+        int[] players = getAllPlayerIDs();
         playerStats = new ArrayList<>();
         for (int player : players) {
             playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?
@@ -64,7 +64,7 @@ public class Leaderboard {
      * to just return an ArrayList of the players that fit the sort and filter.
      */
     public Leaderboard getFilteredByFriends() {
-        var output = new ArrayList<>(playerStats);
+        ArrayList<GameStatistics> output = new ArrayList<>(playerStats);
         output.removeIf((stats) -> !stats.isFriend(accountID));
         return new Leaderboard(accountID, output);
     }
