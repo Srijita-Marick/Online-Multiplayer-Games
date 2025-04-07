@@ -2,6 +2,7 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
@@ -62,6 +63,7 @@ public class GameLibraryScene extends Scene {
         int buttonSize = (int) (this.getHeight() * 0.0925);
 
         libraryButton = createSquareButton("Library", buttonSize, buttonSize);
+        libraryButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
         homepageButton = createSquareButton("Homepage", buttonSize, buttonSize);
         socialButton = createSquareButton("Social", buttonSize, buttonSize);
         settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
@@ -139,7 +141,7 @@ public class GameLibraryScene extends Scene {
     private ImageIcon getButtonImage(String fileName, int width, int height) {
             ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
             ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
-        return resized;
+            return resized;
     }
 
 
@@ -169,6 +171,34 @@ public class GameLibraryScene extends Scene {
             public void componentResized(ComponentEvent e) {
                 resizeComponents();
                 assignImages();
+            }
+        });
+
+        libraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                swapScene(Window.GAME_LIBRARY);
+            }
+        });
+
+        homepageButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                swapScene(Window.PROFILE_HOME);
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                swapScene(Window.PROFILE_SOCIAL);
+            }
+        });
+
+        settingsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                swapScene(Window.PROFILE_SETTINGS);
             }
         });
     }
