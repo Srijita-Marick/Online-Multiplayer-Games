@@ -480,15 +480,20 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
      * method for removing a player from the database
      * @param playerID: the player that needs to be removed
      */
-    public static void removePlayerProfile(int playerID){
-        removePlayerFromFile("src/networking/database/player_profile_info.csv", playerID);
-        removePlayerFromFile("src/networking/database/player_game_stats.csv", playerID);
-        removePlayerFromFile("src/networking/database/player_match_history.csv", playerID);
-        removePlayerFromFile("src/networking/database/friend_requests.csv", playerID);
-        removePlayerFromFile("src/networking/database/block_history.csv", playerID);
-        removePlayerFromFile("src/networking/database/player_notifications.csv", playerID);
+    public static int removePlayerProfile(int playerID) {
+        try {
+            removePlayerFromFile("src/networking/database/player_profile_info.csv", playerID);
+            removePlayerFromFile("src/networking/database/player_game_stats.csv", playerID);
+            removePlayerFromFile("src/networking/database/player_match_history.csv", playerID);
+            removePlayerFromFile("src/networking/database/friend_requests.csv", playerID);
+            removePlayerFromFile("src/networking/database/block_history.csv", playerID);
+            removePlayerFromFile("src/networking/database/player_notifications.csv", playerID);
+            return 1;
+        } catch (RuntimeException e) {
+            System.out.println("Error removing player profile: " + e.getMessage());
+            return -1;
+        }
     }
-
     /**
      * a method that rewrites the file for removing a player
      * @param filename: the file that the player needs to be removed from

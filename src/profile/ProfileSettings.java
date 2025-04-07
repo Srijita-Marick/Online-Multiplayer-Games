@@ -301,35 +301,55 @@ public class ProfileSettings {
     public boolean deleteProfile(int userId, String currentPassword) {
         String storedHashedPassword;
         String storedSalt;
+
+        // Retrieve the stored password and salt.
         try {
-            // Retrieve the stored password and salt.
             storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
             storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
             System.out.println("Error retrieving stored password: " + e.getMessage());
             return false;
         }
+
         // Verify the current password.
         if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
             System.out.println("Incorrect password.");
             return false;
         }
-        // Delete the profile record and, if successful, log out.
 
-        if (AbstractDatabaseManager.playerExists(userId)){
-            for (int friendId: profileDatabaseManager.getFriendList(userId)){
-                profileDatabaseManager.removeFriend(friendId,userId);
-            }
-            for (int blockId: profileDatabaseManager.getBlockedBy(userId)){
-                profileDatabaseManager.removeHasBlocked(blockId,userId);
-            }
-            for (int blockId: profileDatabaseManager.getHasBlocked(userId)){
-                profileDatabaseManager.removeBlockedBy(blockId,userId);
-            }
-            return true;
+        // Check if the player exists.
+        if (!AbstractDatabaseManager.playerExists(userId)) {
+            System.out.println("Player with id " + userId + " does not exist.");
+            return false;
         }
-        return false;
+
+        // Remove friend and block relationships with error handling.
+        try {
+            for (int friendId : profileDatabaseManager.getFriendList(userId)) {
+                profileDatabaseManager.removeFriend(friendId, userId);
+            }
+            for (int blockId : profileDatabaseManager.getBlockedBy(userId)) {
+                profileDatabaseManager.removeHasBlocked(blockId, userId);
+            }
+            for (int blockId : profileDatabaseManager.getHasBlocked(userId)) {
+                profileDatabaseManager.removeBlockedBy(blockId, userId);
+            }
+        } catch (Exception e) {
+            System.out.println("Error while removing relationships: " + e.getMessage());
+            return false;
+        }
+
+        // Delete the player profile.
+        int deletionResult = AbstractDatabaseManager.removePlayerProfile(userId);
+        if (deletionResult == 1) {
+            System.out.println("Profile successfully deleted.");
+            return true;
+        } else {
+            System.out.println("Error: Failed to remove player profile from database.");
+            return false;
+        }
     }
+
 
     /**
      * Method 6: Edit Avatar – Validates and updates the user's avatar selection.
