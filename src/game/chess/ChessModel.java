@@ -258,11 +258,11 @@ public class ChessModel extends GameModel {
     //implement a check promotation that will be called in move for a pawn
     public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
-            ChessPiece chosenPiece= getPromotionChoice(); // Get the piece type from GUI
+            ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
             pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
             /// I should update the team array with a new piece at the place of the pawn
             //get the promoted piece
-            ChessPiece promotedPiece= (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
+            ChessPiece promotedPiece = (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
 
             //Determine array that should be updated based on the team of the pawn
             ChessPiece[] teamPieces = pawn.getOwnerID()==TEAM_1 ? whitePieceArray : blackPieceArray;
@@ -270,6 +270,7 @@ public class ChessModel extends GameModel {
             //find the pawn's index and replace it
             for (int i = 0; i < teamPieces.length; i++) {//loop through array
                 if (teamPieces[i]==pawn){ //check for this pawn
+                    //TODO test is that pawn is the right pawn and not just the first pawn in the team array list, due to compaire
                     teamPieces[i] = promotedPiece; //replace the pawn with the new piece
                     break;  //stop once pawn has been found and replaced
                 }
@@ -559,12 +560,12 @@ public class ChessModel extends GameModel {
         //50 moves without capture or pawn move
         //if checkmate is impossible
             //a team must at least
-            //2bishops
+            //2bishops //
             //1rook
             //queen
             //1pawn
             //3knight
-            //1bishop and 1knight
+            //1bishop and 1knight //
         int whiteKingCount = 0;
         int blackKingCount = 0;
         int whiteMinorPieceCount = 0;
@@ -573,7 +574,7 @@ public class ChessModel extends GameModel {
         for (ChessPiece piece : whitePieceArray) {
             if (piece instanceof King) {
                 whiteKingCount++;
-            } else if (piece instanceof Bishop || piece instanceof Knight) {//what about rooks and queens
+            } else if (piece instanceof Bishop || piece instanceof Knight) {//what about rooks and queens and pawns
                 whiteMinorPieceCount++;
             }
         }
@@ -587,12 +588,11 @@ public class ChessModel extends GameModel {
         }
 
         if (whiteKingCount == 1 && blackKingCount == 1) {//what
-            if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||
+            if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||//what if i have 2 knights
                     (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) { //what if we both have 1 rook
                 return true;
             }
         }
-
         return false;
     }
 
