@@ -23,11 +23,18 @@ public class GameServerManager extends AbstractNetworkManager{
     private QueueDatabaseManager queueDb = new QueueDatabaseManager();
     private MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
 
+    /**
+     * Constructor for GameServerManager.
+     * @param serverSocket the server socket used for accepting client connections.
+     */
     public GameServerManager(ServerSocket serverSocket) {  // Constructor
         super();
         this.serverSocket = serverSocket;
     }
 
+    /**
+     * Starts the game server, accepting client connections in a loop.
+     */
     public void startServer() {
         try {
             while(!serverSocket.isClosed()){
@@ -45,6 +52,9 @@ public class GameServerManager extends AbstractNetworkManager{
         }
     }
 
+    /**
+     * Stops the game server by closing the server socket.
+     */
     public void stopServer() {
         try{
             if (serverSocket != null) {
@@ -56,6 +66,11 @@ public class GameServerManager extends AbstractNetworkManager{
         }
     }
 
+    /**
+     * Main method to start the game server.
+     * @param args command line arguments.
+     * @throws IOException if the server socket cannot be created.
+     */
     public static void main(String[] args) throws IOException {
         ServerSocket serverSocket = new ServerSocket(12345);
         GameServerManager server = new GameServerManager(serverSocket);
@@ -65,6 +80,11 @@ public class GameServerManager extends AbstractNetworkManager{
         server.startServer();
     }
 
+    /**
+     * Registers a client as logged in.
+     * @param playerID the player's ID.
+     * @param handler the ClientHandler for the player.
+     */
     protected void registerLoggedInUser(int playerID, ClientHandler handler) {
         // TODO: Remove this when integrating actual authentication
         loggedInClients.put(playerID++, handler);
@@ -75,10 +95,20 @@ public class GameServerManager extends AbstractNetworkManager{
 //        loggedInClients.put(playerID, handler);
     }
 
+    /**
+     * Removes a client handler from the logged in clients list.
+     * @param clientID the client's ID.
+     */
     protected void removeClientHandler(int clientID) {
         loggedInClients.remove(clientID);
     }
 
+    /**
+     * Requests a match for a player in a specific game.
+     * @param playerID the player's ID.
+     * @param game the game for which the match is requested.
+     * @return true if a match was found and started, false otherwise.
+     */
     public boolean requestMatch(int playerID, Game game) {
         var controller = matchMaker.findMatch(playerID, game);
         if (controller == null) {
@@ -96,6 +126,7 @@ public class GameServerManager extends AbstractNetworkManager{
         new Match(controller, clients);
         return true;
     }
+
 
     public void hostMatch(Game game, int playerID) {
         matchMaker.hostMatch(playerID, game);
@@ -137,7 +168,6 @@ public class GameServerManager extends AbstractNetworkManager{
             }
         }
     }
-
 
     public void deregisterChallenge(MatchChallenge m) {
         matchMaker.unregisterChallenge(m);
