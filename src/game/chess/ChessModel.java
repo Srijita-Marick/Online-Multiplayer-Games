@@ -513,55 +513,70 @@ public class ChessModel extends GameModel {
     }
 
     protected boolean isDraw() {
-        //talk about this
-        //offer a draw
-        //3 move rep same piece
-        //50 moves without capture or pawn move
-        //if checkmate is impossible
-            //a team must at least
-            //2bishops //
-            //1rook
-            //queen
-            //1pawn
-            //3knight //
-            //1bishop and 1knight //
-        int blackCount = 0;
-        int whiteCount = 0;
         int whiteKingCount = 0;
         int blackKingCount = 0;
-        int whiteMinorPieceCount = 0;
-        int blackMinorPieceCount = 0;
 
+        int whiteKnights = 0;
+        int blackKnights = 0;
+
+        int whiteBishopWhite = 0;
+        int whiteBishopBlack = 0;
+        int blackBishopWhite = 0;
+        int blackBishopBlack = 0;
+
+        int whiteOtherPieces = 0;
+        int blackOtherPieces = 0;
+
+
+        // for white
         for (ChessPiece piece : whitePieceArray) {
-            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
-                whiteCount++;
-            }
             if (piece instanceof King) {
                 whiteKingCount++;
-            } else if (piece instanceof Bishop || piece instanceof Knight) {//what about rooks and queens and pawns
-                whiteMinorPieceCount++;
+            } else if (piece instanceof Knight) {
+                whiteKnights++;
+            } else if (piece instanceof Bishop) {
+                int color = (piece.getRow() + piece.getCol()) % 2;
+                if (color == 0) {
+                    whiteBishopWhite++;
+                } else {
+                    whiteBishopBlack++;
+                }
+            } else if (piece instanceof Queen || piece instanceof Rook || piece instanceof Pawn) {
+                whiteOtherPieces++;
             }
         }
 
         for (ChessPiece piece : blackPieceArray) {
-            if (piece instanceof Queen || piece instanceof Pawn || piece instanceof Rook) {
-                blackCount++;
-            }
             if (piece instanceof King) {
                 blackKingCount++;
-            } else if (piece instanceof Bishop || piece instanceof Knight) {
-                blackMinorPieceCount++;
-            }
-        }
-        if (whiteCount == 0 && blackCount == 0) {
-            if (whiteKingCount == 1 && blackKingCount == 1) {//what
-                if ((whiteMinorPieceCount == 0 && blackMinorPieceCount == 0) ||//what if i have 2 knights
-                        (whiteMinorPieceCount == 1 && blackMinorPieceCount == 1)) { //what if we both have 1 rook
-                    return true;
+            } else if (piece instanceof Knight) {
+                blackKnights++;
+            } else if (piece instanceof Bishop) {
+                int color = (piece.getRow() + piece.getCol()) % 2;
+                if (color == 0) {
+                    blackBishopWhite++;
+                } else {
+                    blackBishopBlack++;
                 }
+            } else if (piece instanceof Queen || piece instanceof Rook || piece instanceof Pawn) {
+                blackOtherPieces++;
             }
         }
-        return false;
+
+        boolean whiteInsufficient = (
+
+        );
+
+        boolean blackInsufficient = (
+
+        );
+
+        boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
+
+
+        boolean drawByFiftyMOveRule = false;
+        boolean drawByThreefoldRepetition = false;
+        return drawByInsufficientMaterial || drawByFiftyMOveRule || drawByThreefoldRepetition;
     }
     public long getOpponentOwnerID(long ownerID) {
         if (ownerID == TEAM_1) {
