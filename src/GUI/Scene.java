@@ -21,27 +21,30 @@ abstract class Scene extends JPanel {
     }
 
     /**
-     * Gets the dimension of the application window. (when JFrame)
-     * @return the size of the content pane of the top level JFrame.
+     * Get access to the top level of the application.
+     * @return a reference to the top level of the application.
      */
-    protected Dimension getTopLevelAncestorDimension() {
-        JFrame ancestor = (JFrame) getTopLevelAncestor();
-        Container c = ancestor.getContentPane();
-        return c.getSize();
+    protected App getApp() {
+        return (App) getTopLevelAncestor();
     }
 
     /**
-     * Call this method to swap to one of the other scenes.
+     * Gets the size of the top level of the application.
+     * @return a Dimension object which is the size of the top level of the application.
+     */
+    protected Dimension getAppSize() {
+        return getApp().getSize();
+    }
+
+    /**
+     * Call this method to show/swap scenes.
      * <br>
      * This method should be used in some action listener. E.g., for a button or keyboard input.
-     * @param title a String constant representing the title of the scene to swap to.
-     *              <br>(Use constants declared in Window)
+     * @param title the title of the scene to swap to
+     *              <br> (refer to constant Strings declared in the top level of the application)
      */
-    protected void swapScene(String title) {
-        JFrame parent = (JFrame) getTopLevelAncestor();
-        Container c = parent.getContentPane();
-        CardLayout cl = (CardLayout) c.getLayout();
-        cl.show(c, title);
+    protected void showScene(String title) {
+        getApp().showScene(title);
     }
 
     /**

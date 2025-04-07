@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
-import static GUI.Window.CURRENT_AVATAR;
+import static GUI.App.CURRENT_AVATAR;
 
 public class AvatarSelectScene extends Scene {
     private JPanel avatarScenePanel;
