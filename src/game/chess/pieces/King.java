@@ -8,7 +8,7 @@ public class King extends ChessPiece {
     public King(int x, int y, char symbol, long ownerID) {
         super( x, y, symbol, ownerID );
     }
-    public boolean hasMove = false;
+    public boolean hasMoved = false;
 
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
@@ -24,9 +24,10 @@ public class King extends ChessPiece {
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
             }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
+                hasMoved = true;
                 return super.capture(startRow, startCol, endRow, endCol, game);
             }else {
-                hasMove = true;
+                hasMoved = true;
                 return true;
             }
         }

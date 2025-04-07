@@ -570,7 +570,7 @@ public class ChessModel extends GameModel {
             //1rook
             //queen
             //1pawn
-            //3knight
+            //3knight //
             //1bishop and 1knight //
         int whiteKingCount = 0;
         int blackKingCount = 0;
