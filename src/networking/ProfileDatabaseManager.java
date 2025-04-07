@@ -1,6 +1,7 @@
 package networking;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class ProfileDatabaseManager extends AbstractDatabaseManager{
@@ -398,5 +399,55 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         setFriendsRequests(playerID1, newRequestsList);
         return 1;
+    }
+
+    public String[] getNotifications(int playerID){
+        String[] notifsConcat = readDatabaseFileForPlayerID("src/networking/database/player_notifications.csv", playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS);
+        if (notifsConcat.length == 1){
+            String[] notifications = notifsConcat[0].split("-");
+            if (notifications.length > 0) {
+                return notifications;
+            }
+        }
+        return new String[0];
+    }
+
+    public int setNotifications(int playerID, String[] notifications){
+        String filename = "src/networking/database/player_notifications.csv";
+        String notifsConcat = String.join("-", notifications);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_NOTIFICATIONS,notifsConcat,1);
+    }
+
+    public int addNotification(int playerID, String notification){
+        String[] notifications = getNotifications(playerID);
+        String filename = "src/networking/database/player_notifications.csv";
+        if (notifications.length > 0) {
+            if (notifications[0] != null) {
+                String[] newNotifications = new String[notifications.length+1];
+                for (int i = 0; i < notifications.length; i++) {
+                    newNotifications[i] = notifications[i];
+                }
+                newNotifications[newNotifications.length-1] = notification;
+                return setNotifications(playerID, newNotifications);
+            }
+        }
+        String[] newNotifications = new String[1];
+        newNotifications[0] = notification;
+        return setNotifications(playerID, newNotifications);
+    }
+
+    public int removeNotification(int playerID, String notification){
+        String[] notifications = getNotifications(playerID);
+        if (notifications.length > 0) {
+            ArrayList<String> newNotifsArray = new ArrayList<>();
+            for (int i = 0; i < notifications.length; i++) {
+                if (!notifications[i].equals(notification)) {
+                    newNotifsArray.add(notifications[i]);
+                }
+            }
+            String[] newNotifications = newNotifsArray.toArray(new String[newNotifsArray.size()]);
+            setNotifications(playerID, newNotifications);
+        }
+        return -1;
     }
 }
