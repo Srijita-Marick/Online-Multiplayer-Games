@@ -5,22 +5,30 @@ import match_making.Game;
 import match_making.MatchChallenge;
 import match_making.MatchMaker;
 import match_making.MatchNotFoundException;
-
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
 import static networking.AbstractDatabaseManager.clearDatabase;
 
+/**
+ * GameServerManager manages client connections, match requests, hosting, joining,
+ * and challenge operations for the game server.
+ */
 public class GameServerManager extends AbstractNetworkManager{
+    /** Map of logged in client handlers keyed by player ID. */
     private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
+    /** The server socket used to accept client connections. */
     private ServerSocket serverSocket;
+    /** Manager for match database operations. */
     private MatchDatabaseManager matchDb = new MatchDatabaseManager();
+    /** Manager for profile database operations. */
     private ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+    /** Manager for queue database operations. */
     private QueueDatabaseManager queueDb = new QueueDatabaseManager();
+    /** The MatchMaker instance for handling match and challenge logic. */
     private MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
 
     /**
@@ -127,19 +135,39 @@ public class GameServerManager extends AbstractNetworkManager{
         return true;
     }
 
-
+    /**
+     * Hosts a match for a player in a specific game.
+     * @param game the game to be hosted.
+     * @param playerID the host player's ID.
+     */
     public void hostMatch(Game game, int playerID) {
         matchMaker.hostMatch(playerID, game);
     }
 
+    /**
+     * Unhosts a match for a player in a specific game.
+     * @param game the game for which the match is to be unhosted.
+     * @param playerID the player's ID.
+     */
     public void unhostMatch(Game game, int playerID) {
         matchMaker.unhostMatch(playerID, game);
     }
 
+    /**
+     * Retrieves a list of hosts for a specific game.
+     * @param game the game for which to retrieve hosts.
+     * @return an ArrayList of host identifiers.
+     */
     protected ArrayList<String> getHosts(Game game) {
         return matchMaker.getHosts(game);
     }
 
+    /**
+     * Joins an existing match for a player.
+     * @param game the game in which to join the match.
+     * @param playerID the ID of the joining player.
+     * @param hostID the host player's ID.
+     */
     public void joinMatch(Game game, int playerID, int hostID) {
         var controller = matchMaker.joinMatch(playerID, hostID, game);
         if (controller == null) {
@@ -157,6 +185,12 @@ public class GameServerManager extends AbstractNetworkManager{
         new Match(controller, players);
     }
 
+    /**
+     * Registers a challenge from one player to another for a specific game.
+     * @param game the game in which the challenge is issued.
+     * @param challengerID the ID of the challenging player.
+     * @param challengedID the ID of the player being challenged.
+     */
     // WE MIGHT DELETE THE GAME PARAMETER
     public void registerChallenge(Game game, int challengerID, int challengedID) {
         try {
@@ -169,10 +203,21 @@ public class GameServerManager extends AbstractNetworkManager{
         }
     }
 
+    /**
+     * Deregisters a challenge.
+     * @param m the MatchChallenge object representing the challenge.
+     */
     public void deregisterChallenge(MatchChallenge m) {
         matchMaker.unregisterChallenge(m);
     }
 
+    /**
+     * Accepts a challenge and starts a match between the challenger and the challenged.
+     * @param challenge the MatchChallenge to be accepted.
+     * @return true if the challenge was accepted and the match started successfully, false otherwise.
+     * @throws MatchNotFoundException if the match cannot be created.
+     * @throws IllegalStateException if one or both players are not online.
+     */
     public boolean acceptChallenge(MatchChallenge challenge) {
         GameServerController controller = matchMaker.acceptChallenge(challenge);
         if (controller == null) {
