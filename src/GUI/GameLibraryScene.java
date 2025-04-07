@@ -66,6 +66,8 @@ public class GameLibraryScene extends Scene {
         socialButton = createSquareButton("Social", buttonSize, buttonSize);
         settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
 
+        System.out.println(libraryButton.getWidth());
+
         buttonPanel.add(libraryButton);
         buttonPanel.add(homepageButton);
         buttonPanel.add(socialButton);
@@ -76,11 +78,11 @@ public class GameLibraryScene extends Scene {
         searchPanel.setBackground(CustomColor.BLUE_2);
 
         gameSearchArea.setBackground(CustomColor.WHITE_1);
-        gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        gameSearchArea.setFont(new Font("", Font.PLAIN, 30));
 
         gamesPanel.setBackground(CustomColor.BLUE_1);
         gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
-        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
+        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
 
         // Create buttons for the gamesPanel
         for (String name: gameNames) {
@@ -114,7 +116,6 @@ public class GameLibraryScene extends Scene {
         JButton button = new JButton();
         button.setName(name);
         button.setFocusable(false);
-
         return button;
     }
 
@@ -124,20 +125,21 @@ public class GameLibraryScene extends Scene {
             socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
             homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
             libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
                 button.setIcon(getButtonImage( button.getName() + ".png", button.getWidth(), button.getHeight()));
             }
 
         } catch (Exception e) {
-            System.out.println("Button too small");
+            System.out.println(e);
         }
     }
 
     private ImageIcon getButtonImage(String fileName, int width, int height) {
             ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
             ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
-            return resized;
+        return resized;
     }
 
 
@@ -152,6 +154,8 @@ public class GameLibraryScene extends Scene {
                 button.revalidate();
             }
         }
+
+        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
     }
 
 
