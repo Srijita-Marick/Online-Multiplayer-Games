@@ -199,7 +199,7 @@ public class CreateAccountScene extends Scene {
 
         backButton.addActionListener(e -> {
             System.out.println("Back button clicked");
-            swapScene(Window.LOGIN);
+            showScene(Window.LOGIN);
         });
     }
 

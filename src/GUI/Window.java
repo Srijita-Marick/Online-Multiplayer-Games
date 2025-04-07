@@ -57,9 +57,16 @@ public class Window extends JFrame {
         add(new ConnectFourScene(), CONNECT_FOUR);
         add(test, TEST);
 
-        SCENES.show(getContentPane(), LOGIN);
+        showScene(LOGIN);
 
         this.setVisible(true);
     }
 
+    /**
+     * A method to use for swapping to other scenes in the application.
+     * @param title the title of the scene to swap to <br> (refer to constant Strings)
+     */
+    public void showScene(String title) {
+        SCENES.show(getContentPane(), title);
+    }
 }
