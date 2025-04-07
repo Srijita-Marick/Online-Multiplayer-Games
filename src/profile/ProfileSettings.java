@@ -179,7 +179,7 @@ public class ProfileSettings {
             return false;
         }
         // Check if the new username is unique.
-        if (!AbstractDatabaseManager.isUsernameUnique(playerID, newUserName)) {
+        if (!AbstractDatabaseManager.isUsernameUnique(newUserName)) {
             return false;
         }
         // Update the username in the database and return the success status.
@@ -209,7 +209,7 @@ public class ProfileSettings {
             return false;
         }
         // Check if the email is unique.
-        if (!AbstractDatabaseManager.isEmailUnique(playerID, newEmail)) {
+        if (!AbstractDatabaseManager.isEmailUnique(newEmail)) {
             return false;
         }
         // If no verification code is provided, generate one and send it.
