@@ -41,7 +41,7 @@ public abstract class ChessPiece extends Piece {
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
+        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
             return false;
         }
         ChessPiece[] opponentPieces;
