@@ -164,11 +164,13 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 if (!playerFound) {
                     return -1;
                 }
-                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-                    System.out.println("File updated successfully.");
-                } else {
-                    System.out.println("Error updating file.");
-                }
+                inputFile.delete();
+                tempFile.renameTo(inputFile);
+//                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+//                    System.out.println("File updated successfully.");
+//                } else {
+//                    System.out.println("Error updating file.");
+//                }
             }
             return 1;
         }finally {
@@ -214,11 +216,13 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
                 if (!matchFound) {
                     return -1;
                 }
-                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-                    System.out.println("File updated successfully.");
-                } else {
-                    System.out.println("Error updating file.");
-                }
+                inputFile.delete();
+                tempFile.renameTo(inputFile);
+//                if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+//                    System.out.println("File updated successfully.");
+//                } else {
+//                    System.out.println("Error updating file.");
+//                }
             }
             return 1;
         }finally {
@@ -517,11 +521,13 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
             if (!playerFound) {
                 throw new RuntimeException("Could not find player with id " + playerID);
             }
-            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
-                System.out.println("File updated successfully.");
-            } else {
-                System.out.println("Error updating file.");
-            }
+            inputFile.delete();
+            tempFile.renameTo(inputFile);
+//            if (inputFile.delete() && tempFile.renameTo(inputFile)) {
+//                System.out.println("File updated successfully.");
+//            } else {
+//                System.out.println("Error updating file.");
+//            }
         }finally {
             writeLock.unlock();
         }
@@ -598,12 +604,14 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         File newFile = new File("src/networking/database/temp.csv");
         try {
             newFile.createNewFile();
-            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
-                System.out.println("File cleared.");
-            }
-            else{
-                System.out.println("Error clearing file.");
-            }
+            fileToClear.delete();
+            newFile.renameTo(fileToClear);
+//            if(fileToClear.delete() && newFile.renameTo(fileToClear)) {
+//                System.out.println("File cleared.");
+//            }
+//            else{
+//                System.out.println("Error clearing file.");
+//            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -673,7 +681,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
         File backupFile = new File(backupFileName);
         if (backupFile.exists()) {
             if (fileToRestore.delete() && backupFile.renameTo(fileToRestore)) {
-                System.out.println("File restored.");
+//                System.out.println("File restored.");
             }
         }
         else{

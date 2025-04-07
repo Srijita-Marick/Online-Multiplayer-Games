@@ -113,34 +113,6 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return -1;
     }
 
-    // WE ARE ASSUMING THE PRIVACY LEVEL WILL BE A STRING AS "LOW" "HIGH"... , MESSAGE NETWORKING IF WRONG
-    // COMMENTS FOR NOW IF WE EVER WANTED TO USE THEM.
-//    public static String getPrivacyLevel(int playerID) {
-//        String filename = "src/networking/database/player_profile_info.csv";
-//        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
-//            String line;
-//            while ((line = fileReader.readLine()) != null) {
-//                String[] values = line.split(","); // Split the string by comma
-//                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
-//                    fileReader.close();
-//                    return values[8];
-//                }
-//            }
-//            fileReader.close();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
-//        return "Privacy level not found";
-//    }
-//
-//    public static int setPrivacyLevel(int playerID, String privacyLevel) {
-//        String filename = "src/networking/database/player_profile_info.csv";
-//        if (privacyLevel != null) {
-//            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 8);
-//        }
-//        return -1;
-//    }
-
     //---------------------FRIENDS LIST------------------------
     /**
      * getter for player's friends
@@ -547,10 +519,13 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
      */
     public String[] getNotifications(int playerID){
         String[] notifsConcat = readDatabaseFileForPlayerID("src/networking/database/player_notifications.csv", playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS);
-        if (notifsConcat.length == 1){
-            String[] notifications = notifsConcat[0].split("-");
-            if (notifications.length > 0) {
-                return notifications;
+        String[] notifications = notifsConcat[1].split("-");
+        if (notifications.length > 0){
+            if (!notifications[0].equals("0") && !notifications[0].equals("null")) {
+                String[] notifList = new String[notifications.length];
+                for (int i = 0; i < notifications.length; i++){
+                    notifList[i] = notifications[i];
+                }return notifList;
             }
         }
         return new String[0];
@@ -562,9 +537,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
      * @return: -1 for unsuccessful process and 1 for successful
      */
     public int setNotifications(int playerID, String[] notifications){
-        String filename = "src/networking/database/player_notifications.csv";
-        String notifsConcat = String.join("-", notifications);
-        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_NOTIFICATIONS,notifsConcat,1);
+        if(notifications.length > 0) {
+            String filename = "src/networking/database/player_notifications.csv";
+            String notifsConcat = String.join("-", notifications);
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS, notifsConcat, 1);
+        }
+        return -1;
     }
     /**
      * adding a notification for a player
