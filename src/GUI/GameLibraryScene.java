@@ -41,7 +41,8 @@ public class GameLibraryScene extends Scene {
     /**
      * Initializes the base information of components
      */
-    private void initializeComponents() {
+    @Override
+    protected void initializeComponents() {
         gameLibraryPanel = new JPanel();
         gameLibraryPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         gameLibraryPanel.setBackground(CustomColor.BLUE_2);
@@ -112,7 +113,8 @@ public class GameLibraryScene extends Scene {
     /**
      * Adds specific listeners to certain swing items
      */
-    private void setupListeners() {
+    @Override
+    protected void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

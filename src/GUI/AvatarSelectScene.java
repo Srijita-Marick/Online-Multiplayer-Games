@@ -145,5 +145,21 @@ public class AvatarSelectScene extends Scene {
 
         return scrollPane;
     }
+
+    @Override
+    protected void initializeComponents() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
+
+    @Override
+    protected void setupListeners() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
 }
 

@@ -34,7 +34,8 @@ public class ProfileHomepageScene extends Scene {
         setupListeners();
     }
 
-    private void initializeComponents() {
+    @Override
+    protected void initializeComponents() {
         profileHomepagePanel = new JPanel();
         profileHomepagePanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileHomepagePanel.setBackground(CustomColor.BLUE_2);
@@ -143,7 +144,8 @@ public class ProfileHomepageScene extends Scene {
         return "This is my bio. :O";
     }
 
-    private void setupListeners() {
+    @Override
+    protected void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

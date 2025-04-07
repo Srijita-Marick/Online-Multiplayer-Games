@@ -38,7 +38,8 @@ public class CreateAccountScene extends Scene {
     /**
      * Initializes the base information of components
      */
-    private void initializeComponents() {
+    @Override
+    protected void initializeComponents() {
         createAccountPanel = new JPanel();
         createAccountPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         createAccountPanel.setBackground(NAVY_BLUE);
@@ -183,7 +184,8 @@ public class CreateAccountScene extends Scene {
     /**
      * Adds specific listeners to certain swing items
      */
-    private void setupListeners() {
+    @Override
+    protected void setupListeners() {
         createAccountButton.addActionListener(e -> {
             // TODO: Add account creation logic
             System.out.println("Create Account button clicked");

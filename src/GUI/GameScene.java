@@ -144,6 +144,22 @@ abstract class GameScene extends Scene {
         gameArea.add(botOfGame, BorderLayout.PAGE_END);
     }
 
+    @Override
+    protected void initializeComponents() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
+
+    @Override
+    protected void setupListeners() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
+
     /**
      * Adds a message to the chat section
      * @param message the message the player is sending

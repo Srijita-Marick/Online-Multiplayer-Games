@@ -35,7 +35,8 @@ public class ProfileSocialScene extends Scene {
     // TODO close this window if you move off the social scene with userSearchWindow.dispose(); may need to check if null in case it's not open
     // TODO consider error handling for opening up missing images
 
-    private void initializeComponents() {
+    @Override
+    protected void initializeComponents() {
         profileSocialPanel = new JPanel();
         profileSocialPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSocialPanel.setBackground(CustomColor.BLUE_2);
@@ -115,7 +116,8 @@ public class ProfileSocialScene extends Scene {
         this.add(profileSocialPanel);
     }
 
-    private void setupListeners() {
+    @Override
+    protected void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

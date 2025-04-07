@@ -17,7 +17,8 @@ public class ProfileSettingsScene extends Scene {
         setupListeners();
     }
 
-    private void initializeComponents() {
+    @Override
+    protected void initializeComponents() {
         profileSettingsPanel = new JPanel();
         profileSettingsPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSettingsPanel.setBackground(CustomColor.BLUE_2);
@@ -58,7 +59,8 @@ public class ProfileSettingsScene extends Scene {
         this.add(profileSettingsPanel);
     }
 
-    private void setupListeners() {
+    @Override
+    protected void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
