@@ -2,7 +2,9 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.IdentityHashMap;
 
 import leaderboard.Leaderboard;
 import match_making.Game;
@@ -10,6 +12,7 @@ import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
+import profile.Notification;
 
 import static networking.AbstractDatabaseManager.*;
 
@@ -67,6 +70,26 @@ public class ClientHandler implements Runnable {
         try {
             if (loggedIn) {
                 switch (message) {
+                    case FriendRequest m:
+                        if (m.userToFriend() != null) {
+//                            boolean success = makeFriendRequest(m.userToFriend());
+//                            sendMessage(new BooleanResponse(success));
+                        }
+                        else {
+                            sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
+                        }
+                        break;
+                    case GetFriendRequests m:
+//                        sendMessage(new ObjectResponse(getFriendRequests()));
+                        break;
+                    case AcceptFriendRequest m:
+//                        boolean success = acceptFriendRequest(m.notification());
+//                        sendMessage(new BooleanResponse(success));
+                        break;
+                    case DenyFriendRequest m:
+//                        boolean success = denyFriendRequest(m.notification());
+//                        sendMessage(new BooleanResponse(success));
+                        break;
                     case UpdateBio m:
                         String username = m.username();
                         String bio = m.bio();
@@ -246,9 +269,6 @@ public class ClientHandler implements Runnable {
 
                         if (loginUsername != null && loginPassword != null) {
                             boolean loginSuccess = userLogin(loginUsername, loginPassword);
-                            if (loginSuccess) {
-                                loggedIn = true;
-                            }
                             sendMessage(new BooleanResponse(loginSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
@@ -296,11 +316,13 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    public boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password) {
         // Calls authentication methods for login
         // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
         manager.registerLoggedInUser(ID, this);
+
+        loggedIn = true;
 
         return true;
     }
@@ -315,7 +337,7 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     // TODO: Done, just need merging to integrate
-    public boolean userRegister(String email, String password, String user, String confirmPass) {
+    private boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
         // TODO: Remove this code when actually integrating with authentication code
@@ -336,9 +358,9 @@ public class ClientHandler implements Runnable {
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
     // TODO: Done, just need merging to integrate
-    public boolean updateBio(String username, String newBio) {
+    private boolean updateBio(String username, String newBio) {
         // Call the profile update method for update bio
-        // boolean result = ProfileSettings.editBio(username, newBio);
+//        boolean result = ProfileSettings.editBio(username, newBio);
         return true;
     }
 
@@ -349,7 +371,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    public boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
         // Call the profile update method for update email
         // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
         return true;
@@ -363,7 +385,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    public boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
         // Call the profile update method for update password
         // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
         return true;
@@ -375,7 +397,7 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    public boolean updateUsername(String userId, String newUserName){
+    private boolean updateUsername(String userId, String newUserName){
         // Call the profile update method for update username
         // boolean result = ProfileSettings.editUsername(userId, newUsername);
         return true;
@@ -387,7 +409,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    public boolean updateAvatar(Integer userId, String newAvatar){
+    private boolean updateAvatar(Integer userId, String newAvatar){
         // Call the profile update method for update avatar
         // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
         return true;
