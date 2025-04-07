@@ -16,8 +16,8 @@ import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import static networking.GameServerManager.SERVER_IP;
-import static networking.GameServerManager.SERVER_PORT;
+import static networking.PlatformServerManager.SERVER_IP;
+import static networking.PlatformServerManager.SERVER_PORT;
 
 public class Client {
     private Socket socket;

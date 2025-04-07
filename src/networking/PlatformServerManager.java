@@ -15,10 +15,10 @@ import java.util.Map;
 import static networking.AbstractDatabaseManager.clearDatabase;
 
 /**
- * GameServerManager manages client connections, match requests, hosting, joining,
+ * PlatformServerManager manages client connections, match requests, hosting, joining,
  * and challenge operations for the game server.
  */
-public class GameServerManager extends AbstractNetworkManager {
+public class PlatformServerManager extends AbstractNetworkManager {
     /**
      * Port which the server is hosted on.
      */
@@ -55,7 +55,7 @@ public class GameServerManager extends AbstractNetworkManager {
      * @param port network port to host the server on
      * @throws IOException if an I/O error occurs when opening the server socket.
      */
-    public GameServerManager(int port) throws IOException {  // Constructor
+    public PlatformServerManager(int port) throws IOException {  // Constructor
         super();
         this.serverSocket = new ServerSocket(SERVER_PORT);
     }
@@ -64,7 +64,7 @@ public class GameServerManager extends AbstractNetworkManager {
      * Construct a server manager with default network configurations.
      * @throws IOException if an I/O error occurs when opening the server socket.
      */
-    public GameServerManager() throws IOException {
+    public PlatformServerManager() throws IOException {
         this(SERVER_PORT);
     }
 
@@ -74,11 +74,11 @@ public class GameServerManager extends AbstractNetworkManager {
      * @throws IOException if the server socket cannot be created.
      */
     public static void main(String[] args) throws IOException {
-        GameServerManager server;
+        PlatformServerManager server;
         if (args.length == 0) {
-            server = new GameServerManager(SERVER_PORT);
+            server = new PlatformServerManager(SERVER_PORT);
         } else if (args.length == 1) {
-            server = new GameServerManager(Integer.parseInt(args[0]));
+            server = new PlatformServerManager(Integer.parseInt(args[0]));
         } else {
             throw new IllegalArgumentException(
                     "Invalid arguments...\n Expected: <port> \n Actual: " + Arrays.toString(args));

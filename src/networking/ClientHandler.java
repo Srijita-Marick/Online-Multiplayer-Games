@@ -2,10 +2,8 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.Arrays;
 
 import leaderboard.Leaderboard;
-import match_making.Game;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
@@ -20,7 +18,7 @@ public class ClientHandler implements Runnable {
     private ProfileDatabaseManager profileDb;
     private MatchDatabaseManager matchDb;
     private QueueDatabaseManager queueDb;
-    private GameServerManager manager;
+    private PlatformServerManager manager;
     private Match match;
     private boolean loggedIn;
     protected int clientID;
@@ -28,7 +26,7 @@ public class ClientHandler implements Runnable {
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
 
-    public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
+    public ClientHandler(Socket socket, PlatformServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
             this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
