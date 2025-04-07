@@ -1,15 +1,12 @@
 package game.chess.pieces;
-
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 import game.GameModel;
-
 public class King extends ChessPiece {
     public King(int x, int y, char symbol, long ownerID) {
         super( x, y, symbol, ownerID );
     }
     public boolean hasMoved = false;
-
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {

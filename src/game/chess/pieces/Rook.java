@@ -1,9 +1,7 @@
 package game.chess.pieces;
-
 import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
-
 public class Rook extends ChessPiece {
     public Rook(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
@@ -35,7 +33,6 @@ public class Rook extends ChessPiece {
             }
         }
         return false;
-
     }
 
 }
