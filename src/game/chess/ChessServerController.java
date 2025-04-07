@@ -6,8 +6,6 @@ import game.Piece;
 import game.PlayerController;
 import networking.requestMessages.*;
 
-import java.util.HashMap;
-import java.util.Map;
 
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
@@ -61,18 +59,22 @@ public class ChessServerController extends GameServerController {
                     if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
                         players.next();
                     }
-                } else if (input.action() instanceof ForfeitMatch) {
+                }
+                else if (input.action() instanceof ForfeitMatch) {
                     players.next();
                     status = GameStatus.WIN;
                 }
-            }else {
+            }
+            else {
                 status = GameStatus.DRAW;
             }
-        }else{
+        }
+        else{
             players.previous();
             status = GameStatus.WIN;
 
         }
+
         return getGameState();
 
     }
