@@ -45,37 +45,7 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.playerID() == playerID);
     }
 
-    public Map<long[], Piece[][]> handleInput(long[] inputArray) {
-        /*
-        Send game state to players.
-         */
-        /*
-        Decides whose turn it is.
-        Communicate to that player that it is their turn and await response.
-        Should also handle a disconnection/timeout scenario.
-         */
-        /*
-        Handle player input. (action, forfeit, et cetera).
-         */
-        /*
-        Check for win conditions. (this may be handled alongside the previous step)
-         */
 
-
-        //This is for Networking
-        Map<long[], Piece[][]> dictionary = new HashMap<>();
-        int action = 0; // Default action to send back
-        long playerID = 0; // whichever ID we want at the end
-        //Make the array with the gamestate and playerID;
-        long[] array = {action, playerID};
-        //initialize it;
-        dictionary.put( array, model.getBoard() );
-        /*
-        should "return dictionary" be replaced with some kind of network code
-        to send the dictionary to the clients?
-         */
-        return dictionary;
-    }
 
     @Override
     public GameState handleInput(GameAction input) {

@@ -110,6 +110,7 @@ public class ConnectFourServerController extends GameServerController {
         for (int i = 0; i < players.size() ; i++) {
             if(players.get(i).playerID() == playerID){
                 players.remove(i);
+                break;
             }
         }
     }

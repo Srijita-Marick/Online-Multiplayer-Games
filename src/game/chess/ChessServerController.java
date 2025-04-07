@@ -1,41 +1,79 @@
 package game.chess;
 
 import game.GameServerController;
+import game.GameStatus;
 import game.Piece;
-import networking.requestMessages.GameAction;
-import networking.requestMessages.GameState;
+import game.PlayerController;
+import networking.requestMessages.*;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import static game.connect_four.ConnectFourPiece.TEAM_1;
+import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 
 public class ChessServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
 
     public ChessServerController() {
         super(new ChessModel(), MAX_PLAYERS);
+        ChessModel chessModel = (ChessModel) this.model;
+        chessModel.initializePieces();
     }
 
     @Override
     public void addPlayer(int playerID) {
-
+        if (players.size() > 2) {
+            throw new IllegalStateException("No more players may join the game.");
+        }
+        int team;
+        if (players.size() % 2 == 0) {
+            team = TEAM_1;
+        } else {
+            team = TEAM_2;
+        }
+        PlayerController player = new PlayerController(playerID, team);
+        if (players.contains(player)) {
+            throw new IllegalStateException("Player already joined.");
+        }
+        players.add(player);
     }
 
     @Override
     public void removePlayer(int playerID) {
-
+        for (int i = 0; i < players.size() ; i++) {
+            if(players.get(i).playerID() == playerID){
+                players.remove(i);
+                break;
+            }
+        }
     }
 
     @Override
     public GameState handleInput(GameAction input) {
-        return null;
-        //if for move returns false, try again so hand back same ID otherwise new idea players.next
-        //if for forfeit // return other plays id, and set status to win
-        // if draw // set status to draw
-        /*
-        TODO: implement method
-         */
-        //Check all game states and move
-        //
+        ChessModel chessModel = (ChessModel) this.model;
+        PlayerController player = players.current();
+
+        if(!chessModel.isCheckmate(player.ownerID())) {
+            if(!chessModel.isStalemate()||! chessModel.isDraw()){
+                if (input.action() instanceof MovePiece) {
+                    Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                        players.next();
+                    }
+                } else if (input.action() instanceof ForfeitMatch) {
+                    players.next();
+                    status = GameStatus.WIN;
+                }
+            }else {
+                status = GameStatus.DRAW;
+            }
+        }else{
+            players.previous();
+            status = GameStatus.WIN;
+
+        }
+        return getGameState();
 
     }
 }
