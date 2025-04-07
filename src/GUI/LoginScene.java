@@ -175,7 +175,7 @@ public class LoginScene extends Scene {
             public void actionPerformed(ActionEvent e) {
 //                loginPanel.setVisible(false);
 //                new CreateAccountScene();
-                showScene(GUI.Window.CREATE_ACCOUNT);
+                showScene(App.CREATE_ACCOUNT);
             }
         });
 
@@ -190,7 +190,7 @@ public class LoginScene extends Scene {
                 // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
 //                loginPanel.setVisible(false);
 //                new GameLibraryScene();
-                showScene(GUI.Window.GAME_LIBRARY);
+                showScene(App.GAME_LIBRARY);
 
             }
         });

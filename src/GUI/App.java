@@ -5,7 +5,7 @@ import match_making.Game;
 import javax.swing.*;
 import java.awt.*;
 
-public class Window extends JFrame {
+public class App extends JFrame {
     public static ImageIcon APP_ICON = new ImageIcon("src/GUI/images/avatars/BlueSnorkelAvatar.png");
     public static String TITLE = "OMG!";
 
@@ -26,7 +26,7 @@ public class Window extends JFrame {
     private final CardLayout SCENES;
 
 
-    public Window() {
+    public App() {
         super(TITLE);
 
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

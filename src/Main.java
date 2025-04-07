@@ -1,8 +1,8 @@
-import GUI.Window;
+import GUI.App;
 
 public class Main {
     public static void main(String[] args) {
-        Window window = new Window();
+        App app = new App();
         //TicTacToe_Prototype game = new TicTacToe_Prototype();
         //game.run();
     }

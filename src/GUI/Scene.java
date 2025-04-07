@@ -24,8 +24,8 @@ abstract class Scene extends JPanel {
      * Get access to the top level of the application.
      * @return a reference to the top level of the application.
      */
-    protected GUI.Window getApp() {
-        return (GUI.Window) getTopLevelAncestor();
+    protected App getApp() {
+        return (App) getTopLevelAncestor();
     }
 
     /**

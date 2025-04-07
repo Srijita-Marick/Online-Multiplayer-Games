@@ -324,7 +324,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.Window.PROFILE_SETTINGS);
+                swapScene(GUI.App.PROFILE_SETTINGS);
             }
         });
 
@@ -337,7 +337,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.Window.PROFILE_SOCIAL);
+                swapScene(GUI.App.PROFILE_SOCIAL);
             }
         });
 
@@ -350,7 +350,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.Window.PROFILE_HOME);
+                swapScene(GUI.App.PROFILE_HOME);
             }
         });
 
@@ -363,7 +363,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.Window.GAME_LIBRARY);
+                swapScene(GUI.App.GAME_LIBRARY);
             }
         });
 

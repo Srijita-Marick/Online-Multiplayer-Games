@@ -199,7 +199,7 @@ public class CreateAccountScene extends Scene {
 
         backButton.addActionListener(e -> {
             System.out.println("Back button clicked");
-            showScene(Window.LOGIN);
+            showScene(App.LOGIN);
         });
     }
 
@@ -265,11 +265,11 @@ public class CreateAccountScene extends Scene {
 
 
     public static void main(String[] args) {
-        // Replace with your actual Window class initialization
-        Window testWindow = new Window(); // Your custom Window class
-        testWindow.setSize(800, 600);
+        // Replace with your actual App class initialization
+        App testApp = new App(); // Your custom App class
+        testApp.setSize(800, 600);
 
         new CreateAccountScene();
-        testWindow.setVisible(true);
+        testApp.setVisible(true);
     }
 }
