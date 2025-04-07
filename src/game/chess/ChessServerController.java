@@ -28,20 +28,14 @@ public class ChessServerController extends GameServerController {
     @Override
     public GameState handleInput(GameAction input) {
         return null;
+        //if for move returns false, try again so hand back same ID otherwise new idea players.next
+        //if for forfeit // return other plays id, and set status to win
+        // if draw // set status to draw
         /*
         TODO: implement method
          */
-    }
+        //Check all game states and move
+        //
 
-    public Map<long[], Piece[][]> handleInput(long[] inputArray) {
-        //This is for Networking
-        Map<long[], Piece[][]> dictionary = new HashMap<>();
-        int action = 0; // Default action to send back
-        long playerID = 0; // whichever ID we want at the end
-        //Make the array with the gamestate and playerID;
-        long[] array = {action, playerID};
-        //initialize it;
-        dictionary.put( array, model.getBoard() );
-        return dictionary;
     }
 }

@@ -73,11 +73,9 @@ public class Pawn extends ChessPiece {
                 boolean isLeft = false;
                 ChessPiece sidePiece;
                 if(leftPiece != GameModel.NO_PIECE){
-                    isLeft = true;
                     sidePiece = leftPiece;
 
                 } else if (rightPiece != GameModel.NO_PIECE) {
-                    isLeft = false;
                     sidePiece = rightPiece;
                 }
                 else{
