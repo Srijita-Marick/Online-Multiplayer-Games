@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -14,7 +15,7 @@ public class Knight extends ChessPiece {
             return false;
         }
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Knight)) {
+        if (piece == GameModel.NO_PIECE || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Knight)) {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
@@ -30,10 +31,10 @@ public class Knight extends ChessPiece {
             }
         }
         if (validSpace){
-            if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
-            }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()){
-                return capture(startRow, startCol, endRow, endCol, game);
+            }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
+                return super.capture(startRow, startCol, endRow, endCol, game);
             }else{
                 return true;
             }

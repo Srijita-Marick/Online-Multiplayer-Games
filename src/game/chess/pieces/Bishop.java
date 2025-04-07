@@ -1,5 +1,6 @@
 package game.chess.pieces;
 
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 
@@ -14,12 +15,12 @@ public class Bishop extends ChessPiece {
             return false;
         }
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Bishop)) {
+        if (piece == GameModel.NO_PIECE || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Bishop)) {
             return false;
         }
 
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+        if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
             return false;
         }
 
@@ -29,15 +30,12 @@ public class Bishop extends ChessPiece {
             return false;
         }
         if (game.isClearPath(startRow, startCol, endRow, endCol, game)){
-            boolean kingSafe = ! game.isKingUnderAttack(piece.getOwnerID());
-            if (kingSafe){
-                if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
-                    return false;
-                }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()){
-                    return capture(startRow, startCol, endRow, endCol, game);
-                }else{
-                    return true;
-                }
+            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+                return false;
+            }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
+                return super.capture(startRow, startCol, endRow, endCol, game);
+            }else{
+                return true;
             }
         }
         return  false;
