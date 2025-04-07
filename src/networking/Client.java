@@ -142,8 +142,8 @@ public class Client {
 
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
 
-    private boolean verifySignup(String code) {
-        sendMessage(new VerifySignup(code));
+    private boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
+        sendMessage(new VerifySignup(code, email, password, user, confirmPass));
         try {
             return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
         } catch (InterruptedException e) {
@@ -151,8 +151,8 @@ public class Client {
         }
     }
 
-    private boolean verifyPasswordChange(String code) {
-        sendMessage(new VerifyPasswordChange(code));
+    private boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
+        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword));
         try {
             return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
         } catch (InterruptedException e) {
@@ -183,7 +183,7 @@ public class Client {
      * User requests to log out of the game
      */
     // TODO: Need to confirm with Profile team
-    public void LogOut(){
+    public void LogOut() {
         LogOut logOut = new LogOut();
         sendMessage(logOut);
     }
@@ -192,14 +192,32 @@ public class Client {
      * User wants to create a new account in the database
      *
      * @param email Email
+     * @return boolean value whether the request is successful or not
+     */
+    public boolean userRegister(String email){
+        Signup signup = new Signup(email);
+        sendMessage(signup);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
+    /**
+     * Complete the signup process with the 2FA code the user entered.
+     * @param code The 2FA code for completing signup
+     * @param email Email
      * @param password Password
      * @param user Username
      * @param confirmPass Confirmed Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean userRegister(String email, String password, String user, String confirmPass){
-        Register register = new Register(email, password, user, confirmPass);
-        sendMessage(register);
+    public boolean completeSignup(String code, String email, String password, String user, String confirmPass) {
+        VerifySignup signup = new VerifySignup(code, email, password, user, confirmPass);
+        sendMessage(signup);
         BooleanResponse booleanResponse;
         try {
             booleanResponse = (BooleanResponse) responseQueue.take();
@@ -266,16 +284,29 @@ public class Client {
         return booleanResponse.bool();
     }
 
+    public boolean UpdatePassword() {
+        UpdatePassword updatePassword = new UpdatePassword();
+        sendMessage(updatePassword);
+        BooleanResponse booleanResponse;
+        try {
+            booleanResponse = (BooleanResponse) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return booleanResponse.bool();
+    }
+
     /**
      * User wants to update the password
      *
+     * @param code The 2FA code to complete the password change
      * @param currentPassword CurrentPassword
      * @param newPassword New Password
      * @param retypeNewPassword Confirmed New Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
-        UpdatePassword updatePassword = new UpdatePassword(currentPassword, newPassword, retypeNewPassword);
+    public boolean CompleteUpdatePassword(String code, String currentPassword, String newPassword, String retypeNewPassword){
+        VerifyPasswordChange updatePassword = new VerifyPasswordChange(code, newPassword, retypeNewPassword);
         sendMessage(updatePassword);
         BooleanResponse booleanResponse;
         try {
@@ -566,7 +597,7 @@ public class Client {
             client.userLogin(name, password);
         }
         else {
-            client.userRegister(email, password, name, password);
+//            client.userRegister(email, password, name, password);
         }
 
         invalidInput = true;
