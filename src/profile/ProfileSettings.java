@@ -129,14 +129,7 @@ public class ProfileSettings {
      * @param newBio the new bio text
      * @return true if the bio was updated successfully; false otherwise
      */
-    public boolean editBio(String userId, String newBio) {
-        int playerID;
-        try {
-            // Convert userId string to an integer.
-            playerID = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            return false;
-        }
+    public boolean editBio(int userId, String newBio) {
         // Check if the bio contains a dash (which is not allowed).
         if (newBio.contains("-")) {
             return false;
@@ -146,7 +139,7 @@ public class ProfileSettings {
             return false;
         }
         // Update the bio in the database; return true if the update is successful.
-        return profileDatabaseManager.setBio(playerID, newBio) != -1;
+        return profileDatabaseManager.setBio(userId, newBio) != -1;
     }
 
     /**
@@ -158,14 +151,7 @@ public class ProfileSettings {
      * @param newUserName the new username
      * @return true if the username was updated successfully; false otherwise
      */
-    public boolean editUsername(String userId, String newUserName) {
-        int playerID;
-        try {
-            // Convert the provided userId to an integer.
-            playerID = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            return false;
-        }
+    public boolean editUsername(int userId, String newUserName) {
         // Validate that the username does not contain dashes.
         if (newUserName.contains("-")) {
             return false;
@@ -180,11 +166,11 @@ public class ProfileSettings {
         }
         // Check if the new username is unique.
         // TODO: uncomment the code below once networking has merged the isUsernameUnique method into main
-//        if (!AbstractDatabaseManager.isUsernameUnique(playerID, newUserName)) {
+//        if (!AbstractDatabaseManager.isUsernameUnique(newUserName)) {
 //            return false;
 //        }
         // Update the username in the database and return the success status.
-        return profileDatabaseManager.setPlayerUsername(playerID, newUserName) != -1;
+        return profileDatabaseManager.setPlayerUsername(userId, newUserName) != -1;
     }
 
     /**
@@ -197,14 +183,8 @@ public class ProfileSettings {
      * @param verificationCodeProvided the verification code provided by the user (can be null or empty)
      * @return true if the email was updated successfully after verification; false otherwise
      */
-    public boolean changeEmail(String userId, String newEmail, String verificationCodeProvided) {
-        int playerID;
-        try {
-            // Parse the userId string to an integer.
-            playerID = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            return false;
-        }
+    public boolean changeEmail(int userId, String newEmail, String verificationCodeProvided) {
+
         // Validate the new email format using EmailManager.
         if (newEmail == null || !EmailManager.validateEmail(newEmail)) {
             return false;
@@ -226,7 +206,7 @@ public class ProfileSettings {
                 // Clear the stored verification code after successful verification.
                 lastVerificationCode = null;
                 // Update the email in the database.
-                return profileDatabaseManager.setEmail(playerID, newEmail) != -1;
+                return profileDatabaseManager.setEmail(userId, newEmail) != -1;
             } else {
                 // Provided code did not match.
                 return false;
@@ -242,23 +222,14 @@ public class ProfileSettings {
      * @param newPassword the new password to be set
      * @param retypeNewPassword the new password retyped for confirmation
      * @return true if the password was changed successfully; false otherwise
-     * @throws Exception if there is an error retrieving stored credentials
      */
-    public boolean changePassword(String userId, String currentPassword, String newPassword, String retypeNewPassword) throws Exception {
-        int playerID;
-        try {
-            // Convert the userId string to an integer.
-            playerID = Integer.parseInt(userId);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid user ID.");
-            return false;
-        }
+    public boolean changePassword(int userId, String currentPassword, String newPassword, String retypeNewPassword) {
         String storedHashedPassword;
         String storedSalt;
         try {
             // Retrieve the stored hashed password and salt from the database.
-            storedHashedPassword = profileDatabaseManager.getPlayerPass(playerID);
-            storedSalt = profileDatabaseManager.getPlayerSalt(playerID);
+            storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
+            storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
             System.out.println("Error retrieving stored password or salt: " + e.getMessage());
             return false;
@@ -282,8 +253,8 @@ public class ProfileSettings {
         String newSalt = PasswordManager.createSalt();
         String newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
         // Update the password and salt in the database.
-        int passUpdated = profileDatabaseManager.setPlayerPass(playerID, newHashedPassword);
-        int saltUpdated = profileDatabaseManager.setPlayerSalt(playerID, newSalt);
+        int passUpdated = profileDatabaseManager.setPlayerPass(userId, newHashedPassword);
+        int saltUpdated = profileDatabaseManager.setPlayerSalt(userId, newSalt);
         if (passUpdated == -1 || saltUpdated == -1) {
             System.out.println("Failed to update password.");
             return false;
@@ -341,11 +312,11 @@ public class ProfileSettings {
      * @param newAvatar the new avatar value as a string
      * @return true if the avatar was updated successfully; false otherwise
      */
-    public boolean editAvatar(String userId, String newAvatar) {
+    public boolean editAvatar(int userId, String newAvatar) {
         int playerID;
         try {
             // Convert userId to an integer.
-            playerID = Integer.parseInt(userId);
+            playerID = userId;
         } catch (NumberFormatException e) {
             return false;
         }
