@@ -29,20 +29,17 @@ public class Bishop extends ChessPiece {
             return false;
         }
         if (game.isClearPath(startRow, startCol, endRow, endCol, game)){
-            if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
-                return false;
-            }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()){
-                return capture(startRow, startCol, endRow, endCol, game);
-            }else{
-                return true;
+            boolean kingSafe = ! game.isKingUnderAttack(piece.getOwnerID());
+            if (kingSafe){
+                if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
+                    return false;
+                }else if (targetPiece != null && targetPiece.getOwnerID() != this.getOwnerID()){
+                    return capture(startRow, startCol, endRow, endCol, game);
+                }else{
+                    return true;
+                }
             }
         }
         return  false;
-    }
-    @Override
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        ChessPiece myPiece = (ChessPiece) game.getPieceAt(startRow, startCol);
-        boolean kingSafe = game.isKingUnderAttack(myPiece.getOwnerID());
-        return kingSafe;
     }
 }

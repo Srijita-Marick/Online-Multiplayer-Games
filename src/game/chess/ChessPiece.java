@@ -44,19 +44,6 @@ public abstract class ChessPiece extends Piece {
         if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
             return false;
         }
-        if (this.getOwnerID() == TEAM_1){
-            for (int i = 0; i < game.whitePieceArray.length; i++) {
-                if (game.whitePieceArray[i].getCol() == endCol && game.whitePieceArray[i].getRow() == endRow){
-                    game.whitePieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
-                }
-            }
-        }else if (this.getOwnerID() == TEAM_2){
-            for (int i = 0; i < game.blackPieceArray.length; i++) {
-                if (game.blackPieceArray[i].getCol() == endCol && game.blackPieceArray[i].getRow() == endRow){
-                    game.blackPieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
-                }
-            }
-        }
         ChessPiece[] opponentPieces;
         if (TEAM_1 == targetPiece.getOwnerID()) {
             opponentPieces =  game.whitePieceArray;
@@ -66,7 +53,7 @@ public abstract class ChessPiece extends Piece {
         for (int i = 0; i < opponentPieces.length; i++) {
             if (opponentPieces[i] == targetPiece) {
                 if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
-                    opponentPieces = no_piece;
+                    opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
                 }
             }
         }
