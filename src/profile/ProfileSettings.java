@@ -179,9 +179,10 @@ public class ProfileSettings {
             return false;
         }
         // Check if the new username is unique.
-        if (!AbstractDatabaseManager.isUsernameUnique(playerID, newUserName)) {
-            return false;
-        }
+        // TODO: uncomment the code below once networking has merged the isUsernameUnique method into main
+//        if (!AbstractDatabaseManager.isUsernameUnique(playerID, newUserName)) {
+//            return false;
+//        }
         // Update the username in the database and return the success status.
         return profileDatabaseManager.setPlayerUsername(playerID, newUserName) != -1;
     }
@@ -209,9 +210,10 @@ public class ProfileSettings {
             return false;
         }
         // Check if the email is unique.
-        if (!AbstractDatabaseManager.isEmailUnique(playerID, newEmail)) {
-            return false;
-        }
+        // TODO: uncomment the code below once networking has merged the isUsernameUnique method into main
+//        if (!AbstractDatabaseManager.isEmailUnique(playerID, newEmail)) {
+//            return false;
+//        }
         // If no verification code is provided, generate one and send it.
         if (verificationCodeProvided == null || verificationCodeProvided.isEmpty()) {
             lastVerificationCode = generateVerificationCode();
