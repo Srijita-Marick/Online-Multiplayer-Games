@@ -2,8 +2,6 @@ package networking;
 
 import match_making.Game;
 
-import java.io.*;
-
 public class MatchDatabaseManager extends AbstractDatabaseManager {
 
     public MatchDatabaseManager() {
