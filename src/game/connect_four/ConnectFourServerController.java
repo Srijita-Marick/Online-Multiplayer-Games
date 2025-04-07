@@ -118,7 +118,7 @@ public class ConnectFourServerController extends GameServerController {
     @Override
     public GameState handleInput(GameAction input) {
         if (input.action() instanceof PlacePiece) {
-            placePiece( ((PlacePiece) input.action()).row(), ((PlacePiece) input.action()).col() );
+            placePiece(((PlacePiece) input.action()).col() );
         } else if (input.action() instanceof ForfeitMatch) {
             players.next();
             status = GameStatus.WIN;
