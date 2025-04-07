@@ -258,8 +258,8 @@ public class ChessModel extends GameModel {
     //implement a check promotation that will be called in move for a pawn
     public void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
-            int choice = getPromotionChoice(); //get input somehow. GUI team???!!
-            pawn.promote(this, toRow, toCol, choice);//handle promotion
+            ChessPiece chosenPiece= getPromotionChoice(); // Get the piece type from GUI
+            pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
             /// I should update the team array with a new piece at the place of the pawn
             //get the promoted piece
             ChessPiece promotedPiece= (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
@@ -274,13 +274,12 @@ public class ChessModel extends GameModel {
                     break;  //stop once pawn has been found and replaced
                 }
             }
-
         }
     }
-    public int getPromotionChoice() {
+    public ChessPiece getPromotionChoice() {
         // This method needs to interact with the GUI to get the actual choice
         // Return a default choice for now
-        return -1;  // This should be set based on GUI input
+        return null;  // This should be set based on GUI input
     }
 
     public boolean squareUnderAttack(int row, int col, long otherPlayer){
