@@ -278,6 +278,43 @@ public class ProfileDatabaseManagerTest {
         assertEquals(122334455, manager.getBlockedBy(testPlayerId1)[0]);
     }
 
+    @Test
+    public void getAndSetNotifications() throws Exception {
+        manager.setNotifications(testPlayerId1,new String[]{"notification1","notification2"});
+        assertEquals("notification1", manager.getNotifications(testPlayerId1)[0]);
+        assertEquals("notification2", manager.getNotifications(testPlayerId1)[1]);
+
+    }
+    @Test
+    public void defaultNotifications() throws Exception {
+        assertEquals(0,manager.getNotifications(testPlayerId1).length);
+    }
+
+    @Test
+    public void setNotificationsWithNoPlayer() {
+        assertEquals(-1,manager.setNotifications(fakePlayerID, new String[]{}));
+    }
+
+    @Test
+    public void addNotifications() {
+        manager.setNotifications(testPlayerId1, new String[]{"notification1"});
+        assertEquals(1, manager.getNotifications(testPlayerId1).length);
+
+        manager.addNotification(testPlayerId1, "notification2");
+        assertEquals(2, manager.getNotifications(testPlayerId1).length);
+        assertEquals("notification2", manager.getNotifications(testPlayerId1)[1]);
+        assertEquals("notification1", manager.getNotifications(testPlayerId1)[0]);
+    }
+
+    @Test
+    public void removeNotifications() {
+        manager.setNotifications(testPlayerId1, new String[]{"notification1","notification2"});
+        assertEquals(2, manager.getNotifications(testPlayerId1).length);
+        manager.removeNotification(testPlayerId1, "notification2");
+        assertEquals(1, manager.getNotifications(testPlayerId1).length);
+        assertEquals("notification1", manager.getNotifications(testPlayerId1)[0]);
+    }
+
 
 }
 
