@@ -177,28 +177,28 @@ public class GameLibraryScene extends Scene {
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                swapScene(Window.GAME_LIBRARY);
+                showScene(App.GAME_LIBRARY);
             }
         });
 
         homepageButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                swapScene(Window.PROFILE_HOME);
+                showScene(App.PROFILE_HOME);
             }
         });
 
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                swapScene(Window.PROFILE_SOCIAL);
+                showScene(App.PROFILE_SOCIAL);
             }
         });
 
         settingsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                swapScene(Window.PROFILE_SETTINGS);
+                showScene(App.PROFILE_SETTINGS);
             }
         });
     }
