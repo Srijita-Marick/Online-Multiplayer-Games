@@ -1,5 +1,7 @@
 package GUI;
 
+import match_making.Game;
+
 public class User {
     private String username;
     private int score;
@@ -10,7 +12,7 @@ public class User {
         // Simulating score retrieval
     }
 
-    public int getGameScore(String selectedGame) {
+    public int getGameScore(Game selectedGame) {
         return score; // Placeholder for actual score retrieval
     }
 

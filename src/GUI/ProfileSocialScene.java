@@ -121,48 +121,52 @@ public class ProfileSocialScene extends Scene {
         settingButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-
-                profileSocialPanel.setVisible(false);
-                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
+//                if (playerSearchWindow != null) {
+//                    playerSearchWindow.dispose();
+//                }
+//
+//                profileSocialPanel.setVisible(false);
+//                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
+                swapScene(GUI.Window.PROFILE_SETTINGS);
             }
         });
 
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-
-                profileSocialPanel.setVisible(false);
-                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
+//                if (playerSearchWindow != null) {
+//                    playerSearchWindow.dispose();
+//                }
+//
+//                profileSocialPanel.setVisible(false);
+//                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
+                swapScene(GUI.Window.PROFILE_SOCIAL);
             }
         });
 
         profileButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-
-                profileSocialPanel.setVisible(false);
-                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
+//                if (playerSearchWindow != null) {
+//                    playerSearchWindow.dispose();
+//                }
+//
+//                profileSocialPanel.setVisible(false);
+//                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
+                swapScene(GUI.Window.PROFILE_HOME);
             }
         });
 
         gameLibraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-
-                profileSocialPanel.setVisible(false);
-                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
+//                if (playerSearchWindow != null) {
+//                    playerSearchWindow.dispose();
+//                }
+//
+//                profileSocialPanel.setVisible(false);
+//                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
+                swapScene(GUI.Window.GAME_LIBRARY);
             }
         });
 
