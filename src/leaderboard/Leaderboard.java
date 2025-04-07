@@ -4,8 +4,13 @@ import match_making.Game;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.concurrent.Executors;
+import java.util.function.ToIntFunction;
+
+import static networking.AbstractDatabaseManager.getAllPlayerIDs;
 
 public class Leaderboard {
     private final int accountID;
@@ -20,7 +25,7 @@ public class Leaderboard {
      */
     public Leaderboard(int accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
         this.accountID = accountID;
-        var players = profileDB.getFriendList(accountID); // TODO: Currently just using the friends list since that's all the database provides. Hopefully we'll get a method to get all players
+        int[] players = getAllPlayerIDs();
         playerStats = new ArrayList<>();
         for (int player : players) {
             playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?
@@ -41,21 +46,35 @@ public class Leaderboard {
 
     /**
      * Gets underlying list, sorted by wins.
-     * @return The underlying list, sorted by wins.
+     * @return A leaderboard to allow chaining.
      */
-    public ArrayList<GameStatistics> getSortedByWins(boolean greatestToLeast) {
-        if (greatestToLeast) playerStats.sort(Comparator.comparingInt(GameStatistics::getWins));
-        else playerStats.sort(Comparator.comparingInt(GameStatistics::getWins).reversed());
-        return playerStats;
+    public Leaderboard getSortedBy(boolean greatestToLeast, ToIntFunction<GameStatistics> sortBy) {
+        if (greatestToLeast) {
+            playerStats.sort(Comparator.comparingInt(sortBy));
+        } else {
+            playerStats.sort(Comparator.comparingInt(sortBy).reversed());
+        }
+        return new Leaderboard(accountID, playerStats);
+    }
+    /**
+     * Gets a copy of the leaderboard to filter so it only include friends of the user.
+     * @return A leaderboard so you can chain like,
+     *
+     * "l.getSortedBy().getSortedByFriends().getData()"
+     * to just return an ArrayList of the players that fit the sort and filter.
+     */
+    public Leaderboard getFilteredByFriends() {
+        ArrayList<GameStatistics> output = new ArrayList<>(playerStats);
+        output.removeIf((stats) -> !stats.isFriend(accountID));
+        return new Leaderboard(accountID, output);
     }
 
     /**
-     * Gets a copy of the underlying list filtered to only include friends of the user.
-     * @return A copy of the underlying list filtered to only include friends of the user.
+     *
+     * @return A copy of the ArrayList of players that fit the sort and filters applied.
      */
-    public ArrayList<GameStatistics> getFilteredByFriends() {
-        var output = new ArrayList<>(playerStats);
-        output.removeIf((stats) -> !stats.isFriend(accountID));
-        return output;
+    public ArrayList<GameStatistics> getDate(){
+        return playerStats;
     }
+
 }
