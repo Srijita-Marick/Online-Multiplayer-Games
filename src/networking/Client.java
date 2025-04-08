@@ -37,9 +37,11 @@ public class Client {
             this.socket = socket;
             this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
             this.streamReader = new ObjectInputStream(socket.getInputStream());
+            listenForMessages();
         }
         catch (IOException e) {
             closeEverything(socket, streamReader, streamWriter);
+            throw new RuntimeException(e);
         }
     }
 
@@ -51,8 +53,10 @@ public class Client {
             this.socket = new Socket(SERVER_IP, SERVER_PORT);
             this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
             this.streamReader = new ObjectInputStream(socket.getInputStream());
+            listenForMessages();
         } catch (IOException e) {
             closeEverything(socket, streamReader, streamWriter);
+            throw new RuntimeException(e);
         }
     }
 
