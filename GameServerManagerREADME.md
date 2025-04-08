@@ -73,11 +73,3 @@ Accepts a challenge to start a match between two players. This method checks tha
 
 ## Summary
 The GameServerManager class handles the core server operations: connecting clients, processing match requests, and managing challenges. It works together with the match maker and various database managers to provide a seamless multiplayer experience. This README explains each function in simple terms to help understand how the server operates.
-
-
-
-
-
-
-o3-mini-high
-
