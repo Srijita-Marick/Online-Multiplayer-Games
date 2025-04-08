@@ -1,5 +1,7 @@
 package GUI;
 
+import match_making.Game;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
@@ -25,7 +27,9 @@ public class GameLibraryScene extends Scene {
      * Base constructor
      */
     public GameLibraryScene() {
-        gameNames = ListOfGames.getGameNames();
+        for (Game game : Game.values()) {
+            gameNames.add(game.toString());
+        }
 
         initializeComponents();
         setupListeners();
