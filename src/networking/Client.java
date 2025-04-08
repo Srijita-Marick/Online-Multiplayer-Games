@@ -7,11 +7,14 @@ import networking.responseMessages.*;
 import networking.server_events.ChatMessageEvent;
 import networking.server_events.GameStateEvent;
 import networking.server_events.ServerEventListener;
+import networking.server_events.ServerExceptionEvent;
+import profile.Notification;
 
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.EventObject;
+import java.util.HashMap;
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -132,7 +135,10 @@ public class Client {
                 }
                 break;
             case ExceptionResponse m:
-                // TODO: Do something please
+                event = new ServerExceptionEvent(this, m.errorMessage());
+                for (var listener : eventListeners) {
+                    listener.exceptionOccurred((ServerExceptionEvent) event);
+                }
                 break;
             default:
                 responseQueue.add(message);
@@ -573,6 +579,11 @@ public class Client {
                     @Override
                     public void gameStateChanged(GameStateEvent e) {
 
+                    }
+
+                    @Override
+                    public void exceptionOccurred(ServerExceptionEvent e) {
+                        System.out.println(e.getExceptionMessage());
                     }
                 }
         );
