@@ -329,7 +329,7 @@ public class ClientHandler implements Runnable {
         //TODO: Need to be able to get player ID from username and password
         boolean result = UserAuthentication.login(username, password);
         if (result) {
-            manager.registerLoggedInUser(profileDb.getPlayerIDFromUsername(username), this);
+            manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
         }
         //handle fail login message
@@ -370,7 +370,7 @@ public class ClientHandler implements Runnable {
         // TODO: create account here
         if (UserAuthentication.verify2FA(username, code)){
             boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            manager.registerLoggedInUser(profileDb.getPlayerIDFromUsername(username), this);
+            manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
             return result;
         }
@@ -388,7 +388,11 @@ public class ClientHandler implements Runnable {
     private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
-        return true;
+        if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
+            boolean result = updatePassword();
+            return result;
+        }
+        return false;
     }
 
     /**
