@@ -495,11 +495,11 @@ public class Client {
      *
      * @param fromRow Initial Row
      * @param fromCol Initial Column
-     * @param toCol Destination Column
-     * @param toRow Destination Row
+     * @param toRow Destination Column
+     * @param toCol Destination Row
      */
-    public void movePiece(int fromRow, int fromCol, int toCol, int toRow) {
-        sendMessage(new MovePiece(fromRow, fromCol, toCol, toRow));
+    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        sendMessage(new MovePiece(fromRow, fromCol, toRow, toCol));
     }
 
     /**
