@@ -106,7 +106,6 @@ public class ChessScene extends GameScene {
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
                 grid[i][j].addMouseListener(new MouseListener() {
-                    private boolean dragged = false;
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         pieceClick(finalI, finalJ);
@@ -123,7 +122,7 @@ public class ChessScene extends GameScene {
 
                     @Override
                     public void mouseReleased(MouseEvent e) {
-                        if (dragged) {
+                        if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
                             if (true) {
                                 // TODO add legal move logic
                                 grid[startHoldXY[0]][startHoldXY[1]].setSprite(null);
@@ -137,7 +136,7 @@ public class ChessScene extends GameScene {
                         pieceHeld = false;
                         oldImageIcon = null;
                         newImageIcon = null;
-                        dragged = false;
+                        startHoldXY = null;
                     }
 
                     @Override
@@ -152,7 +151,6 @@ public class ChessScene extends GameScene {
                     @Override
                     public void mouseExited(MouseEvent e) {
                         if (pieceHeld) {
-                            dragged = true;
                             if (pieceTapped) resetPieceTapped();
                             grid[finalI][finalJ].setSprite(oldImageIcon);
                         }
