@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Games.GameScene;
+import match_making.Game;
+
 import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
@@ -27,14 +30,14 @@ public class LeaderboardScene extends Scene {
     private final Color BUTTON_COLOR = CustomColor.BLUE_1;
     private final Color POSITIVE_BUTTON_COLOR = CustomColor.GREEN_2;
 
-    public LeaderboardScene(Window window, String selectedGame) {
-        initializeComponents(window, selectedGame);
-        setupListeners(window, selectedGame);
+    public LeaderboardScene(Game selectedGame) {
+        initializeComponents(selectedGame);
+        setupListeners(selectedGame);
         createDummyUsers(20);
         displayUsers(selectedGame);
     }
 
-    private void initializeComponents(Window window, String selectedGame) {
+    private void initializeComponents(Game selectedGame) {
         setupMainPanel();
         JPanel headerPanel = createHeaderPanel(selectedGame);
         JPanel containerPanel = createContentContainerPanel(selectedGame);
@@ -45,10 +48,8 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.add(containerPanel, BorderLayout.CENTER);
         leaderboardPanel.add(footerPanel, BorderLayout.SOUTH);
 
-        window.add(leaderboardPanel);
-        window.setPreferredSize(new Dimension(800, 600));
-        window.pack();
-        window.setLocationRelativeTo(null);
+        this.add(leaderboardPanel);
+        this.setPreferredSize(new Dimension(800, 600));
     }
 
     private void setupMainPanel() {
@@ -58,7 +59,7 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
     }
 
-    private JPanel createHeaderPanel(String selectedGame) {
+    private JPanel createHeaderPanel(Game selectedGame) {
         // Create header panel for game title and back button
         JPanel headerPanel = new JPanel(new BorderLayout(10, 0));
         headerPanel.setOpaque(false);
@@ -78,7 +79,7 @@ public class LeaderboardScene extends Scene {
         return headerPanel;
     }
 
-    private JPanel createContentContainerPanel(String selectedGame) {
+    private JPanel createContentContainerPanel(Game selectedGame) {
         // Create a container panel with rounded corners
         JPanel containerPanel = new JPanel(new BorderLayout(0, 15));
         containerPanel.setBackground(PANEL_COLOR);
@@ -225,19 +226,14 @@ public class LeaderboardScene extends Scene {
         });
     }
 
-    private void setupListeners(Window window, String selectedGame) {
+    private void setupListeners(Game selectedGame) {
         backButton.addActionListener(e -> {
-            leaderboardPanel.setVisible(false);
-            new GameLibraryScene(window);
+            showScene(App.GAME_LIBRARY);
         });
 
         startGameButton.addActionListener(e -> {
-            leaderboardPanel.setVisible(false);
-            switch (selectedGame) {
-                case "Chess" -> new ChessScene(window);
-                case "Tic Tac Toe" -> new TicTacToeScene(window);
-                case "Connect 4" -> new ConnectFourScene(window);
-            }
+//            leaderboardPanel.setVisible(false);
+            GameScene game = ListOfGames.getGame(String.valueOf(selectedGame));
         });
     }
 
@@ -250,7 +246,7 @@ public class LeaderboardScene extends Scene {
         users.sort((u1, u2) -> Integer.compare(u2.getGameScore(null), u1.getGameScore(null)));
     }
 
-    private void displayUsers(String selectedGame) {
+    private void displayUsers(Game selectedGame) {
         userListPanel.removeAll(); // Clear old data
 
         int rank = 1;
@@ -264,7 +260,7 @@ public class LeaderboardScene extends Scene {
         userListPanel.repaint();
     }
 
-    private JPanel createUserRow(User user, int rank, String selectedGame) {
+    private JPanel createUserRow(User user, int rank, Game selectedGame) {
         JPanel rowPanel = new JPanel(new GridLayout(1, 3));
 
         // Apply styling based on rank
@@ -329,5 +325,31 @@ public class LeaderboardScene extends Scene {
             case 3: return CustomColor.ORANGE;      // Bronze
             default: return SECONDARY_TEXT_COLOR;
         }
+    }
+
+    @Override
+    protected void initializeComponents() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
+
+    @Override
+    protected void setupListeners() {
+        /*
+        TODO: optional?
+        to make code neater
+         */
+    }
+
+    @Override
+    protected void assignImages() {
+
+    }
+
+    @Override
+    protected void resizeComponents() {
+
     }
 }

@@ -1,93 +1,257 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
-public class ProfileSettingsScene {
-    private JPanel profileSettingsPanel;
-    private JButton settingButton;
-    private JButton socialButton;
-    private JButton profileButton;
-    private JButton gameLibraryButton;
+/**
+ * Displays UI components for editing a players profile.
+ */
+public class ProfileSettingsScene extends Scene {
 
-    public ProfileSettingsScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
+    private JPanel changePanels = new JPanel();
+
+    private JPanel usernamePanel = new JPanel();
+    private JPanel emailPanel = new JPanel();
+    private JPanel passwordPanel = new JPanel();
+
+    private JTextField usernameField = new JTextField();
+    private JTextField emailField = new JTextField();
+    private JTextField passwordField = new JTextField();
+
+    private JTextField changeUsernameField = new JTextField();
+    private JTextField changeEmailField = new JTextField();
+    private JTextField changePasswordField = new JTextField();
+
+    public ProfileSettingsScene() {
+        initializeComponents();
+        setupListeners();
     }
 
-    private void initializeComponents(Window window) {
-        profileSettingsPanel = new JPanel();
-        profileSettingsPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
-        profileSettingsPanel.setBackground(CustomColor.BLUE_2);
-        profileSettingsPanel.setLayout(null);
+    /**
+     * Initializes the base information of components.
+     */
+    @Override
+    protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
+        setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
 
+        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        usernameField.setText("New Username");
+        usernameField.setBackground(CustomColor.BLUE_2);
+        usernameField.setForeground(CustomColor.GREEN_2);
+        usernameField.setBorder(null);
+        usernameField.setFocusable(false);
 
-        settingButton = new JButton();
-        settingButton.setBounds((int) (profileSettingsPanel.getWidth() * 0.925), (int) (profileSettingsPanel.getHeight() * 0.025), (int) (profileSettingsPanel.getWidth() * 0.05), (int) (profileSettingsPanel.getWidth() * 0.05));
-        ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
-        ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
-        settingButton.setIcon(resizedSettingButtonImage);
-        settingButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
+        emailField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        emailField.setText("New Email");
+        emailField.setBackground(CustomColor.BLUE_2);
+        emailField.setForeground(CustomColor.GREEN_2);
+        emailField.setBorder(null);
+        emailField.setFocusable(false);
 
-        socialButton = new JButton();
-        socialButton.setBounds((int) (profileSettingsPanel.getWidth() * 0.87), (int) (profileSettingsPanel.getHeight() * 0.025), (int) (profileSettingsPanel.getWidth() * 0.05), (int) (profileSettingsPanel.getWidth() * 0.05));
-        ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
-        ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
-        socialButton.setIcon(resizedSocialButtonImage);
+        passwordField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        passwordField.setText("New Password");
+        passwordField.setBackground(CustomColor.BLUE_2);
+        passwordField.setForeground(CustomColor.GREEN_2);
+        passwordField.setBorder(null);
+        passwordField.setFocusable(false);
 
-        profileButton = new JButton();
-        profileButton.setBounds((int) (profileSettingsPanel.getWidth() * 0.815), (int) (profileSettingsPanel.getHeight() * 0.025), (int) (profileSettingsPanel.getWidth() * 0.05), (int) (profileSettingsPanel.getWidth() * 0.05));
-        ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
-        ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
-        profileButton.setIcon(resizedProfileButtonImage);
+        changeUsernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        changeUsernameField.setText("New Username");
+        changeUsernameField.setBackground(CustomColor.WHITE_1);
+        changeUsernameField.setForeground(CustomColor.GRAY);
 
+        changeEmailField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        changeEmailField.setText("New Email");
+        changeEmailField.setBackground(CustomColor.WHITE_1);
+        changeEmailField.setForeground(CustomColor.GRAY);
 
-        gameLibraryButton = new JButton();
-        gameLibraryButton.setBounds((int) (profileSettingsPanel.getWidth() * 0.760), (int) (profileSettingsPanel.getHeight() * 0.025), (int) (profileSettingsPanel.getWidth() * 0.05), (int) (profileSettingsPanel.getWidth() * 0.05));
-        ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
-        ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
-        gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
+        changePasswordField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.04)));
+        changePasswordField.setText("New Password");
+        changePasswordField.setBackground(CustomColor.WHITE_1);
+        changePasswordField.setForeground(CustomColor.GRAY);
 
-        profileSettingsPanel.add(settingButton);
-        profileSettingsPanel.add(socialButton);
-        profileSettingsPanel.add(profileButton);
-        profileSettingsPanel.add(gameLibraryButton);
+        changePanels.setLayout(new GridLayout(5, 1));
+        changePanels.setBackground(CustomColor.BLUE_2);
 
-        window.add(profileSettingsPanel);
+        usernamePanel.setLayout(new GridBagLayout());
+        usernamePanel.setBackground(CustomColor.BLUE_2);
+
+        emailPanel.setLayout(new GridBagLayout());
+        emailPanel.setBackground(CustomColor.BLUE_2);
+
+        passwordPanel.setLayout(new GridBagLayout());
+        passwordPanel.setBackground(CustomColor.BLUE_2);
+
+        int textFieldWidth = (int) (this.getWidth() * 0.10);
+        int textFieldHeight = (int) (this.getHeight() * 0.04);
+
+        usernameField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+        emailField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+        passwordField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+
+        textFieldWidth = (int) (this.getWidth() * 0.90);
+        textFieldHeight = (int) (this.getHeight() * 0.04);
+
+        changeUsernameField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+        changeEmailField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+        changePasswordField.setPreferredSize(new Dimension(textFieldWidth, textFieldHeight));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weighty = 1;
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.35;
+
+        usernamePanel.add(usernameField, gbc);
+        emailPanel.add(emailField, gbc);
+        passwordPanel.add(passwordField, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.weightx = 0.65;
+        usernamePanel.add(changeUsernameField, gbc);
+        emailPanel.add(changeEmailField, gbc);
+        passwordPanel.add(changePasswordField, gbc);
+
+        changePanels.add(usernamePanel);
+        changePanels.add(emailPanel);
+        changePanels.add(passwordPanel);
+
+        initializeMenuButtons();
+        settingsButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
+
+        add(buttonPanel, BorderLayout.NORTH);
+        add(changePanels, BorderLayout.CENTER);
+
     }
 
-    private void setupListeners(Window window) {
-        settingButton.addActionListener(new ActionListener() {
+    /**
+     * Assigns images to components.
+     */
+    @Override
+    protected void assignImages() {
+        try {
+            addMenuButtonImages();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    /**
+     * Resize components not already resized by a layout.
+     */
+    @Override
+    protected void resizeComponents() {
+
+    }
+
+    /**
+     * Adds specific listeners to components.
+     */
+    @Override
+    protected void setupListeners() {
+        setupMenuButtonListeners();
+
+        changeUsernameField.addFocusListener(new FocusAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                profileSettingsPanel.setVisible(false);
-                new ProfileSettingsScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            public void focusGained(FocusEvent e) {
+                if (changeUsernameField.getText().equals("New Username")) {
+                    changeUsernameField.setText("");
+                }
             }
         });
 
-        socialButton.addActionListener(new ActionListener() {
+        changeEmailField.addFocusListener(new FocusAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                profileSettingsPanel.setVisible(false);
-                new ProfileSocialScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            public void focusGained(FocusEvent e) {
+                if (changeEmailField.getText().equals("New Email")) {
+                    changeEmailField.setText("");
+                }
             }
         });
 
-        profileButton.addActionListener(new ActionListener() {
+        changePasswordField.addFocusListener(new FocusAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                profileSettingsPanel.setVisible(false);
-                new ProfileHomepageScene((GUI.Window) window); // TODO Temporary panel switch method remove later.
+            public void focusGained(FocusEvent e) {
+                if (changePasswordField.getText().equals("New Password")) {
+                    changePasswordField.setText("");
+                }
             }
         });
 
-        gameLibraryButton.addActionListener(new ActionListener() {
+        changeUsernameField.addFocusListener(new FocusAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                profileSettingsPanel.setVisible(false);
-                new GameLibraryScene(window); // TODO Temporary panel switch method remove later.
+            public void focusLost(FocusEvent e) {
+                if (changeUsernameField.getText().isEmpty()) {
+                    changeUsernameField.setText("New Username");
+                }
+            }
+        });
+
+        changeEmailField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (changeEmailField.getText().isEmpty()) {
+                    changeEmailField.setText("New Email");
+                }
+            }
+        });
+
+        changePasswordField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (changePasswordField.getText().isEmpty()) {
+                    changePasswordField.setText("New Password");
+                }
+            }
+        });
+
+        changeUsernameField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
+                    String newUsername = changeUsernameField.getText();
+                    System.out.println(newUsername);
+                    // TODO Set new password here
+
+                    changeUsernameField.setText("");
+                }
+            }
+        });
+
+        changeEmailField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && changeEmailField.isFocusOwner()) {
+                    String newEmail = changeEmailField.getText();
+                    System.out.println(newEmail);
+                    // TODO Set new password here
+
+                    changeEmailField.setText("");
+                }
+            }
+        });
+
+        changePasswordField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && changePasswordField.isFocusOwner()) {
+                    String newPassword = changePasswordField.getText();
+                    System.out.println(newPassword);
+                    // TODO Set new password and password constraints here
+
+                    changePasswordField.setText("");
+                }
             }
         });
     }

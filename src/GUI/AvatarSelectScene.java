@@ -1,149 +1,104 @@
 package GUI;
 
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicScrollBarUI;
+import javax.swing.border.BevelBorder;
 import java.awt.*;
-import java.awt.event.*;
 import java.util.ArrayList;
 
-import static GUI.Window.currentAvatar;
-
+/**
+ * Displays UI components for selecting an avatar.
+ */
 public class AvatarSelectScene extends Scene {
-    private JPanel avatarScenePanel;
-    private JPanel avatarsPanel;
-    private JScrollPane avatarScrollPane;
-
+    private JPanel avatarsPanel = new JPanel();
+    private JScrollPane avatarsScrollPane = new JScrollPane();
     private ArrayList<String> avatarsNames = new ArrayList<>();
 
-    public AvatarSelectScene(JFrame avatarSelectWindow, JButton profileImageButton) {
+    private JFrame avatarSelectFrame;
+
+    public AvatarSelectScene(JFrame frame) {
         avatarsNames.add("GreenSnorkelAvatar");
         avatarsNames.add("BlueSnorkelAvatar");
         avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("AaaaaCat");
         avatarsNames.add("StarfishAvatarTest");
-        initializeComponents(avatarSelectWindow, profileImageButton);
-        setupListeners(avatarSelectWindow, profileImageButton);
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+
+        avatarSelectFrame = frame;
+        avatarSelectFrame.add(this);
+
+        initializeComponents();
+        setupListeners();
     }
 
-    private void initializeComponents(JFrame playerSearchWindow, JButton profileImageButton) {
-        avatarScenePanel = new JPanel();
-        avatarScenePanel.setBounds(0, 0, playerSearchWindow.getWidth(), playerSearchWindow.getHeight());
-        avatarScenePanel.setBackground(CustomColor.BLUE_2);
-        avatarScenePanel.setLayout(null);
+    /**
+     * Initializes the base information of components
+     */
+    @Override
+    protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
 
-        int avatarsPanelHeight = (int) ((int) (playerSearchWindow.getWidth() * 0.96) * (0.075 + (0.325 * (Math.ceil((double) avatarsNames.size() / 3)))));
-        avatarsPanel = new JPanel();
         avatarsPanel.setBackground(CustomColor.BLUE_1);
-        avatarsPanel.setLayout(null);
-        avatarsPanel.setPreferredSize(new Dimension(0, avatarsPanelHeight));
+        avatarsPanel.setLayout(new GridLayout(0, 4, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
 
-        avatarScrollPane = new JScrollPane(avatarsPanel);
-        avatarScrollPane.setBorder(null);
-        avatarScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        avatarScrollPane.setBounds((int) (playerSearchWindow.getWidth() * 0.01), 0, (int) (playerSearchWindow.getWidth() * 0.96), playerSearchWindow.getHeight()); // insets refers to title bar
-        avatarScrollPane = editUIComponents(avatarScrollPane);
-
-        avatarScenePanel.add(avatarScrollPane);
-        addGameSelectButtons(profileImageButton);
-
-        playerSearchWindow.add(avatarScenePanel);
-    }
-
-    private void setupListeners(JFrame playerSearchWindow, JButton profileImageButton) {
-
-    }
-
-    private void addGameSelectButtons(JButton profileImageButton) {
-        ArrayList<JButton> avatarButtons = new ArrayList<>();
-
-        double dimension = (double) avatarScrollPane.getWidth() * 0.3;
-
-        for (int i = 0; i < avatarsNames.size(); i++) {
-            JButton avatarSelectButton = createButton(avatarsNames.get(i),0.0, 0.0, dimension, dimension, profileImageButton);
-            avatarsPanel.add(avatarSelectButton);
-            avatarButtons.add(avatarSelectButton);
+        for (String name: avatarsNames) {
+            JButton gameButton = createButton(name);
+            avatarsPanel.add(gameButton);
         }
 
-        displayGameSelectButtons(avatarButtons);
+        avatarsScrollPane = new JScrollPane(avatarsPanel);
+        avatarsScrollPane.setBackground(CustomColor.BLUE_2);
+        avatarsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        avatarsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        avatarsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(avatarsScrollPane);
+
+        add(avatarsScrollPane, BorderLayout.CENTER);
     }
 
-    private void displayGameSelectButtons(ArrayList<JButton> buttons) {
-        double positionOffsetX = 0.025;
-        double positionOffsetY = 0.025;
-        double x = (double) avatarScrollPane.getWidth() * positionOffsetX;
-        double y = (double) avatarScrollPane.getWidth() * positionOffsetY;
-
-        for (int i = 0; i < buttons.size(); i++) {
-            if (i % 3 == 0 && i > 0) {
-                positionOffsetX = 0.025;
-                x = (double) avatarScrollPane.getWidth() * positionOffsetX;
-                positionOffsetY += 0.325;
-                y = (double) avatarScrollPane.getWidth() * positionOffsetY;
+    /**
+     * Assigns images to components.
+     */
+    @Override
+    protected void assignImages() {
+        try {
+            for (Component component : avatarsPanel.getComponents()) {
+                JButton button = (JButton) component;
+                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
-            buttons.get(i).setLocation((int) x, (int) y);
-            buttons.get(i).setVisible(true);
-
-            positionOffsetX += 0.325;
-            x = (double) avatarScrollPane.getWidth() * positionOffsetX;
+        } catch (Exception e) {
+            System.out.println(e);
         }
     }
 
-    public JButton createButton(String imageName, double x, double y, double width, double height, JButton profileImageButton) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
-        JButton button = new JButton(resizedImage);
-        button.setBounds((int) x, (int)y, (int) width, (int) height);
-        button.setFocusable(false);
-        button.setName(imageName);
-
-        button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                currentAvatar = new ImageIcon("src/GUI/images/avatars/" + imageName + ".png");
-                ImageIcon resized = new ImageIcon(currentAvatar.getImage().getScaledInstance(profileImageButton.getWidth(), profileImageButton.getWidth(), Image.SCALE_SMOOTH));
-                profileImageButton.setIcon(resized);
+    /**
+     * Resize components not already resized by a layout.
+     */
+    @Override
+    protected void resizeComponents() {
+        int numCols = 4;
+        int buttonSize = (int) ((double) this.getWidth() / numCols - avatarsScrollPane.getVerticalScrollBar().getWidth());
+        for (Component button : avatarsPanel.getComponents()) {
+            if (button instanceof JButton) {
+                button.setPreferredSize(new Dimension(buttonSize, buttonSize));
+                button.revalidate();
             }
-        });
+        }
 
-        return button;
+        avatarsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.01), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.10), 0));
     }
 
+    /**
+     * Adds specific listeners to components.
+     */
+    @Override
+    protected void setupListeners() {
 
-
-
-    private JScrollPane editUIComponents(JScrollPane scrollPane) {
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-                this.scrollBarWidth = (int) (scrollPane.getWidth() * 0.02);
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
-
-
-        return scrollPane;
     }
 }
 

@@ -18,7 +18,7 @@ public class ClientHandler implements Runnable {
     private ProfileDatabaseManager profileDb;
     private MatchDatabaseManager matchDb;
     private QueueDatabaseManager queueDb;
-    private GameServerManager manager;
+    private PlatformServerManager manager;
     private Match match;
     private boolean loggedIn;
     protected int clientID;
@@ -30,12 +30,12 @@ public class ClientHandler implements Runnable {
      * ClientHandler constructor
      *
      * @param socket client socket
-     * @param manager game server manager
+     * @param manager platform server manager
      * @param matchDb match database manager
      * @param profileDb profile database manager
      * @param queueDb queue database manager
      */
-    public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
+    public ClientHandler(Socket socket, PlatformServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
             this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
