@@ -326,13 +326,14 @@ public class ClientHandler implements Runnable {
      */
     private boolean userLogin(String username, String password) {
         // Calls authentication methods for login
-        // boolean result = UserAuthentication.login(username, password);
         //TODO: Need to be able to get player ID from username and password
-        manager.registerLoggedInUser(ID, this);
-
-        loggedIn = true;
-
-        return true;
+        boolean result = UserAuthentication.login(username, password);
+        if (result) {
+            manager.registerLoggedInUser(profileDb.getPlayerIDFromUsername(username), this);
+            loggedIn = true;
+        }
+        //handle fail login message
+        return false;
     }
 
     /**
@@ -350,10 +351,6 @@ public class ClientHandler implements Runnable {
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
         if (result) {
-            clientID = ID++;
-            profileDb.setPlayerUsername(clientID, user);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
             return true;
         }
         return false;
@@ -364,21 +361,20 @@ public class ClientHandler implements Runnable {
      * Calls the registration method to register the new user
      * @param email The email of the new user
      * @param password User entered a password
-     * @param user User entered a username
+     * @param username User entered a username
      * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    private boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
+    private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
         // TODO: Verify the user's
         // TODO: create account here
-        if (UserAuthentication.verify2FA(user, code)){
-            boolean result = UserAuthentication.signup(email, password, user, confirmPass);
-            if (result){
-                manager.registerLoggedInUser(ID, this);
-            }else {
-                return false;
-            }
+        if (UserAuthentication.verify2FA(username, code)){
+            boolean result = UserAuthentication.verifySignup(code, username, password,email);
+            manager.registerLoggedInUser(profileDb.getPlayerIDFromUsername(username), this);
+            loggedIn = true;
+            return result;
         }
+        //handle fail wrong code message
         return false;
     }
 

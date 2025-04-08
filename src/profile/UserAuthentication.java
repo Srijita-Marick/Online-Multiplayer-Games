@@ -3,11 +3,7 @@ import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Random;
-
-import javax.mail.*;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
-import java.util.Properties;
+import networking.AbstractDatabaseManager;
 
 /*
  * UserAuthentication class allows users to login and signup
@@ -130,14 +126,6 @@ public class UserAuthentication {
             throw new Exception("Username or email already exists!\n");
         }
 
-        String salt = PasswordManager.createSalt();
-        String hashedPassword = PasswordManager.hashPassword(password, salt);
-
-        // Creating a new profile 
-        // Registration process
-        int avatar = 1; // default avatar (values from 1-5)
-        Profile newUser = new Profile(user, hashedPassword, salt, email, avatar);
-
         // Send welcome email with verification
         String verificationCode = generateVerificationCode();
         sendVerificationEmail(email, verificationCode);
@@ -150,14 +138,19 @@ public class UserAuthentication {
      * Create new profile after verify 2fa
      * @param code
      * @param username
-     * @param hashedPassword
-     * @param salt
+     * @param password
      * @param email
-     * @param avatar
      * @return true if code match, false otherwise
      */
-    public static boolean verifySignup (String code, String username, String hashedPassword, String salt, String email, int avatar){
+    public static boolean verifySignup (String code, String username, String password, String email){
         if (verify2FA(username, code)){
+            String salt = PasswordManager.createSalt();
+            String hashedPassword = PasswordManager.hashPassword(password, salt);
+
+            // Creating a new profile
+            // Registration process
+            int avatar = 1; // default avatar (values from 1-5)
+
             Profile newUser = new Profile(username, hashedPassword, salt, email, avatar);
             return true;
         }
