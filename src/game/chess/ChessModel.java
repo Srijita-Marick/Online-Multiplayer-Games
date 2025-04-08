@@ -2,6 +2,9 @@ package game.chess;
 import game.GameModel;
 import game.Piece;
 import game.chess.pieces.*;
+
+import java.util.ArrayList;
+
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
 public class ChessModel extends GameModel {
@@ -605,7 +608,8 @@ public class ChessModel extends GameModel {
                         );
 
         boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
-
+        ArrayList<String> moveList = GameModel.getMoveList();
+        moveList = game.GameModel.getMoveList();
 
         boolean drawByFiftyMOveRule = false;
         boolean drawByThreefoldRepetition = false;
