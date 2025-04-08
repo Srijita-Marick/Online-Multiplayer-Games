@@ -42,7 +42,7 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public void removePlayer(int playerID) {
-        players.removeIf(player -> player.playerID() == playerID);
+        players.removeIf(player -> player.getPlayerID() == playerID);
     }
 
 
@@ -69,10 +69,10 @@ public class TicTacToeServerController extends GameServerController {
     }
 
     private void placePiece(Integer player, Integer row, Integer col) {
-        if (!player.equals(players.current().playerID())) {
-            throw new IllegalStateException("Current player's turn: " + players.current().playerID());
+        if (!player.equals(players.current().getPlayerID())) {
+            throw new IllegalStateException("Current player's turn: " + players.current().getPlayerID());
         }
-        switch(players.current().ownerID()) {
+        switch(players.current().getOwnerID()) {
             case TEAM_1:
                 model.placePiece(row, col, new X());
                 break;
@@ -84,7 +84,7 @@ public class TicTacToeServerController extends GameServerController {
                 This case should not be reached.
                  */
                 status = GameStatus.DRAW;
-                throw new IllegalStateException("Anomalous owner ID: " + players.current().ownerID());
+                throw new IllegalStateException("Anomalous owner ID: " + players.current().getOwnerID());
         }
     }
 }

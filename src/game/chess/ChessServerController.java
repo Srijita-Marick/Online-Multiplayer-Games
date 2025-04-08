@@ -44,7 +44,7 @@ public class ChessServerController extends GameServerController {
     @Override
     public void removePlayer(int playerID) {
         for (int i = 0; i < players.size() ; i++) {
-            if(players.get(i).playerID() == playerID){
+            if(players.get(i).getPlayerID() == playerID){
                 players.remove(i);
                 break;
             }
@@ -54,34 +54,53 @@ public class ChessServerController extends GameServerController {
     @Override
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
-        PlayerController player = players.current();
-        input.playerID();
-        if(input.action() instanceof OfferDraw){
 
+        if(input.action() instanceof OfferDraw){
+            int index = players.indexOf( players.current() );
+            if(players.current().getPlayerID() == input.playerID()){
+                //
+                players.current().setWantToDraw(true);
+            }
+            else{
+
+                if (index ==1){
+                    index = 0;
+                }else{
+                    index = 1;
+                }
+                players.get( index ).setWantToDraw(true);
+            }
+            if(players.current().getWantToDraw() &&  players.get( index ).getWantToDraw()){
+                status = GameStatus.DRAW;
+                return getGameState();
+            }
         }
         // Ask about the playerID TURN BASED
-        if(!chessModel.isCheckmate(player.ownerID())) {
-            if(!chessModel.isStalemate()||! chessModel.isDraw()){
-                if (input.action() instanceof MovePiece) {
-                    Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
-                    Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
-                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+        if(input.playerID() == players.current().getPlayerID()){
+            if(!chessModel.isCheckmate(players.current().getOwnerID())) {
+                if(!chessModel.isStalemate()||! chessModel.isDraw()){
+                    if (input.action() instanceof MovePiece) {
+                        Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
+                        Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+                        if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                            players.next();
+                            game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        }
+                    }
+                    else if (input.action() instanceof ForfeitMatch) {
                         players.next();
-                        game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        status = GameStatus.WIN;
                     }
                 }
-                else if (input.action() instanceof ForfeitMatch) {
-                    players.next();
-                    status = GameStatus.WIN;
+                else {
+                    status = GameStatus.DRAW;
                 }
             }
-            else {
-                status = GameStatus.DRAW;
+            else{
+                players.previous();
+                status = GameStatus.WIN;
+
             }
-        }
-        else{
-            players.previous();
-            status = GameStatus.WIN;
 
         }
 

@@ -31,7 +31,7 @@ public class ConnectFourServerController extends GameServerController {
     private void placePiece(int col){
         ConnectFourModel model = (ConnectFourModel) this.model;
         //Logic for placing a red piece
-        if(players.current().ownerID() == TEAM_1){
+        if(players.current().getOwnerID() == TEAM_1){
             if(!model.checkFull(col)) {
                 //Create a new piece if the column isn't full
                 int newRow = model.dropPiece(col);
@@ -108,7 +108,7 @@ public class ConnectFourServerController extends GameServerController {
     @Override
     public void removePlayer(int playerID) {
         for (int i = 0; i < players.size() ; i++) {
-            if(players.get(i).playerID() == playerID){
+            if(players.get(i).getPlayerID() == playerID){
                 players.remove(i);
                 break;
             }
