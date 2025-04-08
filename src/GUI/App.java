@@ -172,10 +172,11 @@ public class App extends JFrame {
         TODO: it may eventually make more sense for games to be separate from the main application.
          But for now they may remain, and we may not get a chance to change this before the deadline.
          */
-        add(new Chess(), CHESS);
-        add(new TicTacToe(), TIC_TAC_TOE);
-        add(new ConnectFour(), CONNECT_FOUR);
+        // part of LeaderboardScene and ListOfGames
+//        add(new Chess(), CHESS);
+//        add(new TicTacToe(), TIC_TAC_TOE);
+//        add(new ConnectFour(), CONNECT_FOUR);
 
-        showScene(GAME_LIBRARY);
+        showScene(LEADERBOARD);
     }
 }

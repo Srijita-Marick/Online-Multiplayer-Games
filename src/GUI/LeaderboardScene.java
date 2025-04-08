@@ -1,8 +1,6 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.TicTacToe;
+import GUI.Games.GameScene;
 import match_making.Game;
 
 import javax.swing.*;
@@ -52,8 +50,6 @@ public class LeaderboardScene extends Scene {
 
         this.add(leaderboardPanel);
         this.setPreferredSize(new Dimension(800, 600));
-//        this.pack();
-//        this.setLocationRelativeTo(null);
     }
 
     private void setupMainPanel() {
@@ -231,18 +227,13 @@ public class LeaderboardScene extends Scene {
     }
 
     private void setupListeners(Game selectedGame) {
-//        backButton.addActionListener(e -> {
-//            leaderboardPanel.setVisible(false);
-//            new GameLibraryScene();
-//        });
+        backButton.addActionListener(e -> {
+            showScene(App.GAME_LIBRARY);
+        });
 
         startGameButton.addActionListener(e -> {
 //            leaderboardPanel.setVisible(false);
-            switch (selectedGame) {
-                case Chess -> new Chess();
-                case TicTacToe -> new TicTacToe();
-                case ConnectFour -> new ConnectFour();
-            }
+            GameScene game = ListOfGames.getGame(String.valueOf(selectedGame));
         });
     }
 
