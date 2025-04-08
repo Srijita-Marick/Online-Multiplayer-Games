@@ -9,6 +9,7 @@ import game.chess.ChessServerController;
 import java.util.ArrayList;
 
 public class Pawn extends ChessPiece {
+    private boolean awaitingPromotion = false;   //awaiting promotion boolean to help determine when the game needs to wait for it to occur before proceeding
 
     public Pawn(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
@@ -156,4 +157,13 @@ public class Pawn extends ChessPiece {
         //Team1 promotes if they reach the top row (0) and row 7 for team 2
         return(getOwnerID()==TEAM_1&& row==0)||(getOwnerID()==TEAM_2 && row==7);
     }
+    // These are for the promotion flag
+    public void setAwaitingPromotion(boolean awaiting) { //will set the flag in model to indicate this pawn is awaiting promotion which will be passed over to the controller so that no other moves can be done until promotion is complete
+        this.awaitingPromotion = awaiting;
+    }
+
+    public boolean isAwaitingPromotion() {
+        return this.awaitingPromotion; //the actual flag
+    }
+
 }
