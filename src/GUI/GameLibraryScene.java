@@ -33,15 +33,12 @@ public class GameLibraryScene extends Scene {
 
 
 
-    private ArrayList<String> gameNames = new ArrayList<>();
+    private ArrayList<String> gameNames;
     /**
      * Base constructor
      */
     public GameLibraryScene() {
-        gameNames.add("ChessGamePreview");
-        gameNames.add("TicTacToeGamePreview");
-        gameNames.add("ConnectFourGamePreview");
-        gameNames.add("ComingSoonGamePreview");
+        gameNames = ListOfGames.getGameNames();
 
         initializeComponents();
         setupListeners();
@@ -127,7 +124,7 @@ public class GameLibraryScene extends Scene {
             libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
 
             for (JButton button : (JButton[]) gamesPanel.getComponents()) {
-                button.setIcon(getButtonImage( button.getName() + ".png", button.getWidth(), button.getHeight()));
+                button.setIcon(getButtonImage( "game_icons/"+button.getName() + ".png", button.getWidth(), button.getHeight()));
             }
 
         } catch (Exception e) {

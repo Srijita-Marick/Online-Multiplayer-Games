@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 
 import javax.swing.*;
@@ -52,9 +55,9 @@ public class Window extends JFrame {
         add(new ProfileHomepageScene(), PROFILE_HOME);
         add(new ProfileSocialScene(), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(), PROFILE_SETTINGS);
-        add(new ChessScene(), CHESS);
-        add(new TicTacToeScene(), TIC_TAC_TOE);
-        add(new ConnectFourScene(), CONNECT_FOUR);
+        add(new Chess(), CHESS);
+        add(new TicTacToe(), TIC_TAC_TOE);
+        add(new ConnectFour(), CONNECT_FOUR);
         add(test, TEST);
 
         SCENES.show(getContentPane(), LOGIN);
