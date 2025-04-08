@@ -10,17 +10,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+
 public class ProfileHomepageScene extends Scene {
-
-
-
-
-
-
-
-
-
-
     private JPanel statsPanel = new JPanel();
     private JTextField statsField = new JTextField();
     private JPanel statsEntriesPanel = new JPanel();
@@ -35,6 +27,8 @@ public class ProfileHomepageScene extends Scene {
     private JPanel profileBioPanel = new JPanel();
     private JTextField bioTextField = new JTextField();
     private JTextArea bioTextArea = new JTextArea();
+
+    private JFrame avatarSelectWindow;
 
     public ProfileHomepageScene() {
         initializeComponents();
@@ -143,6 +137,29 @@ public class ProfileHomepageScene extends Scene {
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
+
+        avatarButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+                setupAvatarSelectWindow();
+                new AvatarSelectScene(avatarSelectWindow);
+            }
+        });
+
+        // TODO make sure to dispose of avatar select frame on scene switch.
+    }
+
+    private void setupAvatarSelectWindow() {
+        avatarSelectWindow = new JFrame();
+        avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        avatarSelectWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        avatarSelectWindow.setTitle("Avatar Select");
+        avatarSelectWindow.setResizable(false);
+        avatarSelectWindow.setVisible(true);
+        avatarSelectWindow.requestFocusInWindow();
     }
 
     /*

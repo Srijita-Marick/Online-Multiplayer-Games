@@ -1,6 +1,7 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
@@ -10,17 +11,15 @@ import java.util.ArrayList;
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 public class ProfileSocialScene extends Scene {
-    // TODO remove magic numbers :(
+    private JPanel topPanel = new JPanel();
 
-    private JPanel profileSocialPanel;
-    private JButton lookUpPlayerButton;
-    private JFrame playerSearchWindow;
-    private JTextField friendsTextField;
-    private JTextField friendSearchArea;
-    private JPanel friendsPanel;
-    private JScrollPane friendsScrollPane;
-    private int friendCount = 100; // Temp
-    private ArrayList<JPanel> friendInfoPanels = new ArrayList<>(); // Temp
+    private JPanel searchPlayersPanel = new JPanel();
+    private JButton searchPlayersButton = new JButton();
+
+    private JPanel friendsPanel = new JPanel();
+    private JTextField friendsField = new JTextField();
+    private JPanel friendsEntriesPanel = new JPanel();
+    private JScrollPane friendsScrollPane = new JScrollPane();
 
     public ProfileSocialScene() {
         initializeComponents();
@@ -38,13 +37,54 @@ public class ProfileSocialScene extends Scene {
         initializeMenuButtons();
         socialButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
 
-        add(buttonPanel, BorderLayout.NORTH);
+        friendsPanel.setLayout(new BorderLayout());
+
+        friendsField.setText("Friends");
+        friendsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        friendsField.setFocusable(false);
+        friendsField.setBorder(null);
+        friendsField.setForeground(CustomColor.GREEN_2);
+        friendsField.setBackground(CustomColor.BLUE_2);
+
+        friendsEntriesPanel.setBackground(CustomColor.BLUE_1);
+        friendsEntriesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
+        friendsEntriesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
+
+        friendsScrollPane = new JScrollPane(friendsEntriesPanel);
+        friendsScrollPane.setBackground(CustomColor.BLUE_2);
+        friendsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        friendsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIComponents();
+
+        friendsPanel.add(friendsField, BorderLayout.NORTH);
+        friendsPanel.add(friendsScrollPane, BorderLayout.CENTER);
+
+
+        topPanel.setLayout(new GridLayout(0, 2));
+
+        searchPlayersPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        searchPlayersPanel.setBackground(CustomColor.BLUE_2);
+
+        int buttonSize = (int) (this.getHeight() * 0.0925);
+
+        searchPlayersButton = createButton("ProfileSearchPlayerButton", buttonSize, buttonSize);
+
+        searchPlayersPanel.add(searchPlayersButton);
+
+        topPanel.add(searchPlayersPanel);
+        topPanel.add(buttonPanel);
+
+        add(topPanel, BorderLayout.NORTH);
+        add(friendsPanel, BorderLayout.CENTER);
     }
 
     @Override
     protected void assignImages() {
         try {
             addMenuButtonImages();
+
+            searchPlayersButton.setIcon(getButtonImage(searchPlayersButton.getName() + ".png", searchPlayersButton.getWidth(), searchPlayersButton.getHeight()));
 
         } catch (Exception e) {
             System.out.println(e);
@@ -63,13 +103,47 @@ public class ProfileSocialScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
     }
+
+    /**
+     * Replaces built in scrollbar with custom one.
+     */
+    private void editUIComponents() {
+        friendsScrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        friendsScrollPane.getVerticalScrollBar().setBlockIncrement(32);
+
+        friendsScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
+                this.trackColor = CustomColor.BLUE_1; // the track for the bar
+            }
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                // Remove the bottom button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                // Remove the top button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            private JButton setButtonSizeZero() {
+                // Set the button size to 0 so it essentially dne
+                JButton button = new JButton();
+                button.setPreferredSize(new Dimension(0, 0));
+                return button;
+            }
+        });
+    }
         /*
         profileSocialPanel = new JPanel();
         profileSocialPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSocialPanel.setBackground(CustomColor.BLUE_2);
         profileSocialPanel.setLayout(null);
 
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/ProfileAddFriendButton.png");
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/ProfileSearchPlayerButton.png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (this.getWidth() * 0.05), (int) (this.getWidth() * 0.05), Image.SCALE_SMOOTH));
         lookUpPlayerButton = new JButton(resizedImage);
         lookUpPlayerButton.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));

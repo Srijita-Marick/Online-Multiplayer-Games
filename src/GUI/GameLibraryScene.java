@@ -14,14 +14,12 @@ import java.util.ArrayList;
  * The player can also go to their profile page from here.
  */
 public class GameLibraryScene extends Scene {
-    private JScrollPane gameScrollPane = new JScrollPane();
-
-
     private JPanel searchPanel = new JPanel();
-
     private JTextField gameSearchArea = new JTextField();
     private JPanel gamesPanel = new JPanel();
+    private JScrollPane gameScrollPane = new JScrollPane();
 
+    private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
     private ArrayList<String> gameNames = new ArrayList<>();
     /**
      * Base constructor
@@ -52,8 +50,10 @@ public class GameLibraryScene extends Scene {
         searchPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
         searchPanel.setBackground(CustomColor.BLUE_2);
 
-        gameSearchArea.setBackground(CustomColor.WHITE_1);
         gameSearchArea.setFont(new Font("", Font.PLAIN, 30));
+        gameSearchArea.setText("search");
+        gameSearchArea.setBackground(CustomColor.WHITE_1);
+        gameSearchArea.setForeground(CustomColor.GRAY);
 
         gamesPanel.setBackground(CustomColor.BLUE_1);
         gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
@@ -62,6 +62,7 @@ public class GameLibraryScene extends Scene {
         // Create buttons for the gamesPanel
         for (String name: gameNames) {
                 JButton gameButton = createButton(name);
+                orginalGameButtons.add(createButton(name));
                 gamesPanel.add(gameButton);
         }
 
@@ -111,12 +112,71 @@ public class GameLibraryScene extends Scene {
     }
 
 
+
     /**
      * Adds specific listeners to certain swing items
      */
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
+
+        gameSearchArea.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (gameSearchArea.getText().equals("search")) {
+                    gameSearchArea.setText("");
+                    gameSearchArea.setForeground(CustomColor.GREEN_2);
+                }
+            }
+        });
+
+        gameSearchArea.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                // Check if the pressed key is the Enter key
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    findGameSearchResults();
+                }
+            }
+        });
+    }
+
+    private void findGameSearchResults() {
+        String enteredText = gameSearchArea.getText();
+
+        ArrayList<String> visibleButtons = new ArrayList<>();
+
+
+
+        gamesPanel.removeAll();
+        gamesPanel.revalidate();
+        gamesPanel.repaint();
+
+        for (Component gameButton : orginalGameButtons) {
+            if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                gamesPanel.add(createButton(gameButton.getName()));
+            }
+        }
+
+/*
+        for (JButton gameButton : orginalGameButtons) {
+            if (visibleButtons.contains(gameButton.getName())) {
+                gamesPanel.add(createButton(gameButton.getName()));
+            }
+        }
+
+
+ */
+        resizeComponents();
+        assignImages();
+
+
+/*
+        for (JButton button: visibleButtons) {
+            JButton gameButton = createButton(button.getName());
+            gamesPanel.add(gameButton);
+        }
+  */
     }
 
 
