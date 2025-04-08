@@ -339,19 +339,24 @@ public class ClientHandler implements Runnable {
      * Start the user registration process. Sends 2FA code to the provided email address.
      * @return Success boolean.
      */
-    private boolean userSignup(String email) {
+    public boolean userRegister(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
-        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
-        // TODO: Remove this code when actually integrating with authentication code
-//        clientID = ID++;
-//        if (createNewProfile(clientID)==1) {
-//            profileDb.setPlayerUsername(clientID, user);
-//            manager.registerLoggedInUser(clientID, this);
-//            loggedIn = true;
-//            return true;
-//        }
-//        return false;
-        return true;
+        UserAuthentication userAuthentication;
+        boolean result = false;
+        try {
+            result = UserAuthentication.signup(email, password, user, confirmPass);
+        }
+        catch(Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+        if (result) {
+            clientID = ID++;
+            profileDb.setPlayerUsername(clientID, user);
+            manager.registerLoggedInUser(clientID, this);
+            loggedIn = true;
+            return true;
+        }
+        return false;
     }
 
     /**
