@@ -198,10 +198,15 @@ public class ChessModel extends GameModel {
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
                 //do the pawn move firstly so that promotion check can be executed
                 boolean didMove = super.movePiece(toRow, toCol, piece);
-                checkPawnPromotion(pawn,toRow,toCol); //check for promotion now that the pawn has moved
+                checkPawnPromotion(pawn,toRow,toCol);
                // return successMove; //true if move was successful, false otherwise
-                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)){
-                    return true;
+                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&&pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
+                    pawn.setAwaitingPromotion(true);  //set flag to true
+                    return true; // Move successful, awaiting promotion
+                }
+                // else if case to keep logic as it was just in case it is not in a promotion row
+                else if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+                    return true;   //literally same as it was before i included the pawn check :(
                 }
             }return false; //not a valid move if we get to this point
         }
