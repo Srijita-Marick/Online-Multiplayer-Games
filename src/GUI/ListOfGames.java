@@ -1,13 +1,46 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
 import GUI.Games.GameScene;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * It appears this class is able to automatically attempt to instantiate a game scene by being given a game name String.
+ */
 public class ListOfGames {
+    /*
+    Here is a simpler implementation of what was originally committed in this file.
+    The original implementation may be found below, it is commented out.
+     */
+
+    /**
+     * Creates the proper game scene given a Game enum.
+     * @param game the game to create a scene for
+     * @return A new instance of a GameScene corresponding to the inputted game.
+     */
+    public static GameScene createGameScene(Game game) {
+        return switch (game) {
+            case Chess -> new Chess();
+            case ConnectFour -> new ConnectFour();
+            case TicTacToe -> new TicTacToe();
+            default -> null;
+        };
+    }
+
+
+
+    /*
+    The original implementation of this code seemed a little sketchy and over-complex, and may be found below.
+     */
+
+    /*
+
     // Store Class references in a HashMap to allow fast lookups by class name
     public static Map<String, Class<? extends GameScene>> gameClassesMap = new HashMap<>();
 
@@ -50,4 +83,6 @@ public class ListOfGames {
     public static ArrayList<String> getGameNames() {
         return new ArrayList<>(gameClassesMap.keySet());
     }
+
+     */
 }
