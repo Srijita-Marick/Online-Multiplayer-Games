@@ -198,7 +198,6 @@ public class ChessModel extends GameModel {
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
                 //do the pawn move firstly so that promotion check can be executed
                 boolean didMove = super.movePiece(toRow, toCol, piece);
-                checkPawnPromotion(pawn,toRow,toCol);
                // return successMove; //true if move was successful, false otherwise
                 if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&&pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
                     pawn.setAwaitingPromotion(true);  //set flag to true
@@ -251,8 +250,8 @@ public class ChessModel extends GameModel {
         }
     }
 
-    //implement a check promotion that will be called in move for a pawn
-    private void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
+    //implement a  promotePawn that will handle promotion
+    public void promotePawn(Pawn pawn, int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
             ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
             pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
@@ -271,6 +270,22 @@ public class ChessModel extends GameModel {
             }
         }
     }
+    // check If any pawn is awaiting on a promotion at all
+    public boolean isAwaitingPromotion() {
+        for (ChessPiece piece : whitePieceArray) {//loop through both arrays and check for pawns with the awaiting promotion flag true
+            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                return true;
+            }
+        }
+        for (ChessPiece piece : blackPieceArray) {
+            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     private ChessPiece getPromotionChoice() {
         // This method needs to interact with the GUI to get the actual choice
         // Return a default choice for now
