@@ -20,9 +20,24 @@ public class ProfileSocialScene extends Scene {
     private JTextField friendsField = new JTextField();
     private JPanel friendsEntriesPanel = new JPanel();
     private JScrollPane friendsScrollPane = new JScrollPane();
+    private JPanel innerFriendsPanel = new JPanel();
+    private JTextField friendSearchField = new JTextField();
+
+    private JPanel notificationsPanel = new JPanel();
+    private JScrollPane notificationsScrollPane = new JScrollPane();
+    private JPanel notificationsEntriesPanel = new JPanel();
+    private JPanel innerNotificationsPanel = new JPanel();
+    private JPanel scrollBoxsPanel = new JPanel();
+    private JTextField notificationsField = new JTextField();
+
 
     private JFrame playerSearchWindow;
 
+    private static ArrayList<String> friends = new ArrayList<>(); // TODO replace with proper integration
+    private static int fakeFriendsCount = 100;
+
+    private static ArrayList<String> notifications = new ArrayList<>(); // TODO replace with proper integration
+    private static int fakeNotificationsCount = 15;
 
     public ProfileSocialScene() {
         initializeComponents();
@@ -50,17 +65,16 @@ public class ProfileSocialScene extends Scene {
         friendsField.setBackground(CustomColor.BLUE_2);
 
         friendsEntriesPanel.setBackground(CustomColor.BLUE_1);
-        friendsEntriesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
-        friendsEntriesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
+        friendsEntriesPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
 
         friendsScrollPane = new JScrollPane(friendsEntriesPanel);
         friendsScrollPane.setBackground(CustomColor.BLUE_2);
         friendsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         friendsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents();
+        editUIComponents(friendsScrollPane);
 
-        friendsPanel.add(friendsField, BorderLayout.NORTH);
+        friendsPanel.add(friendSearchField, BorderLayout.NORTH);
         friendsPanel.add(friendsScrollPane, BorderLayout.CENTER);
 
 
@@ -78,9 +92,163 @@ public class ProfileSocialScene extends Scene {
         topPanel.add(searchPlayersPanel);
         topPanel.add(buttonPanel);
 
+        friendSearchField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.028)));
+        friendSearchField.setText("search");
+        friendSearchField.setBackground(CustomColor.WHITE_1);
+        friendSearchField.setForeground(CustomColor.GRAY);
+
+        notificationsField.setText("Notifications");
+        notificationsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        notificationsField.setFocusable(false);
+        notificationsField.setBorder(null);
+        notificationsField.setForeground(CustomColor.GREEN_2);
+        notificationsField.setBackground(CustomColor.BLUE_2);
+
+        notificationsEntriesPanel.setBackground(CustomColor.BLUE_1);
+        notificationsEntriesPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
+
+        notificationsScrollPane = new JScrollPane(notificationsEntriesPanel);
+        notificationsScrollPane.setBackground(CustomColor.BLUE_2);
+        notificationsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        notificationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        notificationsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIComponents(notificationsScrollPane);
+
+        notificationsPanel.setLayout(new BorderLayout());
+        notificationsPanel.setBackground(CustomColor.BLUE_2);
+        notificationsPanel.add(notificationsField, BorderLayout.NORTH);
+        notificationsPanel.add(notificationsScrollPane, BorderLayout.CENTER);
+
+        innerNotificationsPanel.setLayout(new BorderLayout());
+        innerFriendsPanel.setLayout(new BorderLayout());
+        innerFriendsPanel.add(friendsField, BorderLayout.NORTH);
+        innerFriendsPanel.add(friendsPanel, BorderLayout.CENTER);
+
+        scrollBoxsPanel.setLayout(new GridLayout(0, 2, 0, (int) (this.getWidth() * 0.005)));
+        scrollBoxsPanel.add(innerFriendsPanel);
+        scrollBoxsPanel.add(notificationsPanel);
+
+        createFakePeople();
+        createFriendInfoPanels(friends);
+
+        createFakeNotifications();
+        createNotificationPanels(notifications);
+
         add(topPanel, BorderLayout.NORTH);
-        add(friendsPanel, BorderLayout.CENTER);
+        add(scrollBoxsPanel, BorderLayout.CENTER);
     }
+
+    public static void createFakePeople() {
+        for (int i = 0; i < fakeFriendsCount; i++) {
+            friends.add("Username " + i);
+        }
+    }
+
+    public static void createFakeNotifications() {
+        for (int i = 0; i < fakeNotificationsCount; i++) {
+            notifications.add("Chess With Username " + i);
+        }
+    }
+
+    public void createFriendInfoPanels(ArrayList<String> people) {
+        for (String player : people) {
+            JPanel playerInfoPanel = new JPanel();
+            playerInfoPanel.setLayout(new GridBagLayout());
+
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.fill = GridBagConstraints.BOTH;
+            gbc.weighty = 1;
+
+            gbc.gridx = 0;
+            gbc.gridy = 0;
+            gbc.weightx = 0;
+
+            int buttonSize = (int) (this.getWidth() * 0.04);
+
+            JButton playerAvatar = new JButton();
+            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(playerAvatar, gbc);
+
+            gbc.gridx = 1;
+            gbc.weightx = 1;
+
+            JTextField usernameField = new JTextField();
+            usernameField.setText(player); // TODO: replace with player name
+            usernameField.setFocusable(false);
+            usernameField.setBackground(CustomColor.BLUE_2);
+            usernameField.setForeground(CustomColor.GREEN_2);
+            usernameField.setHorizontalAlignment(JTextField.CENTER);
+            usernameField.setBorder(null);
+            usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
+            playerInfoPanel.add(usernameField, gbc);
+
+            gbc.gridx = 2;
+            gbc.weightx = 0;
+
+            JButton friendButton = new JButton();
+            friendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            friendButton.setIcon(getButtonImage("RemoveFriendButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(friendButton, gbc);
+
+            gbc.gridx = 3;
+            gbc.weightx = 0;
+
+            JButton challengeButton = new JButton();
+            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(challengeButton, gbc);
+
+            friendsEntriesPanel.add(playerInfoPanel);
+        }
+    }
+
+
+    public void createNotificationPanels(ArrayList<String> notifications) {
+        for (String player : notifications) {
+            JPanel playerInfoPanel = new JPanel();
+            playerInfoPanel.setLayout(new GridBagLayout());
+
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.fill = GridBagConstraints.BOTH;
+            gbc.weighty = 1;
+
+            gbc.gridx = 0;
+            gbc.gridy = 0;
+            gbc.weightx = 0;
+
+            int buttonSize = (int) (this.getWidth() * 0.04);
+
+            JButton playerAvatar = new JButton();
+            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(playerAvatar, gbc);
+
+            gbc.gridx = 1;
+            gbc.weightx = 1;
+
+            JTextField usernameField = new JTextField();
+            usernameField.setText(player); // TODO: replace with player name
+            usernameField.setFocusable(false);
+            usernameField.setBackground(CustomColor.BLUE_2);
+            usernameField.setForeground(CustomColor.GREEN_2);
+            usernameField.setHorizontalAlignment(JTextField.CENTER);
+            usernameField.setBorder(null);
+            usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
+            playerInfoPanel.add(usernameField, gbc);
+
+            gbc.gridx = 2;
+            gbc.weightx = 0;
+
+            JButton challengeButton = new JButton();
+            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            challengeButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(challengeButton, gbc);
+
+            notificationsEntriesPanel.add(playerInfoPanel);
+        }
+    }
+
 
     @Override
     protected void assignImages() {
@@ -153,6 +321,46 @@ public class ProfileSocialScene extends Scene {
                 new PlayerSearchScene(playerSearchWindow);
             }
         });
+
+        friendSearchField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (friendSearchField.getText().equals("search")) {
+                    friendSearchField.setText("");
+                    friendSearchField.setForeground(CustomColor.GREEN_2);
+                }
+            }
+        });
+
+        friendSearchField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                // Check if the pressed key is the Enter key
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    findGameSearchResults();
+                }
+            }
+        });
+
+    }
+
+    private void findGameSearchResults() {
+        String enteredText = friendSearchField.getText();
+
+        friendsEntriesPanel.removeAll();
+        friendsEntriesPanel.revalidate();
+        friendsEntriesPanel.repaint();
+
+        ArrayList<String> visiblePlayers = new ArrayList<>();
+
+        for (String player : friends) {
+            if (player.toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                visiblePlayers.add(player);
+                System.out.println(player);
+            }
+        }
+
+        createFriendInfoPanels(visiblePlayers);
     }
 
     private void setupPlayerSearchWindow() {
@@ -168,11 +376,11 @@ public class ProfileSocialScene extends Scene {
     /**
      * Replaces built in scrollbar with custom one.
      */
-    private void editUIComponents() {
-        friendsScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        friendsScrollPane.getVerticalScrollBar().setBlockIncrement(32);
+    private void editUIComponents(JScrollPane scrollPane) {
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
-        friendsScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
             @Override
             protected void configureScrollBarColors() {
                 this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
@@ -198,305 +406,4 @@ public class ProfileSocialScene extends Scene {
             }
         });
     }
-        /*
-        profileSocialPanel = new JPanel();
-        profileSocialPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
-        profileSocialPanel.setBackground(CustomColor.BLUE_2);
-        profileSocialPanel.setLayout(null);
-
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/ProfileSearchPlayerButton.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (this.getWidth() * 0.05), (int) (this.getWidth() * 0.05), Image.SCALE_SMOOTH));
-        lookUpPlayerButton = new JButton(resizedImage);
-        lookUpPlayerButton.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
-
-        friendsTextField = new JTextField();
-        friendsTextField.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.03 + lookUpPlayerButton.getHeight()), (int) (profileSocialPanel.getWidth() * 0.25), (int) (profileSocialPanel.getHeight() * 0.07));
-        friendsTextField.setBackground(CustomColor.BLUE_2);
-        friendsTextField.setForeground(CustomColor.LIGHTGREEN);
-        friendsTextField.setFont(new Font("Comic Sans MS", Font.BOLD, (int) (friendsTextField.getHeight() * 0.60))); // TODO choose and set the font
-        friendsTextField.setBorder(null);
-        friendsTextField.setText("Friends");
-        friendsTextField.setFocusable(false);
-
-        friendSearchArea = new JTextField();
-        friendSearchArea.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.20), (int) (profileSocialPanel.getWidth() * 0.40), (int) (profileSocialPanel.getHeight() * 0.05));
-        friendSearchArea.setBackground(CustomColor.WHITE_1);
-        friendSearchArea.setFont(new Font("", Font.PLAIN, (int) (friendSearchArea.getHeight() * 0.80))); // TODO choose and set the font
-        friendSearchArea.setForeground(CustomColor.GRAY);
-        friendSearchArea.setText("search username");
-
-        int friendsPanelHeight = (int) ((profileSocialPanel.getHeight() * 0.625) * 0.13) * friendCount;
-        friendsPanel = new JPanel();
-        friendsPanel.setBackground(CustomColor.BLUE_1);
-        friendsPanel.setLayout(null);
-        friendsPanel.setPreferredSize(new Dimension(0, friendsPanelHeight));
-
-        friendsScrollPane = new JScrollPane(friendsPanel);
-        friendsScrollPane.setBorder(null);
-        friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        friendsScrollPane.setBounds((int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getHeight() * 0.275), (int) (profileSocialPanel.getWidth() * 0.40), (int) (profileSocialPanel.getHeight() * 0.625));
-        editUIComponents(friendsScrollPane);
-
-
-        settingButton = new JButton();
-        settingButton.setBounds((int) (profileSocialPanel.getWidth() * 0.925), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
-        ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
-        ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
-        settingButton.setIcon(resizedSettingButtonImage);
-
-        socialButton = new JButton();
-        socialButton.setBounds((int) (profileSocialPanel.getWidth() * 0.87), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
-        ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
-        ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
-        socialButton.setIcon(resizedSocialButtonImage);
-        socialButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
-
-        profileButton = new JButton();
-        profileButton.setBounds((int) (profileSocialPanel.getWidth() * 0.815), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
-        ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
-        ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
-        profileButton.setIcon(resizedProfileButtonImage);
-
-
-        gameLibraryButton = new JButton();
-        gameLibraryButton.setBounds((int) (profileSocialPanel.getWidth() * 0.760), (int) (profileSocialPanel.getHeight() * 0.025), (int) (profileSocialPanel.getWidth() * 0.05), (int) (profileSocialPanel.getWidth() * 0.05));
-        ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
-        ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
-        gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
-
-        createPlayers(); // Temp
-
-        profileSocialPanel.add(settingButton);
-        profileSocialPanel.add(socialButton);
-        profileSocialPanel.add(profileButton);
-        profileSocialPanel.add(gameLibraryButton);
-
-        profileSocialPanel.add(friendSearchArea);
-        profileSocialPanel.add(friendsTextField);
-        profileSocialPanel.add(friendsScrollPane);
-        profileSocialPanel.add(lookUpPlayerButton);
-        this.add(profileSocialPanel);
-
-         */
-/*
-    @Override
-    protected void setupListeners() {
-        settingButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                if (playerSearchWindow != null) {
-//                    playerSearchWindow.dispose();
-//                }
-//
-//                profileSocialPanel.setVisible(false);
-//                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
-                showScene(App.PROFILE_SETTINGS);
-            }
-        });
-
-        socialButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                if (playerSearchWindow != null) {
-//                    playerSearchWindow.dispose();
-//                }
-//
-//                profileSocialPanel.setVisible(false);
-//                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
-                showScene(App.PROFILE_SOCIAL);
-            }
-        });
-
-        profileButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                if (playerSearchWindow != null) {
-//                    playerSearchWindow.dispose();
-//                }
-//
-//                profileSocialPanel.setVisible(false);
-//                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
-                showScene(App.PROFILE_HOME);
-            }
-        });
-
-        gameLibraryButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                if (playerSearchWindow != null) {
-//                    playerSearchWindow.dispose();
-//                }
-//
-//                profileSocialPanel.setVisible(false);
-//                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
-                showScene(App.GAME_LIBRARY);
-            }
-        });
-
-        friendSearchArea.addFocusListener(new FocusAdapter() {
-            @Override
-            public void focusGained(FocusEvent e) {
-                if (friendSearchArea.getText().equals("search username")) {
-                    friendSearchArea.setText("");
-                    friendSearchArea.setForeground(Color.BLACK);
-                }
-            }
-        });
-
-        friendSearchArea.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    findPlayerSearchResults();
-                }
-            }
-        });
-
-        lookUpPlayerButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-                setupPlayerSearchWindow();
-                new PlayerSearchScene(playerSearchWindow);
-            }
-        });
-    }
-
-    @Override
-    protected void resizeComponents() {
-
-    }
-
-    private void setupPlayerSearchWindow() {
-        playerSearchWindow = new JFrame();
-        playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        playerSearchWindow.setBounds((int) (getParent().getWidth() * 0.25), (int) (getParent().getHeight() * 0.25), (int) (getParent().getWidth() * 0.5), (int) (getParent().getHeight() * 0.5));
-        playerSearchWindow.setTitle("Player Search");
-        playerSearchWindow.setResizable(false);
-        playerSearchWindow.setVisible(true);
-        playerSearchWindow.requestFocusInWindow();
-    }
-
-    private void createPlayers() {
-        for (int i = 0; i < friendCount; i++) {
-            initializePlayerInfoPanel(i, "friend username " + i);
-        }
-    }
-
-
-    private void findPlayerSearchResults() {
-        String enteredText = friendSearchArea.getText();
-
-        ArrayList<JPanel> visibleButtons = new ArrayList<>();
-
-        for (JPanel friendPanel : friendInfoPanels) {
-            if (!friendPanel.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                friendPanel.setVisible(false);
-            } else {
-                visibleButtons.add(friendPanel);
-            }
-        }
-
-        System.out.println(visibleButtons.size());
-        int friendsPanelHeight = (int) ((profileSocialPanel.getHeight() * 0.625) * 0.13) * visibleButtons.size();
-        friendsPanel.setPreferredSize(new Dimension(0, friendsPanelHeight));
-        displayPlayerInfoPanels(visibleButtons);
-
-    }
-
-
-    private void displayPlayerInfoPanels(ArrayList<JPanel> playersInfoPanels ) {
-        for (int i = 0; i < playersInfoPanels.size(); i++) {
-            playersInfoPanels.get(i).setLocation(0, (int) ((profileSocialPanel.getHeight() * 0.625) * 0.13) * i);
-            playersInfoPanels.get(i).setVisible(true);
-        }
-    }
-
-
-    private void initializePlayerInfoPanel(int playerCount, String username) {
-        JPanel playerInfoPanel = new JPanel();
-        playerInfoPanel.setLayout(null);
-        playerInfoPanel.setBounds(0, (int) (friendsScrollPane.getHeight() * 0.13) * playerCount, friendsScrollPane.getWidth(), (int) (friendsScrollPane.getHeight() * 0.125));
-        playerInfoPanel.setBackground(CustomColor.GREEN_2);
-        playerInfoPanel.setName(username);
-
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/FriendProfileImage.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125), Image.SCALE_SMOOTH));
-
-        JButton playerPFP = new JButton(resizedImage);
-        playerPFP.setBounds(0, 0, (int) (friendsScrollPane.getHeight() * 0.125), (int) (friendsScrollPane.getHeight() * 0.125));
-        playerPFP.setBorder(null);
-        playerPFP.setFocusable(false);
-
-        JTextField usernameTextField = new JTextField();
-        usernameTextField.setBounds(playerPFP.getWidth(), 0, friendsScrollPane.getWidth() - playerPFP.getWidth() * 3 - (int) (friendsScrollPane.getWidth() * 0.02), playerPFP.getHeight());
-        usernameTextField.setBackground(CustomColor.GREEN_2);
-        usernameTextField.setForeground(Color.BLACK);
-        usernameTextField.setBorder(null);
-        usernameTextField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (usernameTextField.getHeight() * 0.50))); // TODO choose and set the font
-        usernameTextField.setText(username);
-        usernameTextField.setHorizontalAlignment(SwingConstants.CENTER);
-        usernameTextField.setFocusable(false);
-
-        JButton challengeButton = new JButton();
-        challengeButton.setBackground(CustomColor.GREEN);
-        challengeButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth(), 0, playerPFP.getHeight(), playerPFP.getWidth());
-        challengeButton.setFocusable(false);
-
-        JButton blockButton = new JButton();
-        blockButton.setBackground(CustomColor.RED);
-        blockButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth() * 2, 0, playerPFP.getHeight(), playerPFP.getWidth());
-        blockButton.setFocusable(false);
-
-        playerInfoPanel.add(playerPFP);
-        playerInfoPanel.add(usernameTextField);
-        playerInfoPanel.add(challengeButton);
-        playerInfoPanel.add(blockButton);
-
-        friendInfoPanels.add(playerInfoPanel);
-        friendsPanel.add(playerInfoPanel);
-    }
-    
-*/
-    /**
-     * Replaces built in scrollbar with custom one.
-     */
-    /*
-    private JScrollPane editUIComponents(JScrollPane scrollPane) {
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-                this.scrollBarWidth = (int) (scrollPane.getWidth() * 0.03);
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
-        return scrollPane;
-    }
-
-     */
-
 }
