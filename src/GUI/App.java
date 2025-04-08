@@ -2,6 +2,7 @@ package GUI;
 
 import GUI.Games.Chess;
 import GUI.Games.ConnectFour;
+import GUI.Games.GameScene;
 import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
@@ -87,10 +88,10 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
+    private GameScene currentGame;
+
     public App() {
         super(TITLE);
-        // initialize the game
-        new ListOfGames();
         /*
         Initializing graphical stuff.
          */
@@ -148,6 +149,29 @@ public class App extends JFrame {
      */
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
+    }
+
+    /**
+     * Loads a particular game. Will unload all other games.
+     * Do not use this to switch views back to an already started game.
+     * @param game the game to load
+     */
+    public void loadGame(Game game) {
+        SCENES.removeLayoutComponent(currentGame);
+        switch (game) {
+            case Chess:
+                currentGame = new Chess();
+                break;
+            case TicTacToe:
+                currentGame = new TicTacToe();
+                break;
+            case ConnectFour:
+                currentGame = new ConnectFour();
+                break;
+            default:
+                currentGame = null;
+        }
+        SCENES.addLayoutComponent(currentGame, game.toString());
     }
 
     /**
