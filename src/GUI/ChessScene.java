@@ -41,6 +41,7 @@ public class ChessScene extends GameScene {
 
     ChessScene() {
         super();
+        nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
@@ -73,6 +74,8 @@ public class ChessScene extends GameScene {
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
         game.add(chessPanel, BorderLayout.CENTER);
+
+        defaultLookAndFeel();
     }
 
     @Override
