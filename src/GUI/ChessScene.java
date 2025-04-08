@@ -40,7 +40,7 @@ public class ChessScene extends GameScene {
     };
 
     ChessScene(Window window) {
-        super(window);
+        super(window, "chess");
 
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
