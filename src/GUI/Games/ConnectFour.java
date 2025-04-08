@@ -122,7 +122,7 @@ public class ConnectFour extends GameScene {
     private ImageIcon[] initSprites() {
         // TODO temp icons
         String[] fileNames = {
-                "x", "o"
+                "piece1", "piece2"
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
