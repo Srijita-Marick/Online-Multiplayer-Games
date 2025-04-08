@@ -17,6 +17,7 @@ public class AvatarSelectScene extends Scene {
         avatarsNames.add("GreenSnorkelAvatar");
         avatarsNames.add("BlueSnorkelAvatar");
         avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("AaaaaCat");
         avatarsNames.add("StarfishAvatarTest");
         avatarsNames.add("StarfishAvatarTest");
         avatarsNames.add("StarfishAvatarTest");

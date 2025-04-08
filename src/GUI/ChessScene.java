@@ -68,8 +68,8 @@ public class ChessScene extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        //updateBoard(START_BOARD);
-        updateBoard(flipGrid(START_BOARD));
+        updateBoard(START_BOARD);
+        //updateBoard(flipGrid(START_BOARD));
 
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
@@ -210,8 +210,8 @@ public class ChessScene extends GameScene {
      */
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","TempWhiteQueen",
-                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","TempBlackQueen"
+                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","WhiteQueen",
+                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","BlackQueen"
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {

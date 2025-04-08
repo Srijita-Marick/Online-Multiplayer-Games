@@ -146,6 +146,6 @@ public class App extends JFrame {
         add(new TicTacToeScene(), TIC_TAC_TOE);
         add(new ConnectFourScene(), CONNECT_FOUR);
 
-        showScene(LOGIN);
+        showScene(GAME_LIBRARY);
     }
 }
