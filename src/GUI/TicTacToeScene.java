@@ -19,7 +19,7 @@ public class TicTacToeScene extends GameScene {
     private boolean alternate = true;
 
     public TicTacToeScene(Window window) {
-        super(window);
+        super(window, "tic tac toe");
         SQUARE_SIZE = window.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
