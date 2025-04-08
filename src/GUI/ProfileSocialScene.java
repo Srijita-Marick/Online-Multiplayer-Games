@@ -1,6 +1,7 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
@@ -18,12 +19,6 @@ public class ProfileSocialScene extends Scene {
     private JTextField friendSearchArea;
     private JPanel friendsPanel;
     private JScrollPane friendsScrollPane;
-
-    private JButton settingButton;
-    private JButton socialButton;
-    private JButton profileButton;
-    private JButton gameLibraryButton;
-
     private int friendCount = 100; // Temp
     private ArrayList<JPanel> friendInfoPanels = new ArrayList<>(); // Temp
 
@@ -32,11 +27,43 @@ public class ProfileSocialScene extends Scene {
         setupListeners();
     }
 
-    // TODO close this window if you move off the social scene with userSearchWindow.dispose(); may need to check if null in case it's not open
-    // TODO consider error handling for opening up missing images
+
 
     @Override
     protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
+        setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
+
+        initializeMenuButtons();
+        socialButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
+
+        add(buttonPanel, BorderLayout.NORTH);
+    }
+
+    @Override
+    protected void assignImages() {
+        try {
+            addMenuButtonImages();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    @Override
+    protected void resizeComponents() {
+
+    }
+
+    /**
+     * Adds specific listeners to certain swing items
+     */
+    @Override
+    protected void setupListeners() {
+        setupMenuButtonListeners();
+    }
+        /*
         profileSocialPanel = new JPanel();
         profileSocialPanel.setBounds(0, 0, this.getWidth(), this.getHeight());
         profileSocialPanel.setBackground(CustomColor.BLUE_2);
@@ -114,8 +141,9 @@ public class ProfileSocialScene extends Scene {
         profileSocialPanel.add(friendsScrollPane);
         profileSocialPanel.add(lookUpPlayerButton);
         this.add(profileSocialPanel);
-    }
 
+         */
+/*
     @Override
     protected void setupListeners() {
         settingButton.addActionListener(new ActionListener() {
@@ -296,10 +324,11 @@ public class ProfileSocialScene extends Scene {
         friendsPanel.add(playerInfoPanel);
     }
     
-
+*/
     /**
      * Replaces built in scrollbar with custom one.
      */
+    /*
     private JScrollPane editUIComponents(JScrollPane scrollPane) {
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.getVerticalScrollBar().setBlockIncrement(32);
@@ -332,5 +361,7 @@ public class ProfileSocialScene extends Scene {
         });
         return scrollPane;
     }
+
+     */
 
 }

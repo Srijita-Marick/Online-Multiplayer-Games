@@ -1,24 +1,138 @@
 package GUI;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
 abstract class Scene extends JPanel {
 //    public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
+    public JPanel buttonPanel = new JPanel();
+    public JButton libraryButton = new JButton();
+    public JButton homepageButton = new JButton();
+    public JButton socialButton = new JButton();
+    public JButton settingsButton = new JButton();
+
     public Scene() {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         addComponentListener(new ComponentAdapter() {
+            @Override
             public void componentResized(ComponentEvent e) {
-//                System.out.println("Resized " + e.getComponent().getWidth() + " " + e.getComponent().getHeight());
                 resizeComponents();
-
+                assignImages();
             }
         });
         setLayout(new GridLayout(1, 1));
     }
+
+    /**
+     * Create a button with a set size.
+     * @param name button name.
+     * @param width button width.
+     * @param height button height.
+     * @return the new button.
+     */
+    public JButton createButton(String name, int width, int height) {
+        JButton button = new JButton();
+        button.setPreferredSize(new Dimension(width, height));
+        button.setName(name);
+        button.setFocusable(false);
+        return button;
+    }
+
+    /**
+     * Create a button without a set size.
+     * @param name button name.
+     * @return the new button.
+     */
+    public JButton createButton(String name) {
+        JButton button = new JButton();
+        button.setName(name);
+        button.setFocusable(false);
+        return button;
+    }
+
+    /**
+     * Initializes menu buttons related to scene switching used in game library and profile scenes.
+     */
+    public void initializeMenuButtons() {
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(CustomColor.BLUE_2);
+
+        int buttonSize = (int) (this.getHeight() * 0.0925);
+
+        libraryButton = createButton("Library", buttonSize, buttonSize);
+        homepageButton = createButton("Homepage", buttonSize, buttonSize);
+        socialButton = createButton("Social", buttonSize, buttonSize);
+        settingsButton = createButton("Settings", buttonSize, buttonSize);
+
+        buttonPanel.add(libraryButton);
+        buttonPanel.add(homepageButton);
+        buttonPanel.add(socialButton);
+        buttonPanel.add(settingsButton);
+    }
+
+    /**
+     * Initializes menu button listeners related to scene switching used in game library and profile scenes.
+     */
+    public void setupMenuButtonListeners() {
+        libraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.GAME_LIBRARY);
+            }
+        });
+
+        homepageButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.PROFILE_HOME);
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.PROFILE_SOCIAL);
+            }
+        });
+
+        settingsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.PROFILE_SETTINGS);
+            }
+        });
+    }
+
+    /**
+     * Adds Images to the menu buttons related to scene switching used in game library and profile scenes.
+     */
+    public void addMenuButtonImages() {
+        settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
+        socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
+        homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
+        libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+    }
+
+    /**
+     * Gets an image from the images folder which can then be added to components.
+     * @param fileName name of the image.
+     * @param width width to size image to.
+     * @param height height to size image to.
+     * @return the resized image.
+     */
+    public ImageIcon getButtonImage(String fileName, int width, int height) {
+        ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
+        ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
+        return resized;
+    }
+
+
 
     /**
      * Get access to the top level of the application.
@@ -57,6 +171,14 @@ abstract class Scene extends JPanel {
     protected abstract void initializeComponents();
 
     /**
+     * Method for resizing the components for a scene.
+     * <p>
+     *
+     * </p>
+     */
+    protected abstract void resizeComponents();
+
+    /**
      * Method for initializing the listeners for a scene.
      * <p>
      *
@@ -66,12 +188,13 @@ abstract class Scene extends JPanel {
     protected abstract void setupListeners();
 
     /**
-     * Method for resizing the components for a scene.
+     * Method for assigning images
      * <p>
      *
      * </p>
+     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
-    protected abstract void resizeComponents();
+    protected abstract void assignImages();
 
     /*
     TODO: It would be good to add an abstract method for setting the size of scene components

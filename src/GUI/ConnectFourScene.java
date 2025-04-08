@@ -57,6 +57,11 @@ public class ConnectFourScene extends GameScene {
 
     }
 
+    @Override
+    protected void assignImages() {
+
+    }
+
     private void initGrid() {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {

@@ -55,6 +55,11 @@ public class TicTacToeScene extends GameScene {
 
     }
 
+    @Override
+    protected void assignImages() {
+
+    }
+
     private void initGrid() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {

@@ -80,6 +80,11 @@ public class ChessScene extends GameScene {
 
     }
 
+    @Override
+    protected void assignImages() {
+
+    }
+
     private int[][] flipGrid(int[][] board) {
         int [][] flippedGrid = new int[BOARD_LENGTH][BOARD_LENGTH];
         for (int i = 0; i < BOARD_LENGTH; i++) {

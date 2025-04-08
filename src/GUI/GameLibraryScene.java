@@ -22,18 +22,6 @@ public class GameLibraryScene extends Scene {
     private JTextField gameSearchArea = new JTextField();
     private JPanel gamesPanel = new JPanel();
 
-
-
-
-    private JPanel buttonPanel = new JPanel();
-
-    private JButton libraryButton = new JButton();
-    private JButton homepageButton = new JButton();
-    private JButton socialButton = new JButton();
-    private JButton settingsButton = new JButton();
-
-
-
     private ArrayList<String> gameNames = new ArrayList<>();
     /**
      * Base constructor
@@ -57,23 +45,8 @@ public class GameLibraryScene extends Scene {
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
 
-        buttonPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(CustomColor.BLUE_2);
-
-        int buttonSize = (int) (this.getHeight() * 0.0925);
-
-        libraryButton = createSquareButton("Library", buttonSize, buttonSize);
+        initializeMenuButtons();
         libraryButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
-        homepageButton = createSquareButton("Homepage", buttonSize, buttonSize);
-        socialButton = createSquareButton("Social", buttonSize, buttonSize);
-        settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
-
-        System.out.println(libraryButton.getWidth());
-
-        buttonPanel.add(libraryButton);
-        buttonPanel.add(homepageButton);
-        buttonPanel.add(socialButton);
-        buttonPanel.add(settingsButton);
 
         searchPanel.setLayout(new BorderLayout());
         searchPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
@@ -88,7 +61,7 @@ public class GameLibraryScene extends Scene {
 
         // Create buttons for the gamesPanel
         for (String name: gameNames) {
-                JButton gameButton = createSquareButton(name);
+                JButton gameButton = createButton(name);
                 gamesPanel.add(gameButton);
         }
 
@@ -106,27 +79,12 @@ public class GameLibraryScene extends Scene {
         add(searchPanel, BorderLayout.CENTER);
     }
 
-    private static JButton createSquareButton(String name, int width, int height) {
-        JButton button = new JButton();
-        button.setPreferredSize(new Dimension(width, height));
-        button.setName(name);
-        button.setFocusable(false);
-        return button;
-    }
 
-    private static JButton createSquareButton(String name) {
-        JButton button = new JButton();
-        button.setName(name);
-        button.setFocusable(false);
-        return button;
-    }
 
-    private void assignImages() {
+    @Override
+    protected void assignImages() {
         try {
-            settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
-            socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
-            homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
-            libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+            addMenuButtonImages();
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
@@ -137,14 +95,6 @@ public class GameLibraryScene extends Scene {
             System.out.println(e);
         }
     }
-
-    private ImageIcon getButtonImage(String fileName, int width, int height) {
-            ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
-            ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
-            return resized;
-    }
-
-
 
     @Override
     protected void resizeComponents() {
@@ -166,41 +116,7 @@ public class GameLibraryScene extends Scene {
      */
     @Override
     protected void setupListeners() {
-        gameScrollPane.addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentResized(ComponentEvent e) {
-                resizeComponents();
-                assignImages();
-            }
-        });
-
-        libraryButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.GAME_LIBRARY);
-            }
-        });
-
-        homepageButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_HOME);
-            }
-        });
-
-        socialButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SOCIAL);
-            }
-        });
-
-        settingsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SETTINGS);
-            }
-        });
+        setupMenuButtonListeners();
     }
 
 
