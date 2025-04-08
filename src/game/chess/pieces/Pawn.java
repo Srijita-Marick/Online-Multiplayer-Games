@@ -87,8 +87,8 @@ public class Pawn extends ChessPiece {
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
                     ArrayList<String> moveList = GameModel.getMoveList();
                     if (moveList.size() > 3){
-                        String mostReasentMove = moveList.get(moveList.size());
-                        if (mostReasentMove.indexOf("P") == 0 && mostReasentMove.indexOf("o") == 3){
+                        String mostRecentMove = moveList.get(moveList.size());
+                        if (mostRecentMove.indexOf("P") == 0 && mostRecentMove.indexOf("o") == 3){
                             ChessPiece[] opponentPieces;
                             if (TEAM_1 == targetPiece.getOwnerID()) {
                                 opponentPieces =  game.whitePieceArray;
