@@ -31,7 +31,7 @@ public class LoginScene extends Scene {
      */
     public LoginScene(Window window) {
         //Image is AI generated using ChatGPT
-        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
+        backgroundImage = new ImageIcon("src/GUI/images/backgroundImageLogin.png");       //setting the background image
 
         //Custom JPanel for Background Image
         loginPanel = new JPanel(new GridBagLayout()) {
@@ -206,7 +206,8 @@ public class LoginScene extends Scene {
         labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
         labelToCreateAccount.setForeground(CustomColor.WHITE_2);
 
-        submitButton = new JButton("Submit");
+        submitButton = new JButton("Login");
+        submitButton.setFont(new Font ("Arial", Font.PLAIN, 20));
         submitButton.setPreferredSize(new Dimension(100, 30));
         submitButton.setMaximumSize(new Dimension(100, 30));
         submitButton.setBackground(CustomColor.BLUE_1);
