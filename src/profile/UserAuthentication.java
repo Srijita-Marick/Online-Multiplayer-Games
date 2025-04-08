@@ -101,43 +101,40 @@ public class UserAuthentication {
      * 
      * @return true if signup was successful, false otherwise
      */
-    public static boolean signup(String email, String password, String user, String confirmPass) {
+    public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
         // Check if any args contains '~'; cannot be stored in database
         char invalidChar = '~';
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
-            System.err.println("Invalid character in use: '~'");
-            return false;
-        } 
+            throw new Exception("Invalid character in use: '~'\n");
+        }
         
         // Check to see user email is a valid email address
         if (!EmailManager.validateEmail(email)) {
-            System.err.println("Invalid email entered");
-            return false;
+            throw new Exception("Invalid email address\n");
         }
 
         // Check to see user entered password follows security guidelines
         if (!PasswordManager.checkPasswordStrength(password)) {
-            System.err.println("Password strength weak: Must contain at least:");
-            System.err.println("- 8+ characters");
-            System.err.println("- Include 1 uppercase letter");
-            System.err.println("- Include 1 lowercase letter");
-            System.err.println("- Include 1 number (0-9)");
-            System.err.println("- Include 1 special character (!@#$%^&*...)");
-            return false;
+            throw new Exception("""
+                    Password strength weak: Must contain at least:
+                    - 8+ characters
+                    - Include 1 uppercase letter
+                    - Include 1 lowercase letter
+                    - Include 1 number (0-9)
+                    - Include 1 special character (!@#$%^&*...)
+                    """);
         }
                 
         // Checks to see if both passwords entered by user matches
         if (!password.equals(confirmPass)) {
-            System.err.println("Passwords do not match!");
-            return false;
+            throw new Exception("Passwords do not match!\n");
         }
 
         // Check to see if email or username is already taken in database
-        String[] duplicateUsername = profileDatabaseManager.getAllUsernames();
-        String[] duplicateEmail = profileDatabaseManager.getAllEmails();
+        String[] duplicateUsername = AbstractDatabaseManager.getAllUsernames();
+        String[] duplicateEmail = AbstractDatabaseManager.getAllEmails();
         if ( contains(duplicateUsername, user) || contains(duplicateEmail, email)) {
-            System.err.println("Username or email already exists!");
-            return false;
+            throw new Exception("Username or email already exists!\n");
         }
 
         String salt = PasswordManager.createSalt();
@@ -152,7 +149,7 @@ public class UserAuthentication {
         String verificationCode = generateVerificationCode();
         sendVerificationEmail(email, verificationCode);
 
-        System.out.println("User successfully signed up. Please verify your email.");
+        //System.out.println("User successfully signed up. Please verify your email.");
         return true;
     }
 
