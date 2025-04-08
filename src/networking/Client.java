@@ -332,8 +332,8 @@ public class Client {
      * Start the password resetting password.
      * @return Success boolean
      */
-    public boolean UpdatePassword() {
-        sendMessage(new UpdatePassword());
+    public boolean UpdatePassword(String currentPassword, String newPassword, String retypeNewPassword) {
+        sendMessage(new UpdatePassword(currentPassword, newPassword, retypeNewPassword));
         return ((BooleanResponse) getResponse()).bool();
     }
 

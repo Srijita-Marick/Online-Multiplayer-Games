@@ -5,5 +5,5 @@ import java.io.Serializable;
 /**
  * A record object for updating user password
  */
-public record UpdatePassword() implements Serializable {
+public record UpdatePassword(String currentPassword, String newPassword, String retypeNewPassword) implements Serializable {
 }

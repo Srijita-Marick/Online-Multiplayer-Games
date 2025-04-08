@@ -353,6 +353,11 @@ public class LeaderboardScene extends Scene {
     }
 
     @Override
+    protected void assignImages() {
+        // TODO: optional?
+    }
+
+    @Override
     protected void resizeComponents() {
 
     }

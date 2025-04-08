@@ -127,7 +127,7 @@ public class ClientHandler implements Runnable {
                         String bio = m.bio();
 
                         if (bio != null) {
-                            boolean updateSuccess = updateBio(clientID, bio);
+                            boolean updateSuccess = updateBio(bio);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
@@ -139,7 +139,7 @@ public class ClientHandler implements Runnable {
                         String verificationCode = m.verificationCodeProvided();
 
                         if (newEmail != null && verificationCode != null) {
-                            boolean emailUpdated = updateEmail(clientID, newEmail, verificationCode);
+                            boolean emailUpdated = updateEmail(newEmail, verificationCode);
                             sendMessage(new BooleanResponse(emailUpdated));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
@@ -163,7 +163,7 @@ public class ClientHandler implements Runnable {
                         }
                         break;
                     case UpdatePassword m:
-                        sendMessage(new BooleanResponse(updatePassword()));
+                        sendMessage(new BooleanResponse(updatePassword(m.currentPassword(), m.newPassword(), m.retypeNewPassword())));
                         break;
                     case DeleteProfile m:
                         sendMessage(new BooleanResponse(deleteProfile(m.username(), m.currentPassword())));
@@ -174,7 +174,7 @@ public class ClientHandler implements Runnable {
                         String newUsername = m.newUsername();
 
                         if (oldUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
-                            boolean success = updateUsername(clientID, newUsername);
+                            boolean success = updateUsername(newUsername);
                             if (success) {
                                 sendMessage(new BooleanResponse(success));
                             } else {
@@ -189,7 +189,7 @@ public class ClientHandler implements Runnable {
                         String newAvatar = m.newAvatar();
 
                         if (newAvatar != null && !newAvatar.trim().isEmpty()) {
-                            boolean updateSuccess = updateAvatar(clientID, newAvatar);
+                            boolean updateSuccess = updateAvatar(newAvatar);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
@@ -485,7 +485,7 @@ public class ClientHandler implements Runnable {
      * @return True when successfully changed the username of the user profile
      */
     private boolean updateUsername(String newUserName) {
-        return profileSettings.editUsername(userId,newUserName);
+        return profileSettings.editUsername(clientID,newUserName);
     }
 
     /**
@@ -494,7 +494,7 @@ public class ClientHandler implements Runnable {
      * @return True when avatar has been successfully changed in user profile settign
      */
     private boolean updateAvatar(String newAvatar) {
-        return profileSettings.editAvatar(userId,newAvatar);
+        return profileSettings.editAvatar(clientID, newAvatar);
     }
 
     /**
