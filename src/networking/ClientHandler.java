@@ -88,15 +88,32 @@ public class ClientHandler implements Runnable {
 //                        boolean success = denyFriendRequest(m.notification());
 //                        sendMessage(new BooleanResponse(success));
                         break;
+                    case BlockUser m:
+                        // TODO
+                        break;
+                    case UnblockUser m:
+                        // TODO
+                        break;
+                    case GetBlockedUsers m:
+                        // TODO
+                        break;
+                    case GetBio m:
+                        // TODO
+                        break;
+                    case GetAvatar m:
+                        // TODO
+                        break;
+                    case GetGameStats m:
+                        // TODO
+                        break;
                     case UpdateBio m:
-                        String username = m.username();
                         String bio = m.bio();
 
-                        if (username != null) {
+                        if (bio != null) {
                             boolean updateSuccess = updateBio(clientID, bio);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
-                            sendMessage(new ExceptionResponse("Invalid update request: username and bio must not be null."));
+                            sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
                         }
                         break;
 
@@ -132,7 +149,10 @@ public class ClientHandler implements Runnable {
                         sendMessage(new BooleanResponse(updatePassword()));
                         break;
                     case Signup m:
-                        sendMessage(new BooleanResponse(userSignup(m.email())));
+                        sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
+                        break;
+                    case DeleteProfile m:
+                        sendMessage(new BooleanResponse(deleteProfile(m.username(), m.currentPassword())));
                         break;
 
                     case UpdateUsername m:
@@ -340,7 +360,7 @@ public class ClientHandler implements Runnable {
      * Start the user registration process. Sends 2FA code to the provided email address.
      * @return Success boolean.
      */
-    public boolean userRegister(String email, String password, String user, String confirmPass) {
+    public boolean userSignup(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
         UserAuthentication userAuthentication;
         boolean result = false;
@@ -350,10 +370,7 @@ public class ClientHandler implements Runnable {
         catch(Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        if (result) {
-            return true;
-        }
-        return false;
+        return result;
     }
 
     /**
@@ -366,8 +383,6 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        // TODO: Verify the user's
-        // TODO: create account here
         if (UserAuthentication.verify2FA(username, code)){
             boolean result = UserAuthentication.verifySignup(code, username, password,email);
             manager.registerLoggedInUser(clientID, this);
@@ -397,6 +412,18 @@ public class ClientHandler implements Runnable {
             }
         }
         return false;
+    }
+
+    /**
+     * Delete the profile.
+     * @return Success boolean
+     */
+    // Not sure if we need username or password
+    private boolean deleteProfile(String username, String password) {
+        // TODO: Delete the profile
+        // TODO: Throw exception if the account doesn't exist
+        // TODO: Log the user out
+        return true;
     }
 
     /**

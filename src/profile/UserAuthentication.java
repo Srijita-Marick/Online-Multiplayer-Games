@@ -1,4 +1,5 @@
 package profile;
+import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;

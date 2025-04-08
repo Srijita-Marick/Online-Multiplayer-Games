@@ -156,22 +156,14 @@ public class Client {
 
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
 
-    private boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
+    public boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
         sendMessage(new VerifySignup(code, email, password, user, confirmPass));
-        try {
-            return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        return ((BooleanResponse) getResponse()).bool();
     }
 
-    private boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
+    public boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
         sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword));
-        try {
-            return responseQueue.take() instanceof BooleanResponse(boolean bool) && bool;
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -230,6 +222,61 @@ public class Client {
     public boolean deleteProfile(String username, String password){
         sendMessage(new DeleteProfile(username, password));
         return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Send a friend request to the user specified by the given username.
+     * @param userToFriend The username of the user to send a friend request to.
+     * @return Success boolean
+     */
+    public boolean sendFriendRequest(String userToFriend) {
+        sendMessage(new FriendRequest(userToFriend));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Get friend requests for the current player.
+     * @return The list of friend request notifications.
+     */
+    public ArrayList<Notification> getFriendRequests() {
+        sendMessage(new GetFriendRequests());
+        return (ArrayList<Notification>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the biography of the current player.
+     * @return The biography in text form.
+     */
+    public String getBio() {
+        sendMessage(new GetBio());
+        return (String) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the avatar of the current player.
+     * @return The name of the avatar in the standard set of avatars.
+     */
+    public String getAvatar() {
+        sendMessage(new GetAvatar());
+        return (String) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the list of friends of the current user.
+     * @return A map of pairs of username and avatar integer ID.
+     */
+    public HashMap<String,Integer> getFriends() {
+        sendMessage(new GetFriends());
+        return (HashMap<String, Integer>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the list of blocked users for the current user.
+     * @return A list of usernames of blocked users.
+     */
+    public ArrayList<String> getBlockedUsers() {
+        sendMessage(new GetBlockedUsers());
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**
