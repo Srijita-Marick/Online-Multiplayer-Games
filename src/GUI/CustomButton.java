@@ -7,13 +7,22 @@ public class CustomButton extends JButton {
     private ImageIcon sprite;
     private static final int SHRINK = 10;
 
-    CustomButton() {
+    public CustomButton() {
         super();
         setFocusable(false);
         setRolloverEnabled(false);
         setFocusPainted(false);
         setBorder(null);
         sprite = null;
+    }
+
+    CustomButton(ImageIcon sprite) {
+        super();
+        setFocusable(false);
+        setRolloverEnabled(false);
+        setFocusPainted(false);
+        setBorder(null);
+        this.sprite = sprite;
     }
 
     @Override

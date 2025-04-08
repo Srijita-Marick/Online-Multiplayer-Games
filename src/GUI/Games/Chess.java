@@ -1,14 +1,15 @@
-package GUI;
+package GUI.Games;
 
-import game.Piece;
-import game.connect_four.ConnectFourPiece;
+import GUI.CustomButton;
+import GUI.CustomColor;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.util.Arrays;
 
-public class ChessScene extends GameScene {
+public class Chess extends GameScene {
     private JPanel chessPanel;
     private JPanel chessBoard;
     private JPanel roundBorder;
@@ -25,21 +26,21 @@ public class ChessScene extends GameScene {
     private ImageIcon oldImageIcon;
     /*
     -1 = EMPTY
-    0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_King | 5 = W_Queen
-    6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_King | 11 = B_Queen
+    0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_Queen | 5 = W_King
+    6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_Queen | 11 = B_King
      */
     private final int[][] START_BOARD = {
-            {7, 8, 9, 11, 10, 9, 8, 7},
+            {7, 8, 9, 10, 11, 9, 8, 7},
             {6, 6, 6, 6, 6, 6, 6, 6},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {-1, -1, -1, -1, -1, -1, -1, -1},
             {0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 2, 3, 5, 4, 3, 2, 1},
+            {1, 2, 3, 4, 5, 3, 2, 1},
     };
 
-    ChessScene() {
+    public Chess() {
         super();
         nimbusLookAndFeel();
 
@@ -68,8 +69,8 @@ public class ChessScene extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        //updateBoard(START_BOARD);
-        updateBoard(flipGrid(START_BOARD));
+        updateBoard(START_BOARD);
+        //updateBoard(flipGrid(START_BOARD));
 
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
@@ -88,6 +89,39 @@ public class ChessScene extends GameScene {
 
     }
 
+    private void promotePawnScreen() {
+        JOptionPane optionPane = new JOptionPane();
+        optionPane.setFocusable(false);
+
+        int newPiece;
+
+        // Current Player
+        if (true) {
+            newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 1, 5), null);
+
+        } else {
+            newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 7, 12), null);
+        }
+
+        // Can add piece colour if needed
+        switch (newPiece) {
+            case 0:
+                System.out.println("Rook");
+                break;
+            case 1:
+                System.out.println("Horse");
+                break;
+            case 2:
+                System.out.println("Bishop");
+                break;
+            case 3:
+                System.out.println("Queen");
+                break;
+            default:
+                System.out.println("how");
+        }
+    }
+
     private int[][] flipGrid(int[][] board) {
         int [][] flippedGrid = new int[BOARD_LENGTH][BOARD_LENGTH];
         for (int i = 0; i < BOARD_LENGTH; i++) {
@@ -98,6 +132,12 @@ public class ChessScene extends GameScene {
         return flippedGrid;
     }
 
+    /**
+     * Used to flip coordinates when the board is flipped
+     * (black pieces on bottom)
+     * @param i the coordinate to flip
+     * @return the flipped coordinate
+     */
     private int flipCoordinate(int i) {
         return BOARD_LENGTH - i - 1;
     }
@@ -178,6 +218,7 @@ public class ChessScene extends GameScene {
      * @param j X location of click
      */
     private void pieceClick(int i, int j) {
+        promotePawnScreen();
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
                 // TODO add legal move logic
@@ -210,8 +251,8 @@ public class ChessScene extends GameScene {
      */
     private ImageIcon[] initSprites() {
         String[] fileNames = {
-                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteKing","TempWhiteQueen",
-                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackKing","TempBlackQueen"
+                "WhitePawn", "WhiteRook", "WhiteHorse", "WhiteBishop", "WhiteQueen","WhiteKing",
+                "BlackPawn", "BlackRook", "BlackHorse", "BlackBishop", "BlackQueen","BlackKing"
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {

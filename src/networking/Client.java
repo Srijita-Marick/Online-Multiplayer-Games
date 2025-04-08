@@ -37,9 +37,11 @@ public class Client {
             this.socket = socket;
             this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
             this.streamReader = new ObjectInputStream(socket.getInputStream());
+            listenForMessages();
         }
         catch (IOException e) {
             closeEverything(socket, streamReader, streamWriter);
+            throw new RuntimeException(e);
         }
     }
 
@@ -51,8 +53,10 @@ public class Client {
             this.socket = new Socket(SERVER_IP, SERVER_PORT);
             this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
             this.streamReader = new ObjectInputStream(socket.getInputStream());
+            listenForMessages();
         } catch (IOException e) {
             closeEverything(socket, streamReader, streamWriter);
+            throw new RuntimeException(e);
         }
     }
 
@@ -530,10 +534,10 @@ public class Client {
      * </p>
      */
     public static void main(String[] args) throws IOException {
-        // This is to create a client socket and connect to the server
-        Socket socket = new Socket("localhost", 12345);
-        Client client = new Client(socket);
-        client.listenForMessages(); // Listen to the messages from the server
+        /*
+        The server is connected to upon client object creation.
+         */
+        Client client = new Client();
 
         Scanner scanner = new Scanner(System.in);
 

@@ -1,12 +1,14 @@
-package GUI;
+package GUI.Games;
 
+import GUI.CustomColor;
+import GUI.RoundButton;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class ConnectFourScene extends GameScene {
+public class ConnectFour extends GameScene {
 
     private JPanel connectFourPanel;
     private JPanel roundBorder;
@@ -17,7 +19,7 @@ public class ConnectFourScene extends GameScene {
     private final ImageIcon[] SPRITES;
     private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFourScene() {
+    public ConnectFour() {
         super();
         nimbusLookAndFeel();
 

@@ -3,6 +3,7 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
@@ -19,13 +20,12 @@ public class GameLibraryScene extends Scene {
     private JScrollPane gameScrollPane = new JScrollPane();
 
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
-    private ArrayList<String> gameNames = new ArrayList<>();
-
+    private ArrayList<String> gameNames;
+    /**
+     * Base constructor
+     */
     public GameLibraryScene() {
-        gameNames.add("ChessGamePreview");
-        gameNames.add("TicTacToeGamePreview");
-        gameNames.add("ConnectFourGamePreview");
-        gameNames.add("ComingSoonGamePreview");
+        gameNames = ListOfGames.getGameNames();
 
         initializeComponents();
         setupListeners();
@@ -88,7 +88,7 @@ public class GameLibraryScene extends Scene {
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
@@ -143,9 +143,6 @@ public class GameLibraryScene extends Scene {
         });
     }
 
-    /**
-     * Displays the results for games based on the players search.
-     */
     private void findGameSearchResults() {
         String enteredText = gameSearchArea.getText();
 

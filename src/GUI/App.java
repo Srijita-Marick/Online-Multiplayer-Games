@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
 
@@ -79,27 +82,54 @@ public class App extends JFrame {
     private final CardLayout SCENES;
     /**
      * The top level of the application's interface with the network.
-     * TODO: get this integrated
      */
-//    private final Client CLIENT;
-
+    private Client CLIENT;
 
     public App() {
         super(TITLE);
-
-        SCENES = new CardLayout();
+        // initialize the game
+        new ListOfGames();
         /*
-        TODO: client should have a version of the constructor which does not required parameters,
-         as well as a method called "run" to begin connecting to the server.
-         This is something that still needs to be done in the networking code.
+        Initializing graphical stuff.
          */
-//        CLIENT = new Client();
-
+        SCENES = new CardLayout();
         initAppDefaults();
-
         initScenes();
+        setVisible(true);
+        /*
+        Connecting to server.
 
-        this.setVisible(true);
+        If you would like the server to leave you alone while testing,
+        just comment out the code between these comments and the end of the constructor.
+
+        Alternatively, run the PlatformServerManager in the networking package to run the server on your local machine.
+         */
+        CLIENT = null;
+        while (CLIENT == null) {
+            try {
+                CLIENT = new Client();
+            } catch (Exception e) {
+                /*
+                This if statement is quite unreadable.
+                Basically, it handles asking the user if they would like to attempt to connect to the server again.
+                If the user selects no, the application closes.
+                If the user selects yes, the application will attempt to connect to the server again.
+                 */
+                if (
+                        JOptionPane.showConfirmDialog(
+                                this,
+                                "Unable to connect to server. Would you like to retry?",
+                                "Error",
+                                JOptionPane.YES_NO_OPTION)
+                        != JOptionPane.YES_OPTION
+                ) {
+                    throw new RuntimeException("User gave up on the server :(");
+                };
+            }
+        }
+        /*
+        End of code for connecting to server.
+         */
     }
 
     /**
@@ -142,9 +172,10 @@ public class App extends JFrame {
         TODO: it may eventually make more sense for games to be separate from the main application.
          But for now they may remain, and we may not get a chance to change this before the deadline.
          */
-        add(new ChessScene(), CHESS);
-        add(new TicTacToeScene(), TIC_TAC_TOE);
-        add(new ConnectFourScene(), CONNECT_FOUR);
+        // part of LeaderboardScene and ListOfGames
+//        add(new Chess(), CHESS);
+//        add(new TicTacToe(), TIC_TAC_TOE);
+//        add(new ConnectFour(), CONNECT_FOUR);
 
         showScene(LOGIN);
     }
