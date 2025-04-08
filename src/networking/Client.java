@@ -65,7 +65,7 @@ public class Client {
      *
      * @param listener an instance of ServerEventListener
      */
-    private void addEventListener(ServerEventListener listener) {
+    public void addEventListener(ServerEventListener listener) {
         this.eventListeners.add(listener);
     }
 
