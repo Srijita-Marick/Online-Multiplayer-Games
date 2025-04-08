@@ -22,14 +22,12 @@ public class GameLibraryScene extends Scene {
     private JScrollPane gameScrollPane = new JScrollPane();
 
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
-    private ArrayList<String> gameNames = new ArrayList<>();
+    private ArrayList<String> gameNames;
     /**
      * Base constructor
      */
     public GameLibraryScene() {
-        for (Game game : Game.values()) {
-            gameNames.add(game.name());
-        }
+        gameNames = ListOfGames.getGameNames();
 
         initializeComponents();
         setupListeners();

@@ -33,6 +33,18 @@ public class ListOfGames {
         };
     }
 
+    /**
+     * Creates an ArrayList of game names from the Game enum.
+     * @return An ArrayList of the game names.
+     */
+    public static ArrayList<String> getGameNames() {
+        ArrayList<String> gameNames = new ArrayList<>();
+        for (Game game : Game.values()) {
+            gameNames.add(game.name());
+        }
+        return gameNames;
+    }
+
 
 
     /*
