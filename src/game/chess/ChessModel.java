@@ -248,7 +248,7 @@ public class ChessModel extends GameModel {
         if(pawn.isPromotionRow(toRow)){
             ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
             pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
-            /// I should update the team array with a new piece at the place of the pawn
+            // I should update the team array with a new piece at the place of the pawn
             //get the promoted piece
             ChessPiece promotedPiece = (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
             //Determine array that should be updated based on the team of the pawn
@@ -286,46 +286,46 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-//    /**
-//     * Checks if there is a clear path between two positions
-//     * if they form a horizontal, vertical, or 45 degree diagonal line.
-//     *
-//     * @param fromRow origin row
-//     * @param fromCol origin column
-//     * @param toRow   destination row
-//     * @param toCol   destination column
-//     * @return True, iff there is a clear path along the line between the two positions.
-//     */
-//
-//    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
-//        int deltaRow = toRow - fromRow;
-//        int deltaCol = toCol - fromCol;
-//
-//        int rowStep = Integer.compare(deltaRow, 0);//talk about this
-//        int colStep = Integer.compare(deltaCol, 0);
-//
-//        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
-//        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
-//        boolean isVertical = deltaCol == 0 && deltaRow != 0;
-//
-//        if (!(isDiagonal || isHorizontal || isVertical)) {
-//            return false;
-//        }
-//
-//        int row = fromRow + rowStep;
-//        int col = fromCol + colStep;
-//
-//        while (row != toRow || col != toCol) {//does this ever run //talk about this
-//            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
-//            // If there is a piece, and it's not the King, the path is blocked
-//            if (piece != NO_PIECE && !(piece instanceof King)) {
-//                return false;
-//            }
-//            row += rowStep;
-//            col += colStep;
-//        }
-//        return true;
-//    }
+    /**
+     * Checks if there is a clear path between two positions
+     * if they form a horizontal, vertical, or 45 degree diagonal line.
+     *
+     * @param fromRow origin row
+     * @param fromCol origin column
+     * @param toRow   destination row
+     * @param toCol   destination column
+     * @return True, iff there is a clear path along the line between the two positions.
+     */
+
+    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+        int deltaRow = toRow - fromRow;
+        int deltaCol = toCol - fromCol;
+
+        int rowStep = Integer.compare(deltaRow, 0);//talk about this
+        int colStep = Integer.compare(deltaCol, 0);
+
+        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+        boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+        if (!(isDiagonal || isHorizontal || isVertical)) {
+            return false;
+        }
+
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+
+        while (row != toRow || col != toCol) {//does this ever run //talk about this
+            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+            // If there is a piece, and it's not the King, the path is blocked
+            if (piece != NO_PIECE && !(piece instanceof King)) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
+        }
+        return true;
+    }
     protected boolean isStalemate() {
         if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
             return true;
@@ -505,7 +505,7 @@ public class ChessModel extends GameModel {
                 continue;
             }
 
-            if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
+            if (isClearPath(piece.getRow(), piece.getCol(), row, col, this)) {
                 return true;
             }
         }
@@ -563,13 +563,46 @@ public class ChessModel extends GameModel {
             }
         }
 
-        boolean whiteInsufficient = (
 
-        );
+        boolean whiteInsufficient =
+                whiteKingCount == 1 &&
+                        whiteOtherPieces == 0 &&
+                        (
+                            (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
-        boolean blackInsufficient = (
+                                    (whiteKnights == 1 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
-        );
+                                    (whiteKnights == 0 && (
+                                    (whiteBishopWhite == 1 && whiteBishopBlack == 0) ||
+                                    (whiteBishopBlack == 1 && whiteBishopWhite == 0)
+
+                                    )) ||
+
+                                    (whiteKnights == 0 && (
+                                    (whiteBishopWhite >= 2 && whiteBishopBlack == 0) ||
+                                    (whiteBishopBlack >= 2 && whiteBishopWhite == 0)
+                                    ))
+                        );
+
+        boolean blackInsufficient =
+                blackKingCount == 1 &&
+                        blackOtherPieces == 0 &&
+                        (
+                        (blackKnights == 0 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
+
+                                (blackKnights == 1 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
+
+                                (blackKnights == 0 && (
+                                (blackBishopWhite == 1 && blackBishopBlack == 0) ||
+                                (blackBishopBlack == 1 && blackBishopWhite == 0)
+
+                                )) ||
+
+                                (blackKnights == 0 && (
+                                (blackBishopWhite >= 2 && blackBishopBlack == 0) ||
+                                (blackBishopBlack >= 2 && blackBishopWhite == 0)
+                                ))
+                        );
 
         boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
 
@@ -578,6 +611,8 @@ public class ChessModel extends GameModel {
         boolean drawByThreefoldRepetition = false;
         return drawByInsufficientMaterial || drawByFiftyMOveRule || drawByThreefoldRepetition;
     }
+
+
     public long getOpponentOwnerID(long ownerID) {
         if (ownerID == TEAM_1) {
             return TEAM_2;
