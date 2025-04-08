@@ -7,5 +7,5 @@ import java.io.Serializable;
  *
  * @param bool Boolean value
  */
-public record BooleanResponse(boolean bool) implements Serializable {
+public record BooleanResponse(boolean bool) implements Serializable,Response {
 }

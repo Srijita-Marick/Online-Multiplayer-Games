@@ -2,6 +2,7 @@ package GUI.Games;
 
 import GUI.CustomButton;
 import GUI.CustomColor;
+import GUI.CustomColor;
 
 import javax.swing.*;
 import java.awt.*;

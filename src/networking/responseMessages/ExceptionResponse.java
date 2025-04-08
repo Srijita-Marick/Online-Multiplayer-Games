@@ -7,5 +7,5 @@ import java.io.Serializable;
  *
  * @param errorMessage Error Message
  */
-public record ExceptionResponse(String errorMessage) implements Serializable {
+public record ExceptionResponse(String errorMessage) implements Serializable,Response {
 }
