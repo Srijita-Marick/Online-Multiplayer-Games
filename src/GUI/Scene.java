@@ -41,6 +41,8 @@ abstract class Scene extends JPanel {
         button.setPreferredSize(new Dimension(width, height));
         button.setName(name);
         button.setFocusable(false);
+        button.setBackground(CustomColor.DARK_BLUE_1);
+
         return button;
     }
 
@@ -53,6 +55,8 @@ abstract class Scene extends JPanel {
         JButton button = new JButton();
         button.setName(name);
         button.setFocusable(false);
+        button.setBackground(CustomColor.DARK_BLUE_1);
+
         return button;
     }
 

@@ -59,8 +59,7 @@ public class AvatarSelectScene extends Scene {
         try {
             for (Component component : avatarsPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getWidth(), button.getHeight()));
-                // TODO buttons are messed up because of GameScene UI code alterations.
+                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
