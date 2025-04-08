@@ -5,6 +5,8 @@ import GUI.Games.ConnectFour;
 import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
+import networking.server_events.ChatMessageEvent;
+import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -130,6 +132,14 @@ public class App extends JFrame {
         /*
         End of code for connecting to server.
          */
+    }
+
+    /**
+     * Gets the Client for communication with the server.
+     * @return a reference to the top level of the application's connection point to the server.
+     */
+    public Client getClient() {
+        return CLIENT;
     }
 
     /**

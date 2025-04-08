@@ -1,13 +1,14 @@
 package networking.responseMessages;
 
 import game.Piece;
+import networking.requestMessages.GameState;
 
 import java.io.Serializable;
 
 /**
  * A record object for game state update response from the server
  *
- * @param pieces updated board of pieces to be returned in a 2D array
+ * @param gameState the current state of the board
  */
-public record GameStateResponse(Piece[][] pieces) implements Serializable,Response {
+public record GameStateResponse(GameState gameState) implements Serializable {
 }
