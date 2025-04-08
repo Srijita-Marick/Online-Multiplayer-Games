@@ -99,12 +99,8 @@ public class ChessServerController extends GameServerController {
             else{
                 players.previous();
                 status = GameStatus.WIN;
-
             }
-
         }
-
         return getGameState();
-
     }
 }
