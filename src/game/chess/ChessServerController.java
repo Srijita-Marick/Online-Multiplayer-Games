@@ -44,7 +44,7 @@ public class ChessServerController extends GameServerController {
     @Override
     public void removePlayer(int playerID) {
         for (int i = 0; i < players.size() ; i++) {
-            if(players.get(i).playerID() == playerID){
+            if(players.get(i).getPlayerID() == playerID){
                 players.remove(i);
                 break;
             }
