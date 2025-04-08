@@ -16,6 +16,15 @@ public class CustomButton extends JButton {
         sprite = null;
     }
 
+    CustomButton(ImageIcon sprite) {
+        super();
+        setFocusable(false);
+        setRolloverEnabled(false);
+        setFocusPainted(false);
+        setBorder(null);
+        this.sprite = sprite;
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

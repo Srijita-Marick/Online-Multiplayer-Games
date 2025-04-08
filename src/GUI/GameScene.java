@@ -73,6 +73,7 @@ abstract class GameScene extends Scene {
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
+        opponentName.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_2));
         opponentName.setFont(new Font(FONT, Font.PLAIN, this.getHeight() / 60));
 
         textPane.setAlignmentX(Component.LEFT_ALIGNMENT);
