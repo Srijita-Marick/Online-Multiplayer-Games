@@ -4,247 +4,214 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-/**
- * Represents the account creation screen where new users can register.
- * Includes fields for name, username, email, password, and password confirmation.
- * Uses a retro ocean color theme.
- */
 public class CreateAccountScene extends Scene {
     private JPanel createAccountPanel;
+    private JPanel divCreateAccountPanel;
+    private JPanel divUserInfoPanel;
     private JLabel titleLabel;
-    private JTextField nameField;
     private JTextField usernameField;
     private JTextField emailField;
     private JPasswordField passwordField;
     private JPasswordField confirmPasswordField;
     private JButton createAccountButton;
-    private JButton backButton;
+    private JLabel loginLabel;
+    private JButton loginButton;
+    private ImageIcon backgroundImage;
 
-    // Retro Ocean color palette
-    private static final Color LIGHT_SEAFOAM = new Color(193, 214, 172); // #c1d6ac
-    private static final Color MEDIUM_TEAL = new Color(103, 158, 133);  // #679e85
-    private static final Color DARK_TEAL = new Color(54, 119, 131);     // #367783
-    private static final Color NAVY_BLUE = new Color(5, 25, 47);        // #05192f
-
-    /**
-     * Base constructor
-     *
-     * @param window: the window to add swing elements to
-     */
     public CreateAccountScene(Window window) {
         initializeComponents(window);
         setupListeners(window);
     }
 
-    /**
-     * Initializes the base information of components
-     *
-     * @param window: the window to add swing elements to
-     */
     private void initializeComponents(Window window) {
-        createAccountPanel = new JPanel();
-        createAccountPanel.setBounds(0, 0, window.getWidth(), window.getHeight());
-        createAccountPanel.setBackground(NAVY_BLUE);
-        createAccountPanel.setLayout(null);
+        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
 
-        // Title Label
-        titleLabel = new JLabel("CREATE ACCOUNT", SwingConstants.CENTER);
-        titleLabel.setBounds(0, (int)(window.getHeight() * 0.1), window.getWidth(), 50);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 36));
-        titleLabel.setForeground(LIGHT_SEAFOAM);
+        createAccountPanel = new JPanel(new GridBagLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;
+                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2;
+                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this);
+            }
+        };
+        createAccountPanel.setBackground(CustomColor.DARK_BLUE_2);
 
-        // Calculate field dimensions and positions
-        int fieldWidth = (int)(window.getWidth() * 0.6);
-        int fieldHeight = 40;
-        int startY = (int)(window.getHeight() * 0.25);
-        int spacing = 60;
+        divCreateAccountPanel = new JPanel();
+        divCreateAccountPanel.setLayout(new BoxLayout(divCreateAccountPanel, BoxLayout.PAGE_AXIS));
+        divCreateAccountPanel.setBackground(CustomColor.BLUE_2);
+        divCreateAccountPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
 
-        // Name Field
-        nameField = createTextField("Full Name", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        startY += spacing;
+        divUserInfoPanel = new JPanel();
+        divUserInfoPanel.setBackground(CustomColor.BLUE_2);
 
-        // Username Field
-        usernameField = createTextField("Username", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        startY += spacing;
+        titleLabel = new JLabel("CREATE ACCOUNT");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 50));
+        titleLabel.setForeground(CustomColor.WHITE_2);
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // Email Field
-        emailField = createTextField("Email", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        startY += spacing;
+        JLabel usernameLabel = new JLabel("Username");
+        usernameLabel.setFont(new Font("Serif", Font.PLAIN, 25));
+        usernameLabel.setForeground(CustomColor.WHITE_2);
 
-        // Password Field
-        passwordField = createPasswordField("Password", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        startY += spacing;
+        usernameField = new JTextField();
+        usernameField.setPreferredSize(new Dimension(300, 30));
+        usernameField.setMaximumSize(new Dimension(300, 30));
+        usernameField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
 
-        // Confirm Password Field
-        confirmPasswordField = createPasswordField("Confirm Password", (window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        startY += spacing + 20;
+        JLabel emailLabel = new JLabel("Email");
+        emailLabel.setFont(new Font("Serif", Font.PLAIN, 25));
+        emailLabel.setForeground(CustomColor.WHITE_2);
 
-        // Create Account Button
-        createAccountButton = new JButton("CREATE ACCOUNT");
-        createAccountButton.setBounds((window.getWidth() - fieldWidth)/2, startY, fieldWidth, fieldHeight);
-        createAccountButton.setBackground(MEDIUM_TEAL);
-        createAccountButton.setForeground(Color.WHITE);
-        createAccountButton.setFont(new Font("Arial", Font.BOLD, 18));
-        createAccountButton.setFocusable(false);
-        createAccountButton.setBorder(BorderFactory.createLineBorder(DARK_TEAL, 2));
+        emailField = new JTextField();
+        emailField.setPreferredSize(new Dimension(300, 30));
+        emailField.setMaximumSize(new Dimension(300, 30));
+        emailField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
 
-        // Back Button
-        backButton = new JButton("BACK");
-        backButton.setBounds(20, 20, 100, 40);
-        backButton.setBackground(DARK_TEAL);
-        backButton.setForeground(LIGHT_SEAFOAM);
-        backButton.setFont(new Font("Arial", Font.PLAIN, 14));
-        backButton.setFocusable(false);
-        backButton.setBorder(BorderFactory.createLineBorder(MEDIUM_TEAL, 1));
+        JLabel passwordLabel = new JLabel("Password");
+        passwordLabel.setFont(new Font("Serif", Font.PLAIN, 25));
+        passwordLabel.setForeground(CustomColor.WHITE_2);
 
-        // Add components to panel
-        createAccountPanel.add(titleLabel);
-        createAccountPanel.add(nameField);
-        createAccountPanel.add(usernameField);
-        createAccountPanel.add(emailField);
-        createAccountPanel.add(passwordField);
-        createAccountPanel.add(confirmPasswordField);
-        createAccountPanel.add(createAccountButton);
-        createAccountPanel.add(backButton);
+        passwordField = new JPasswordField();
+        passwordField.setPreferredSize(new Dimension(300, 30));
+        passwordField.setMaximumSize(new Dimension(300, 30));
+        passwordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+
+        JLabel confirmPasswordLabel = new JLabel("Confirm Password");
+        confirmPasswordLabel.setFont(new Font("Serif", Font.PLAIN, 25));
+        confirmPasswordLabel.setForeground(CustomColor.WHITE_2);
+
+        confirmPasswordField = new JPasswordField();
+        confirmPasswordField.setPreferredSize(new Dimension(300, 30));
+        confirmPasswordField.setMaximumSize(new Dimension(300, 30));
+        confirmPasswordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+
+        createAccountButton = new JButton("Create Account");
+        createAccountButton.setPreferredSize(new Dimension(150, 30));
+        createAccountButton.setMaximumSize(new Dimension(150, 30));
+        createAccountButton.setBackground(CustomColor.BLUE_1);
+        createAccountButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+
+        loginLabel = new JLabel("Already have an account? Log in");
+        loginLabel.setFont(new Font("Arial", Font.PLAIN, 15));
+        loginLabel.setForeground(CustomColor.WHITE_2);
+
+        loginButton = new JButton("Login");
+        loginButton.setPreferredSize(new Dimension(100, 30));
+        loginButton.setMaximumSize(new Dimension(100, 30));
+        loginButton.setBackground(CustomColor.BLUE_1);
+        loginButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+
+        int width = Math.min(createAccountPanel.getWidth(), window.getWidth());
+        int height = Math.min(createAccountPanel.getHeight(), window.getHeight());
+
+        int divWidth = width / 2;
+        int divHeight = height / 2;
+
+        int centreX = width / 2;
+        int centreY = height / 2;
+
+        divCreateAccountPanel.setBounds(centreX - divWidth / 2, centreY - divHeight / 2, divWidth, divHeight);
+
+        Box verticalTitleBox = Box.createVerticalBox();
+        verticalTitleBox.add(titleLabel);
+        verticalTitleBox.add(Box.createVerticalStrut(10));
+
+        Box verticalUsernameBox = Box.createVerticalBox();
+        verticalUsernameBox.add(usernameLabel);
+        verticalUsernameBox.add(usernameField);
+        verticalUsernameBox.add(Box.createVerticalStrut(10));
+        verticalUsernameBox.setBorder(BorderFactory.createEmptyBorder(0, 75, 0, 0));
+
+        Box verticalEmailBox = Box.createVerticalBox();
+        verticalEmailBox.add(emailLabel);
+        verticalEmailBox.add(emailField);
+        verticalEmailBox.add(Box.createVerticalStrut(10));
+        verticalEmailBox.setBorder(BorderFactory.createEmptyBorder(0, 75, 0, 0));
+
+        Box verticalPasswordBox = Box.createVerticalBox();
+        verticalPasswordBox.add(passwordLabel);
+        verticalPasswordBox.add(passwordField);
+        verticalPasswordBox.add(Box.createVerticalStrut(10));
+        verticalPasswordBox.setBorder(BorderFactory.createEmptyBorder(0, 75, 0, 0));
+
+        Box verticalConfirmPasswordBox = Box.createVerticalBox();
+        verticalConfirmPasswordBox.add(confirmPasswordLabel);
+        verticalConfirmPasswordBox.add(confirmPasswordField);
+        verticalConfirmPasswordBox.add(Box.createVerticalStrut(10));
+        verticalConfirmPasswordBox.setBorder(BorderFactory.createEmptyBorder(0, 75, 0, 0));
+
+        Box createAccountBox = Box.createVerticalBox();
+        createAccountBox.add(createAccountButton);
+        createAccountBox.add(Box.createVerticalStrut(10));
+        createAccountBox.setBorder(BorderFactory.createEmptyBorder(0, 95, 0, 0));
+
+        Box loginBox = Box.createVerticalBox();
+        loginBox.add(loginLabel);
+        loginBox.add(Box.createVerticalStrut(5));
+        loginBox.add(loginButton);
+        loginBox.setBorder(BorderFactory.createEmptyBorder(0, 95, 0, 0));
+
+        Box verticalBox = Box.createVerticalBox();
+        verticalBox.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+        verticalBox.add(verticalUsernameBox);
+        verticalBox.add(verticalEmailBox);
+        verticalBox.add(verticalPasswordBox);
+        verticalBox.add(verticalConfirmPasswordBox);
+        verticalBox.add(createAccountBox);
+        verticalBox.add(Box.createVerticalStrut(10));
+        verticalBox.add(loginBox);
+
+        divUserInfoPanel.add(verticalBox);
+
+        divCreateAccountPanel.add(verticalTitleBox, BorderLayout.CENTER);
+        divCreateAccountPanel.add(divUserInfoPanel);
+        createAccountPanel.add(divCreateAccountPanel);
 
         window.add(createAccountPanel);
+        createAccountPanel.revalidate();
+        createAccountPanel.repaint();
     }
 
-    /**
-     * Creates a styled text field with placeholder text
-     */
-    private JTextField createTextField(String placeholder, int x, int y, int width, int height) {
-        JTextField field = new JTextField(placeholder);
-        field.setBounds(x, y, width, height);
-        field.setBackground(LIGHT_SEAFOAM);
-        field.setForeground(Color.GRAY);
-        field.setFont(new Font("Arial", Font.PLAIN, 16));
-        field.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(DARK_TEAL, 2),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
-
-        field.addFocusListener(new FocusAdapter() {
-            @Override
-            public void focusGained(FocusEvent e) {
-                if (field.getText().equals(placeholder)) {
-                    field.setText("");
-                    field.setForeground(Color.BLACK);
-                }
-            }
-
-            @Override
-            public void focusLost(FocusEvent e) {
-                if (field.getText().isEmpty()) {
-                    field.setForeground(Color.GRAY);
-                    field.setText(placeholder);
-                }
-            }
-        });
-
-        return field;
-    }
-
-    /**
-     * Creates a styled password field with placeholder text
-     */
-    private JPasswordField createPasswordField(String placeholder, int x, int y, int width, int height) {
-        JPasswordField field = new JPasswordField(placeholder);
-        field.setBounds(x, y, width, height);
-        field.setBackground(LIGHT_SEAFOAM);
-        field.setForeground(Color.GRAY);
-        field.setFont(new Font("Arial", Font.PLAIN, 16));
-        field.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(DARK_TEAL, 2),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
-        field.setEchoChar((char)0); // Show plain text initially
-
-        field.addFocusListener(new FocusAdapter() {
-            @Override
-            public void focusGained(FocusEvent e) {
-                if (String.valueOf(field.getPassword()).equals(placeholder)) {
-                    field.setText("");
-                    field.setForeground(Color.BLACK);
-                    field.setEchoChar('•'); // Show bullets when typing
-                }
-            }
-
-            @Override
-            public void focusLost(FocusEvent e) {
-                if (field.getPassword().length == 0) {
-                    field.setForeground(Color.GRAY);
-                    field.setText(placeholder);
-                    field.setEchoChar((char)0);
-                }
-            }
-        });
-
-        return field;
-    }
-
-    /**
-     * Adds specific listeners to certain swing items
-     *
-     * @param window: the window to add listeners to
-     */
     private void setupListeners(Window window) {
         createAccountButton.addActionListener(e -> {
-            // TODO: Add account creation logic
-            System.out.println("Create Account button clicked");
-
-            // Validate fields
             if (validateFields()) {
-                // TODO: Proceed with account creation
-                JOptionPane.showMessageDialog(window, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                showEmailVerificationDialog();
             }
         });
 
-        backButton.addActionListener(e -> {
-            System.out.println("Back button clicked");
-            // TODO: Return to previous screen
+        loginButton.addActionListener(e -> {
+            createAccountPanel.setVisible(false);
+            new LoginScene(window);
         });
     }
 
-    /**
-     * Validates all input fields
-     * @return true if all fields are valid, false otherwise
-     */
     private boolean validateFields() {
-        // Check if any field still has placeholder text
-        if (nameField.getText().equals("Full Name") || nameField.getText().isEmpty()) {
-            showError("Please enter your full name");
-            return false;
-        }
-
-        if (usernameField.getText().equals("Username") || usernameField.getText().isEmpty()) {
+        if (usernameField.getText().isEmpty()) {
             showError("Please enter a username");
             return false;
         }
 
-        if (emailField.getText().equals("Email") || emailField.getText().isEmpty()) {
+        if (emailField.getText().isEmpty()) {
             showError("Please enter your email");
             return false;
         }
 
-        if (String.valueOf(passwordField.getPassword()).equals("Password") || passwordField.getPassword().length == 0) {
+        if (passwordField.getPassword().length == 0) {
             showError("Please enter a password");
             return false;
         }
 
-        if (String.valueOf(confirmPasswordField.getPassword()).equals("Confirm Password") ||
-                confirmPasswordField.getPassword().length == 0) {
+        if (confirmPasswordField.getPassword().length == 0) {
             showError("Please confirm your password");
             return false;
         }
 
-        // Check if passwords match
         if (!String.valueOf(passwordField.getPassword()).equals(String.valueOf(confirmPasswordField.getPassword()))) {
             showError("Passwords do not match");
             return false;
         }
 
-        // Check if email is valid format (simple check)
         if (!emailField.getText().contains("@") || !emailField.getText().contains(".")) {
             showError("Please enter a valid email address");
             return false;
@@ -253,21 +220,56 @@ public class CreateAccountScene extends Scene {
         return true;
     }
 
-    /**
-     * Shows an error message dialog
-     * @param message The error message to display
-     */
     private void showError(String message) {
         JOptionPane.showMessageDialog(createAccountPanel, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
+    private void showEmailVerificationDialog() {
+        JDialog verificationDialog = new JDialog();
+        verificationDialog.setTitle("Email Verification");
+        verificationDialog.setSize(400, 200);
+        verificationDialog.setLocationRelativeTo(null);
+        verificationDialog.setModal(true);
+        verificationDialog.setLayout(new BorderLayout());
 
-    public static void main(String[] args) {
-        // Replace with your actual Window class initialization
-        Window testWindow = new Window(); // Your custom Window class
-        testWindow.setSize(800, 600);
+        JPanel verificationPanel = new JPanel();
+        verificationPanel.setLayout(new BoxLayout(verificationPanel, BoxLayout.Y_AXIS));
+        verificationPanel.setBackground(CustomColor.BLUE_2);
+        verificationPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        new CreateAccountScene(testWindow);
-        testWindow.setVisible(true);
+        JLabel infoLabel = new JLabel("Please enter the verification code sent to your email:");
+        infoLabel.setForeground(CustomColor.WHITE_2);
+        infoLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        infoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JTextField codeField = new JTextField();
+        codeField.setPreferredSize(new Dimension(200, 30));
+        codeField.setMaximumSize(new Dimension(200, 30));
+        codeField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+        codeField.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JButton verifyButton = new JButton("Verify");
+        verifyButton.setPreferredSize(new Dimension(100, 30));
+        verifyButton.setMaximumSize(new Dimension(100, 30));
+        verifyButton.setBackground(CustomColor.BLUE_1);
+        verifyButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3));
+        verifyButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        verificationPanel.add(infoLabel);
+        verificationPanel.add(Box.createVerticalStrut(15));
+        verificationPanel.add(codeField);
+        verificationPanel.add(Box.createVerticalStrut(15));
+        verificationPanel.add(verifyButton);
+
+        verificationDialog.add(verificationPanel, BorderLayout.CENTER);
+
+        verifyButton.addActionListener(e -> {
+            verificationDialog.dispose();
+            JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            createAccountPanel.setVisible(false);
+            new LoginScene((Window) SwingUtilities.getWindowAncestor(createAccountPanel));
+        });
+
+        verificationDialog.setVisible(true);
     }
 }
