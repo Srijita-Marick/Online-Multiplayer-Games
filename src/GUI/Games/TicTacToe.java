@@ -1,12 +1,13 @@
-package GUI;
+package GUI.Games;
 
+import GUI.CustomColor;
 import game.Piece;
 import game.tic_tac_toe.TicTacToePiece;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class TicTacToeScene extends GameScene {
+public class TicTacToe extends GameScene {
 
     private JPanel ticTacToePanel;
     private JPanel roundBorder;
@@ -18,7 +19,7 @@ public class TicTacToeScene extends GameScene {
 
     private boolean alternate = true;
 
-    public TicTacToeScene() {
+    public TicTacToe() {
         super();
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();

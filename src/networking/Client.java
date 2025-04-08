@@ -7,11 +7,14 @@ import networking.responseMessages.*;
 import networking.server_events.ChatMessageEvent;
 import networking.server_events.GameStateEvent;
 import networking.server_events.ServerEventListener;
+import networking.server_events.ServerExceptionEvent;
+import profile.Notification;
 
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.EventObject;
+import java.util.HashMap;
 import java.util.Scanner;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -132,7 +135,10 @@ public class Client {
                 }
                 break;
             case ExceptionResponse m:
-                // TODO: Do something please
+                event = new ServerExceptionEvent(this, m.errorMessage());
+                for (var listener : eventListeners) {
+                    listener.exceptionOccurred((ServerExceptionEvent) event);
+                }
                 break;
             default:
                 responseQueue.add(message);
@@ -140,7 +146,31 @@ public class Client {
         }
     }
 
+    /**
+     * Pull the expected response off the queue.
+     * @return The server response to the previous query.
+     */
+    private Response getResponse() {
+        Response response;
+        try {
+            response = (Response) responseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return response;
+    }
+
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
+
+    public boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
+        sendMessage(new VerifySignup(code, email, password, user, confirmPass));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    public boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
+        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword));
+        return ((BooleanResponse) getResponse()).bool();
+    }
 
     /**
      * User requests to log into the game system
@@ -150,22 +180,15 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean userLogin(String username, String password){
-        LogIn logIn = new LogIn(username, password);
-        sendMessage(logIn);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new LogIn(username, password));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
      * User requests to log out of the game
      */
     // TODO: Need to confirm with Profile team
-    public void LogOut(){
+    public void LogOut() {
         LogOut logOut = new LogOut();
         sendMessage(logOut);
     }
@@ -174,21 +197,25 @@ public class Client {
      * User wants to create a new account in the database
      *
      * @param email Email
+     * @return boolean value whether the request is successful or not
+     */
+    public boolean userRegister(String email, String password, String user, String confirmPass){
+        sendMessage(new Signup(email, password, user, confirmPass));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Complete the signup process with the 2FA code the user entered.
+     * @param code The 2FA code for completing signup
+     * @param email Email
      * @param password Password
      * @param user Username
      * @param confirmPass Confirmed Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean userRegister(String email, String password, String user, String confirmPass){
-        Register register = new Register(email, password, user, confirmPass);
-        sendMessage(register);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+    public boolean completeSignup(String code, String email, String password, String user, String confirmPass) {
+        sendMessage(new VerifySignup(code, email, password, user, confirmPass));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -199,34 +226,74 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean deleteProfile(String username, String password){
-        DeleteProfile deleteProfile = new DeleteProfile(username, password);
-        sendMessage(deleteProfile);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new DeleteProfile(username, password));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Send a friend request to the user specified by the given username.
+     * @param userToFriend The username of the user to send a friend request to.
+     * @return Success boolean
+     */
+    public boolean sendFriendRequest(String userToFriend) {
+        sendMessage(new FriendRequest(userToFriend));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Get friend requests for the current player.
+     * @return The list of friend request notifications.
+     */
+    public ArrayList<Notification> getFriendRequests() {
+        sendMessage(new GetFriendRequests());
+        return (ArrayList<Notification>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the biography of the current player.
+     * @return The biography in text form.
+     */
+    public String getBio() {
+        sendMessage(new GetBio());
+        return (String) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the avatar of the current player.
+     * @return The name of the avatar in the standard set of avatars.
+     */
+    public String getAvatar() {
+        sendMessage(new GetAvatar());
+        return (String) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the list of friends of the current user.
+     * @return A map of pairs of username and avatar integer ID.
+     */
+    public HashMap<String,Integer> getFriends() {
+        sendMessage(new GetFriends());
+        return (HashMap<String, Integer>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the list of blocked users for the current user.
+     * @return A list of usernames of blocked users.
+     */
+    public ArrayList<String> getBlockedUsers() {
+        sendMessage(new GetBlockedUsers());
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**
      * User requests to update the bio of the profile
      *
-     * @param user Username
      * @param newBio New bio to be updated
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateBio(String user, String newBio){
-        UpdateBio updateBio = new UpdateBio(user, newBio);
-        sendMessage(updateBio);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+    public boolean updateBio(String newBio) {
+        sendMessage(new UpdateBio(newBio));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -236,36 +303,32 @@ public class Client {
      * @param newUsername The user's new username
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateUsername(String oldUsername, String newUsername){
-        UpdateUsername updateUsername = new UpdateUsername(oldUsername, newUsername);
-        sendMessage(updateUsername);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+    public boolean updateUsername(String oldUsername, String newUsername) {
+        sendMessage(new UpdateUsername(oldUsername, newUsername));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Start the password resetting password.
+     * @return Success boolean
+     */
+    public boolean UpdatePassword() {
+        sendMessage(new UpdatePassword());
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
      * User wants to update the password
      *
+     * @param code The 2FA code to complete the password change
      * @param currentPassword CurrentPassword
      * @param newPassword New Password
      * @param retypeNewPassword Confirmed New Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
-        UpdatePassword updatePassword = new UpdatePassword(currentPassword, newPassword, retypeNewPassword);
-        sendMessage(updatePassword);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+    public boolean CompleteUpdatePassword(String code, String currentPassword, String newPassword, String retypeNewPassword){
+        sendMessage(new VerifyPasswordChange(code, newPassword, retypeNewPassword));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -276,15 +339,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean updateEmail(String newEmail, String verificationCodeProvided){
-        UpdateEmail updateEmail = new UpdateEmail(newEmail, verificationCodeProvided);
-        sendMessage(updateEmail);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new UpdateEmail(newEmail, verificationCodeProvided));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -294,15 +350,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean updateAvatar(String newAvatar){
-        UpdateAvatar updateAvatar = new UpdateAvatar(newAvatar);
-        sendMessage(updateAvatar);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new UpdateAvatar(newAvatar));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -312,16 +361,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean findGame(Game game){
-        FindGame findGame = new FindGame(game);
-        sendMessage(findGame);
-
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new FindGame(game));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -329,14 +370,9 @@ public class Client {
      *
      * @param game Game of which type the match is to be.
      */
-    // TODO: void might be changed into boolean
     public boolean hostMatch(Game game){
         sendMessage(new HostMatch(game));
-        try {
-            return ((BooleanResponse) responseQueue.take()).bool();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -344,26 +380,19 @@ public class Client {
      *
      * @param game Game of which type the match is.
      */
-    // TODO: void might be changed into boolean
     public boolean unhostMatch(Game game){
         sendMessage(new UnhostMatch(game));
-        try {
-            return ((BooleanResponse) responseQueue.take()).bool();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        return ((BooleanResponse) getResponse()).bool();
     }
 
+    /**
+     * Get the list of all hosts for a certain game.
+     * @param game The game for which to get the hosts.
+     * @return The list of usernames of hosts.
+     */
     public ArrayList<String> requestHosts(Game game) {
         sendMessage(new RequestHosts(game));
-        ArrayList<String> result;
-        try {
-            result = (ArrayList<String>) (((ObjectResponse) responseQueue.take()).data());
-        }
-        catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return result;
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -372,14 +401,9 @@ public class Client {
      * @param hostUsername The username of the host of the match.
      * @param game Game of which type the match is.
      */
-    // TODO: void might be changed into boolean
     public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
-        try {
-            return ((BooleanResponse) responseQueue.take()).bool();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -389,15 +413,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean acceptChallenge(MatchChallenge challenge) {
-        AcceptChallenge acceptChallenge = new AcceptChallenge(challenge);
-        sendMessage(acceptChallenge);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new AcceptChallenge(challenge));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -407,16 +424,8 @@ public class Client {
      * @return a Leaderboard object
      */
     public Leaderboard requestLeaderboard(Game game) {
-        RequestLeaderboard requestLeaderboard = new RequestLeaderboard(game);
-        sendMessage(requestLeaderboard);
-
-        ObjectResponse objectResponse;
-        try {
-            objectResponse = (ObjectResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return (Leaderboard) objectResponse.data();
+        sendMessage(new RequestLeaderboard(game));
+        return (Leaderboard) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -425,8 +434,7 @@ public class Client {
      * @param message Chat Message Content
      */
     public void chatMessage(String message){
-        ChatMessage chatMessage =  new ChatMessage(message);
-        sendMessage(chatMessage);
+        sendMessage(new ChatMessage(message));
     }
 
     /**
@@ -437,15 +445,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean registerChallenge(Game game, String challengedUsername) {
-        RegisterChallenge registerChallenge = new RegisterChallenge(challengedUsername, game);
-        sendMessage(registerChallenge);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new RegisterChallenge(challengedUsername, game));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -455,15 +456,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean unregisterChallenge(MatchChallenge challenge) {
-        var unregisterChallenge = new UnregisterChallenge(challenge);
-        sendMessage(unregisterChallenge);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new UnregisterChallenge(challenge));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -472,15 +466,8 @@ public class Client {
      * @return boolean value whether the request is successful or not
      */
     public boolean forfeitMatch(){
-        ForfeitMatch forfeitMatch = new ForfeitMatch();
-        sendMessage(forfeitMatch);
-        BooleanResponse booleanResponse;
-        try {
-            booleanResponse = (BooleanResponse) responseQueue.take();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        return booleanResponse.bool();
+        sendMessage(new ForfeitMatch());
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -492,8 +479,7 @@ public class Client {
      * @param toRow Destination Row
      */
     public void movePiece(int fromRow, int fromCol, int toCol, int toRow) {
-        MovePiece movePiece = new MovePiece(fromRow, fromCol, toCol, toRow);
-        sendMessage(movePiece);
+        sendMessage(new MovePiece(fromRow, fromCol, toCol, toRow));
     }
 
     /**
@@ -503,8 +489,7 @@ public class Client {
      * @param col Column
      */
     public void placePiece(int row, int col) {
-        PlacePiece placePiece = new PlacePiece(row, col);
-        sendMessage(placePiece);
+        sendMessage(new PlacePiece(row, col));
     }
 
     /**
@@ -548,7 +533,7 @@ public class Client {
             client.userLogin(name, password);
         }
         else {
-            client.userRegister(email, password, name, password);
+//            client.userRegister(email, password, name, password);
         }
 
         invalidInput = true;
@@ -594,6 +579,11 @@ public class Client {
                     @Override
                     public void gameStateChanged(GameStateEvent e) {
 
+                    }
+
+                    @Override
+                    public void exceptionOccurred(ServerExceptionEvent e) {
+                        System.out.println(e.getExceptionMessage());
                     }
                 }
         );

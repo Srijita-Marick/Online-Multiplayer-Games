@@ -9,5 +9,5 @@ import java.io.Serializable;
  *
  * @param pieces updated board of pieces to be returned in a 2D array
  */
-public record GameStateResponse(Piece[][] pieces) implements Serializable {
+public record GameStateResponse(Piece[][] pieces) implements Serializable,Response {
 }

@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
-abstract class Scene extends JPanel {
+public abstract class Scene extends JPanel {
 //    public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
     public Scene() {

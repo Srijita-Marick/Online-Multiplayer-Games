@@ -5,7 +5,7 @@ import game.Piece;
 import java.util.EventObject;
 
 public class GameStateEvent extends EventObject {
-    private Piece[][] board; // An example of how we could store board state here
+    private final Piece[][] board; // An example of how we could store board state here
 
     /**
      * Constructs a prototypical Event.

@@ -1,14 +1,13 @@
-package GUI;
+package GUI.Games;
 
-import game.Piece;
-import game.connect_four.ConnectFourPiece;
+import GUI.CustomColor;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class ChessScene extends GameScene {
+public class Chess extends GameScene {
     private JPanel chessPanel;
     private JPanel chessBoard;
     private JPanel roundBorder;
@@ -39,7 +38,7 @@ public class ChessScene extends GameScene {
             {1, 2, 3, 5, 4, 3, 2, 1},
     };
 
-    ChessScene() {
+    Chess() {
         super();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
