@@ -2,12 +2,9 @@ package GUI;
 
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
-import game.tic_tac_toe.TicTacToePiece;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 public class ConnectFourScene extends GameScene {
 
@@ -18,7 +15,7 @@ public class ConnectFourScene extends GameScene {
     private final int BOARD_HEIGHT = 6;
     private final int SQUARE_SIZE;
     private final ImageIcon[] SPRITES;
-    private JButton[][] grid = new JButton[BOARD_HEIGHT][BOARD_WIDTH];
+    private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
     public ConnectFourScene() {
         super();
@@ -32,8 +29,8 @@ public class ConnectFourScene extends GameScene {
             @Override
             public void doLayout() {
                 int size = Math.min(getWidth(), getHeight());
-                setSize(size, size);
-                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - size) / 2);
+                setSize(size, size * 6/7);
+                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - (size * 6/7)) / 2);
                 super.doLayout();
             }
         };
@@ -65,11 +62,11 @@ public class ConnectFourScene extends GameScene {
     private void initGrid() {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {
-                // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new RoundButton();
                 int finalI = i; int finalJ = j;
-                //grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
                 // TODO show where piece would go when hovering over a spot
+                /*
                 grid[i][j].addMouseListener(new MouseListener() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
@@ -106,13 +103,14 @@ public class ConnectFourScene extends GameScene {
                         }
                     }
                 });
+                 */
                 connectFourBoard.add(grid[i][j]);
             }
         }
     }
 
     private void pieceClick(int i, int j) {
-        grid[i][j].setIcon(SPRITES[1]);
+        grid[i][j].setSprite(SPRITES[0]);
     }
 
     private ImageIcon[] initSprites() {

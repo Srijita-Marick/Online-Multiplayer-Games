@@ -9,35 +9,86 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import static networking.AbstractDatabaseManager.clearDatabase;
 
 /**
- * GameServerManager manages client connections, match requests, hosting, joining,
+ * PlatformServerManager manages client connections, match requests, hosting, joining,
  * and challenge operations for the game server.
  */
-public class GameServerManager extends AbstractNetworkManager{
+public class PlatformServerManager extends AbstractNetworkManager {
+    /**
+     * Port which the server is hosted on.
+     */
+    public static final int SERVER_PORT = 49985;
+    /**
+     * IP to use if the server is being hosted on your own machine.
+     * <br>
+     * This can also be "localhost", it means the same thing as "127.0.0.1".
+     */
+    public static final String SERVER_IP_LOCAL = "127.0.0.1";
+    /**
+     * IP to use if the server is being hosted on another machine.
+     * <br>
+     * This would change depending on who is hosting. If we wanted to keep it unchanging,
+     * someone would need to set up their computer to have a static IP.
+     */
+    public static final String SERVER_IP = SERVER_IP_LOCAL;
+
     /** Map of logged in client handlers keyed by player ID. */
-    private Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
+    private final Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
     /** The server socket used to accept client connections. */
-    private ServerSocket serverSocket;
+    private final ServerSocket serverSocket;
     /** Manager for match database operations. */
-    private MatchDatabaseManager matchDb = new MatchDatabaseManager();
+    private final MatchDatabaseManager matchDb = new MatchDatabaseManager();
     /** Manager for profile database operations. */
-    private ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
+    private final ProfileDatabaseManager profileDb = new ProfileDatabaseManager();
     /** Manager for queue database operations. */
-    private QueueDatabaseManager queueDb = new QueueDatabaseManager();
+    private final QueueDatabaseManager queueDb = new QueueDatabaseManager();
     /** The MatchMaker instance for handling match and challenge logic. */
-    private MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
+    private final MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
 
     /**
-     * Constructor for GameServerManager.
-     * @param serverSocket the server socket used for accepting client connections.
+     * Construct a server manager running on a particular network port.
+     * @param port network port to host the server on
+     * @throws IOException if an I/O error occurs when opening the server socket.
      */
-    public GameServerManager(ServerSocket serverSocket) {  // Constructor
+    public PlatformServerManager(int port) throws IOException {  // Constructor
         super();
-        this.serverSocket = serverSocket;
+        this.serverSocket = new ServerSocket(SERVER_PORT);
+    }
+
+    /**
+     * Construct a server manager with default network configurations.
+     * @throws IOException if an I/O error occurs when opening the server socket.
+     */
+    public PlatformServerManager() throws IOException {
+        this(SERVER_PORT);
+    }
+
+    /**
+     * Main method to start the game server.
+     * @param args command line arguments.
+     * @throws IOException if the server socket cannot be created.
+     */
+    public static void main(String[] args) throws IOException {
+        PlatformServerManager server;
+        if (args.length == 0) {
+            server = new PlatformServerManager(SERVER_PORT);
+        } else if (args.length == 1) {
+            server = new PlatformServerManager(Integer.parseInt(args[0]));
+        } else {
+            throw new IllegalArgumentException(
+                    "Invalid arguments...\n Expected: <port> \n Actual: " + Arrays.toString(args));
+        }
+        /*
+        TODO: Database manipulations here are only for testing purposes, remove later
+         */
+        clearDatabase();
+        server.startServer();
+        System.out.println("Server started");
     }
 
     /**
@@ -72,20 +123,6 @@ public class GameServerManager extends AbstractNetworkManager{
         catch(IOException e){
             e.printStackTrace();
         }
-    }
-
-    /**
-     * Main method to start the game server.
-     * @param args command line arguments.
-     * @throws IOException if the server socket cannot be created.
-     */
-    public static void main(String[] args) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(12345);
-        GameServerManager server = new GameServerManager(serverSocket);
-        // TODO: Database manipulations here are only for testing purposes, remove later
-        clearDatabase();
-        System.out.println("Server started");
-        server.startServer();
     }
 
     /**

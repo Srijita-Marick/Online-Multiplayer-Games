@@ -14,15 +14,15 @@ public class ChessScene extends GameScene {
     private JPanel roundBorder;
     private final int BOARD_LENGTH = 8;
     private final int SQUARE_SIZE;
-    private JButton[][] grid = new JButton[BOARD_LENGTH][BOARD_LENGTH];
+    private CustomButton[][] grid = new CustomButton[BOARD_LENGTH][BOARD_LENGTH];
     private final ImageIcon[] SPRITES;
     private boolean pieceTapped = false;
     private int[] tappedXY;
     private int[] startHoldXY;
     private int[] endHoldXY;
     private boolean pieceHeld = false;
-    private Icon newIcon;
-    private Icon oldIcon;
+    private ImageIcon newImageIcon;
+    private ImageIcon oldImageIcon;
     /*
     -1 = EMPTY
     0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_King | 5 = W_Queen
@@ -106,11 +106,7 @@ public class ChessScene extends GameScene {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 // TODO make button less like a button, no click feedback and no gradient
-                grid[i][j] = new JButton();
-                grid[i][j].setFocusable(false);
-                grid[i][j].setRolloverEnabled(false);
-                grid[i][j].setFocusPainted(false);
-                grid[i][j].setBorder(null);
+                grid[i][j] = new CustomButton();
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
                 int finalI = i; int finalJ = j;
@@ -122,30 +118,37 @@ public class ChessScene extends GameScene {
 
                     @Override
                     public void mousePressed(MouseEvent e) {
-                        newIcon = grid[finalI][finalJ].getIcon();
-                        startHoldXY = new int[]{finalI, finalJ};
-                        pieceHeld = true;
+                        newImageIcon = grid[finalI][finalJ].getSprite();
+                        if (newImageIcon != null) {
+                            startHoldXY = new int[]{finalI, finalJ};
+                            pieceHeld = true;
+                        }
                     }
 
                     @Override
                     public void mouseReleased(MouseEvent e) {
-                        // TODO add legal move logic
-                        if (true) {
-                            grid[startHoldXY[0]][startHoldXY[1]].setIcon(null);
-                            grid[endHoldXY[0]][endHoldXY[1]].setIcon(newIcon);
-                        } else {
-                            grid[startHoldXY[0]][startHoldXY[1]].setIcon(newIcon);
-                            grid[endHoldXY[0]][endHoldXY[1]].setIcon(oldIcon);
+                        if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
+                            if (true) {
+                                // TODO add legal move logic
+                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(null);
+                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(newImageIcon);
+                            } else {
+                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(oldImageIcon);
+                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(newImageIcon);
+                                addMessage("<INVALID MOVE>\n", Color.RED);
+                            }
                         }
                         pieceHeld = false;
-                        oldIcon = null;
+                        oldImageIcon = null;
+                        newImageIcon = null;
+                        startHoldXY = null;
                     }
 
                     @Override
                     public void mouseEntered(MouseEvent e) {
                         if (pieceHeld) {
-                            oldIcon = grid[finalI][finalJ].getIcon();
-                            grid[finalI][finalJ].setIcon(newIcon);
+                            oldImageIcon = grid[finalI][finalJ].getSprite();
+                            grid[finalI][finalJ].setSprite(newImageIcon);
                         }
                         endHoldXY = new int[]{finalI, finalJ};
                     }
@@ -154,7 +157,7 @@ public class ChessScene extends GameScene {
                     public void mouseExited(MouseEvent e) {
                         if (pieceHeld) {
                             if (pieceTapped) resetPieceTapped();
-                            grid[finalI][finalJ].setIcon(oldIcon);
+                            grid[finalI][finalJ].setSprite(oldImageIcon);
                         }
                     }
                 });
@@ -175,17 +178,14 @@ public class ChessScene extends GameScene {
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
                 // TODO add legal move logic
-                grid[i][j].setIcon(grid[tappedXY[0]][tappedXY[1]].getIcon());
-                grid[tappedXY[0]][tappedXY[1]].setIcon(null);
+                grid[i][j].setSprite(grid[tappedXY[0]][tappedXY[1]].getSprite());
+                grid[tappedXY[0]][tappedXY[1]].setSprite(null);
             }
-
-            System.out.println("From: (" + tappedXY[0] + ", " + tappedXY[1] + ")" + " To: (" + i + ", " + j + ")\n");
-            System.out.println("From: (" + (flipCoordinate(tappedXY[0])) + ", " + (flipCoordinate(tappedXY[1])) + ")" + " To: (" + (flipCoordinate(i)) + ", " + (flipCoordinate(j)) + ")\n");
             resetPieceTapped();
         } else {
             tappedXY = new int[]{i, j};
 
-            if (grid[i][j].getIcon() != null) {
+            if (grid[i][j].getSprite() != null) {
                 grid[i][j].setBackground(CustomColor.BLUE_1);
                 pieceTapped = true;
             }
@@ -225,9 +225,9 @@ public class ChessScene extends GameScene {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 if (board[i][j] >= 0) {
-                    grid[i][j].setIcon((SPRITES[board[i][j]]));
+                    grid[i][j].setSprite((SPRITES[board[i][j]]));
                 } else {
-                    grid[i][j].setIcon(null);
+                    grid[i][j].setSprite(null);
                 }
             }
         }
