@@ -116,7 +116,7 @@ public class ConnectFour extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        grid[i][j].setSprite(SPRITES[0]);
+        getApp().getClient().placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
@@ -131,7 +131,7 @@ public class ConnectFour extends GameScene {
         return sprites;
     }
 
-    private void updateBoard(int[][] board) {
+    protected void updateBoard(int[][] board) {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {
                 if (board[i][j] >= 0) {
@@ -143,7 +143,7 @@ public class ConnectFour extends GameScene {
         }
     }
 
-    private int[][] boardConvert(Piece[][] board) {
+    protected int[][] boardConvert(Piece[][] board) {
         int[][] intBoard = new int[BOARD_HEIGHT][BOARD_WIDTH];
         for (Piece[] i : board) {
             for (Piece j : i) {

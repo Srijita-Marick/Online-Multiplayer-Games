@@ -2,6 +2,12 @@ package GUI.Games;
 
 import GUI.CustomColor;
 import GUI.Scene;
+import game.Piece;
+import networking.Client;
+import networking.server_events.ChatMessageEvent;
+import networking.server_events.GameStateEvent;
+import networking.server_events.ServerEventListener;
+import networking.server_events.ServerExceptionEvent;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
@@ -123,6 +129,7 @@ public abstract class GameScene extends Scene {
 
         addMessage("<Type !help to see commands>\n", Color.RED);
 
+        setupListeners();
         defaultLookAndFeel();
     }
 
@@ -207,11 +214,26 @@ public abstract class GameScene extends Scene {
 
     @Override
     protected void setupListeners() {
-        /*
-        TODO: optional?
-        to make code neater
-         */
+        getApp().getClient().addEventListener(new ServerEventListener() {
+            @Override
+            public void chatMessageReceived(ChatMessageEvent e) {
+                addMessage(e.getMessage(), e.getSender());
+            }
+
+            @Override
+            public void gameStateChanged(GameStateEvent e) {
+                updateBoard(boardConvert(e.getGameState().board()));
+            }
+
+            @Override
+            public void exceptionOccurred(ServerExceptionEvent e) {
+                addMessage(e.getExceptionMessage(), Color.RED);
+            }
+        });
     }
+
+    abstract int[][] boardConvert(Piece[][] board);
+    abstract void updateBoard(int[][] board);
 
     /**
      * Adds a message to the chat section
@@ -270,8 +292,7 @@ public abstract class GameScene extends Scene {
             } else if (messageInput.getText().equals("!draw") || messageInput.getText().equals("!surrender")) {
                 // TODO commands
             } else {
-                // TODO send message to networking? Someone lol
-                addMessage(messageInput.getText(), "Player");
+                getApp().getClient().chatMessage(messageInput.getText());
             }
             messageInput.setText(null);
         }
