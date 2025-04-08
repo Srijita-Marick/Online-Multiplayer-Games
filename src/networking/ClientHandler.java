@@ -148,9 +148,6 @@ public class ClientHandler implements Runnable {
                     case UpdatePassword m:
                         sendMessage(new BooleanResponse(updatePassword()));
                         break;
-                    case Signup m:
-                        sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
-                        break;
                     case DeleteProfile m:
                         sendMessage(new BooleanResponse(deleteProfile(m.username(), m.currentPassword())));
                         break;
@@ -302,6 +299,10 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
                         System.out.println("User " + m.username() + " logged in.");
+                        break;
+
+                    case Signup m:
+                        sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
                         break;
 
                     case VerifySignup m:
