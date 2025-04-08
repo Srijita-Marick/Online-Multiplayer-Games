@@ -3,8 +3,7 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 
 public class LoginScene extends Scene {
@@ -25,11 +24,13 @@ public class LoginScene extends Scene {
     private ImageIcon backgroundImage;         //Background image for the login scene
 
 
+
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
      * @param window
      */
     public LoginScene(Window window) {
+        //Image is AI generated using ChatGPT
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
 
         //Custom JPanel for Background Image
@@ -47,6 +48,124 @@ public class LoginScene extends Scene {
 
 //        loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel(new BorderLayout());
+
+
+        createDivUserInfoPanel(window, divLoginPanel);
+
+
+
+
+        submitButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                final String uname = usernameField.getText();
+                char[] pword = passwordField.getPassword();
+                final String password = String.valueOf(pword);
+
+                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
+                //variable would be returned which is a boolean. If the variable is true then go the next scene else print an error message and ask the user to try signing in again.
+
+                loginPanel.setVisible(false);
+                new GameLibraryScene(window);
+
+
+            }
+        });
+
+
+
+        loginPanel.add(divLoginPanel);
+//        window.setSize(width, height);  // Set a fixed size
+//        window.setResizable(false); // Optional: Prevent resizing
+        window.add(loginPanel);
+//        window.setVisible(true);
+        loginPanel.revalidate();
+        loginPanel.repaint();
+    }
+
+    /**
+     * This method creates a text field with Username text displayed inside the field
+     * @param placeholder
+     * @return
+     */
+    private JTextField createTextField(String placeholder) {
+        JTextField field = new JTextField(placeholder);
+        field.setForeground(Color.GRAY);
+        field.setPreferredSize(new Dimension(300, 30));
+        field.setMaximumSize(new Dimension(300, 30));
+        field.setFont(new Font("Arial", Font.PLAIN, 16));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3),
+                BorderFactory.createEmptyBorder(0, 0, 0, 0)
+        ));
+
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getText().isEmpty()) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                }
+            }
+        });
+
+        return field;
+    }
+
+    /**
+     * This method creates a password field with Password text displayed inside the field
+     * @param placeholder  text to be displayed in field
+     * @return  the password field to be displayed
+     */
+    private JPasswordField createPasswordField(String placeholder) {
+        JPasswordField field = new JPasswordField(placeholder);
+        field.setPreferredSize(new Dimension(300,30));
+        field.setMaximumSize(new Dimension(300,30));
+        field.setFont(new Font("Arial", Font.PLAIN, 16));
+        field.setForeground(Color.GRAY);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3),
+                BorderFactory.createEmptyBorder(0, 0, 0, 0)
+        ));
+        field.setEchoChar((char)0);
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (String.valueOf(field.getPassword()).equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                    field.setEchoChar('•'); // Show bullets when typing
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getPassword().length == 0) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                    field.setEchoChar((char)0);
+                }
+            }
+        });
+
+        return field;
+    }
+
+    /**
+     * This method creates the divUserInfoPanel which is the panel that contains all the information to be placed inside the login box in the login scene
+     * @param window    //the window being displayed
+     * @param divLoginPanel //the panel that would contain the login box
+     */
+    private void createDivUserInfoPanel(Window window, JPanel divLoginPanel){
         divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
 
 
@@ -63,11 +182,7 @@ public class LoginScene extends Scene {
         usernameLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
 
-        usernameField = new JTextField();
-        usernameField.setPreferredSize(new Dimension(300, 30));
-        usernameField.setMaximumSize(new Dimension(300, 30));
-        usernameField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3)); // 3px black border
-
+        usernameField = createTextField(("Username"));
 
 
         passwordLabel = new JLabel("Password");
@@ -75,21 +190,21 @@ public class LoginScene extends Scene {
         passwordLabel.setForeground(CustomColor.WHITE_2);
         passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
-        passwordField = new JPasswordField();
-        passwordField.setPreferredSize(new Dimension(300, 30));
-        passwordField.setMaximumSize(new Dimension(300, 30));
-        passwordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        passwordField = createPasswordField("Password");
 
-        labelToCreateAccount = new JLabel("If you don't have an account, click here to create one!");
+        String text = "<html>Don't have an account?, <a href=''>Create Account</a></html>";
+        labelToCreateAccount = new JLabel(text);
+        labelToCreateAccount.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        labelToCreateAccount.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                loginPanel.setVisible(false);
+                new CreateAccountScene(window);
+            }
+        });
         labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
         labelToCreateAccount.setForeground(CustomColor.WHITE_2);
-
-
-        createAccountButton = new JButton("Create Account");
-        createAccountButton.setPreferredSize(new Dimension(100, 30));
-        createAccountButton.setMaximumSize(new Dimension(100, 30));
-        createAccountButton.setBackground(CustomColor.BLUE_1);
-        createAccountButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
         submitButton = new JButton("Submit");
         submitButton.setPreferredSize(new Dimension(100, 30));
@@ -138,10 +253,6 @@ public class LoginScene extends Scene {
         submitBox.add(Box.createVerticalStrut(10));
         submitBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
 
-        Box createAccountBox = Box.createVerticalBox();
-        createAccountBox.add(createAccountButton);
-        createAccountBox.add(Box.createVerticalStrut(10));
-        createAccountBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
 
         Box verticalBox = Box.createVerticalBox();
         verticalBox.setBorder(BorderFactory.createEmptyBorder(0,50,0,0));
@@ -152,60 +263,12 @@ public class LoginScene extends Scene {
         verticalBox.add(submitBox);
         verticalBox.add(Box.createVerticalStrut(10));
         verticalBox.add(labelToCreateAccount);
-        verticalBox.add(createAccountBox);
 
         divUserInfoPanel.add(verticalBox);
 
-//        divUserInfoPanel.add(usernameLabel);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(usernameField);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(passwordLabel);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(passwordField);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(submitButton);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(labelToCreateAccount);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(createAccountButton);
-
-        createAccountButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                loginPanel.setVisible(false);
-                new CreateAccountScene(window);
-            }
-        });
-
-        submitButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                final String uname = usernameField.getText();
-                char[] pword = passwordField.getPassword();
-                final String password = String.valueOf(pword);
-
-                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
-                //variable would be returned which is a boolean. If the variable is true then go the next scene else print an error message and ask the user to try signing in again.
-
-                loginPanel.setVisible(false);
-                new GameLibraryScene(window);
-
-
-            }
-        });
-
-
         divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
         divLoginPanel.add(divUserInfoPanel);
-        loginPanel.add(divLoginPanel);
-//        window.setSize(width, height);  // Set a fixed size
-//        window.setResizable(false); // Optional: Prevent resizing
-        window.add(loginPanel);
-//        window.setVisible(true);
-        loginPanel.revalidate();
-        loginPanel.repaint();
     }
 
 }
+
