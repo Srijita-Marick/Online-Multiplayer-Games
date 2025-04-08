@@ -3,6 +3,7 @@ package profile;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordManagerTest {
@@ -28,17 +29,16 @@ class PasswordManagerTest {
         String secondHash = PasswordManager.hashPassword(password, salt);
         assertEquals(firstHash, secondHash, "Password hashing should return same hash with the same password and salt");
         assertNotNull(PasswordManager.hashPassword(password, salt), "Valid non-null hash should be returned");
-
     }
-
-    @Test
-    void hashPasswordNoSuchAlgorithmTest() {
-
-    }
-
     @Test
     void hashPasswordInvalidKeyTest() {
-
+        String badSalt = "a -n[]tA_Go#=S@lt";
+        RuntimeException thrown = assertThrows(
+                RuntimeException.class,
+                () -> PasswordManager.hashPassword(password, badSalt)
+        );
+        assertNotNull(thrown.getMessage());
+        assertTrue(thrown.getMessage().contains("Invalid key specifications"));
     }
 
     @Test
