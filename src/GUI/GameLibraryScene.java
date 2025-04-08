@@ -28,7 +28,7 @@ public class GameLibraryScene extends Scene {
      */
     public GameLibraryScene() {
         for (Game game : Game.values()) {
-            gameNames.add(game.toString());
+            gameNames.add(game.name());
         }
 
         initializeComponents();
