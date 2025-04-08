@@ -54,17 +54,6 @@ public class ChessServerController extends GameServerController {
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
 
-        // Handle pawn promotion scenario
-        if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
-            if (input.action() instanceof PromotePawn) {
-                Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
-                chessModel.promotePawn(pawn,pawn.getRow(), pawn.getCol()); //perform pawn promotion
-                //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
-                players.next(); // Proceed to the next player after promotion
-            }
-            // Block all other move-related actions while a pawn is awaiting promotion
-            return getGameState();
-        }
 
         if(input.action() instanceof OfferDraw){
             int index = players.indexOf( players.current() );
@@ -87,7 +76,19 @@ public class ChessServerController extends GameServerController {
             }
         }
 
-
+        // Handle pawn promotion scenario
+        if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
+            if (input.action() instanceof PromotePawn) {
+                Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
+                if(pawn != null && pawn.isAwaitingPromotion()){
+                    chessModel.promotePawn(pawn,pawn.getRow(), pawn.getCol()); //perform pawn promotion
+                    //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
+                    players.next(); // Proceed to the next player after promotion
+                }
+            }
+            // Block all other move-related actions while a pawn is awaiting promotion
+            return getGameState();
+        }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
