@@ -94,6 +94,11 @@ public class App extends JFrame {
         setVisible(true);
         /*
         Connecting to server.
+
+        If you would like the server to leave you alone while testing,
+        just comment out the code between these comments and the end of the constructor.
+
+        Alternatively, run the PlatformServerManager in the networking package to run the server on your local machine.
          */
         CLIENT = null;
         while (CLIENT == null) {
@@ -118,6 +123,9 @@ public class App extends JFrame {
                 };
             }
         }
+        /*
+        End of code for connecting to server.
+         */
     }
 
     /**
