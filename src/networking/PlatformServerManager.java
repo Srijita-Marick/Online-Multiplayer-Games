@@ -154,7 +154,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param game the game for which the match is requested.
      * @return true if a match was found and started, false otherwise.
      */
-    public boolean requestMatch(int playerID, Game game) {
+    protected boolean requestMatch(int playerID, Game game) {
         var controller = matchMaker.findMatch(playerID, game);
         if (controller == null) {
             ClientHandler handler = loggedInClients.get(playerID);
@@ -177,7 +177,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param game the game to be hosted.
      * @param playerID the host player's ID.
      */
-    public void hostMatch(Game game, int playerID) {
+    protected void hostMatch(Game game, int playerID) {
         matchMaker.hostMatch(playerID, game);
     }
 
@@ -186,7 +186,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param game the game for which the match is to be unhosted.
      * @param playerID the player's ID.
      */
-    public void unhostMatch(Game game, int playerID) {
+    protected void unhostMatch(Game game, int playerID) {
         matchMaker.unhostMatch(playerID, game);
     }
 
@@ -205,7 +205,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param playerID the ID of the joining player.
      * @param hostID the host player's ID.
      */
-    public void joinMatch(Game game, int playerID, int hostID) {
+    protected void joinMatch(Game game, int playerID, int hostID) {
         var controller = matchMaker.joinMatch(playerID, hostID, game);
         if (controller == null) {
             throw new MatchNotFoundException("Join match failed for player " + playerID + " with host " + hostID, playerID);
@@ -229,7 +229,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param challengedID the ID of the player being challenged.
      */
     // WE MIGHT DELETE THE GAME PARAMETER
-    public void registerChallenge(Game game, int challengerID, int challengedID) {
+    protected void registerChallenge(Game game, int challengerID, int challengedID) {
         try {
             matchMaker.registerChallenge(challengerID, challengedID, game);
         } catch (IllegalArgumentException e) {
@@ -244,7 +244,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * Deregisters a challenge.
      * @param m the MatchChallenge object representing the challenge.
      */
-    public void deregisterChallenge(MatchChallenge m) {
+    protected void deregisterChallenge(MatchChallenge m) {
         matchMaker.unregisterChallenge(m);
     }
 
@@ -255,7 +255,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @throws MatchNotFoundException if the match cannot be created.
      * @throws IllegalStateException if one or both players are not online.
      */
-    public boolean acceptChallenge(MatchChallenge challenge) {
+    protected boolean acceptChallenge(MatchChallenge challenge) {
         GameServerController controller = matchMaker.acceptChallenge(challenge);
         if (controller == null) {
             throw new MatchNotFoundException("MatchMaker failed to create a game session for challenge from player "
@@ -274,5 +274,4 @@ public class PlatformServerManager extends AbstractNetworkManager {
         new Match(controller, players);
         return true;
     }
-
 }

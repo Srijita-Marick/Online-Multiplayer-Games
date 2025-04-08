@@ -33,7 +33,7 @@ public class ProfileCommunityTab {
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
-                Notification notification = new Notification(receiverID,senderID,NotifType.FRIEND);
+                Notification notification = new Notification(receiverID,senderID);
                 profileDatabaseManager.addNotification(receiverID,notification.toString());
                 return true;
             }
@@ -53,7 +53,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeFriendRequest(userID, friendID);
             profileDatabaseManager.addFriend(userID,friendID);
             profileDatabaseManager.addFriend(friendID,userID);
-            Notification notification = new Notification(userID,friendID,NotifType.FRIEND);
+            Notification notification = new Notification(userID,friendID);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
@@ -69,7 +69,7 @@ public class ProfileCommunityTab {
     public boolean declineFriendRequest(int userID, int senderID){
         if (usersValid(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
             profileDatabaseManager.removeFriendRequest(userID, senderID);
-            Notification notification = new Notification(userID,senderID,NotifType.FRIEND);
+            Notification notification = new Notification(userID,senderID);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
