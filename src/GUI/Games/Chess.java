@@ -1,7 +1,7 @@
-package GUI;
+package GUI.Games;
 
-import game.Piece;
-import game.connect_four.ConnectFourPiece;
+import GUI.CustomButton;
+import GUI.CustomColor;
 
 import javax.swing.*;
 import java.awt.*;
@@ -9,7 +9,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.util.Arrays;
 
-public class ChessScene extends GameScene {
+public class Chess extends GameScene {
     private JPanel chessPanel;
     private JPanel chessBoard;
     private JPanel roundBorder;
@@ -40,7 +40,7 @@ public class ChessScene extends GameScene {
             {1, 2, 3, 4, 5, 3, 2, 1},
     };
 
-    ChessScene() {
+    public Chess() {
         super();
         nimbusLookAndFeel();
 

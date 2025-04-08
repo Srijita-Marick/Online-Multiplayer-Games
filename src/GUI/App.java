@@ -1,11 +1,13 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.concurrent.ExecutionException;
 
 /**
  * Top level of the application: OMG!
@@ -85,6 +87,8 @@ public class App extends JFrame {
 
     public App() {
         super(TITLE);
+        // initialize the game
+        new ListOfGames();
         /*
         Initializing graphical stuff.
          */
@@ -168,9 +172,9 @@ public class App extends JFrame {
         TODO: it may eventually make more sense for games to be separate from the main application.
          But for now they may remain, and we may not get a chance to change this before the deadline.
          */
-        add(new ChessScene(), CHESS);
-        add(new TicTacToeScene(), TIC_TAC_TOE);
-        add(new ConnectFourScene(), CONNECT_FOUR);
+        add(new Chess(), CHESS);
+        add(new TicTacToe(), TIC_TAC_TOE);
+        add(new ConnectFour(), CONNECT_FOUR);
 
         showScene(GAME_LIBRARY);
     }

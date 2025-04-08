@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 
 import javax.swing.*;
@@ -236,9 +239,9 @@ public class LeaderboardScene extends Scene {
         startGameButton.addActionListener(e -> {
 //            leaderboardPanel.setVisible(false);
             switch (selectedGame) {
-                case Chess -> new ChessScene();
-                case TicTacToe -> new TicTacToeScene();
-                case ConnectFour -> new ConnectFourScene();
+                case Chess -> new Chess();
+                case TicTacToe -> new TicTacToe();
+                case ConnectFour -> new ConnectFour();
             }
         });
     }
