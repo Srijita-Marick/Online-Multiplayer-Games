@@ -571,7 +571,7 @@ public class ChessModel extends GameModel {
                 whiteKingCount == 1 &&
                         whiteOtherPieces == 0 &&
                         (
-                            (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
+                        (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
                                     (whiteKnights == 1 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
@@ -607,22 +607,91 @@ public class ChessModel extends GameModel {
                                 ))
                         );
 
-        boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
+
         ArrayList<String> moveList = GameModel.getMoveList();
-        moveList = game.GameModel.getMoveList();
 
-        boolean drawByFiftyMOveRule = false;
-        boolean drawByThreefoldRepetition = false;
-        return drawByInsufficientMaterial || drawByFiftyMOveRule || drawByThreefoldRepetition;
-    }
+        boolean whiteMadeFiftyMoves = false;
+        boolean blackMadeFiftyMoves = false;
 
 
-    public long getOpponentOwnerID(long ownerID) {
-        if (ownerID == TEAM_1) {
-            return TEAM_2;
-        } else if (ownerID == TEAM_2) {
-            return TEAM_1;
+        if (moveList.size() >= 50 && whiteKingCount == 1) {
+            int nonPawnMoveCount = 0;
+
+            for (int i = 0; i < moveList.size(); i++) {
+                if (i % 2 == 0) {
+                    String move = moveList.get(i);
+
+                    if (!move.contains("P") && !move.contains("x")) {
+                        nonPawnMoveCount++;
+                    } else {
+                        nonPawnMoveCount = 0;
+                    }
+
+                    if (nonPawnMoveCount == 50) {
+                        whiteMadeFiftyMoves = true;
+                        break;
+                    }
+                }
+            }
         }
-        return -1;
+
+        if (moveList.size() >= 50 && blackKingCount == 1) {
+            int nonPawnMoveCount = 0;
+
+            for (int i = 1; i < moveList.size(); i++) {
+                if (i % 2 == 1) {
+                    String move = moveList.get(i);
+
+                    if (!move.contains("P") && !move.contains("x")) {
+                        nonPawnMoveCount++;
+                    } else {
+                        nonPawnMoveCount = 0;
+                    }
+
+                    if (nonPawnMoveCount == 50) {
+                        blackMadeFiftyMoves = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        boolean drawByThreefoldRepetition = false;
+
+        if (blackKingCount == 1 && whiteKingCount == 1 && moveList.size() >= 6) {
+            // case 1: WBWBWB
+            for (int i = 0; i + 5 < moveList.size(); i += 2) {
+                String w1 = moveList.get(i);
+                String b1 = moveList.get(i + 1);
+                String w2 = moveList.get(i + 2);
+                String b2 = moveList.get(i + 3);
+                String w3 = moveList.get(i + 4);
+                String b3 = moveList.get(i + 5);
+
+                if (w1.equals(w2) && w1.equals(w3) & b1.equals(b2) && b1.equals(b3)) {
+                    drawByThreefoldRepetition = true;
+                    break;
+                }
+            }
+
+            // case2: BWBWBW
+            for (int i = 1; i + 5 < moveList.size(); i += 2) {
+                String b1 = moveList.get(i);
+                String w1 = moveList.get(i + 1);
+                String b2 = moveList.get(i + 2);
+                String w2 = moveList.get(i + 3);
+                String b3 = moveList.get(i + 4);
+                String w3 = moveList.get(i + 5);
+
+                if (b1.equals(b2) && b1.equals(b3) && w1.equals(w2) && w1.equals(w3)) {
+                    drawByThreefoldRepetition = true;
+                    break;
+                }
+            }
+        }
+
+        boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
+        boolean drawByFiftyMoveRule = whiteMadeFiftyMoves || blackMadeFiftyMoves;
+        return drawByInsufficientMaterial || drawByFiftyMoveRule || drawByThreefoldRepetition;
     }
 }
