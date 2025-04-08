@@ -158,19 +158,7 @@ public class App extends JFrame {
      */
     public void loadGame(Game game) {
         SCENES.removeLayoutComponent(currentGame);
-        switch (game) {
-            case Chess:
-                currentGame = new Chess();
-                break;
-            case TicTacToe:
-                currentGame = new TicTacToe();
-                break;
-            case ConnectFour:
-                currentGame = new ConnectFour();
-                break;
-            default:
-                currentGame = null;
-        }
+        currentGame = ListOfGames.createGameScene(game);
         SCENES.addLayoutComponent(currentGame, game.toString());
     }
 
