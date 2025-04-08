@@ -20,15 +20,12 @@ public class GameLibraryScene extends Scene {
     private JScrollPane gameScrollPane = new JScrollPane();
 
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
-    private ArrayList<String> gameNames = new ArrayList<>();
+    private ArrayList<String> gameNames;
     /**
      * Base constructor
      */
     public GameLibraryScene() {
-        gameNames.add("ChessGamePreview");
-        gameNames.add("TicTacToeGamePreview");
-        gameNames.add("ConnectFourGamePreview");
-        gameNames.add("ComingSoonGamePreview");
+        gameNames = ListOfGames.getGameNames();
 
         initializeComponents();
         setupListeners();
@@ -89,7 +86,7 @@ public class GameLibraryScene extends Scene {
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {

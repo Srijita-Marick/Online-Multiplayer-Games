@@ -1,4 +1,7 @@
-package GUI;
+package GUI.Games;
+
+import GUI.CustomColor;
+import GUI.Scene;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
@@ -10,7 +13,7 @@ import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-abstract class GameScene extends Scene {
+public abstract class GameScene extends Scene {
 
     protected JSplitPane splitPane;
     protected JPanel game;
