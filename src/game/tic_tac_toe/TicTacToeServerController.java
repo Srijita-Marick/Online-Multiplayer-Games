@@ -2,7 +2,6 @@ package game.tic_tac_toe;
 
 import game.GameServerController;
 import game.GameStatus;
-import game.Piece;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
@@ -12,8 +11,6 @@ import networking.requestMessages.PlacePiece;
 
 import static game.tic_tac_toe.TicTacToeModel.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
-import java.util.HashMap;
-import java.util.Map;
 
 public class TicTacToeServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
@@ -55,11 +52,6 @@ public class TicTacToeServerController extends GameServerController {
                     var row = action.row();
                     var col = action.col();
                     placePiece(player, row, col);
-                    TicTacToeModel m = (TicTacToeModel) model;
-                    if (m.isWin(row, col)) {
-                        status = GameStatus.WIN;
-                        break;
-                    }
                     players.next();
                     break;
                 default:
@@ -85,6 +77,12 @@ public class TicTacToeServerController extends GameServerController {
                  */
                 status = GameStatus.DRAW;
                 throw new IllegalStateException("Anomalous owner ID: " + players.current().getOwnerID());
+        }
+        TicTacToeModel m = (TicTacToeModel) model;
+        if (m.isWin(row, col)) {
+            status = GameStatus.WIN;
+        } else {
+            players.next();
         }
     }
 }
