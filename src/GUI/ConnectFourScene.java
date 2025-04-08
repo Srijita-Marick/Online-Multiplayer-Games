@@ -19,6 +19,8 @@ public class ConnectFourScene extends GameScene {
 
     public ConnectFourScene() {
         super();
+        nimbusLookAndFeel();
+
         SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
         SPRITES = initSprites();
 
@@ -47,10 +49,17 @@ public class ConnectFourScene extends GameScene {
         roundBorder.add(connectFourBoard);
         connectFourPanel.add(roundBorder, BorderLayout.CENTER);
         game.add(connectFourPanel, BorderLayout.CENTER);
+
+        defaultLookAndFeel();
     }
 
     @Override
     protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void assignImages() {
 
     }
 

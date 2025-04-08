@@ -2,22 +2,17 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+
 public class ProfileHomepageScene extends Scene {
-
-
-
-
-
-
-
-
-
-
     private JPanel statsPanel = new JPanel();
     private JTextField statsField = new JTextField();
     private JPanel statsEntriesPanel = new JPanel();
@@ -33,11 +28,7 @@ public class ProfileHomepageScene extends Scene {
     private JTextField bioTextField = new JTextField();
     private JTextArea bioTextArea = new JTextArea();
 
-    private JPanel buttonPanel = new JPanel();
-    private JButton libraryButton = new JButton();
-    private JButton homepageButton = new JButton();
-    private JButton socialButton = new JButton();
-    private JButton settingsButton = new JButton();
+    private JFrame avatarSelectWindow;
 
     public ProfileHomepageScene() {
         initializeComponents();
@@ -50,33 +41,20 @@ public class ProfileHomepageScene extends Scene {
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
 
-        buttonPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(CustomColor.BLUE_2);
-
-        int buttonSize = (int) (this.getHeight() * 0.0925);
-
-        libraryButton = createSquareButton("Library", buttonSize, buttonSize);
-        homepageButton = createSquareButton("Homepage", buttonSize, buttonSize);
-        socialButton = createSquareButton("Social", buttonSize, buttonSize);
-        settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
-
-        buttonPanel.add(libraryButton);
-        buttonPanel.add(homepageButton);
-        buttonPanel.add(socialButton);
-        buttonPanel.add(settingsButton);
-
+        initializeMenuButtons();
+        homepageButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
 
         personalizedPanel.setLayout(new BorderLayout());
 
         titlePanel.setLayout(new FlowLayout());
         titlePanel.setBackground(CustomColor.BLUE_2);
 
-        buttonSize = (int) (this.getHeight() * 0.17);
+        int buttonSize = (int) (this.getHeight() * 0.17);
 
-        avatarButton = createSquareButton("AvatarSelect", buttonSize, buttonSize);
+        avatarButton = createButton("AvatarSelect", buttonSize, buttonSize);
 
-        usernameField.setText("U");
-        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.035)));
+        usernameField.setText("Username");
+        usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
         usernameField.setFocusable(false);
         usernameField.setBorder(null);
         usernameField.setForeground(CustomColor.GREEN_1);
@@ -92,6 +70,8 @@ public class ProfileHomepageScene extends Scene {
         bioTextField.setForeground(CustomColor.GREEN_1);
         bioTextField.setBackground(CustomColor.BLUE_2);
 
+        bioTextArea.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.02)));
+        bioTextArea.setText("My Bio...");
         bioTextArea.setForeground(CustomColor.GREEN_2);
         bioTextArea.setBackground(CustomColor.WHITE_1);
 
@@ -133,25 +113,15 @@ public class ProfileHomepageScene extends Scene {
         add(statsPanel, BorderLayout.CENTER);
     }
 
-    private static JButton createSquareButton(String name, int width, int height) {
-        JButton button = new JButton();
-        button.setPreferredSize(new Dimension(width, height));
-        button.setName(name);
-        button.setFocusable(false);
-        return button;
-    }
-
     @Override
     protected void resizeComponents() {
 
     }
 
-    private void assignImages() {
+    @Override
+    protected void assignImages() {
         try {
-            settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
-            socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
-            homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
-            libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+            addMenuButtonImages();
 
             avatarButton.setIcon(getButtonImage("avatars/GreenSnorkelAvatar.png", avatarButton.getWidth(), avatarButton.getHeight()));
 
@@ -160,26 +130,36 @@ public class ProfileHomepageScene extends Scene {
         }
     }
 
-    private ImageIcon getButtonImage(String fileName, int width, int height) {
-        ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
-        ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
-        return resized;
-    }
-
-
 
     /**
      * Adds specific listeners to certain swing items
      */
     @Override
     protected void setupListeners() {
-        statsScrollPane.addComponentListener(new ComponentAdapter() {
+        setupMenuButtonListeners();
+
+        avatarButton.addActionListener(new ActionListener() {
             @Override
-            public void componentResized(ComponentEvent e) {
-                resizeComponents();
-                assignImages();
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+                setupAvatarSelectWindow();
+                new AvatarSelectScene(avatarSelectWindow);
             }
         });
+
+        // TODO make sure to dispose of avatar select frame on scene switch.
+    }
+
+    private void setupAvatarSelectWindow() {
+        avatarSelectWindow = new JFrame();
+        avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        avatarSelectWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        avatarSelectWindow.setTitle("Avatar Select");
+        avatarSelectWindow.setResizable(false);
+        avatarSelectWindow.setVisible(true);
+        avatarSelectWindow.requestFocusInWindow();
     }
 
     /*
@@ -302,7 +282,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_SETTINGS);
+                swapScene(GUI.Window.PROFILE_SETTINGS);
             }
         });
 
@@ -315,7 +295,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_SOCIAL);
+                swapScene(GUI.Window.PROFILE_SOCIAL);
             }
         });
 
@@ -328,7 +308,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_HOME);
+                swapScene(GUI.Window.PROFILE_HOME);
             }
         });
 
@@ -341,7 +321,7 @@ public class ProfileHomepageScene extends Scene {
 //
 //                profileHomepagePanel.setVisible(false);
 //                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.GAME_LIBRARY);
+                swapScene(GUI.Window.GAME_LIBRARY);
             }
         });
 

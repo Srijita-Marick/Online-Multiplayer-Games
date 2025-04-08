@@ -27,20 +27,18 @@ abstract class GameScene extends Scene {
     private JTextPane chatMessages;
     private JPanel communicationPanel;
 
+    private LookAndFeel defaultLAF;
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
 
     GameScene () {
+        defaultLAF = UIManager.getLookAndFeel();
+        nimbusLookAndFeel();
+
         initializeComponents();
         this.add(gamePanel);
         gamePanel.setBorder(new MatteBorder(0, SIDE_BORDER, 0, SIDE_BORDER, CustomColor.DARK_BLUE_2));
 
-        // This makes GUI look nice
-        try {
-            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
         // Chat Section background
         Color chatBG = CustomColor.DARK_BLUE_2;
@@ -120,6 +118,31 @@ abstract class GameScene extends Scene {
         gameArea.add(botOfGame, BorderLayout.PAGE_END);
 
         addMessage("<Type !help to see commands>\n", Color.RED);
+
+        defaultLookAndFeel();
+    }
+
+    protected void nimbusLookAndFeel() {
+        try {
+            // Set Nimbus
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+            // Create Nimbus-styled components
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    protected void defaultLookAndFeel() {
+        try {
+            UIManager.setLookAndFeel(defaultLAF);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**

@@ -20,6 +20,8 @@ public class TicTacToeScene extends GameScene {
 
     public TicTacToeScene() {
         super();
+        nimbusLookAndFeel();
+
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
@@ -48,10 +50,17 @@ public class TicTacToeScene extends GameScene {
         roundBorder.add(ticTacToeBoard);
         ticTacToePanel.add(roundBorder, BorderLayout.CENTER);
         game.add(ticTacToePanel, BorderLayout.CENTER);
+
+        defaultLookAndFeel();
     }
 
     @Override
     protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void assignImages() {
 
     }
 

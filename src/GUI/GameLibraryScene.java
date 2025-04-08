@@ -14,26 +14,12 @@ import java.util.ArrayList;
  * The player can also go to their profile page from here.
  */
 public class GameLibraryScene extends Scene {
-    private JScrollPane gameScrollPane = new JScrollPane();
-
-
     private JPanel searchPanel = new JPanel();
-
     private JTextField gameSearchArea = new JTextField();
     private JPanel gamesPanel = new JPanel();
+    private JScrollPane gameScrollPane = new JScrollPane();
 
-
-
-
-    private JPanel buttonPanel = new JPanel();
-
-    private JButton libraryButton = new JButton();
-    private JButton homepageButton = new JButton();
-    private JButton socialButton = new JButton();
-    private JButton settingsButton = new JButton();
-
-
-
+    private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
     private ArrayList<String> gameNames = new ArrayList<>();
     /**
      * Base constructor
@@ -57,38 +43,26 @@ public class GameLibraryScene extends Scene {
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
 
-        buttonPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(CustomColor.BLUE_2);
-
-        int buttonSize = (int) (this.getHeight() * 0.0925);
-
-        libraryButton = createSquareButton("Library", buttonSize, buttonSize);
+        initializeMenuButtons();
         libraryButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
-        homepageButton = createSquareButton("Homepage", buttonSize, buttonSize);
-        socialButton = createSquareButton("Social", buttonSize, buttonSize);
-        settingsButton = createSquareButton("Settings", buttonSize, buttonSize);
-
-        System.out.println(libraryButton.getWidth());
-
-        buttonPanel.add(libraryButton);
-        buttonPanel.add(homepageButton);
-        buttonPanel.add(socialButton);
-        buttonPanel.add(settingsButton);
 
         searchPanel.setLayout(new BorderLayout());
         searchPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
         searchPanel.setBackground(CustomColor.BLUE_2);
 
-        gameSearchArea.setBackground(CustomColor.WHITE_1);
         gameSearchArea.setFont(new Font("", Font.PLAIN, 30));
+        gameSearchArea.setText("search");
+        gameSearchArea.setBackground(CustomColor.WHITE_1);
+        gameSearchArea.setForeground(CustomColor.GRAY);
 
         gamesPanel.setBackground(CustomColor.BLUE_1);
-        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
+        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.035), (int) (this.getWidth() * 0.035)));
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
 
         // Create buttons for the gamesPanel
         for (String name: gameNames) {
-                JButton gameButton = createSquareButton(name);
+                JButton gameButton = createButton(name);
+                orginalGameButtons.add(createButton(name));
                 gamesPanel.add(gameButton);
         }
 
@@ -106,45 +80,22 @@ public class GameLibraryScene extends Scene {
         add(searchPanel, BorderLayout.CENTER);
     }
 
-    private static JButton createSquareButton(String name, int width, int height) {
-        JButton button = new JButton();
-        button.setPreferredSize(new Dimension(width, height));
-        button.setName(name);
-        button.setFocusable(false);
-        return button;
-    }
 
-    private static JButton createSquareButton(String name) {
-        JButton button = new JButton();
-        button.setName(name);
-        button.setFocusable(false);
-        return button;
-    }
 
-    private void assignImages() {
+    @Override
+    protected void assignImages() {
         try {
-            settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
-            socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
-            homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
-            libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+            addMenuButtonImages();
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( button.getName() + ".png", button.getWidth(), button.getHeight()));
+                button.setIcon(getButtonImage( button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
             System.out.println(e);
         }
     }
-
-    private ImageIcon getButtonImage(String fileName, int width, int height) {
-            ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
-            ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
-            return resized;
-    }
-
-
 
     @Override
     protected void resizeComponents() {
@@ -161,164 +112,20 @@ public class GameLibraryScene extends Scene {
     }
 
 
+
     /**
      * Adds specific listeners to certain swing items
      */
     @Override
     protected void setupListeners() {
-        gameScrollPane.addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentResized(ComponentEvent e) {
-                resizeComponents();
-                assignImages();
-            }
-        });
-
-        libraryButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.GAME_LIBRARY);
-            }
-        });
-
-        homepageButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_HOME);
-            }
-        });
-
-        socialButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SOCIAL);
-            }
-        });
-
-        settingsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SETTINGS);
-            }
-        });
-    }
-
-
-
-
-
-        /*
-            gameLibraryPanel = new JPanel();
-            gameLibraryPanel.setBackground(CustomColor.BLUE_2);
-            gameLibraryPanel.setLayout(null);
-
-            // Games Panel Height = (scroll panel height) * ( top/bot padding + (button height and padding + (number of rows of containing at most 3 buttons)))
-
-            gamesPanel = new JPanel();
-            gamesPanel.setBackground(CustomColor.BLUE_1);
-            gamesPanel.setLayout(null);
-
-
-            scrollPane = new JScrollPane(gamesPanel);
-            scrollPane.setBorder(null);
-            scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-
-
-            gameSearchArea = new JTextField();
-
-            gameSearchArea.setBackground(CustomColor.WHITE_1);
-            gameSearchArea.setFont(new Font("", Font.PLAIN, (int) (gameSearchArea.getHeight() * 0.80)));
-            gameSearchArea.setForeground(CustomColor.GRAY);
-            gameSearchArea.setText("search");
-
-
-            settingButton = new JButton();
-
-
-            ImageIcon settingButtonImage = new ImageIcon("src/GUI/images/SettingButton.png");
-            ImageIcon resizedSettingButtonImage = new ImageIcon(settingButtonImage.getImage().getScaledInstance(settingButton.getWidth(), settingButton.getHeight(), Image.SCALE_SMOOTH));
-            settingButton.setIcon(resizedSettingButtonImage);
-
-            socialButton = new JButton();
-
-            /*ImageIcon socialButtonImage = new ImageIcon("src/GUI/images/SocialButton.png");
-            ImageIcon resizedSocialButtonImage = new ImageIcon(socialButtonImage.getImage().getScaledInstance(socialButton.getWidth(), socialButton.getHeight(), Image.SCALE_SMOOTH));
-            socialButton.setIcon(resizedSocialButtonImage);
-
-            profileButton = new JButton();
-
-            ImageIcon profileButtonImage = new ImageIcon("src/GUI/images/ProfileButton.png");
-            ImageIcon resizedProfileButtonImage = new ImageIcon(profileButtonImage.getImage().getScaledInstance(profileButton.getWidth(), profileButton.getHeight(), Image.SCALE_SMOOTH));
-            profileButton.setIcon(resizedProfileButtonImage);
-
-
-            gameLibraryButton = new JButton();
-
-            ImageIcon gameLibraryButtonImage = new ImageIcon("src/GUI/images/GameLibraryButton.png");
-            ImageIcon resizedGameLibraryButtonImage = new ImageIcon(gameLibraryButtonImage.getImage().getScaledInstance(gameLibraryButton.getWidth(), gameLibraryButton.getHeight(), Image.SCALE_SMOOTH));
-            gameLibraryButton.setIcon(resizedGameLibraryButtonImage);
-            gameLibraryButton.setBorder(BorderFactory.createLineBorder(CustomColor.WHITE_2, 3));
-
-
-
-            gameLibraryPanel.add(settingButton);
-            gameLibraryPanel.add(socialButton);
-            gameLibraryPanel.add(profileButton);
-            gameLibraryPanel.add(gameLibraryButton);
-
-            gameLibraryPanel.add(gameSearchArea);
-            gameLibraryPanel.add(scrollPane);
-            //addGameSelectButtons(gameNames);
-
-            this.add(gameLibraryPanel);
-
-             */
-
-
-
-        /*
-        settingButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                gameLibraryPanel.setVisible(false);
-//                new ProfileSettingsScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_SETTINGS);
-            }
-        });
-
-        socialButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                gameLibraryPanel.setVisible(false);
-//                new ProfileSocialScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_SOCIAL);
-            }
-        });
-
-        profileButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                gameLibraryPanel.setVisible(false);
-//                new ProfileHomepageScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.PROFILE_HOME);
-            }
-        });
-
-        gameLibraryButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                gameLibraryPanel.setVisible(false);
-//                new GameLibraryScene(); // TODO Temporary panel switch method remove later.
-                swapScene(GUI.App.GAME_LIBRARY);
-            }
-        });
+        setupMenuButtonListeners();
 
         gameSearchArea.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
                 if (gameSearchArea.getText().equals("search")) {
                     gameSearchArea.setText("");
-                    gameSearchArea.setForeground(Color.BLACK);
+                    gameSearchArea.setForeground(CustomColor.GREEN_2);
                 }
             }
         });
@@ -332,10 +139,30 @@ public class GameLibraryScene extends Scene {
                 }
             }
         });
+    }
 
-         */
+    private void findGameSearchResults() {
+        String enteredText = gameSearchArea.getText();
+
+        ArrayList<String> visibleButtons = new ArrayList<>();
 
 
+
+        gamesPanel.removeAll();
+        gamesPanel.revalidate();
+        gamesPanel.repaint();
+
+        for (Component gameButton : orginalGameButtons) {
+            if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                gamesPanel.add(createButton(gameButton.getName()));
+            }
+        }
+
+
+        resizeComponents();
+        assignImages();
+
+    }
 
 /**
  * Replaces built in scrollbar with custom one.
