@@ -5,6 +5,8 @@ import javax.swing.border.Border;
 import java.awt.*;
 import java.awt.event.*;
 
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+
 
 public class LoginScene extends Scene {
 
@@ -15,6 +17,7 @@ public class LoginScene extends Scene {
     private JButton createAccountButton;        //Button to create an account
     private JButton submitButton;       //Button to submit the login information
     private JPasswordField passwordField;       //Password field for the password
+    private JFrame forgotPasswordPopup;
     private JTextField usernameField;       //Username field for the username
     private JLabel labelToCreateAccount;        //the create account text
     private int width = 1000;
@@ -23,7 +26,7 @@ public class LoginScene extends Scene {
     private JLabel passwordLabel;       //label for password
     private ImageIcon backgroundImage;         //Background image for the login scene
 
-
+    private JLabel forgotPassword;
 
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
@@ -213,6 +216,32 @@ public class LoginScene extends Scene {
         submitButton.setBackground(CustomColor.BLUE_1);
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
+        forgotPassword = new JLabel("<html><a href=''>Forgot Password?</a></html>");
+        forgotPassword.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        forgotPassword.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (forgotPasswordPopup != null) {
+                    forgotPasswordPopup.dispose();
+                }
+
+                forgotPasswordPopup = new JFrame();
+                forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+                forgotPasswordPopup.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.5));
+                forgotPasswordPopup.setTitle("Password Recovery");
+                forgotPasswordPopup.setResizable(false);
+                forgotPasswordPopup.setVisible(true);
+
+
+                forgotPasswordPopup.requestFocusInWindow();
+
+            }
+        });
+
+
+
+
         width = Math.min(loginPanel.getWidth(), window.getWidth());
         height = Math.min(loginPanel.getHeight(), window.getHeight());
 
@@ -263,12 +292,33 @@ public class LoginScene extends Scene {
         verticalBox.add(verticalPasswordBox);
         verticalBox.add(submitBox);
         verticalBox.add(Box.createVerticalStrut(10));
+        verticalBox.add(forgotPassword);
         verticalBox.add(labelToCreateAccount);
 
         divUserInfoPanel.add(verticalBox);
 
         divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
         divLoginPanel.add(divUserInfoPanel);
+    }
+    private JPanel setForgotPasswordPopup(JFrame forgotPasswordPopup){
+        JLabel Info = new JLabel("Enter your username to get reset code sent to your associated email");
+        Info.setFont(new Font("Arial", Font.PLAIN, 15));
+        Info.setForeground(CustomColor.WHITE_2);
+        usernameField = createTextField("Username");
+        JButton submitButton = new JButton("Login");
+        submitButton.setFont(new Font ("Arial", Font.PLAIN, 20));
+        submitButton.setPreferredSize(new Dimension(100, 30));
+        submitButton.setMaximumSize(new Dimension(100, 30));
+        submitButton.setBackground(CustomColor.BLUE_1);
+        submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        JPanel forgotPasswordPanel = new JPanel();
+
+        forgotPasswordPanel.setLayout(new BoxLayout(forgotPasswordPanel, BoxLayout.Y_AXIS));
+        forgotPasswordPanel.setBackground(CustomColor.BLUE_2);
+
+        forgotPasswordPanel.add(Info);
+        forgotPasswordPanel.add(usernameField);
+        forgotPasswordPanel.add(submitButton);
     }
 
 }
