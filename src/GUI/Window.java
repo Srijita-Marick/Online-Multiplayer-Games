@@ -17,14 +17,15 @@ public class Window extends JFrame {
             this.setVisible(true);
 
             currentAvatar = new ImageIcon("src/GUI/images/avatars/GreenSnorkelAvatar.png");
+            new ListOfGames();
 
-            //new LoginScene(this);
+            // new LoginScene(this);
             //new CreateAccountScene(this);
-            //new GameLibraryScene(this);
+            new GameLibraryScene(this);
             //new ProfileHomepageScene(this);
             //new ProfileSocialScene(this);
             //new ChessScene(this);
-            new TicTacToeScene(this);
+            // new TicTacToeScene(this);
             //new ConnectFourScene(this);
 
 

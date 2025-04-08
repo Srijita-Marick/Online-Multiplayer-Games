@@ -1,4 +1,8 @@
-package GUI;
+package GUI.Games;
+
+import GUI.CustomColor;
+import GUI.Scene;
+import GUI.Window;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
@@ -12,8 +16,7 @@ import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-abstract class GameScene extends Scene {
-
+public abstract class GameScene extends Scene {
     private JPanel gamePanel = new JPanel(new GridLayout(1, 1));
     protected JSplitPane splitPane;
     private JPanel opponent = new JPanel(new GridBagLayout());
@@ -33,7 +36,7 @@ abstract class GameScene extends Scene {
 
     protected final int SIDE_BORDER = 10;
 
-    GameScene (Window window, String gameName) {
+    protected GameScene(Window window, String gameName) {
         // TODO fix colours to look nice
         window.add(gamePanel);
         gamePanel.setBorder(new MatteBorder(0, SIDE_BORDER, 0, SIDE_BORDER, CustomColor.DARK_BLUE_2));

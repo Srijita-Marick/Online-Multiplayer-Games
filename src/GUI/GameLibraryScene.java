@@ -23,7 +23,7 @@ public class GameLibraryScene extends Scene {
     private JButton profileButton;
     private JButton gameLibraryButton;
 
-    private ArrayList<String> gameNames = new ArrayList<>();
+    private ArrayList<String> gameNames;
 
     /**
      * Base constructor
@@ -31,11 +31,7 @@ public class GameLibraryScene extends Scene {
      * @param window: the window to add swing elements to
      */
     public GameLibraryScene(Window window) {
-        gameNames.add("Chess");
-        gameNames.add("TicTacToe");
-        gameNames.add("ConnectFour");
-        gameNames.add("ComingSoon");
-
+        gameNames = ListOfGames.getGameNames();
         initializeComponents(window);
         setupListeners(window);
     }
@@ -205,7 +201,7 @@ public class GameLibraryScene extends Scene {
         double dimension = (double) scrollPane.getWidth() * 0.3;
 
         for (String gameName : gameNames) {
-            JButton gameSelectButton = createButton(gameName + "GamePreview",0.0, 0.0, dimension, dimension);
+            JButton gameSelectButton = createButton(gameName,0.0, 0.0, dimension, dimension);
             gameSelectButtons.add(gameSelectButton);
             gamesPanel.add(gameSelectButton);
 
@@ -251,7 +247,7 @@ public class GameLibraryScene extends Scene {
      * @param height: height of button
      */
     public JButton createButton(String name, double x, double y, double width, double height) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + ".png");
+        ImageIcon originalImage = new ImageIcon("src/GUI/images/game_icons/" + name + ".png");
         ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
         JButton button = new JButton(resizedImage);
         button.setBounds((int) x, (int)y, (int) width, (int) height);
@@ -262,7 +258,7 @@ public class GameLibraryScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 System.out.println(button.getName());
-                // TODO switch between panels
+                // TODO: Add game select button action
             }
         });
 
