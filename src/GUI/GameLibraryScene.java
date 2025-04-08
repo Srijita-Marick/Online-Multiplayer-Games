@@ -3,7 +3,6 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
@@ -21,9 +20,7 @@ public class GameLibraryScene extends Scene {
 
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
     private ArrayList<String> gameNames = new ArrayList<>();
-    /**
-     * Base constructor
-     */
+
     public GameLibraryScene() {
         gameNames.add("ChessGamePreview");
         gameNames.add("TicTacToeGamePreview");
@@ -35,7 +32,7 @@ public class GameLibraryScene extends Scene {
     }
 
     /**
-     * Initializes the base information of components
+     * Initializes the base information of components.
      */
     @Override
     protected void initializeComponents() {
@@ -71,7 +68,7 @@ public class GameLibraryScene extends Scene {
         gameScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         gameScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         gameScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents();
+        editUIScrollPane(gameScrollPane);
 
         searchPanel.add(gameSearchArea, BorderLayout.NORTH);
         searchPanel.add(gameScrollPane, BorderLayout.CENTER);
@@ -81,7 +78,9 @@ public class GameLibraryScene extends Scene {
     }
 
 
-
+    /**
+     * Assigns images to components.
+     */
     @Override
     protected void assignImages() {
         try {
@@ -97,6 +96,9 @@ public class GameLibraryScene extends Scene {
         }
     }
 
+    /**
+     * Resize components not already resized by a layout.
+     */
     @Override
     protected void resizeComponents() {
         int numCols = 3;
@@ -114,7 +116,7 @@ public class GameLibraryScene extends Scene {
 
 
     /**
-     * Adds specific listeners to certain swing items
+     * Adds specific listeners to components.
      */
     @Override
     protected void setupListeners() {
@@ -141,6 +143,9 @@ public class GameLibraryScene extends Scene {
         });
     }
 
+    /**
+     * Displays the results for games based on the players search.
+     */
     private void findGameSearchResults() {
         String enteredText = gameSearchArea.getText();
 
@@ -158,181 +163,4 @@ public class GameLibraryScene extends Scene {
         assignImages();
 
     }
-
-/**
- * Replaces built in scrollbar with custom one.
- */
-    private void editUIComponents() {
-        gameScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        gameScrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        gameScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
-    }
-
-
-    /**
-     * Displays the game select buttons that fit the users search results
-     */
- /*
-    private void findGameSearchResults() {
-        String enteredText = gameSearchArea.getText();
-
-        ArrayList<JButton> visibleButtons = new ArrayList<>();
-
-        for (JButton gameSelectButton : gameSelectButtons) {
-            if (!gameSelectButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                gameSelectButton.setVisible(false);
-            } else {
-                visibleButtons.add(gameSelectButton);
-            }
-        }
-
-        double gamesPanelHeight = (this.getWidth() * 0.75) * (0.050 + (0.325 * (Math.ceil((double) visibleButtons.size() / 3))));
-        gamesPanel.setPreferredSize(new Dimension(0, (int) gamesPanelHeight));
-        //displayGameSelectButtons(visibleButtons);
-    }
-*/
-    /**
-     * Adds a game select buttons for each game
-     *
-     * @param gameNames: list of games names to be displayed
-     */
-    /*
-    private void addGameSelectButtons(ArrayList<String> gameNames) {
-        double dimension = (double) scrollPane.getWidth() * 0.3;
-
-        for (String gameName : gameNames) {
-            JButton gameSelectButton = createButton(gameName + "GamePreview",0.0, 0.0, dimension, dimension);
-            gameSelectButtons.add(gameSelectButton);
-            gamesPanel.add(gameSelectButton);
-
-        }
-
-        displayGameSelectButtons(gameSelectButtons);
-    }
-
-     */
-
-    /**
-     * Displays buttons in the game select area
-     *
-     * @param buttons: list of buttons to display
-     */
-    /*
-    private void displayGameSelectButtons(ArrayList<JButton> buttons) {
-        double positionOffsetX = 0.025;
-        double positionOffsetY = 0.025;
-        double x = (double) scrollPane.getWidth() * positionOffsetX;
-        double y = (double) scrollPane.getWidth() * positionOffsetY;
-
-        for (int i = 0; i < buttons.size(); i++) {
-            if (i % 3 == 0 && i > 0) {
-                positionOffsetX = 0.025;
-                x = (double) scrollPane.getWidth() * positionOffsetX;
-                positionOffsetY += 0.325;
-                y = (double) scrollPane.getWidth() * positionOffsetY;
-            }
-
-            buttons.get(i).setLocation((int) x, (int) y);
-            buttons.get(i).setVisible(true);
-
-            positionOffsetX += 0.325;
-            x = (double) scrollPane.getWidth() * positionOffsetX;
-        }
-    }
-
-     */
-
-    /**
-     * Creates a button
-     *
-     * @param name: name of button
-     * @param x: x coordinate of button
-     * @param y: y coordinate of button
-     * @param width: width of button
-     * @param height: height of button
-     */
-    /*
-    public JButton createButton(String name, double x, double y, double width, double height) {
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/" + name + ".png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) width, (int) height, Image.SCALE_SMOOTH));
-        JButton button = new JButton(resizedImage);
-        button.setBounds((int) x, (int)y, (int) width, (int) height);
-        button.setFocusable(false);
-        button.setName(name);
-
-        button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.out.println(button.getName());
-                // TODO switch between panels
-            }
-        });
-
-        return button;
-    }
-
-     */
-
-    /**
-     * Replaces built in scrollbar with custom one.
-     */
-    /*
-    private void editUIComponents() {
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-                this.scrollBarWidth = (int) (scrollPane.getWidth() * 0.015);
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
-    }
-
-     */
 }

@@ -2,6 +2,7 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -136,7 +137,39 @@ abstract class Scene extends JPanel {
         return resized;
     }
 
+    /**
+     * Replaces built in scrollbars with custom one.
+     */
+    public void editUIScrollPane(JScrollPane scrollPane) {
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
 
+        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
+                this.trackColor = CustomColor.BLUE_1; // the track for the bar
+            }
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                // Remove the bottom button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                // Remove the top button of scroll bar
+                return setButtonSizeZero();
+            }
+
+            private JButton setButtonSizeZero() {
+                // Set the button size to 0 so it essentially dne
+                JButton button = new JButton();
+                button.setPreferredSize(new Dimension(0, 0));
+                return button;
+            }
+        });
+    }
 
     /**
      * Get access to the top level of the application.

@@ -3,9 +3,10 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
+/**
+ * Displays UI components for editing a players profile.
+ */
 public class ProfileSettingsScene extends Scene {
 
     public ProfileSettingsScene() {
@@ -13,6 +14,9 @@ public class ProfileSettingsScene extends Scene {
         setupListeners();
     }
 
+    /**
+     * Initializes the base information of components.
+     */
     @Override
     protected void initializeComponents() {
         setBackground(CustomColor.BLUE_2);
@@ -25,6 +29,9 @@ public class ProfileSettingsScene extends Scene {
         add(buttonPanel, BorderLayout.NORTH);
     }
 
+    /**
+     * Assigns images to components.
+     */
     @Override
     protected void assignImages() {
         try {
@@ -35,17 +42,19 @@ public class ProfileSettingsScene extends Scene {
         }
     }
 
+    /**
+     * Resize components not already resized by a layout.
+     */
     @Override
     protected void resizeComponents() {
 
     }
 
+    /**
+     * Adds specific listeners to components.
+     */
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
     }
-
-
-
-
 }

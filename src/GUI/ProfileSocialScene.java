@@ -3,13 +3,15 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
+/**
+ * Displays UI components for a players social page.
+ */
 public class ProfileSocialScene extends Scene {
     private JPanel topPanel = new JPanel();
 
@@ -44,8 +46,9 @@ public class ProfileSocialScene extends Scene {
         setupListeners();
     }
 
-
-
+    /**
+     * Initializes the base information of components
+     */
     @Override
     protected void initializeComponents() {
         setBackground(CustomColor.BLUE_2);
@@ -72,7 +75,7 @@ public class ProfileSocialScene extends Scene {
         friendsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         friendsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         friendsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents(friendsScrollPane);
+        editUIScrollPane(friendsScrollPane);
 
         friendsPanel.add(friendSearchField, BorderLayout.NORTH);
         friendsPanel.add(friendsScrollPane, BorderLayout.CENTER);
@@ -112,7 +115,7 @@ public class ProfileSocialScene extends Scene {
         notificationsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         notificationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         notificationsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents(notificationsScrollPane);
+        editUIScrollPane(notificationsScrollPane);
 
         notificationsPanel.setLayout(new BorderLayout());
         notificationsPanel.setBackground(CustomColor.BLUE_2);
@@ -138,18 +141,28 @@ public class ProfileSocialScene extends Scene {
         add(scrollBoxsPanel, BorderLayout.CENTER);
     }
 
+    /**
+     * Create fake people for example display.
+     */
     public static void createFakePeople() {
         for (int i = 0; i < fakeFriendsCount; i++) {
             friends.add("Username " + i);
         }
     }
 
+    /**
+     * Create fake notifications for example display.
+     */
     public static void createFakeNotifications() {
         for (int i = 0; i < fakeNotificationsCount; i++) {
             notifications.add("Chess With Username " + i);
         }
     }
 
+    /**
+     * Create a panel for each player that is a friend.
+     * @param people a list of players that are friends.
+     */
     public void createFriendInfoPanels(ArrayList<String> people) {
         for (String player : people) {
             JPanel playerInfoPanel = new JPanel();
@@ -203,7 +216,10 @@ public class ProfileSocialScene extends Scene {
         }
     }
 
-
+    /**
+     * Create the panel for each notification.
+     * @param notifications a list of notifications for playing games.
+     */
     public void createNotificationPanels(ArrayList<String> notifications) {
         for (String player : notifications) {
             JPanel playerInfoPanel = new JPanel();
@@ -249,7 +265,9 @@ public class ProfileSocialScene extends Scene {
         }
     }
 
-
+    /**
+     * Assigns images to components.
+     */
     @Override
     protected void assignImages() {
         try {
@@ -262,6 +280,9 @@ public class ProfileSocialScene extends Scene {
         }
     }
 
+    /**
+     * Resize components not already resized by a layout.
+     */
     @Override
     protected void resizeComponents() {
 
@@ -337,14 +358,17 @@ public class ProfileSocialScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    findGameSearchResults();
+                    findFriendSearchResults();
                 }
             }
         });
 
     }
 
-    private void findGameSearchResults() {
+    /**
+     * find and display friends according to a players search results.
+     */
+    private void findFriendSearchResults() {
         String enteredText = friendSearchField.getText();
 
         friendsEntriesPanel.removeAll();
@@ -363,6 +387,9 @@ public class ProfileSocialScene extends Scene {
         createFriendInfoPanels(visiblePlayers);
     }
 
+    /**
+     * Create a new window where a player can search for a player to add as a friend.
+     */
     private void setupPlayerSearchWindow() {
         playerSearchWindow = new JFrame();
         playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -371,39 +398,5 @@ public class ProfileSocialScene extends Scene {
         playerSearchWindow.setResizable(false);
         playerSearchWindow.setVisible(true);
         playerSearchWindow.requestFocusInWindow();
-    }
-
-    /**
-     * Replaces built in scrollbar with custom one.
-     */
-    private void editUIComponents(JScrollPane scrollPane) {
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
     }
 }

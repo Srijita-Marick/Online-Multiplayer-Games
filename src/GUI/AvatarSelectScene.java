@@ -2,10 +2,12 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * Displays UI components for selecting an avatar.
+ */
 public class AvatarSelectScene extends Scene {
     private JPanel avatarsPanel = new JPanel();
     private JScrollPane avatarsScrollPane = new JScrollPane();
@@ -31,6 +33,9 @@ public class AvatarSelectScene extends Scene {
         setupListeners();
     }
 
+    /**
+     * Initializes the base information of components
+     */
     @Override
     protected void initializeComponents() {
         setBackground(CustomColor.BLUE_2);
@@ -49,11 +54,14 @@ public class AvatarSelectScene extends Scene {
         avatarsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         avatarsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         avatarsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents();
+        editUIScrollPane(avatarsScrollPane);
 
         add(avatarsScrollPane, BorderLayout.CENTER);
     }
 
+    /**
+     * Assigns images to components.
+     */
     @Override
     protected void assignImages() {
         try {
@@ -67,6 +75,9 @@ public class AvatarSelectScene extends Scene {
         }
     }
 
+    /**
+     * Resize components not already resized by a layout.
+     */
     @Override
     protected void resizeComponents() {
         int numCols = 4;
@@ -81,40 +92,12 @@ public class AvatarSelectScene extends Scene {
         avatarsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.01), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.10), 0));
     }
 
+    /**
+     * Adds specific listeners to components.
+     */
     @Override
     protected void setupListeners() {
 
-    }
-
-    private void editUIComponents() {
-        avatarsScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        avatarsScrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        avatarsScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
     }
 }
 

@@ -2,7 +2,6 @@ package GUI;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
@@ -10,6 +9,9 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
+/**
+ * Displays UI components for selecting finding a player.
+ */
 public class PlayerSearchScene extends Scene {
     private JPanel playersPanel = new JPanel();
     private JScrollPane playersScrollPane = new JScrollPane();
@@ -29,6 +31,9 @@ public class PlayerSearchScene extends Scene {
         setupListeners();
     }
 
+    /**
+     * Initializes the base information of components.
+     */
     @Override
     protected void initializeComponents() {
         setBackground(CustomColor.BLUE_2);
@@ -42,7 +47,7 @@ public class PlayerSearchScene extends Scene {
         playersScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         playersScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         playersScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIComponents();
+        editUIScrollPane(playersScrollPane);
 
         playerSearchField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.028)));
         playerSearchField.setText("search");
@@ -56,6 +61,10 @@ public class PlayerSearchScene extends Scene {
         add(playersScrollPane, BorderLayout.CENTER);
     }
 
+    /**
+     * Creates a panel for each player.
+     * @param people list of players to create an info panel for.
+     */
     public void createPlayerInfoPanels(ArrayList<String> people) {
         for (String player : people) {
             JPanel playerInfoPanel = new JPanel();
@@ -109,20 +118,32 @@ public class PlayerSearchScene extends Scene {
         }
     }
 
+    /**
+     * Creates fake people for the purpose of testing.
+     */
     public static void createFakePeople() {
         for (int i = 0; i < fakePeopleCount; i++) {
             players.add("username " + i);
         }
     }
 
+    /**
+     * Assigns images to components.
+     */
     @Override
     protected void assignImages() {
     }
 
+    /**
+     * Resize components not already resized by a layout.
+     */
     @Override
     protected void resizeComponents() {
     }
 
+    /**
+     * Adds specific listeners to components.
+     */
     @Override
     protected void setupListeners() {
         playerSearchField.addFocusListener(new FocusAdapter() {
@@ -140,13 +161,16 @@ public class PlayerSearchScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    findGameSearchResults();
+                    findPlayerSearchResults();
                 }
             }
         });
     }
 
-    private void findGameSearchResults() {
+    /**
+     * Displays the search results for a specific player.
+     */
+    private void findPlayerSearchResults() {
         String enteredText = playerSearchField.getText();
 
         playersPanel.removeAll();
@@ -162,36 +186,5 @@ public class PlayerSearchScene extends Scene {
         }
 
         createPlayerInfoPanels(visiblePlayers);
-    }
-
-    private void editUIComponents() {
-        playersScrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        playersScrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        playersScrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
-            @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll bar
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
-            }
-        });
     }
 }
