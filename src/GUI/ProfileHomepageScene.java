@@ -138,6 +138,42 @@ public class ProfileHomepageScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
+        libraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+            }
+        });
+
+        homepageButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+            }
+        });
+
+        settingsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (avatarSelectWindow != null) {
+                    avatarSelectWindow.dispose();
+                }
+            }
+        });
+
         avatarButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -148,8 +184,6 @@ public class ProfileHomepageScene extends Scene {
                 new AvatarSelectScene(avatarSelectWindow);
             }
         });
-
-        // TODO make sure to dispose of avatar select frame on scene switch.
     }
 
     private void setupAvatarSelectWindow() {

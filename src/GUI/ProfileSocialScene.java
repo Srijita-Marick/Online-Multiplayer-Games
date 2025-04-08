@@ -21,6 +21,9 @@ public class ProfileSocialScene extends Scene {
     private JPanel friendsEntriesPanel = new JPanel();
     private JScrollPane friendsScrollPane = new JScrollPane();
 
+    private JFrame playerSearchWindow;
+
+
     public ProfileSocialScene() {
         initializeComponents();
         setupListeners();
@@ -102,6 +105,64 @@ public class ProfileSocialScene extends Scene {
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
+
+        libraryButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+            }
+        });
+
+        homepageButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+            }
+        });
+
+        socialButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+            }
+        });
+
+        settingsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+            }
+        });
+
+
+        searchPlayersButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+                setupPlayerSearchWindow();
+                new PlayerSearchScene(playerSearchWindow);
+            }
+        });
+    }
+
+    private void setupPlayerSearchWindow() {
+        playerSearchWindow = new JFrame();
+        playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        playerSearchWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        playerSearchWindow.setTitle("Player Search");
+        playerSearchWindow.setResizable(false);
+        playerSearchWindow.setVisible(true);
+        playerSearchWindow.requestFocusInWindow();
     }
 
     /**

@@ -144,10 +144,6 @@ public class GameLibraryScene extends Scene {
     private void findGameSearchResults() {
         String enteredText = gameSearchArea.getText();
 
-        ArrayList<String> visibleButtons = new ArrayList<>();
-
-
-
         gamesPanel.removeAll();
         gamesPanel.revalidate();
         gamesPanel.repaint();
@@ -157,7 +153,6 @@ public class GameLibraryScene extends Scene {
                 gamesPanel.add(createButton(gameButton.getName()));
             }
         }
-
 
         resizeComponents();
         assignImages();
