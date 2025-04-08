@@ -389,8 +389,12 @@ public class ClientHandler implements Runnable {
         // TODO: Verify the user's code
         // TODO: change password here
         if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
-            boolean result = updatePassword();
-            return result;
+            try {
+                String currentPassword = profileDb.getPlayerPass(clientID);
+                return profileSettings.changePassword(clientID, currentPassword, newPassword, retypeNewPassword);
+            } catch (Exception e) {
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
         }
         return false;
     }
@@ -423,10 +427,7 @@ public class ClientHandler implements Runnable {
 
 
     private boolean updatePassword() {
-//        return profileSettings.changePassword(userId,newPassword,retypeNewPassword);
-        // Call the profile update method for update password
-        // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
-        return true;
+        return UserAuthentication.forgotPassword(clientID);
     }
 
     /**
