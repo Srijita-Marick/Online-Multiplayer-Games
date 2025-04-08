@@ -1,15 +1,17 @@
-package GUI;
+package GUI.Games;
 
+import GUI.CustomColor;
+import GUI.RoundButton;
+import GUI.Window;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
-import game.tic_tac_toe.TicTacToePiece;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class ConnectFourScene extends GameScene {
+public class ConnectFour extends GameScene {
 
     private JPanel connectFourPanel;
     private JPanel roundBorder;
@@ -20,8 +22,8 @@ public class ConnectFourScene extends GameScene {
     private final ImageIcon[] SPRITES;
     private JButton[][] grid = new JButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFourScene(Window window) {
-        super(window);
+    public ConnectFour(Window window) {
+        super(window, "connect four");
         SQUARE_SIZE = window.getHeight()/(BOARD_HEIGHT + 1);
         SPRITES = initSprites();
 

@@ -233,11 +233,7 @@ public class LeaderboardScene extends Scene {
 
         startGameButton.addActionListener(e -> {
             leaderboardPanel.setVisible(false);
-            switch (selectedGame) {
-                case "Chess" -> new ChessScene(window);
-                case "Tic Tac Toe" -> new TicTacToeScene(window);
-                case "Connect 4" -> new ConnectFourScene(window);
-            }
+            ListOfGames.createGame(selectedGame, window);
         });
     }
 
