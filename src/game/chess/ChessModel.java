@@ -287,7 +287,7 @@ public class ChessModel extends GameModel {
 
 
     private ChessPiece getPromotionChoice() {
-        // This method needs to interact with the GUI to get the actual choice
+        // This method needs to interact with the GUI to get the actual choice.
         // Return a default choice for now
         return null;  // This should be set based on GUI input
     }
