@@ -454,7 +454,7 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    private boolean updateBio(String newBio) {
+    private boolean updateBio(String newBio) throws Exception {
         return profileSettings.editBio(clientID, newBio);
     }
 
@@ -464,7 +464,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    private boolean updateEmail(String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(String newEmail, String verificationCodeProvided) throws Exception {
         return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
     }
 
@@ -484,7 +484,7 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    private boolean updateUsername(String newUserName) {
+    private boolean updateUsername(String newUserName) throws Exception {
         return profileSettings.editUsername(clientID,newUserName);
     }
 
@@ -493,7 +493,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    private boolean updateAvatar(String newAvatar) {
+    private boolean updateAvatar(String newAvatar) throws Exception {
         return profileSettings.editAvatar(clientID, newAvatar);
     }
 
