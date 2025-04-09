@@ -199,7 +199,7 @@ public class ChessModel extends GameModel {
                 //do the pawn move firstly so that promotion check can be executed
                 boolean didMove = super.movePiece(toRow, toCol, piece);
                // return didMove; //true if move was successful, false otherwise
-                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&&pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
+                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&& pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
                     pawn.setAwaitingPromotion(true);  //set flag to true
                     return true; // Move successful, awaiting promotion
                 }
@@ -289,7 +289,8 @@ public class ChessModel extends GameModel {
     private ChessPiece getPromotionChoice() {
         // This method needs to interact with the GUI to get the actual choice.
         // Return a default choice for now
-        return null;  // This should be set based on GUI input
+         // This should be set based on GUI input
+        return null;
     }
     private boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;

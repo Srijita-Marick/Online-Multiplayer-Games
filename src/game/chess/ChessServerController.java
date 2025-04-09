@@ -21,6 +21,11 @@ public class ChessServerController extends GameServerController {
         ChessModel chessModel = (ChessModel) this.model;
         chessModel.initializePieces();
     }
+    // Only for Testing!
+    public ChessServerController(ChessModel chessModel) {
+        super(chessModel, MAX_PLAYERS);
+    }
+
 
     @Override
     public void addPlayer(int playerID) {
@@ -63,9 +68,10 @@ public class ChessServerController extends GameServerController {
             }
             else{
 
-                if (index ==1){
+                if (index == 1) {
                     index = 0;
-                }else{
+                }
+                else{
                     index = 1;
                 }
                 players.get( index ).setWantToDraw(true);
@@ -117,12 +123,8 @@ public class ChessServerController extends GameServerController {
             else{
                 players.previous();
                 status = GameStatus.WIN;
-
             }
-
         }
-
         return getGameState();
-
     }
 }

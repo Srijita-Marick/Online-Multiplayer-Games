@@ -33,7 +33,7 @@ public class PlayerControllerList extends ArrayList<PlayerController> {
     }
 
     public boolean isFull() {
-        return (size() >= maxPlayers);
+        return (size() > maxPlayers);
     }
 
     @Override
