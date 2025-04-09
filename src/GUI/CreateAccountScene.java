@@ -324,9 +324,11 @@ public class CreateAccountScene extends Scene {
         verificationDialog.add(verificationPanel, BorderLayout.CENTER);
 
         verifyButton.addActionListener(e -> {
+            if (client.verifySignup(codeField.getText(),emailField.getText(), String.valueOf(passwordField.getPassword()), usernameField.getText(), String.valueOf(confirmPasswordField.getPassword()))) {
+                JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                showScene(App.LOGIN);
+            }
             verificationDialog.dispose();
-            JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-            showScene(App.LOGIN);
         });
 
         verificationDialog.setVisible(true);

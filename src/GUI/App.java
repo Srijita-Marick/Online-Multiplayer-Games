@@ -176,6 +176,6 @@ public class App extends JFrame {
         add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
 
 
-        showScene(GAME_LIBRARY);
+        showScene(LOGIN);
     }
 }
