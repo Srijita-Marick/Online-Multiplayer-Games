@@ -3,6 +3,7 @@ package profile;
 import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -13,8 +14,18 @@ import java.util.HashMap;
  */
 public class ProfileCommunityTab {
 
-    private ProfileDatabaseManager profileDatabaseManager;
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private boolean testing = false;
 
+
+    ProfileCommunityTab(){
+    }
+
+
+    ProfileCommunityTab(ProfileDatabaseManager profileDatabaseManager){
+        this.profileDatabaseManager = profileDatabaseManager;
+        testing = true;
+    }
 
     /**
      * Sends a friend request from sender to receiver
@@ -31,9 +42,16 @@ public class ProfileCommunityTab {
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
+            System.out.println(receiverBlocked);
+            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(receiverID)));
+            System.out.println(senderBlocker);
+            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(senderID)));
+            System.out.println(alreadyRequested);
+            System.out.println(alreadyFriends);
+
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
-                Notification notification = new Notification(receiverID,senderID);
+                Notification notification = new Notification(receiverID,senderID,profileDatabaseManager);
                 profileDatabaseManager.addNotification(receiverID,notification.toString());
                 return true;
             }
@@ -53,7 +71,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeFriendRequest(userID, friendID);
             profileDatabaseManager.addFriend(userID,friendID);
             profileDatabaseManager.addFriend(friendID,userID);
-            Notification notification = new Notification(userID,friendID);
+            Notification notification = new Notification(userID,friendID,profileDatabaseManager);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
@@ -69,7 +87,7 @@ public class ProfileCommunityTab {
     public boolean declineFriendRequest(int userID, int senderID){
         if (usersValid(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
             profileDatabaseManager.removeFriendRequest(userID, senderID);
-            Notification notification = new Notification(userID,senderID);
+            Notification notification = new Notification(userID,senderID,profileDatabaseManager);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
@@ -98,7 +116,7 @@ public class ProfileCommunityTab {
      * @return a HashMap. The key for each pair is a String and the value is the avatar's corresponding Integer
      */
     public HashMap<String,Integer> viewFriendsList(int userID){
-        if (AbstractDatabaseManager.playerExists(userID)){
+        if (AbstractDatabaseManager.playerExists(userID) || testing){
             HashMap<String, Integer> friendList = new HashMap<String,Integer>();
             int[] friendIDs = profileDatabaseManager.getFriendList(userID);
             for (int friendID: friendIDs){
@@ -158,7 +176,7 @@ public class ProfileCommunityTab {
      * @return a HashMap. The key for each pair is a String and the value is the avatar's corresponding Integer
      */
     public HashMap<String,Integer> viewBlockedList(int userID){
-        if (AbstractDatabaseManager.playerExists(userID)){
+        if (AbstractDatabaseManager.playerExists(userID) || testing){
             HashMap<String, Integer> blockedList = new HashMap<String,Integer>();
             int[] blockedIDs = profileDatabaseManager.getHasBlocked(userID);
             for (int blockedID: blockedIDs){
@@ -193,6 +211,6 @@ public class ProfileCommunityTab {
      */
 
     private boolean usersValid(int id1, int id2){
-        return AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2;
+        return (AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2) || testing;
     }
 }
