@@ -5,10 +5,7 @@ import networking.Client;
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 import java.util.ArrayList;
 
 /**
@@ -57,7 +54,7 @@ public class PlayerSearchScene extends Scene {
         playerSearchField.setBackground(CustomColor.WHITE_1);
         playerSearchField.setForeground(CustomColor.GRAY);
 
-        createFakePeople();
+        retrievePlayers();
         createPlayerInfoPanels(players);
 
         add(playerSearchField, BorderLayout.NORTH);
@@ -68,7 +65,7 @@ public class PlayerSearchScene extends Scene {
      * Creates a panel for each player.
      * @param people list of players to create an info panel for.
      */
-    public void createPlayerInfoPanels(ArrayList<String> people) {
+    public void createPlayerInfoPanels(ArrayList<String> people) { // TODO get from client
         int i = 0;
 
         for (String player : people) {
@@ -97,6 +94,7 @@ public class PlayerSearchScene extends Scene {
 
             JTextField usernameField = new JTextField();
             usernameField.setText(player); // TODO: replace with player name
+            //usernameField.setName() // TODO: name or id whichever one we need
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);
@@ -108,18 +106,33 @@ public class PlayerSearchScene extends Scene {
             gbc.gridx = 2;
             gbc.weightx = 0;
 
-            JButton friendButton = new JButton();
-            friendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            friendButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(friendButton, gbc);
+            JButton sendFriendRequestButton = new JButton();
+            sendFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendFriendRequestButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(sendFriendRequestButton, gbc);
+
+            sendFriendRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    client.sendFriendRequest(usernameField.getName()); // TODO: need to make usernameField.getName() works above.
+                }
+            });
 
             gbc.gridx = 3;
             gbc.weightx = 0;
 
-            JButton challengeButton = new JButton();
-            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(challengeButton, gbc);
+            JButton sendChallengeRequestButton = new JButton();
+            sendChallengeRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendChallengeRequestButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(sendChallengeRequestButton, gbc);
+
+            sendChallengeRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // TODO make a popup window appear with a selection of each game. this will only work for one game right now.
+                    //client.registerChallenge(missing game stuff, usernameField.getName()); // TODO make it so usernameField.getName() works above
+                }
+            });
 
             gbc.gridy = i;
             gbc.weightx = 1;
@@ -133,18 +146,14 @@ public class PlayerSearchScene extends Scene {
     /**
      * Creates fake people for the purpose of testing.
      */
-    public static void createFakePeople() {
+    public static void retrievePlayers() {
         for (int i = 0; i < fakePeopleCount; i++) {
             players.add("username " + i);
         }
     }
 
-    /**
-     * Assigns images to components.
-     */
-    @Override
-    protected void assignImages() {
-    }
+
+
 
     /**
      * Resize components not already resized by a layout.
@@ -177,6 +186,11 @@ public class PlayerSearchScene extends Scene {
                 }
             }
         });
+    }
+
+    @Override
+    protected void assignImages() {
+
     }
 
     /**

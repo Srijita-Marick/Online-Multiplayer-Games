@@ -375,6 +375,7 @@ public class ClientHandler implements Runnable {
         // Calls authentication methods for login
         boolean result = UserAuthentication.login(username, password);
         if (result) {
+            this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
             manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
             return true;

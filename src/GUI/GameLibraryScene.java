@@ -118,6 +118,7 @@ public class GameLibraryScene extends Scene {
                 button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
+
         } catch (Exception e) {
             System.out.println(e);
         }
