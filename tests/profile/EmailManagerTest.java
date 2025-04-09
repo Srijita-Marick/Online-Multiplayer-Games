@@ -10,6 +10,7 @@ class EmailManagerTest {
     String validEmail1,validEmail2, validEmail3, validEmail4, validEmail5;
     String badEmail1, badEmail2, badEmail3, badEmail4, badEmail5, badEmail6,
             badEmail7, badEmail8, badEmail9;
+            
     @BeforeEach
     void setUp() {
         validEmail1 = "valid@gmail.com";

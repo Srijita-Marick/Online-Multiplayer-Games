@@ -32,6 +32,7 @@ class PasswordManagerTest {
         assertEquals(firstHash, secondHash, "Password hashing should return same hash with the same password and salt");
         assertNotNull(PasswordManager.hashPassword(password, salt), "Valid non-null hash should be returned");
     }
+
     @Test
     void hashPasswordInvalidKeyTest() {
         String badSalt = "a -n[]tA_Go#=S@lt";
@@ -58,10 +59,12 @@ class PasswordManagerTest {
         String salt2 = PasswordManager.createSalt();
         assertNotEquals(salt1, salt2, "Salts should be random and unique");
     }
+
     @Test
     void verifyPasswordSuccessTest() {
         assertTrue(PasswordManager.verifyPassword(hashedPassword, password, salt), "Returns true as passwords match");
     }
+
     @Test
     void verifyPasswordFailTest() {
         assertFalse(PasswordManager.verifyPassword(hashedPassword, "Diff3rentPass!", salt), "Returns false as passwords are different");
