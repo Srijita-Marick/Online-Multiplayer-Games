@@ -87,6 +87,7 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
+
     private Game currentGame = null;
     private GameScene currentGameScene = null;
 

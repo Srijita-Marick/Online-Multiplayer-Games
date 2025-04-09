@@ -8,6 +8,7 @@ import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
 
 public class TicTacToe extends GameScene {
 
@@ -18,8 +19,6 @@ public class TicTacToe extends GameScene {
     private final int SQUARE_SIZE;
     private final ImageIcon[] SPRITES;
     private CustomButton[][] grid = new CustomButton[BOARD_LENGTH][BOARD_LENGTH];
-
-    private boolean alternate = true;
 
     public TicTacToe(Client client) {
         super(client);
@@ -95,10 +94,11 @@ public class TicTacToe extends GameScene {
     }
 
     protected void updateBoard(int[][] board) {
+        System.out.println("Board Updated");
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
-                if (board[i][j] >= 0) {
-                    grid[i][j].setSprite((SPRITES[board[i][j]]));
+                if (board[i][j] != 0) {
+                    grid[i][j].setSprite((SPRITES[board[i][j] - 1]));
                 } else {
                     grid[i][j].setSprite(null);
                 }
@@ -108,7 +108,6 @@ public class TicTacToe extends GameScene {
 
     /**
      * Should convert Piece[][] to int[][]
-     * Needs to be tested
      * @param board the board in a Piece[][]
      * @return the board in an int[][]
      */
@@ -116,13 +115,15 @@ public class TicTacToe extends GameScene {
         int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
         for (Piece[] i : board) {
             for (Piece j : i) {
-                switch (j.getSymbol()) {
-                    case TicTacToePiece.SYMBOL_X:
-                        intBoard[j.getRow()][j.getCol()] = 0;
-                        break;
-                    case TicTacToePiece.SYMBOL_O:
-                        intBoard[j.getRow()][j.getCol()] = 1;
-                        break;
+                if (j != null) {
+                    switch (j.getSymbol()) {
+                        case TicTacToePiece.SYMBOL_X:
+                            intBoard[j.getRow()][j.getCol()] = 1;
+                            break;
+                        case TicTacToePiece.SYMBOL_O:
+                            intBoard[j.getRow()][j.getCol()] = 2;
+                            break;
+                    }
                 }
             }
         }

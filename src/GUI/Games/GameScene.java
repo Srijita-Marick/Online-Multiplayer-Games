@@ -79,7 +79,7 @@ public abstract class GameScene extends Scene {
         game.setPreferredSize(new Dimension(-1, this.getHeight()));
         game.setLayout(new GridLayout(1, 1));
 
-        // TODO get opponents name
+        // TODO get opponents name!!!!!!
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
@@ -223,6 +223,7 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
+                System.out.println("Listener");
                 updateBoard(boardConvert(e.getGameState().board()));
             }
 
@@ -284,14 +285,19 @@ public abstract class GameScene extends Scene {
     }
 
     /**
-     * Submits text from messageInput is the field is not empty
+     * Submits text from messageInput if the field is not empty
      */
     private void sendMessage() {
         if (!messageInput.getText().isEmpty()) {
             if (messageInput.getText().equals("!help")) {
                 addMessage("<Type !draw to ask for a draw>\n<Type !surrender to concede>\n", Color.RED);
-            } else if (messageInput.getText().equals("!draw") || messageInput.getText().equals("!surrender")) {
-                // TODO commands
+            } else if (messageInput.getText().equals("!draw")) {
+                // TODO add draw command
+                addMessage("<Draw Request Sent>", Color.RED);
+                // getApp().getClient().
+            } else if (messageInput.getText().equals("!surrender")) {
+                addMessage("<Match Surrendered>", Color.RED);
+                getApp().getClient().forfeitMatch();
             } else {
                 client.chatMessage(messageInput.getText());
             }

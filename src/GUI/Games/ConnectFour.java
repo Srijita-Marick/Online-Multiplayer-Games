@@ -118,12 +118,11 @@ public class ConnectFour extends GameScene {
 
     private void pieceClick(int i, int j) {
         // TODO TEMP
-        grid[i][j].setSprite(SPRITES[i%2]);
+        //grid[i][j].setSprite(SPRITES[i%2]);
         client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
-        // TODO temp icons
         String[] fileNames = {
                 "piece1", "piece2"
         };

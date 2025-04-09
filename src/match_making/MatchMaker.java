@@ -227,7 +227,7 @@ public class MatchMaker {
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
-        hosts.get(game).remove(hostID);
+        hosts.get(game).remove((Integer) hostID);
         return controller;
     }
 

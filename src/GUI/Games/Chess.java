@@ -152,7 +152,6 @@ public class Chess extends GameScene {
     private void initGrid() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
-                // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new CustomButton();
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
@@ -175,18 +174,7 @@ public class Chess extends GameScene {
                     @Override
                     public void mouseReleased(MouseEvent e) {
                         if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
-                            client.movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
-                            /*
-                            if (true) {
-                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(null);
-                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(newImageIcon);
-                            } else {
-                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(oldImageIcon);
-                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(newImageIcon);
-                                addMessage("<INVALID MOVE>\n", Color.RED);
-                            }
-
-                             */
+                            getApp().getClient().movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
                         }
                         pieceHeld = false;
                         oldImageIcon = null;
@@ -212,7 +200,6 @@ public class Chess extends GameScene {
                     }
                 });
                 chessBoard.add(grid[i][j]);
-                // TODO show where a piece can go?
             }
         }
     }

@@ -245,7 +245,10 @@ public class ProfileSettingsScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
                     String newUsername = changeUsernameField.getText();
                     // TODO Integration set new username here
-
+                    if (!client.updateUsername(client.getUsername(), newUsername)) {
+                        // TODO better error message
+                        System.out.println("Falied to update username");
+                    }
                     changeUsernameField.setText("");
                 }
             }
@@ -256,7 +259,8 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeEmailField.isFocusOwner()) {
                     String newEmail = changeEmailField.getText();
-                    // TODO Integration set new email here
+                    // TODO need TFA code sent
+                    // client.updateEmail(newEmail, );
 
                     changeEmailField.setText("");
                 }
@@ -269,6 +273,7 @@ public class ProfileSettingsScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changePasswordField.isFocusOwner()) {
                     String newPassword = changePasswordField.getText();
                     // TODO Integration set new password here
+                    // TODO Need TFA code sent
 
                     changePasswordField.setText("");
                 }

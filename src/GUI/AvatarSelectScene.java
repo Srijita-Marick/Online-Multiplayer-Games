@@ -1,7 +1,6 @@
 package GUI;
 
 import networking.Client;
-import networking.requestMessages.UpdateBio;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
@@ -18,10 +17,12 @@ public class AvatarSelectScene extends Scene {
     private JScrollPane avatarsScrollPane = new JScrollPane();
     private JFrame avatarSelectFrame;
     private ArrayList<String> avatarsNames;
+    private JButton avatarButton;
 
-    public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames) {
+    public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames, JButton avatarButton) {
         super(client);
 
+        this.avatarButton = avatarButton;
         this.avatarsNames = avatarsNames;
         avatarSelectFrame = frame;
         avatarSelectFrame.add(this);
@@ -104,13 +105,12 @@ public class AvatarSelectScene extends Scene {
                 public void actionPerformed(ActionEvent e) {
                     // Assign to numbers for client
                     client.updateAvatar(finalI);
-                    // TODO update avatar
+                    avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
                 }
             });
             i++;
         }
     }
-
 
 }
 
