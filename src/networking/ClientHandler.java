@@ -114,11 +114,14 @@ public class ClientHandler implements Runnable {
                     case GetBlockedUsers m:
                         // TODO
                         break;
+                    case GetUsername m:
+                        sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
+                        break;
                     case GetBio m:
-                        // TODO
+                        sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
                         break;
                     case GetAvatar m:
-                        // TODO
+                        sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
                         break;
                     case GetGameStats m:
                         // TODO
@@ -374,6 +377,7 @@ public class ClientHandler implements Runnable {
         if (result) {
             manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
+            return true;
         }
         //handle fail login message
         return false;
