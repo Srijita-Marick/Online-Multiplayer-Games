@@ -2,6 +2,7 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
 
 import leaderboard.Leaderboard;
 import networking.requestMessages.*;
@@ -98,7 +99,11 @@ public class ClientHandler implements Runnable {
                         }
                         break;
                     case GetFriendRequests m:
-                        sendMessage(new ObjectResponse(profileDb.getFriendsRequests(clientID)));
+                        var result = new ArrayList<String>();
+                        for (int ID : profileDb.getFriendsRequests(clientID)) {
+                            result.add(profileDb.getPlayerUsername(ID));
+                        }
+                        sendMessage(new ObjectResponse(result));
                         break;
                     case AcceptFriendRequest m:
                         int friendID = getPlayerIDFromUsername(m.sender());
@@ -238,9 +243,7 @@ public class ClientHandler implements Runnable {
                         sendMessage(new ObjectResponse(manager.getHosts(m.game())));
                         break;
                     case RequestOnlinePlayers m:
-                        var result = manager.getOnlineUsers();
-                        result.remove(clientID);
-                        sendMessage(new ObjectResponse(result));
+                        sendMessage(new ObjectResponse(manager.getOnlineUsers(clientID)));
                         break;
                     case JoinMatch m:
                         int hostID = getPlayerIDFromUsername(m.hostUsername());

@@ -215,7 +215,7 @@ public class ProfileSocialScene extends Scene {
         //TODO removed challenge notifications and add friend notification instead
         int i = 0;
 
-        for (Notification notification : client.getFriendRequests()) {
+        for (var notification : client.getFriendRequests()) {
             JPanel notificationInfoPanel = new JPanel();
             notificationInfoPanel.setLayout(new GridBagLayout());
             notificationInfoPanel.setBackground(CustomColor.BLUE_1);
@@ -240,7 +240,7 @@ public class ProfileSocialScene extends Scene {
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(notification.toString());
+            usernameField.setText(notification);
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);

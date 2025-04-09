@@ -139,9 +139,10 @@ public class PlatformServerManager extends AbstractNetworkManager {
     /**
      * @return Get the list of logged-in user's usernames.
      */
-    protected ArrayList<String> getOnlineUsers() {
+    protected ArrayList<String> getOnlineUsers(int userID) {
         var result = new ArrayList<String>();
         for (int otherUserID : loggedInClients.keySet()) {
+            if (userID == otherUserID) continue;
             result.add(profileDb.getPlayerUsername(otherUserID));
         }
         return result;
