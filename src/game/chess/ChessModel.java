@@ -164,19 +164,21 @@ public class ChessModel extends GameModel {
 //                                    System.out.println("here1");
                                     boolean canCastle = true;
                                     for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
-                                        System.out.println(getPieceAt(toRow, i));
-                                        System.out.println(i);
-
                                         if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
 //                                    System.out.println("here");
 //                                    System.out.println(canCastle);
+//                                    System.out.println("torow tocol");
+//                                    System.out.println(toRow);
+//                                    System.out.println(toCol);
 
                                     if ( canCastle) {
+//                                        System.out.println(Arrays.deepToString(board));
                                         super.movePiece(toRow, toCol, king);
-                                         super.movePiece(toRow, toCol - direction, rook);
+                                        super.movePiece(toRow, toCol - direction, rook);
+//                                        System.out.println(Arrays.deepToString(board));
                                         king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
