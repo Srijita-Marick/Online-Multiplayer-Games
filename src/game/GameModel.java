@@ -1,8 +1,10 @@
 package game;
 
+import game.chess.ChessPiece;
 import game.chess.pieces.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * A class for modelling game data. Stores game data and methods for interacting with that data.
@@ -26,6 +28,9 @@ public abstract class GameModel {
      * @param board the 2D array of pieces that this game model should work with.
      */
     public GameModel(Piece[][] board) {
+//        System.out.println("gamemodel");
+//        System.out.println(Arrays.deepToString(board));
+//        System.out.println("game");
         this.board = board;
     }
 
@@ -75,6 +80,11 @@ public abstract class GameModel {
             piece.setRow(atRow);
             piece.setCol(atCol);
         }
+//        System.out.println("setp");
+//        System.out.println(Arrays.deepToString(board));
+//        System.out.println("set p");
+
+
     }
 
     /**

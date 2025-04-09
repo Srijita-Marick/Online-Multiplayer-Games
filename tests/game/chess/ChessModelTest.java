@@ -39,13 +39,16 @@ class ChessModelTest {
         model.setPieceAt( 7,7, castle );
         model.setPieceAt( 7,4, king );
         model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.whitePieceArray[10] = castle;
+        model.blackPieceArray[9] = king2;
 
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 23 );
         controllerCopy.addPlayer( 22 );
 
 
-        MovePiece m = new MovePiece(7,4,6,7);
+        MovePiece m = new MovePiece(7,4,7,6);
         GameAction action = new GameAction( m, 23 );
         controllerCopy.handleInput( action );
 
@@ -53,6 +56,7 @@ class ChessModelTest {
         assertEquals( 6, king.getCol() );
         assertEquals( 5, castle.getCol() );
     }
+
 
     @Test
     void isClearPath() {

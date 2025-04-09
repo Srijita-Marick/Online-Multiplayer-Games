@@ -101,10 +101,11 @@ public class ChessServerController extends GameServerController {
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
-//            System.out.println("1");
+            System.out.println("1");
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
-//                System.out.println("2");
+                System.out.println("2");
                 if(!chessModel.isStalemate()||! chessModel.isDraw()){
+                    System.out.println("3");
                     if (input.action() instanceof MovePiece) {
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
