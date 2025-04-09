@@ -26,11 +26,6 @@ class ProfileCommunityTabTest {
 
     @BeforeEach
     void setUp() {
-        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(4)), null, db);
-        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
-        TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)), null,  new ArrayList<Integer>(List.of(2)),db);
-        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
-        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)), null, null,db);
         db = new ProfileDatabaseManager() {
 
             @Override
@@ -59,11 +54,13 @@ class ProfileCommunityTabTest {
 
             @Override
             public int addFriend(int playerID, int friendID) {
+                getProfileByID(playerID).addFriend(friendID);
                 return 1;
             }
 
             @Override
             public int removeFriend(int playerID, int friendID) {
+                getProfileByID(playerID).removeFriend(friendID);
                 return 1;
             }
 
@@ -84,8 +81,9 @@ class ProfileCommunityTabTest {
                 return switch (playerID) {
                     case 1 -> new int[]{4};
                     case 2 -> new int[]{3};
-                    case 3, 5 -> new int[]{};
+                    case 3 -> new int[]{};
                     case 4 -> new int[]{2};
+                    case 5 -> SeaweedBrain5.getBlockedIDs();
                     default -> new int[0];
                 };
             }
@@ -103,21 +101,25 @@ class ProfileCommunityTabTest {
 
             @Override
             public int addHasBlocked(int playerID, int blockedID) {
+                getProfileByID(playerID).addBlocked(blockedID);
                 return 1;
             }
 
             @Override
             public int removeHasBlocked(int playerID, int blockedID) {
+                getProfileByID(playerID).removeBlocked(blockedID);
                 return 1;
             }
 
             @Override
             public int addBlockedBy(int playerID, int blockerID){
+                getProfileByID(playerID).addBlocker(blockerID);
                 return 1;
             }
 
             @Override
             public int removeBlockedBy(int playerID, int blockerID){
+                getProfileByID(playerID).removeBlocker(blockerID);
                 return 1;
             }
 
@@ -135,11 +137,13 @@ class ProfileCommunityTabTest {
 
             @Override
             public int addRequest(int playerID1, int playerID2) {
+                getProfileByID(playerID1).addFriendRequest(playerID2);
                 return 1;
             }
 
             @Override
             public int removeFriendRequest(int playerID1, int playerID2){
+                getProfileByID(playerID1).removeFriendRequest(playerID2);
                 return 1;
             }
 
@@ -153,21 +157,62 @@ class ProfileCommunityTabTest {
                 return 1;
             }
         };
-        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(4)), null, db);
-        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
-        TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)), null,  new ArrayList<Integer>(List.of(2)),db);
-        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
-        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)), null, null,db);
+        profileCommunityTab = new ProfileCommunityTab(db);
+
+        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
+        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(Arrays.asList(4,5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
+        TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
+        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)),new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+
+
+    }
+
+    private Profile getProfileByID(int id){
+        return switch (id){
+            case 1 -> CoralReef1;
+            case 2 -> OceanWhisperer2;
+            case 3 -> TideSurfer3;
+            case 4 -> DeepBlueWave4;
+            case 5 -> SeaweedBrain5;
+            default -> null;
+        };
     }
 
     @AfterEach
     void tearDown() {
     }
 
+
+    /**
+     * This tests the case where a friend request is sent successfully.
+     */
     @Test
-    void sendFriendRequest() {
-        System.out.println(Arrays.toString(db.getBlockedBy(1)));
+    void sendFriendRequest1() {
+        assertTrue(profileCommunityTab.sendFriendRequest(4,1)); // make sure that the method returns true
+        int[] expected = new int[]{5,4};    // player 1 already has a friend request (5), but now there should be a new one from 4 as well
+        assertArrayEquals(db.getFriendsRequests(1),expected);   // make sure they're equal
     }
+
+    /**
+     * This tests the case where a friend request is sent unsuccessfully because they are already friends
+     */
+    @Test
+    void sendFriendRequest2() {
+        assertFalse(profileCommunityTab.sendFriendRequest(2,1));    // make sure method returns false if unsuccessful
+        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
+        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
+    }
+    /**
+     * This tests the case where a friend request is sent unsuccessfully because one of the users blocked the other
+     */
+    @Test
+    void sendFriendRequest3() {
+        assertFalse(profileCommunityTab.sendFriendRequest(4,1));    // make sure method returns false if unsuccessful
+        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
+        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
+    }
+
 
     @Test
     void acceptFriendRequest() {
