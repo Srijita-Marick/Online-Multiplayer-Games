@@ -55,6 +55,10 @@ public class App extends JFrame {
      */
     public static String PROFILE_SETTINGS = "Profile Settings";
     /**
+     *
+     */
+    public static String LOADING = "Loading";
+    /**
      * Title for the Chess scene.
      * TODO: game scenes probably do not belong in the top level of the app.
      * This may not be changed before the deadline.
@@ -174,7 +178,7 @@ public class App extends JFrame {
         add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
         add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
-
+        add(new LoadingScene(CLIENT), LOADING);
 
         showScene(LOGIN);
     }

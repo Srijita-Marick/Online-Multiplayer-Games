@@ -292,8 +292,29 @@ public class LeaderboardScene extends Scene {
         });
 
         startGameButton.addActionListener(e -> {
-            ListOfGames.getGame(getApp(), selectedGame, client);
-            showScene(selectedGame);
+            showScene(App.LOADING);
+            boolean foundGame = false;
+            while (!foundGame) {
+                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
+                if (!foundGame) {
+                    if (
+                            JOptionPane.showConfirmDialog(
+                            this,
+                            "Unable to find a game. Would you like to retry?",
+                            "OMG! (Online Multiplayer (Board) Games!)",
+                            JOptionPane.YES_NO_OPTION)
+                            != JOptionPane.YES_OPTION
+                    ) {
+                        break;
+                    }
+                }
+            }
+            if (foundGame) {
+                ListOfGames.getGame(getApp(), selectedGame, client);
+                showScene(selectedGame);
+            } else {
+                launchLeaderboard(selectedGame);
+            }
         });
     }
 
