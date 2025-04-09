@@ -71,8 +71,10 @@ public abstract class GameModel {
             throw new IllegalArgumentException("Invalid position: " + atRow + ", " + atCol);
         }
         board[atRow][atCol] = piece;
-        piece.setRow(atRow);
-        piece.setCol(atCol);
+        if(piece!=null){ //I added null condition check to avoid system attempting to setRow for a null pointer
+            piece.setRow(atRow);
+            piece.setCol(atCol);
+        }
     }
 
     /**

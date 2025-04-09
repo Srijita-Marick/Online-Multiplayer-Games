@@ -86,4 +86,23 @@ public abstract class ChessPiece extends Piece {
         }
         return true;
     }
+    //Hashcode and equals for comparison when updating array after a prommotion
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + getClass().hashCode(); // Distinguish different types of pieces
+        result = 31 * result + getRow();
+        result = 31 * result + getCol();
+        result = (int) (31 * result + getOwnerID());
+        return result;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ChessPiece that = (ChessPiece) obj;
+        return this.hashCode() == that.hashCode(); //check if they have the same hashcode
+    }
+
+
 }
