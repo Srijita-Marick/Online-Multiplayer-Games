@@ -412,7 +412,7 @@ public class ClientHandler implements Runnable {
             loggedIn = true;
             return result;
         }
-        //handle fail wrong code message
+        //handle fail verify code message
         return false;
     }
 
@@ -426,15 +426,11 @@ public class ClientHandler implements Runnable {
     private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
-        if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
-            try {
-                String currentPassword = profileDb.getPlayerPass(clientID);
-                return profileSettings.changePassword(clientID, currentPassword, newPassword, retypeNewPassword);
-            } catch (Exception e) {
-                sendMessage(new ExceptionResponse(e.getMessage()));
-            }
-        }
-        return false;
+        boolean result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
+//        if (!result){
+//            //Handle message when reset fail
+//        }
+        return result;
     }
 
     /**
@@ -469,7 +465,7 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Update the password user's
+     * Send verify code to user's email to process changing password
      * @param currentPassword The current password of the user
      * @param newPassword The new password the user
      * @param retypeNewPassword Retyping the new password of the user
