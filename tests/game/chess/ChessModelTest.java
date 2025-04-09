@@ -6,19 +6,26 @@ import networking.requestMessages.MovePiece;
 import game.chess.ChessPiece;
 import game.chess.pieces.*;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessModelTest {
     //public static ChessServerController controller = new ChessServerController();
-
+    private ChessModel chessModel;
+    @BeforeEach
+    void setUp() {
+        chessModel = new ChessModel();
+        chessModel.initializePieces(); //set up the board in an initial configuration
+    }
     @Test
     void initializePieces() {
     }
 
     @Test
     void movePiece() {
+
     }
 
     @Test
@@ -74,7 +81,10 @@ class ChessModelTest {
     }
     @Test
     void isAwaitingPromotion(){
-
+        // get the pawn of the team_1 which start at row 6\
+        Pawn pawn = (Pawn) chessModel.getPieceAt(6,7);
+        chessModel.movePiece(0,7,pawn);
+        assertTrue(chessModel.isAwaitingPromotion(),"Pawn should be in promotion row");
     }
     @Test
     void correctPawnRemovedFromList(){

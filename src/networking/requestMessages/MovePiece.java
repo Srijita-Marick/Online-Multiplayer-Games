@@ -9,5 +9,5 @@ import java.io.Serializable;
  * @param toCol the row location of where the player would like to move the piece
  * @param toRow the column location of where the player would like to move the piece
  */
-public record MovePiece(Integer fromRow, Integer fromCol, Integer toCol, Integer toRow) implements Serializable {
+public record MovePiece(Integer fromRow, Integer fromCol, Integer toRow, Integer toCol) implements Serializable {
 }

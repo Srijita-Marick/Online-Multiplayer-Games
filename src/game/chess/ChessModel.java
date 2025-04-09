@@ -5,6 +5,7 @@ import game.chess.pieces.*;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
@@ -32,8 +33,10 @@ public class ChessModel extends GameModel {
             for (int col = 0; col < COLUMNS; col++) {
                 Pawn pawn = new Pawn(1, col, TEAM_2);
                 blackPieceArray[count] = pawn;
+                setPieceAt(1,col,pawn); //piece was not being set on board
                 Pawn pawn2 = new Pawn(6, col, TEAM_1);
-                whitePieceArray[count] = pawn;
+                whitePieceArray[count] = pawn2; //someone used pawn instead of pawn2,
+                setPieceAt(6,col,pawn2);
             }
         }
         // Set the array index
