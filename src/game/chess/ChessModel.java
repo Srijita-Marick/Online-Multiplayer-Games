@@ -5,6 +5,9 @@ import game.chess.pieces.*;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+
 
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
@@ -28,64 +31,80 @@ public class ChessModel extends GameModel {
         super(new ChessPiece[ROWS][COLUMNS]);
     }
     protected void initializePieces() {
-        for (int count = 0; count < 8; count++) {
-            for (int col = 0; col < COLUMNS; col++) {
-                Pawn pawn = new Pawn(1, col, TEAM_2);
-                blackPieceArray[count] = pawn;
-                Pawn pawn2 = new Pawn(6, col, TEAM_1);
-                whitePieceArray[count] = pawn;
-            }
+        int count = 0;
+        for (int col = 0; col < COLUMNS; col++) {
+            // Initialize pawns for both teams at their respective starting positions
+            blackPieceArray[count] = new Pawn(1, col, TEAM_2);
+            setPieceAt(1, col, blackPieceArray[count]);
+            whitePieceArray[count] = new Pawn(6, col, TEAM_1);
+            setPieceAt(6, col, whitePieceArray[count]);
+            count++;
         }
-        // Set the array index
-        int count = 8;
         // Initialize the Rooks for both teams
         Rook wRook = new Rook(7, 0, TEAM_1);
         whitePieceArray[count] = wRook;
+        setPieceAt(7,0,wRook);
         Rook bRook = new Rook(0, 0, TEAM_2);
         blackPieceArray[count] = bRook;
+        setPieceAt(0,0,bRook);
         count++;
         Rook wRook2 = new Rook(7, 7, TEAM_1);
         whitePieceArray[count] = wRook2;
+        setPieceAt(7,7,wRook2);
         Rook bRook2 = new Rook(0, 7, TEAM_2);
         blackPieceArray[count] = bRook2;
+        setPieceAt(0,7,bRook2);
         count++;
         // Initialize the Knight for both teams
         Knight wKnight = new Knight(7, 1, TEAM_1);
         whitePieceArray[count] = wKnight;
+        setPieceAt(7,1,wKnight);
         Knight bKnight = new Knight(0, 1, TEAM_2);
         blackPieceArray[count] = bKnight;
+        setPieceAt(0,1,bKnight);
         count++;
         Knight wKnight2 = new Knight(7, 6, TEAM_1);
+        setPieceAt(7,6,wKnight2);
         whitePieceArray[count] = wKnight2;
         Knight bKnight2 = new Knight(0, 6, TEAM_2);
+        setPieceAt(0,6,bKnight2);
         blackPieceArray[count] = bKnight2;
         count++;
         // Initialize the bishops for both teams
         Bishop wBishop = new Bishop(7, 2, TEAM_1);
+        setPieceAt(7,2,wBishop);
         whitePieceArray[count] = wBishop;
         Bishop bBishop = new Bishop(0, 2, TEAM_2);
+        setPieceAt(0,2,bBishop);
         blackPieceArray[count] = bBishop;
         count++;
         Bishop wBishop2 = new Bishop(7, 5, TEAM_1);
+        setPieceAt(7,5,wBishop2);
         whitePieceArray[count] = wBishop2;
         Bishop bBishop2 = new Bishop(0, 5, TEAM_2);
+        setPieceAt(0,5,bBishop2);
         blackPieceArray[count] = bBishop2;
         count++;
         // Initialize the Queens for both teams
         Queen wQueen = new Queen(7, 3, TEAM_1);
+        setPieceAt(7,3,wQueen);
         whitePieceArray[count] = wQueen;
         Queen bQueen = new Queen(0, 3, TEAM_2);
+        setPieceAt(0,3,bQueen);
         blackPieceArray[count] = bQueen;
         count++;
         // Initialize the Kings for both teams
         King wKing = new King(7, 4, TEAM_1);
+        setPieceAt(7,4,wKing);
         whitePieceArray[count] = wKing;
         King bKing = new King(0, 4, TEAM_2);
+        setPieceAt(0,4,bKing);
         blackPieceArray[count] = bKing;
     }
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
+        System.out.println("in movepiece");
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
         int startCol = piece.getCol();
         int startRow = piece.getRow();
@@ -101,6 +120,7 @@ public class ChessModel extends GameModel {
             Bishop bishop = (Bishop) piece;
             if (bishop.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+//                    System.out.println("hehe");
                     return true;
                 }
             }
@@ -109,6 +129,9 @@ public class ChessModel extends GameModel {
             King king = (King) piece;
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
+            System.out.println("=============================================================================");
+
+//            return true;
             if (castle) {
                 long teamNum;
                 int kingRow;
@@ -131,22 +154,29 @@ public class ChessModel extends GameModel {
                                 rookCol = 7;
                             }
                             else{
-                                 direction = -1;
-                                 rookCol = 0;
-                                }
+                                direction = -1;
+                                rookCol = 0;
+                            }
                             if (getPieceAt(toRow, rookCol) != NO_PIECE && getPieceAt(toRow, rookCol).getOwnerID() == teamNum && getPieceAt( toRow, rookCol ) instanceof Rook) {
                                 Rook rook = (Rook) getPieceAt(toRow, rookCol);
                                 if (!rook.hasMoved) {
                                     //check that the squares are empty
+//                                    System.out.println("here1");
                                     boolean canCastle = true;
-                                    for (int i = startCol+direction; i < ROWS; i= i+direction) {
-                                        if (getPieceAt(toRow, startCol + i) != NO_PIECE ||isUnderAttack(toRow, i, king.getOwnerID()) ) {
+                                    for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
+                                        System.out.println(getPieceAt(toRow, i));
+                                        System.out.println(i);
+
+                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
+//                                    System.out.println("here");
+//                                    System.out.println(canCastle);
+
                                     if ( canCastle) {
-                                        movePiece(toRow, toCol, king);
-                                        movePiece(toRow, toCol - direction, rook);
+                                        super.movePiece(toRow, toCol, king);
+                                         super.movePiece(toRow, toCol - direction, rook);
                                         king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
@@ -230,22 +260,27 @@ public class ChessModel extends GameModel {
         return false;
     }
     private boolean checkToUndoMove(int startRow, int startCol, Piece piece, Piece target){
+//        System.out.println("unhehe");
         if (isKingUnderAttack(piece.getOwnerID())) {
             super.movePiece(startRow, startCol ,piece);
             ChessPiece[] opponentPieces;
-            if (TEAM_1 == target.getOwnerID()) {
-                opponentPieces =  whitePieceArray;
-            }else {
-                opponentPieces = blackPieceArray;
-            }
-            for (int i = 0; i < opponentPieces.length; i++) {
-                if (opponentPieces[i] == NO_PIECE) {
-                    opponentPieces[i] = (ChessPiece) target;
-                    break;
+            if (target != NO_PIECE){
+                if (TEAM_1 == target.getOwnerID()) {
+                    opponentPieces =  blackPieceArray;
+                }else {
+                    opponentPieces = whitePieceArray;
                 }
+                for (int i = 0; i < opponentPieces.length; i++) {
+                    if (opponentPieces[i] == NO_PIECE) {
+                        opponentPieces[i] = (ChessPiece) target;
+                        break;
+                    }
+                }
+                setPieceAt(target.getRow(), target.getCol(), target);
+                return false;
+            }else {
+                return true;
             }
-            setPieceAt(target.getRow(), target.getCol(), target);
-            return false;
         }else{
             return true;
         }
@@ -273,25 +308,14 @@ public class ChessModel extends GameModel {
     }
     // check If any pawn is awaiting on a promotion at all
     public boolean isAwaitingPromotion() {
-        for (ChessPiece piece : whitePieceArray) {//loop through both arrays and check for pawns with the awaiting promotion flag true
-            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
-                return true;
-            }
-        }
-        for (ChessPiece piece : blackPieceArray) {
-            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
-                return true;
+        for (Piece[] row : board) {//loop through board and check for pawns with the awaiting promotion flag true
+            for (Piece piece : row) {
+                if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                    return true;
+                }
             }
         }
         return false;
-    }
-
-
-    private ChessPiece getPromotionChoice() {
-        // This method needs to interact with the GUI to get the actual choice.
-        // Return a default choice for now
-         // This should be set based on GUI input
-        return null;
     }
     private boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;
@@ -323,6 +347,8 @@ public class ChessModel extends GameModel {
      */
 
     public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+//        System.out.println("clearpathclearpathclearpathclearpathclearpath");
+//        System.out.println(game.getPieceAt(fromRow, fromCol));
         int deltaRow = toRow - fromRow;
         int deltaCol = toCol - fromCol;
 
@@ -333,12 +359,23 @@ public class ChessModel extends GameModel {
         boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
         boolean isVertical = deltaCol == 0 && deltaRow != 0;
 
+//        System.out.println(isDiagonal);
+//        System.out.println(isHorizontal);
+//        System.out.println(isVertical);
+
         if (!(isDiagonal || isHorizontal || isVertical)) {
+//            System.out.println("we in clearpath");
             return false;
         }
 
         int row = fromRow + rowStep;
         int col = fromCol + colStep;
+//        System.out.println(row);
+//        System.out.println(col);
+//        System.out.println(fromRow);
+//        System.out.println(fromCol);
+//        System.out.println(rowStep);
+//        System.out.println(colStep);
 
         while (row != toRow || col != toCol) {//does this ever run //talk about this
             ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
@@ -352,6 +389,7 @@ public class ChessModel extends GameModel {
         return true;
     }
     protected boolean isStalemate() {
+        System.out.println("stalestalestalestalestalestalestale");
         if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
             return true;
         }
@@ -403,10 +441,10 @@ public class ChessModel extends GameModel {
             int col = piece.getCol();
             for (int r = 0; r < ROWS; r++) {
                 for (int c = 0; c < COLUMNS; c++) {
+                    if (piece instanceof King && ! isUnderAttack(kingRow, kingCol, teamOwnerID)) {
+                        continue;
+                    }
                     if (piece.isValid(row, col, r, c, this)) {
-                        if (piece instanceof King && ! isUnderAttack(kingRow, kingCol, teamOwnerID)) {
-                            continue;
-                        }
                         return false;
                     }
                 }
@@ -424,6 +462,7 @@ public class ChessModel extends GameModel {
     return true if there is a knight on the opposing team at one of those locations
      */
     public boolean isCheckmate(long ownerID)  {
+        System.out.println("matematematematematemate");
         ChessPiece[] ourPieces;
         if (TEAM_1 == ownerID) {
             ourPieces =  whitePieceArray;
@@ -485,6 +524,7 @@ public class ChessModel extends GameModel {
     }
 
     protected boolean isKingUnderAttack(long ownerID) {
+//        System.out.println("kingunderkingunderkingunderkingunderkingunder");
         ChessPiece[] ourPieces;
         if (TEAM_1 == ownerID) {
             ourPieces =  whitePieceArray;
@@ -504,6 +544,7 @@ public class ChessModel extends GameModel {
             System.err.println("King not found for ownerID: " + ownerID);
             return false;
         }
+//        System.out.println(getPieceAt(kingRow, kingCol));
         return isUnderAttack(kingRow, kingCol, ownerID);
     }
 
@@ -515,15 +556,19 @@ public class ChessModel extends GameModel {
      * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
      */
     protected boolean isUnderAttack(int row, int col, long ownerID) {
+//        System.out.println("unactunactunactunactunactunact");
+//        System.out.println(getPieceAt(row, col));
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
-            opponentPieces =  whitePieceArray;
+            opponentPieces =  blackPieceArray;
         }else {
-            opponentPieces = blackPieceArray;
+            opponentPieces = whitePieceArray;
         }
-
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
         for (ChessPiece piece : opponentPieces) {
-            if (piece == NO_PIECE) {
+//            System.out.println(piece);
+            if (piece == NO_PIECE || piece == null) {
                 continue;
             }
             if (piece instanceof King) {
@@ -538,6 +583,7 @@ public class ChessModel extends GameModel {
     }
 
     protected boolean isDraw() {
+        System.out.println("drawdrawdrawdrawdrawdrawdraw");
         int whiteKingCount = 0;
         int blackKingCount = 0;
 
@@ -551,10 +597,12 @@ public class ChessModel extends GameModel {
 
         int whiteOtherPieces = 0;
         int blackOtherPieces = 0;
-
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
 
         // for white
         for (ChessPiece piece : whitePieceArray) {
+//            System.out.println(piece);
             if (piece instanceof King) {
                 whiteKingCount++;
             } else if (piece instanceof Knight) {
@@ -570,6 +618,7 @@ public class ChessModel extends GameModel {
                 whiteOtherPieces++;
             }
         }
+//        System.out.println(whiteOtherPieces);
 
         for (ChessPiece piece : blackPieceArray) {
             if (piece instanceof King) {
@@ -587,7 +636,6 @@ public class ChessModel extends GameModel {
                 blackOtherPieces++;
             }
         }
-
 
         boolean whiteInsufficient =
                 whiteKingCount == 1 &&
@@ -677,12 +725,11 @@ public class ChessModel extends GameModel {
                 }
             }
         }
-
         boolean drawByThreefoldRepetition = false;
 
         if (blackKingCount == 1 && whiteKingCount == 1 && moveList.size() >= 6) {
             // case 1: WBWBWB
-            for (int i = 0; i + 5 < moveList.size(); i += 2) {
+            for (int i = 0; i + 5 < moveList.size(); i += 2) {//why add 2
                 String w1 = moveList.get(i);
                 String b1 = moveList.get(i + 1);
                 String w2 = moveList.get(i + 2);
@@ -697,7 +744,7 @@ public class ChessModel extends GameModel {
             }
 
             // case2: BWBWBW
-            for (int i = 1; i + 5 < moveList.size(); i += 2) {
+            for (int i = 1; i + 5 < moveList.size(); i += 2) {//why add 2
                 String b1 = moveList.get(i);
                 String w1 = moveList.get(i + 1);
                 String b2 = moveList.get(i + 2);
@@ -714,6 +761,10 @@ public class ChessModel extends GameModel {
 
         boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
         boolean drawByFiftyMoveRule = whiteMadeFiftyMoves || blackMadeFiftyMoves;
+//        System.out.println("draw stuff");
+//        System.out.println(drawByInsufficientMaterial);
+//        System.out.println(drawByFiftyMoveRule);
+//        System.out.println(drawByThreefoldRepetition);
         return drawByInsufficientMaterial || drawByFiftyMoveRule || drawByThreefoldRepetition;
     }
 }

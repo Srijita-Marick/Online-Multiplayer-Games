@@ -9,13 +9,16 @@ import networking.requestMessages.*;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static game.GameModel.NO_PIECE;
+import static game.GameModel.moveList;
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 
 public class ChessServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
+    public static int numOfMovesMade = 0;
     public ChessServerController() {
         super(new ChessModel(), MAX_PLAYERS);
         ChessModel chessModel = (ChessModel) this.model;
@@ -54,29 +57,34 @@ public class ChessServerController extends GameServerController {
             }
         }
     }
+private int findOtherPlayerIndex(){
+    int index = players.indexOf( players.current() );
+    if (index == 1) {
+        index = 0;
+    }
+    else{
+        index = 1;
+    }
+    return index;
 
-    @Override
+}
+@Override
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
 
 
         if(input.action() instanceof OfferDraw){
-            int index = players.indexOf( players.current() );
+            int index = findOtherPlayerIndex();
             if(players.current().getPlayerID() == input.playerID()){
-                //
                 players.current().setWantToDraw(true);
+                numOfMovesMade = moveList.size();
             }
             else{
-
-                if (index == 1) {
-                    index = 0;
-                }
-                else{
-                    index = 1;
-                }
                 players.get( index ).setWantToDraw(true);
+                numOfMovesMade = moveList.size();
             }
             if(players.current().getWantToDraw() &&  players.get( index ).getWantToDraw()){
+
                 status = GameStatus.DRAW;
                 return getGameState();
             }
@@ -86,22 +94,27 @@ public class ChessServerController extends GameServerController {
         if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
             if (input.action() instanceof PromotePawn) {
                 Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
-                if(pawn != null && pawn.isAwaitingPromotion()){
+                if(pawn != NO_PIECE && pawn.isAwaitingPromotion()){
                     chessModel.promotePawn(pawn.getRow(), pawn.getCol(), ((PromotePawn) input.action()).promotion()); //perform pawn promotion
                     //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
                     players.next(); // Proceed to the next player after promotion
                 }
             }
             // Block all other move-related actions while a pawn is awaiting promotion
+
             return getGameState();
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
+            System.out.println("1");
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
+                System.out.println("2");
                 if(!chessModel.isStalemate()||! chessModel.isDraw()){
+                    System.out.println("3");
                     if (input.action() instanceof MovePiece) {
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
@@ -109,6 +122,8 @@ public class ChessServerController extends GameServerController {
                             }
                             //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        }else{
+                            System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }
                     }
                     else if (input.action() instanceof ForfeitMatch) {
@@ -121,10 +136,17 @@ public class ChessServerController extends GameServerController {
                 }
             }
             else{
-                players.previous();
+                players.next();
                 status = GameStatus.WIN;
             }
         }
+        if( numOfMovesMade == moveList.size() - 2){
+            players.current().setWantToDraw(false);
+            int index = findOtherPlayerIndex();
+            players.get( index ).setWantToDraw(false);
+
+        }
+
         return getGameState();
     }
 }
