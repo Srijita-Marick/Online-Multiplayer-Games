@@ -223,8 +223,7 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
-                System.out.println("Listener");
-                updateBoard(boardConvert(e.getGameState().board()));
+                updateBoard(e.getGameState().board());
             }
 
             @Override
@@ -234,8 +233,7 @@ public abstract class GameScene extends Scene {
         });
     }
 
-    abstract int[][] boardConvert(Piece[][] board);
-    abstract void updateBoard(int[][] board);
+    abstract void updateBoard(Piece[][] board);
 
     /**
      * Adds a message to the chat section
