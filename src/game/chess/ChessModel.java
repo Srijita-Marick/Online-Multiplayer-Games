@@ -29,18 +29,15 @@ public class ChessModel extends GameModel {
         super(new ChessPiece[ROWS][COLUMNS]);
     }
     protected void initializePieces() {
-        for (int count = 0; count < 8; count++) {
-            for (int col = 0; col < COLUMNS; col++) {
-                Pawn pawn = new Pawn(1, col, TEAM_2);
-                blackPieceArray[count] = pawn;
-                setPieceAt(1,col,pawn); //piece was not being set on board
-                Pawn pawn2 = new Pawn(6, col, TEAM_1);
-                whitePieceArray[count] = pawn2; //someone used pawn instead of pawn2,
-                setPieceAt(6,col,pawn2);
-            }
+        int count = 0;
+        for (int row = 0; row < COLUMNS; row++) {
+            // Initialize pawns for both teams at their respective starting positions
+            blackPieceArray[count] = new Pawn(1, row, TEAM_2);
+            setPieceAt(1, row, blackPieceArray[count]);
+            whitePieceArray[count] = new Pawn(6, row, TEAM_1);
+            setPieceAt(6, row, whitePieceArray[count]);
+            count++;
         }
-        // Set the array index
-        int count = 8;
         // Initialize the Rooks for both teams
         Rook wRook = new Rook(7, 0, TEAM_1);
         whitePieceArray[count] = wRook;
