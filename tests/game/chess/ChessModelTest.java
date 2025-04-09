@@ -94,10 +94,32 @@ class ChessModelTest {
     void correctPawnRemovedFromList(){
         Pawn pawn = (Pawn) chessModel.getPieceAt(1,0); //pawn should be team 2 now
         chessModel.setPieceAt(6,0,pawn); //set the pawn one move away from promotion
+        chessModel.setPieceAt(7,0,null);//clear path
         chessModel.movePiece(7,0,pawn);
+        //ensure pawn is initially in the array
+        boolean pawnInArray = false;
+        for (ChessPiece piece : chessModel.blackPieceArray) {
+            if (piece.equals(pawn)) {
+                pawnInArray = true;
+                break;
+            }
+        }
+        assertTrue(pawnInArray, "Original pawn should be in the array at first");
+        chessModel.promotePawn(7,0, PromotePawn.Promotion.Queen);//promote to queen
+        // Check if the pawn has been replaced by a Queen
+        ChessPiece promotedPiece = (ChessPiece) chessModel.getPieceAt(7, 0);
+        assertInstanceOf(Queen.class, promotedPiece, "Pawn should be promoted to a Queen");
+        assertEquals(ChessPiece.TEAM_2, promotedPiece.getOwnerID(), "Promoted piece should have the correct team ID");
 
-        chessModel.promotePawn(7,0, PromotePawn.Promotion.Queen);
-
+        // Ensure the original pawn is no longer in the array and replaced by the new Queen
+        boolean foundOriginalPawn = false;
+        for (ChessPiece piece : chessModel.blackPieceArray) {
+            if (piece.equals(pawn)) {
+                foundOriginalPawn = true;
+                break;
+            }
+        }
+        assertFalse(foundOriginalPawn, "Original pawn should no longer be in the array");
     }
     @Test
     void promotPawn(){
