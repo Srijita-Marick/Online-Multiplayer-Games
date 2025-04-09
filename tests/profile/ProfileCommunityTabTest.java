@@ -5,10 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -220,11 +217,46 @@ class ProfileCommunityTabTest {
     void blockUser() {
     }
 
+    /**
+     * This tests the case when the user is trying to unblock someone who was not blocked
+     */
     @Test
-    void unBlockUser() {
+    void unBlockUser1() {
+        assertFalse(profileCommunityTab.unBlockUser(1,2));
     }
 
+    /**
+     * This tests the case when the user is trying to unblock themselves
+     */
     @Test
-    void viewBlockedList() {
+    void unBlockUser2() {
+        assertFalse(profileCommunityTab.unBlockUser(1,1));
+    }
+
+    /**
+     * This tests the case when the user is trying to unblock someone who was blocked
+     */
+    @Test
+    void unBlockUser3() {
+        assertTrue(profileCommunityTab.unBlockUser(2,3));
+    }
+
+    /**
+     * This tests the case when the user only has 1 person on their blocked list
+     */
+    @Test
+    void viewBlockedList1() {
+        HashMap<String, Integer> blockedList = new HashMap<>();
+        blockedList.put("TideSurfer", 3);
+        assertEquals(profileCommunityTab.viewBlockedList(2), blockedList);
+    }
+
+    /**
+     * This tests the case when the user has no one on their blocked list
+     */
+    @Test
+    void viewBlockedList2(){
+        HashMap<String, Integer> blockedList = new HashMap<>();
+        assertEquals(profileCommunityTab.viewBlockedList(3), blockedList);
     }
 }

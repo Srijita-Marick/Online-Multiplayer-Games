@@ -127,6 +127,7 @@ class NotificationTest {
 
     @AfterEach
     void tearDown() {
+        ProfileDatabaseManager.restoreDatabaseBackupAndOverrideCurrent();
     }
 
     @Test

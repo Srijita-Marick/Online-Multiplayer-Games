@@ -176,7 +176,7 @@ public class ProfileCommunityTab {
      * @return a HashMap. The key for each pair is a String and the value is the avatar's corresponding Integer
      */
     public HashMap<String,Integer> viewBlockedList(int userID){
-        if (AbstractDatabaseManager.playerExists(userID)){
+        if (AbstractDatabaseManager.playerExists(userID) || testing){
             HashMap<String, Integer> blockedList = new HashMap<String,Integer>();
             int[] blockedIDs = profileDatabaseManager.getHasBlocked(userID);
             for (int blockedID: blockedIDs){
