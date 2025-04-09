@@ -74,7 +74,7 @@ public class AvatarSelectScene extends Scene {
         try {
             for (Component component : avatarsPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage( "avatars/" + component.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
@@ -104,16 +104,22 @@ public class AvatarSelectScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        int i = 0;
         for (Component component : avatarsPanel.getComponents()) {
             JButton button = (JButton) component;
 
+            int finalI = i;
             button.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    // TODO Integration for setting the current players avatar to the button clicked
+                    // Assign to numbers for client
+                    client.updateAvatar(finalI);
                 }
             });
+            i++;
         }
     }
+
+
 }
 

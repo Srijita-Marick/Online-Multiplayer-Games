@@ -62,7 +62,8 @@ public class ProfileHomepageScene extends Scene {
 
         avatarButton = createButton("AvatarSelect", buttonSize, buttonSize);
 
-        usernameField.setText("Username");
+        //usernameField.setText("Username");
+        usernameField.setText(client.getUsername());
         usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
         usernameField.setFocusable(false);
         usernameField.setBorder(null);
@@ -137,9 +138,8 @@ public class ProfileHomepageScene extends Scene {
     protected void assignImages() {
         try {
             addMenuButtonImages();
-
+            // TODO set avatar from client
             avatarButton.setIcon(getButtonImage("avatars/GreenSnorkelAvatar.png", avatarButton.getWidth(), avatarButton.getHeight()));
-
         } catch (Exception e) {
             System.out.println(e);
         }
