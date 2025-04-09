@@ -512,13 +512,10 @@ public class ClientHandler implements Runnable {
      * @param object request/ response objects
      */
     protected void sendMessage(Object object) {
-        System.out.println(this + " Sent: " + object);
-        if (object instanceof GameStateResponse) {
-            System.out.println(((GameStateResponse) object).gameState());
-        }
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
+            System.out.println(this + " Sent: " + object);
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);
