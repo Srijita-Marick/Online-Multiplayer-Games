@@ -406,14 +406,10 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        if (UserAuthentication.verify2FA(username, code)){
-            boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
-            return result;
-        }
-        //handle fail wrong code message
-        return false;
+        boolean result = UserAuthentication.verifySignup(code, username, password,email);
+        manager.registerLoggedInUser(clientID, this);
+        loggedIn = true;
+        return result;
     }
 
     /**
