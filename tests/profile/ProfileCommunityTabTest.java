@@ -148,7 +148,7 @@ class ProfileCommunityTabTest {
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
         SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-        PenguinDude6 = new Profile("WiseGirl",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+        PenguinDude6 = new Profile("PenguinDude",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
     }
 
     private Profile getProfileByID(int id){
@@ -213,15 +213,31 @@ class ProfileCommunityTabTest {
      */
     @Test
     void sendFriendRequest3() {
-        // TODO fix this one lol, doesn't work yet
         assertFalse(profileCommunityTab.sendFriendRequest(4,1));    // make sure method returns false if unsuccessful
         int[] expected = new int[]{};    // player 1 should not have any new requests
         assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
     }
+    /**
+     * This tests the case where a friend request is sent unsuccessfully because it has already been requests
+     */
+    @Test
+    void sendFriendRequest4() {
+        assertFalse(profileCommunityTab.sendFriendRequest(5,2));    // make sure method returns false if unsuccessful
+        int[] expected = new int[]{5};    // player 5 has already sent a request
+        assertArrayEquals(db.getFriendsRequests(2),expected);   // the list of requests should be unchanged
+    }
+
+    /**
+     * This tests the case where a friend request is unsuccessful because someone tries to friend themself
+     */
+    @Test
+    void sendFriendRequest5() {
+        assertFalse(profileCommunityTab.sendFriendRequest(1,1)); // make sure method returns false if unsuccessful
+    }
 
 
     @Test
-    void acceptFriendRequest() {
+    void acceptFriendRequest1() {
     }
 
     @Test
