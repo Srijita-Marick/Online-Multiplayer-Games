@@ -9,6 +9,7 @@ import networking.requestMessages.*;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static game.GameModel.NO_PIECE;
 import static game.GameModel.moveList;
@@ -111,6 +112,7 @@ private int findOtherPlayerIndex(){
                     if (input.action() instanceof MovePiece) {
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
@@ -118,6 +120,8 @@ private int findOtherPlayerIndex(){
                             }
                             //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        }else{
+                            System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }
                     }
                     else if (input.action() instanceof ForfeitMatch) {
