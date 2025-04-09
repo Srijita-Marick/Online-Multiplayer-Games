@@ -215,8 +215,28 @@ class ProfileCommunityTabTest {
     void blockUser() {
     }
 
+    /**
+     * This tests the case when the user is trying to unblock someone who was not blocked
+     */
     @Test
-    void unBlockUser() {
+    void unBlockUser1() {
+        assertFalse(profileCommunityTab.unBlockUser(1,2));
+    }
+
+    /**
+     * This tests the case when the user is trying to unblock themselves
+     */
+    @Test
+    void unBlockUser2() {
+        assertFalse(profileCommunityTab.unBlockUser(1,1));
+    }
+
+    /**
+     * This tests the case when the user is trying to unblock someone who was blocked
+     */
+    @Test
+    void unBlockUser3() {
+        assertTrue(profileCommunityTab.unBlockUser(2,3));
     }
 
     /**
