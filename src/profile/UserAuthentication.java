@@ -1,13 +1,10 @@
 package profile;
+import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Random;
-
-import javax.mail.*;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
-import java.util.Properties;
+import networking.AbstractDatabaseManager;
 
 /*
  * UserAuthentication class allows users to login and signup
@@ -53,15 +50,8 @@ public class UserAuthentication {
             boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
 
             if (validPass) {
-                // Generate and send 2FA code
-                String verificationCode = generateVerificationCode();
-                verificationCodes.put(username, verificationCode);
-                sendVerificationEmail(profileDatabaseManager.getEmail(userID), verificationCode);
-
                 // Reset login attempts on successful password
                 loginAttempts.remove(username);
-                System.out.println("Please check your email for verification code");
-
                 return true;
             } else {
                 System.err.println("Username or Password is incorrect");
@@ -75,7 +65,7 @@ public class UserAuthentication {
     }
 
     /*
-     * Method compares code stored to user entere code
+     * Compares code stored to user enter code
      * @param username - user entered username
      * @param code - user entered code
      * 
@@ -85,7 +75,7 @@ public class UserAuthentication {
         String storedCode = verificationCodes.get(username);
         if (storedCode != null && storedCode.equals(code)) {
             verificationCodes.remove(username);
-            System.out.println("Welcome back " + username + "!");
+            System.out.println("Welcome " + username + "!");
             return true;
         }
         System.err.println("Invalid verification code");
@@ -101,59 +91,71 @@ public class UserAuthentication {
      * 
      * @return true if signup was successful, false otherwise
      */
-    public static boolean signup(String email, String password, String user, String confirmPass) {
+    public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
         // Check if any args contains '~'; cannot be stored in database
         char invalidChar = '~';
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
-            System.err.println("Invalid character in use: '~'");
-            return false;
-        } 
+            throw new Exception("Invalid character in use: '~'\n");
+        }
         
         // Check to see user email is a valid email address
         if (!EmailManager.validateEmail(email)) {
-            System.err.println("Invalid email entered");
-            return false;
+            throw new Exception("Invalid email address\n");
         }
 
         // Check to see user entered password follows security guidelines
         if (!PasswordManager.checkPasswordStrength(password)) {
-            System.err.println("Password strength weak: Must contain at least:");
-            System.err.println("- 8+ characters");
-            System.err.println("- Include 1 uppercase letter");
-            System.err.println("- Include 1 lowercase letter");
-            System.err.println("- Include 1 number (0-9)");
-            System.err.println("- Include 1 special character (!@#$%^&*...)");
-            return false;
+            throw new Exception("""
+                    Password strength weak: Must contain at least:
+                    - 8+ characters
+                    - Include 1 uppercase letter
+                    - Include 1 lowercase letter
+                    - Include 1 number (0-9)
+                    - Include 1 special character (!@#$%^&*...)
+                    """);
         }
                 
         // Checks to see if both passwords entered by user matches
         if (!password.equals(confirmPass)) {
-            System.err.println("Passwords do not match!");
-            return false;
+            throw new Exception("Passwords do not match!\n");
         }
 
         // Check to see if email or username is already taken in database
-        String[] duplicateUsername = profileDatabaseManager.getAllUsernames();
-        String[] duplicateEmail = profileDatabaseManager.getAllEmails();
+        String[] duplicateUsername = AbstractDatabaseManager.getAllUsernames();
+        String[] duplicateEmail = AbstractDatabaseManager.getAllEmails();
         if ( contains(duplicateUsername, user) || contains(duplicateEmail, email)) {
-            System.err.println("Username or email already exists!");
-            return false;
+            throw new Exception("Username or email already exists!\n");
         }
-
-        String salt = PasswordManager.createSalt();
-        String hashedPassword = PasswordManager.hashPassword(password, salt);
-
-        // Creating a new profile 
-        // Registration process
-        int avatar = 1; // default avatar (values from 1-5)
-        Profile newUser = new Profile(user, hashedPassword, salt, email, avatar);
 
         // Send welcome email with verification
         String verificationCode = generateVerificationCode();
         sendVerificationEmail(email, verificationCode);
 
-        System.out.println("User successfully signed up. Please verify your email.");
+        //System.out.println("User successfully signed up. Please verify your email.");
         return true;
+    }
+
+    /**
+     * Create new profile after verify 2fa
+     * @param code
+     * @param username
+     * @param password
+     * @param email
+     * @return true if code match, false otherwise
+     */
+    public static boolean verifySignup (String code, String username, String password, String email){
+        if (verify2FA(username, code)){
+            String salt = PasswordManager.createSalt();
+            String hashedPassword = PasswordManager.hashPassword(password, salt);
+
+            // Creating a new profile
+            // Registration process
+            int avatar = 1; // default avatar (values from 1-5)
+
+            Profile newUser = new Profile(username, hashedPassword, salt, email, avatar);
+            return true;
+        }
+        return false;
     }
 
     /*
@@ -176,8 +178,7 @@ public class UserAuthentication {
      * 
      * @return true if code successfully sent to email, false otherwise
      */
-    public static boolean forgotPassword(String username) {
-        int userID = profileDatabaseManager.getPlayerIDFromUsername(username);
+    public static boolean forgotPassword(int userID) {
         if (!profileDatabaseManager.playerExists(userID)) {
             System.err.println("User does not exist");
             return false;
@@ -230,7 +231,7 @@ public class UserAuthentication {
 
     /*
      * Method updates the number of login attempts
-     * @param username - user that is attempting to login
+     * @param username - user that is attempting to logign
      */
     private static void updateLoginAttempts(String username) {
         int attempts = loginAttempts.getOrDefault(username, 0) + 1;

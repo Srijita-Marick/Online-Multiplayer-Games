@@ -8,5 +8,5 @@ import java.io.Serializable;
  * @param from The username of the user who sent the message.
  * @param message chat message content
  */
-public record ChatMessageResponse(String from, String message) implements Serializable {
+public record ChatMessageResponse(String from, String message) implements Serializable,Response {
 }

@@ -1,6 +1,8 @@
 package GUI;
 
-import GUI.Games.GameScene;
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.TicTacToe;
 import match_making.Game;
 
 import javax.swing.*;
@@ -50,6 +52,8 @@ public class LeaderboardScene extends Scene {
 
         this.add(leaderboardPanel);
         this.setPreferredSize(new Dimension(800, 600));
+//        this.pack();
+//        this.setLocationRelativeTo(null);
     }
 
     private void setupMainPanel() {
@@ -227,13 +231,18 @@ public class LeaderboardScene extends Scene {
     }
 
     private void setupListeners(Game selectedGame) {
-        backButton.addActionListener(e -> {
-            showScene(App.GAME_LIBRARY);
-        });
+//        backButton.addActionListener(e -> {
+//            leaderboardPanel.setVisible(false);
+//            new GameLibraryScene();
+//        });
 
         startGameButton.addActionListener(e -> {
 //            leaderboardPanel.setVisible(false);
-            GameScene game = ListOfGames.getGame(String.valueOf(selectedGame));
+            switch (selectedGame) {
+                case Chess -> new Chess();
+                case TicTacToe -> new TicTacToe();
+                case ConnectFour -> new ConnectFour();
+            }
         });
     }
 
@@ -345,7 +354,7 @@ public class LeaderboardScene extends Scene {
 
     @Override
     protected void assignImages() {
-
+        // TODO: optional?
     }
 
     @Override

@@ -1,5 +1,7 @@
 package GUI;
 
+import match_making.Game;
+
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
@@ -196,6 +198,15 @@ public abstract class Scene extends JPanel {
      */
     protected void showScene(String title) {
         getApp().showScene(title);
+    }
+
+    /**
+     * Call this method to launch a game.
+     * @param game the game to launch
+     */
+    protected void launchGame(String game) {
+        getApp().loadGame(game);
+        getApp().showGame();
     }
 
     /**

@@ -79,13 +79,7 @@ public class TicTacToe extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        if (alternate) {
-            grid[i][j].setSprite(SPRITES[0]);
-            alternate = false;
-        } else {
-            grid[i][j].setSprite(SPRITES[1]);
-            alternate = true;
-        }
+        getApp().getClient().placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
@@ -99,7 +93,7 @@ public class TicTacToe extends GameScene {
         return sprites;
     }
 
-    private void updateBoard(int[][] board) {
+    protected void updateBoard(int[][] board) {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
                 if (board[i][j] >= 0) {
@@ -117,7 +111,7 @@ public class TicTacToe extends GameScene {
      * @param board the board in a Piece[][]
      * @return the board in an int[][]
      */
-    private int[][] boardConvert(Piece[][] board) {
+    protected int[][] boardConvert(Piece[][] board) {
         int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
         for (Piece[] i : board) {
             for (Piece j : i) {

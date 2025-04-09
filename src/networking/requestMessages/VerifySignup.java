@@ -1,7 +1,5 @@
 package networking.requestMessages;
 
-import java.io.Serializable;
-
 /**
  * A record object for creating a new account
  *
@@ -10,5 +8,5 @@ import java.io.Serializable;
  * @param user Username
  * @param confirmPass Confirmed Password
  */
-public record Register(String email, String password, String user, String confirmPass) implements Serializable {
+public record VerifySignup(String code, String email, String password, String user, String confirmPass) {
 }

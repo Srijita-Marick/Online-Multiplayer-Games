@@ -6,10 +6,7 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.SecureRandom;
 import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
-import javax.crypto.SecretKeyFactorySpi;
 import javax.crypto.spec.PBEKeySpec;
-import javax.crypto.spec.SecretKeySpec;
-import javax.management.RuntimeErrorException;
 
 // Imports to check password strength using pattern and match
 import java.util.regex.Pattern;
@@ -23,7 +20,7 @@ public class PasswordManager {
 
     // PBKDF2 Password hashing algorithm using these constants
     private static final int SALT_LENGTH = 32; // 32 bytes in length
-    private static final int KEY_LENGTH = 512; // 512 bit key
+    private static final int KEY_LENGTH = 512; // 512-bit key
     private static final int ITERATIONS = 70000; // 70 000 iterations of PBKDF2 algorithm
 
     // Regex used to check password strength
@@ -43,12 +40,11 @@ public class PasswordManager {
             PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), saltBytes, ITERATIONS, KEY_LENGTH);
             SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
             byte[] hash = factory.generateSecret(spec).getEncoded();
-            String cipher = Base64.getEncoder().encodeToString(hash);
-            return cipher;
+            return Base64.getEncoder().encodeToString(hash);
         } catch(NoSuchAlgorithmException n) {
-            throw new RuntimeErrorException(null);
-        } catch(InvalidKeySpecException i) {
-            throw new RuntimeErrorException(null);
+            throw new RuntimeException("Invalid hashing algorithm", n);
+        } catch(InvalidKeySpecException | IllegalArgumentException i) {
+            throw new RuntimeException("Invalid key specifications", i);
         }
     }
 
@@ -60,8 +56,7 @@ public class PasswordManager {
         SecureRandom next = new SecureRandom();
         byte[] process = new byte[SALT_LENGTH];
         next.nextBytes(process);
-        String salt = Base64.getEncoder().encodeToString(process);
-        return salt;
+        return Base64.getEncoder().encodeToString(process);
     }
 
     /*

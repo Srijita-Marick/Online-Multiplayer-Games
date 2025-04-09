@@ -1,8 +1,6 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.TicTacToe;
+import GUI.Games.GameScene;
 import match_making.Game;
 import networking.Client;
 
@@ -85,10 +83,11 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
+    private Game currentGame = null;
+    private GameScene currentGameScene = null;
+
     public App() {
         super(TITLE);
-        // initialize the game
-        new ListOfGames();
         /*
         Initializing graphical stuff.
          */
@@ -133,11 +132,50 @@ public class App extends JFrame {
     }
 
     /**
+     * Gets the Client for communication with the server.
+     * @return a reference to the top level of the application's connection point to the server.
+     */
+    public Client getClient() {
+        return CLIENT;
+    }
+
+    /**
      * A method to use for swapping to other scenes in the application.
      * @param title the title of the scene to swap to <br> (refer to constant Strings)
      */
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
+    }
+
+    /**
+     * Loads a particular game. Will unload all other games.
+     * Do not use this to switch views back to an already started game.
+     * @param game the game to load
+     */
+    public void loadGame(String game) {
+        unloadGame();
+        currentGame = Enum.valueOf(Game.class, game);
+        currentGameScene = ListOfGames.createGameScene(currentGame);
+        assert currentGameScene != null;
+        add(currentGameScene, currentGame.toString());
+    }
+
+    /**
+     * Unloads the current game scene.
+     */
+    public void unloadGame() {
+        if (currentGameScene != null) {
+            remove(currentGameScene);
+        }
+    }
+
+    /**
+     * Swaps the scene to the game currently being played.
+     */
+    public void showGame() {
+        if (currentGame != null) {
+            showScene(currentGame.toString());
+        }
     }
 
     /**
