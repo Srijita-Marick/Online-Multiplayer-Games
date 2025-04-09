@@ -22,18 +22,14 @@ public class King extends ChessPiece {
             return false;
         }
         if (Math.abs(endRow - startRow) <= 1 && Math.abs(endCol - startCol) <= 1) {
-            if (targetPiece != GameModel.NO_PIECE) {
-                if (targetPiece.getOwnerID() == this.getOwnerID()) {
-                    return false;
-                }
-            } else if (targetPiece != GameModel.NO_PIECE) {
-                if (targetPiece.getOwnerID() != this.getOwnerID()) {
-                    hasMoved = true;
-                    return super.capture(startRow, startCol, endRow, endCol, game);
-                }
+            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+                return false;
+            } else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
+                hasMoved = true;
+                return super.capture(startRow, startCol, endRow, endCol, game);
             } else {
-                System.out.println(targetPiece);
-                System.out.println("for y");
+//                System.out.println(targetPiece);
+//                System.out.println("for y");
                 hasMoved = true;
                 return true;
             }
