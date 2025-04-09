@@ -175,6 +175,24 @@ class ConnectFourServerControllerTest {
         GameState g = controller2.handleInput( a );
         assertEquals( g.board()[5][1].getSymbol() , board[5][1].getSymbol() );
     }
+    @Test
+    void handleInputMoveNotTest() {
+        ConnectFourServerController controller2 = new ConnectFourServerController();
+        controller2.addPlayer( 1 );
+        controller2.addPlayer( 2 );
+        ConnectFourModel model = new ConnectFourModel();
+        BlueCircle blCircle = new BlueCircle( 5,1 );
+        model.setPieceAt( 5,1, blCircle );
+        Piece [][] board = model.getBoard();
+        PlacePiece p = new PlacePiece(5,1);
+        GameAction a = new GameAction( p, 2 );
+        GameState g = controller2.handleInput( a );
+        assertNull(g.board()[5][1] );
+    }
+
+
+
+
 
     @Test
     void handleInputForfeit() {
@@ -187,7 +205,19 @@ class ConnectFourServerControllerTest {
         ForfeitMatch f = new ForfeitMatch();
         GameAction a2 = new GameAction( f, 1 );
         GameState g = controller2.handleInput( a2 );
-        //assertEquals( GameStatus.WIN, g.status() );
+        assertEquals( GameStatus.WIN, g.status() );
+        assertEquals( 2, g.players().current().getPlayerID() );
+    }
+
+    @Test
+    void handleInputForfeit2() {
+        ConnectFourServerController controller2 = new ConnectFourServerController();
+        controller2.addPlayer( 1 );
+        controller2.addPlayer( 2 );
+        ForfeitMatch f = new ForfeitMatch();
+        GameAction a2 = new GameAction( f, 1 );
+        GameState g = controller2.handleInput( a2 );
+        assertEquals( GameStatus.WIN, g.status() );
         assertEquals( 2, g.players().current().getPlayerID() );
     }
 }
