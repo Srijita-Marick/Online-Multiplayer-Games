@@ -5,8 +5,8 @@ import java.io.Serializable;
 /**
  * A record object for a user request to delete the profile
  *
- * @param userId User ID
- * @param currentPassword current Password
+ * @param username Username of the account to delete.
+ * @param currentPassword Password of the account to delete.
  */
-public record DeleteProfile(String userId, String currentPassword) implements Serializable {
+public record DeleteProfile(String username, String currentPassword) implements Serializable {
 }

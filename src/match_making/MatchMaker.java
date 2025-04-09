@@ -5,6 +5,7 @@ import game.chess.ChessServerController;
 import game.connect_four.ConnectFourServerController;
 import game.tic_tac_toe.TicTacToeServerController;
 import leaderboard.GameStatistics;
+import networking.AbstractDatabaseManager;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 import networking.QueueDatabaseManager;
@@ -49,28 +50,45 @@ public class MatchMaker {
      *      opponent could be found.
      */
     public GameServerController findMatch(int player1ID, Game game) {
-        int matchingAttempts = queueDB.getPlayerMatchmakingAttempts(player1ID, game);
-        GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(player1ID)){
+            throw new InvalidPlayerIDException("Player ID " + player1ID + " does not exist in the database");
+        }
 
-        int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+        //Add player to database
         queueDB.addPlayerToQueue(player1ID, game);
 
-        if (playersIDList.length == 0) {
+        //Get match attempts
+        int matchingAttempts = queueDB.getPlayerMatchmakingAttempts(player1ID, game);
+
+        //Setting game statistics for player
+        GameStatistics player1 = new GameStatistics(player1ID, game, matchDB, profileDB);
+
+        //Getting all player in queue from database
+        int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+
+        //Check if the queue is 0 and returning null and adding 1 to match making attempts
+        if (playersIDList.length == 1 && playersIDList[0] == player1ID) {
+            System.out.println("Empty queue");
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
         }
 
         System.out.println("Finding Match");
 
+        //Setting ELO difference dependents on match making attempts
         int ELODifference;
         if (matchingAttempts <= 5) {
             ELODifference = 50 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
         else if (matchingAttempts <= 10) {
             ELODifference = 100 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
         else {
             ELODifference = 1000 * matchingAttempts;
+            System.out.println("Elo difference of: " + ELODifference);
         }
 
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
@@ -104,22 +122,29 @@ public class MatchMaker {
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
     private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
-        if (playersIDList.length == 0) {
+        if (playersIDList.length == 1) {
+            System.out.println("Empty queue");
             return -1;
         }
         else {
             int opponentID = playersIDList[0];
             boolean opponentFound = false;
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
-                int currentOpponentID = playersIDList[i];
-                opponentID = currentOpponentID;
-                opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
+                if(playersIDList[i] != player1.getAccountID()){
+                    int currentOpponentID = playersIDList[i];
+                    opponentID = currentOpponentID;
+                    opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
+                }
             }
 
-            if (opponentFound)
+            if (opponentFound){
+                System.out.println("Opponent found");
                 return opponentID;
-            else
+            }
+            else {
+                System.out.println("No suitable opponent found");
                 return -1;
+            }
         }
     }
 
@@ -139,11 +164,24 @@ public class MatchMaker {
     }
 
     public void hostMatch(int playerID, Game game) {
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(playerID)){
+            throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
+        }
         hosts.get(game).add(playerID);
     }
 
     public void unhostMatch(int playerID, Game game) {
-        hosts.get(game).remove(playerID);
+        //Check if player1ID exist in database
+        if(!AbstractDatabaseManager.playerExists(playerID)){
+            throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
+        }
+        try{
+            hosts.get(game).remove(playerID);
+        }catch (RuntimeException e){
+            throw new UnknownMatchException("Player ID " + playerID + " is not hosting a match");
+        }
+
     }
 
     /**

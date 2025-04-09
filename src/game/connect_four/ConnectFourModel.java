@@ -96,6 +96,7 @@ public class ConnectFourModel extends GameModel {
         }
         return -1; // return -1 if all rows for this column were not null(i.e. were full)
     }
+
     /**
      * This function is used for getting a view of the board, used in debugging.
      * @return String returns a string representation of the board

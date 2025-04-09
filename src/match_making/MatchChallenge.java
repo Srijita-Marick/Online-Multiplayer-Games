@@ -1,12 +1,14 @@
 package match_making;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class MatchChallenge {
     private int challengerID;
     private int challengedID;
     private Game game;
-    private Date date;
+    private LocalDateTime date;
 
     public int getChallengerID() {
         return challengerID;
@@ -16,7 +18,7 @@ public class MatchChallenge {
         return challengedID;
     }
 
-    public Date getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
 
@@ -27,7 +29,7 @@ public class MatchChallenge {
     public MatchChallenge(int challengerID, int challengedID) {
         this.challengerID = challengerID;
         this.challengedID = challengedID;
-        this.date = getDate();
+        this.date = LocalDateTime.now();
     }
 
     @Override
