@@ -4,8 +4,7 @@ import java.io.Serializable;
 
 /**
  * A record object for requests to update a user's profile.
- * @param username info
  * @param bio info
  */
-public record UpdateBio(String username, String bio) implements Serializable {
+public record UpdateBio(String bio) implements Serializable {
 }

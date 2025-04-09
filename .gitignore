@@ -35,4 +35,5 @@ bin/
 *.dtmp
 *_peer_*
 *_worklog_*
+*.jar
 planning/Lo-Fi*.md

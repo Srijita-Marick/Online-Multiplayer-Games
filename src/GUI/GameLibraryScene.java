@@ -1,48 +1,163 @@
 package GUI;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.plaf.basic.BasicScrollBarUI;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
 
+/**
+ * Represents a players game library where all games on the system can be found. A player can find a game by searching or
+ * scrolling for it. When a game is selected it will take the player to the leaderboard scene where they can start the game.
+ * The player can also go to their profile page from here.
+ */
 public class GameLibraryScene extends Scene {
+    private JPanel searchPanel = new JPanel();
+    private JTextField gameSearchArea = new JTextField();
+    private JPanel gamesPanel = new JPanel();
+    private JScrollPane gameScrollPane = new JScrollPane();
 
-    private JPanel gameLibraryPanel;
-    private JButton chessButton;
-    private JButton connectFourButton;
-    private JButton ticTacToeButton;
-    private JButton profileButton;
+    private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
+    private ArrayList<String> gameNames;
+    /**
+     * Base constructor
+     */
+    public GameLibraryScene() {
+        gameNames = ListOfGames.getGameNames();
 
-    public GameLibraryScene(Window window) {
-        window.add(gameLibraryPanel);
+        initializeComponents();
+        setupListeners();
+    }
 
-        profileButton.addActionListener(new ActionListener() {
+    /**
+     * Initializes the base information of components.
+     */
+    @Override
+    protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
+        setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
+
+        initializeMenuButtons();
+        libraryButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
+
+        searchPanel.setLayout(new BorderLayout());
+        searchPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), (int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02)));
+        searchPanel.setBackground(CustomColor.BLUE_2);
+
+        gameSearchArea.setFont(new Font("", Font.PLAIN, 30));
+        gameSearchArea.setText("search");
+        gameSearchArea.setBackground(CustomColor.WHITE_1);
+        gameSearchArea.setForeground(CustomColor.GRAY);
+
+        gamesPanel.setBackground(CustomColor.BLUE_1);
+        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.035), (int) (this.getWidth() * 0.035)));
+        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
+
+        // Create buttons for the gamesPanel
+        for (String name: gameNames) {
+                JButton gameButton = createButton(name);
+                orginalGameButtons.add(createButton(name));
+                gamesPanel.add(gameButton);
+        }
+
+        gameScrollPane = new JScrollPane(gamesPanel);
+        gameScrollPane.setBackground(CustomColor.BLUE_2);
+        gameScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        gameScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        gameScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(gameScrollPane);
+
+        searchPanel.add(gameSearchArea, BorderLayout.NORTH);
+        searchPanel.add(gameScrollPane, BorderLayout.CENTER);
+
+        add(buttonPanel, BorderLayout.NORTH);
+        add(searchPanel, BorderLayout.CENTER);
+    }
+
+
+    /**
+     * Assigns images to components.
+     */
+    @Override
+    protected void assignImages() {
+        try {
+            addMenuButtonImages();
+
+            for (Component component : gamesPanel.getComponents()) {
+                JButton button = (JButton) component;
+                button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    /**
+     * Resize components not already resized by a layout.
+     */
+    @Override
+    protected void resizeComponents() {
+        int numCols = 3;
+        int buttonSize = (int) ((double) gameScrollPane.getWidth() / numCols - gameScrollPane.getVerticalScrollBar().getWidth() - this.getWidth() * 0.02);
+        for (Component button : gamesPanel.getComponents()) {
+            if (button instanceof JButton) {
+                button.setPreferredSize(new Dimension(buttonSize, buttonSize));
+                button.revalidate();
+            }
+        }
+
+        gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
+    }
+
+
+
+    /**
+     * Adds specific listeners to components.
+     */
+    @Override
+    protected void setupListeners() {
+        setupMenuButtonListeners();
+
+        gameSearchArea.addFocusListener(new FocusAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                gameLibraryPanel.setVisible(false);
-                new ProfileScene(window);
+            public void focusGained(FocusEvent e) {
+                if (gameSearchArea.getText().equals("search")) {
+                    gameSearchArea.setText("");
+                    gameSearchArea.setForeground(CustomColor.GREEN_2);
+                }
             }
         });
-        chessButton.addActionListener(new ActionListener() {
+
+        gameSearchArea.addKeyListener(new KeyAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                gameLibraryPanel.setVisible(false);
-                new LeaderboardScene(window, chessButton.getText());
-            }
-        });
-        connectFourButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                gameLibraryPanel.setVisible(false);
-                new LeaderboardScene(window, connectFourButton.getText());
-            }
-        });
-        ticTacToeButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                gameLibraryPanel.setVisible(false);
-                new LeaderboardScene(window, ticTacToeButton.getText());
+            public void keyPressed(KeyEvent e) {
+                // Check if the pressed key is the Enter key
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    findGameSearchResults();
+                }
             }
         });
     }
 
+    private void findGameSearchResults() {
+        String enteredText = gameSearchArea.getText();
+
+        gamesPanel.removeAll();
+        gamesPanel.revalidate();
+        gamesPanel.repaint();
+
+        for (Component gameButton : orginalGameButtons) {
+            if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                gamesPanel.add(createButton(gameButton.getName()));
+            }
+        }
+
+        resizeComponents();
+        assignImages();
+
+    }
 }

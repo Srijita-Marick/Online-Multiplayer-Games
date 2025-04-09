@@ -7,5 +7,5 @@ import java.io.Serializable;
  *
  * @param data Object data
  */
-public record ObjectResponse(Object data) implements Serializable {
+public record ObjectResponse(Object data) implements Serializable,Response {
 }
