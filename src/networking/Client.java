@@ -478,17 +478,6 @@ public class Client {
     }
 
     /**
-     * Accept the selected challenge.
-     *
-     * @param challenge The challenge being accepted
-     * @return boolean value whether the request is successful or not
-     */
-    public boolean acceptChallenge(MatchChallenge challenge) {
-        sendMessage(new AcceptChallenge(challenge));
-        return ((BooleanResponse) getResponse()).bool();
-    }
-
-    /**
      * @return The list of all online players other than the current logged-in user.
      */
     public ArrayList<String> getOnlinePLayers() {
@@ -536,6 +525,25 @@ public class Client {
      */
     public boolean unregisterChallenge(MatchChallenge challenge) {
         sendMessage(new UnregisterChallenge(challenge));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * @return Get the list of challenges for the currently logged-in player
+     */
+    public ArrayList<MatchChallenge> getChallenges() {
+        sendMessage(new RequestChallenges());
+        return (ArrayList<MatchChallenge>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Accept the selected challenge.
+     *
+     * @param challenge The challenge being accepted
+     * @return boolean value whether the request is successful or not
+     */
+    public boolean acceptChallenge(MatchChallenge challenge) {
+        sendMessage(new AcceptChallenge(challenge));
         return ((BooleanResponse) getResponse()).bool();
     }
 

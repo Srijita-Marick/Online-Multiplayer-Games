@@ -218,7 +218,9 @@ public class MatchMaker {
     public GameServerController joinMatch(int playerID, int hostID, Game game){
         if (!hosts.get(game).contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
-            throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
+            throw new MatchNotFoundException("Failed to find match hosted by " + playerID, "");
+            //TODO: Generate match IDs properly instead of just giving this an empty string
+
         }
 
         GameServerController controller = getGameController(hostID, playerID, game);
@@ -245,14 +247,14 @@ public class MatchMaker {
         if (!containsChallenged) {
             throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
         }
-        challenges.add(new MatchChallenge(challengerID, challengedID));
+        challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
     }
 
     public void unregisterChallenge(MatchChallenge challenge) {
         challenges.remove(challenge);
     }
 
-    public ArrayList<MatchChallenge> getChallengesFor(int challengedID, Game game) {
+    public ArrayList<MatchChallenge> getChallengesFor(int challengedID) {
         return (ArrayList<MatchChallenge>) challenges.stream()
                 .filter(c -> c.getChallengedID() == challengedID)
                 .collect(Collectors.toList());
@@ -271,7 +273,8 @@ public class MatchMaker {
      */
     public GameServerController acceptChallenge(MatchChallenge challenge) {
         if (!challenges.contains(challenge))
-            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
+            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), "");
+        //TODO: Generate match IDs properly instead of just giving this an empty string
 
         GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
         if (controller == null) {

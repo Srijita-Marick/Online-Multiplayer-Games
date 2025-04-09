@@ -281,7 +281,7 @@ public class ClientHandler implements Runnable {
 //                        }
                         break;
                     case RequestChallenges m:
-                        sendMessage(new ObjectResponse(manager.getChallenges(clientID, m.game())));
+                        sendMessage(new ObjectResponse(manager.getChallenges(clientID)));
                         break;
 
                     case AcceptChallenge m:
