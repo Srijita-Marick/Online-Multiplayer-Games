@@ -19,7 +19,7 @@ class ProfileCommunityTabTest {
     Profile TideSurfer3;
     Profile DeepBlueWave4;
     Profile SeaweedBrain5;
-
+    Profile PenguinDude6;
 
     @BeforeEach
     void setUp() {
@@ -33,6 +33,7 @@ class ProfileCommunityTabTest {
                     case 3 -> "TideSurfer";
                     case 4 -> "DeepBlueWave";
                     case 5 -> "SeaweedBrain";
+                    case 6 -> "PenguinDude";
                     default -> "UnknownPlayer";
                 };
             }
@@ -146,7 +147,7 @@ class ProfileCommunityTabTest {
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
         SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-
+        PenguinDude6 = new Profile("WiseGirl",5,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
 
     }
 
@@ -157,6 +158,7 @@ class ProfileCommunityTabTest {
             case 3 -> TideSurfer3;
             case 4 -> DeepBlueWave4;
             case 5 -> SeaweedBrain5;
+            case 6 -> PenguinDude6;
             default -> null;
         };
     }
@@ -209,8 +211,34 @@ class ProfileCommunityTabTest {
     void removeFriend() {
     }
 
+    /**
+     * This tests the case when the user has several friends and wants to see their friend list
+     */
     @Test
-    void viewFriendsList() {
+    void viewFriendsList1() {
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("CoralReef", 1);
+        expected.put("DeepBlueWave", 4);
+        expected.put("SeaweedBrain",5);
+        assertEquals(expected, profileCommunityTab.viewFriendsList(3));
+    }
+
+    /**
+     * This tests the case when the user has no friends and wants to see their friend list
+     */
+    @Test
+    void viewFriendsList2() {
+        HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(6);
+        assertTrue(actual.isEmpty());
+    }
+
+    /**
+     * This tests the case when we are trying to check Friends List for an invalid user
+     */
+    @Test
+    void viewFriendsList3() {
+        HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(1234);
+        assertEquals(new HashMap<String, Integer>(), actual);
     }
 
     /**
@@ -298,9 +326,9 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewBlockedList1() {
-        HashMap<String, Integer> blockedList = new HashMap<>();
-        blockedList.put("TideSurfer", 3);
-        assertEquals(profileCommunityTab.viewBlockedList(2), blockedList);
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("TideSurfer", 3);
+        assertEquals(expected, profileCommunityTab.viewBlockedList(2));
     }
 
     /**
@@ -308,7 +336,16 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewBlockedList2(){
-        HashMap<String, Integer> blockedList = new HashMap<>();
-        assertEquals(profileCommunityTab.viewBlockedList(3), blockedList);
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(3));
+    }
+
+    /**
+     * This tests the case when an invalid user tries to check the blocked list
+     */
+    @Test
+    void viewBlockedList3(){
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(1234));
     }
 }
