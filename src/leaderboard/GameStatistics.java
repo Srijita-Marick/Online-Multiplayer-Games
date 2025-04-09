@@ -9,6 +9,7 @@ import java.util.Arrays;
 
 public class GameStatistics {
     private final Integer accountID;
+    private final String username;
     private final Integer wins;
     private Integer elo;
     private final Integer gamesPlayed;
@@ -88,8 +89,11 @@ public class GameStatistics {
         this.elo = newElo;  // Update the local field
     }
 
-    public Integer getAccountID() {
+    protected Integer getAccountID() {
         return accountID;
     }
 
+    public String getUsername() {
+        return username;
+    }
 }
