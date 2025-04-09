@@ -54,8 +54,10 @@ public class GameLibraryScene extends Scene {
         gameSearchArea.setForeground(CustomColor.GRAY);
 
         gamesPanel.setBackground(CustomColor.BLUE_1);
-        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.035), (int) (this.getWidth() * 0.035)));
+        gamesPanel.setLayout(new GridBagLayout());
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
+
+
 
         // Create buttons for the gamesPanel
 //        for (String name: gameNames) {
@@ -81,10 +83,28 @@ public class GameLibraryScene extends Scene {
 
 
     protected void initGameButtons() {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+        int i = 0;
+
         for (Game game : Game.values()) {
+
+
             JButton gameButton = createButton(game.name());
             orginalGameButtons.add(gameButton); // this appears to be used in the search
-            gamesPanel.add(gameButton);
+
+            gbc.gridx = i % 3;
+            if (i % 3 == 0) {
+                gbc.gridy++;
+            }
+
+            gamesPanel.add(gameButton, gbc);
+
+            i++;
         }
     }
 
