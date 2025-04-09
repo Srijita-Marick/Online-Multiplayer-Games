@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
@@ -27,7 +29,8 @@ public class ProfileSettingsScene extends Scene {
     private JPanel extraComponentsPanel = new JPanel();
     private JButton logoutButton = new JButton();
 
-    public ProfileSettingsScene() {
+    public ProfileSettingsScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }

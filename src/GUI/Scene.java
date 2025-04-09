@@ -1,6 +1,7 @@
 package GUI;
 
 import match_making.Game;
+import networking.Client;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -20,7 +21,9 @@ public abstract class Scene extends JPanel {
     public JButton socialButton = new JButton();
     public JButton settingsButton = new JButton();
 
-    public Scene() {
+    protected final Client client;
+
+    public Scene(Client client) {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -30,6 +33,7 @@ public abstract class Scene extends JPanel {
             }
         });
         setLayout(new GridLayout(1, 1));
+        this.client = client;
     }
 
     /**

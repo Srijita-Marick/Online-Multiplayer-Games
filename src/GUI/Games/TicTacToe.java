@@ -4,6 +4,7 @@ import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
 import game.tic_tac_toe.TicTacToePiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,8 +21,8 @@ public class TicTacToe extends GameScene {
 
     private boolean alternate = true;
 
-    public TicTacToe() {
-        super();
+    public TicTacToe(Client client) {
+        super(client);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
@@ -79,7 +80,7 @@ public class TicTacToe extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        getApp().getClient().placePiece(i, j);
+        client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {

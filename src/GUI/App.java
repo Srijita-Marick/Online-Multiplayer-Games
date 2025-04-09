@@ -155,7 +155,7 @@ public class App extends JFrame {
     public void loadGame(String game) {
         unloadGame();
         currentGame = Enum.valueOf(Game.class, game);
-        currentGameScene = ListOfGames.createGameScene(currentGame);
+        currentGameScene = ListOfGames.createGameScene(currentGame, CLIENT);
         assert currentGameScene != null;
         add(currentGameScene, currentGame.toString());
     }
@@ -199,13 +199,12 @@ public class App extends JFrame {
      * Initialize the scenes for the application.
      */
     private void initScenes() {
-        add(new LoginScene(), LOGIN);
-        add(new CreateAccountScene(), CREATE_ACCOUNT);
-        add(new GameLibraryScene(), GAME_LIBRARY);
-        add(new LeaderboardScene(Game.TicTacToe), LEADERBOARD);
-        add(new ProfileHomepageScene(), PROFILE_HOME);
-        add(new ProfileSocialScene(), PROFILE_SOCIAL);
-        add(new ProfileSettingsScene(), PROFILE_SETTINGS);
+        add(new LoginScene(CLIENT), LOGIN);
+        add(new CreateAccountScene(CLIENT), CREATE_ACCOUNT);
+        add(new GameLibraryScene(CLIENT), GAME_LIBRARY);
+        add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
+        add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
+        add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
         /*
         TODO: it may eventually make more sense for games to be separate from the main application.
          But for now they may remain, and we may not get a chance to change this before the deadline.

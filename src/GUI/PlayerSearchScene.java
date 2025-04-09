@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
@@ -23,7 +25,8 @@ public class PlayerSearchScene extends Scene {
 
     private static int fakePeopleCount = 7;
 
-    public PlayerSearchScene(JFrame frame) {
+    public PlayerSearchScene(JFrame frame, Client client) {
+        super(client);
         playerSearchFrame = frame;
         playerSearchFrame.add(this);
 

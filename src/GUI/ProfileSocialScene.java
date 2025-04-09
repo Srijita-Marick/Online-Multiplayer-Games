@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
@@ -41,7 +43,8 @@ public class ProfileSocialScene extends Scene {
     private static ArrayList<String> notifications = new ArrayList<>(); // TODO replace with proper integration
     private static int fakeNotificationsCount = 10;
 
-    public ProfileSocialScene() {
+    public ProfileSocialScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }
@@ -365,7 +368,7 @@ public class ProfileSocialScene extends Scene {
                     playerSearchWindow.dispose();
                 }
                 setupPlayerSearchWindow();
-                new PlayerSearchScene(playerSearchWindow);
+                new PlayerSearchScene(playerSearchWindow, client);
             }
         });
 

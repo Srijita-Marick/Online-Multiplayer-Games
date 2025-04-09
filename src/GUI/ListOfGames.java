@@ -5,6 +5,7 @@ import GUI.Games.ConnectFour;
 import GUI.Games.GameScene;
 import GUI.Games.TicTacToe;
 import match_making.Game;
+import networking.Client;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,11 +25,11 @@ public class ListOfGames {
      * @param game the game to create a scene for
      * @return A new instance of a GameScene corresponding to the inputted game.
      */
-    public static GameScene createGameScene(Game game) {
+    public static GameScene createGameScene(Game game, Client client) {
         return switch (game) {
-            case Chess -> new Chess();
-            case ConnectFour -> new ConnectFour();
-            case TicTacToe -> new TicTacToe();
+            case Chess -> new Chess(client);
+            case ConnectFour -> new ConnectFour(client);
+            case TicTacToe -> new TicTacToe(client);
             default -> null;
         };
     }

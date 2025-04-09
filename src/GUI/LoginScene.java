@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -27,7 +29,8 @@ public class LoginScene extends Scene {
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
      */
-    public LoginScene() {
+    public LoginScene(Client client) {
+        super(client);
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
 
         //Custom JPanel for Background Image

@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -24,7 +26,8 @@ public class CreateAccountScene extends Scene {
      * This is the constructor for the create account scene. It creates the account creation page
      * and displays all the components.
      */
-    public CreateAccountScene() {
+    public CreateAccountScene(Client client) {
+        super(client);
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
 
         createAccountPanel = new JPanel(new GridBagLayout()) {

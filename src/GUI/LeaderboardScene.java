@@ -4,6 +4,7 @@ import GUI.Games.Chess;
 import GUI.Games.ConnectFour;
 import GUI.Games.TicTacToe;
 import match_making.Game;
+import networking.Client;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -32,7 +33,8 @@ public class LeaderboardScene extends Scene {
     private final Color BUTTON_COLOR = CustomColor.BLUE_1;
     private final Color POSITIVE_BUTTON_COLOR = CustomColor.GREEN_2;
 
-    public LeaderboardScene(Game selectedGame) {
+    public LeaderboardScene(Game selectedGame, Client client) {
+        super(client);
         initializeComponents(selectedGame);
         setupListeners(selectedGame);
         createDummyUsers(20);
@@ -239,9 +241,9 @@ public class LeaderboardScene extends Scene {
         startGameButton.addActionListener(e -> {
 //            leaderboardPanel.setVisible(false);
             switch (selectedGame) {
-                case Chess -> new Chess();
-                case TicTacToe -> new TicTacToe();
-                case ConnectFour -> new ConnectFour();
+                case Chess -> new Chess(client);
+                case TicTacToe -> new TicTacToe(client);
+                case ConnectFour -> new ConnectFour(client);
             }
         });
     }

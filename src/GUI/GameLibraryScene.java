@@ -1,6 +1,7 @@
 package GUI;
 
 import match_making.Game;
+import networking.Client;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
@@ -27,7 +28,8 @@ public class GameLibraryScene extends Scene {
     /**
      * Base constructor
      */
-    public GameLibraryScene() {
+    public GameLibraryScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }

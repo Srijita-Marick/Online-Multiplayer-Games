@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
@@ -33,7 +35,8 @@ public class ProfileHomepageScene extends Scene {
 
     private JFrame avatarSelectWindow;
 
-    public ProfileHomepageScene() {
+    public ProfileHomepageScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }
@@ -210,7 +213,7 @@ public class ProfileHomepageScene extends Scene {
                     avatarSelectWindow.dispose();
                 }
                 setupAvatarSelectWindow();
-                new AvatarSelectScene(avatarSelectWindow);
+                new AvatarSelectScene(avatarSelectWindow, client);
             }
         });
     }

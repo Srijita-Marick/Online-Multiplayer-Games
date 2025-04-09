@@ -1,5 +1,6 @@
 package GUI;
 
+import networking.Client;
 import networking.requestMessages.UpdateBio;
 
 import javax.swing.*;
@@ -19,7 +20,8 @@ public class AvatarSelectScene extends Scene {
 
     private JFrame avatarSelectFrame;
 
-    public AvatarSelectScene(JFrame frame) {
+    public AvatarSelectScene(JFrame frame, Client client) {
+        super(client);
         avatarsNames.add("GreenSnorkelAvatar");
         avatarsNames.add("BlueSnorkelAvatar");
         avatarsNames.add("FishAvatarTest");

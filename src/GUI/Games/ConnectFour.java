@@ -4,6 +4,7 @@ import GUI.CustomColor;
 import GUI.RoundButton;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,8 +20,8 @@ public class ConnectFour extends GameScene {
     private final ImageIcon[] SPRITES;
     private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFour() {
-        super();
+    public ConnectFour(Client client) {
+        super(client);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
@@ -116,7 +117,7 @@ public class ConnectFour extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        getApp().getClient().placePiece(i, j);
+        client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {

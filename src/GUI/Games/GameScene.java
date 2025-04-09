@@ -40,7 +40,8 @@ public abstract class GameScene extends Scene {
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
 
-    GameScene () {
+    GameScene (Client client) {
+        super(client);
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
 
@@ -214,7 +215,7 @@ public abstract class GameScene extends Scene {
 
     @Override
     protected void setupListeners() {
-        getApp().getClient().addEventListener(new ServerEventListener() {
+        client.addEventListener(new ServerEventListener() {
             @Override
             public void chatMessageReceived(ChatMessageEvent e) {
                 addMessage(e.getMessage(), e.getSender());
@@ -292,7 +293,7 @@ public abstract class GameScene extends Scene {
             } else if (messageInput.getText().equals("!draw") || messageInput.getText().equals("!surrender")) {
                 // TODO commands
             } else {
-                getApp().getClient().chatMessage(messageInput.getText());
+                client.chatMessage(messageInput.getText());
             }
             messageInput.setText(null);
         }

@@ -5,6 +5,7 @@ import GUI.CustomColor;
 import GUI.CustomColor;
 import game.Piece;
 import game.chess.ChessPiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,8 +44,8 @@ public class Chess extends GameScene {
             {1, 2, 3, 4, 5, 3, 2, 1},
     };
 
-    public Chess() {
-        super();
+    public Chess(Client client) {
+        super(client);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
@@ -174,7 +175,7 @@ public class Chess extends GameScene {
                     @Override
                     public void mouseReleased(MouseEvent e) {
                         if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
-                            getApp().getClient().movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
+                            client.movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
                             /*
                             if (true) {
                                 grid[startHoldXY[0]][startHoldXY[1]].setSprite(null);
@@ -227,7 +228,7 @@ public class Chess extends GameScene {
         promotePawnScreen();
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
-                getApp().getClient().movePiece(tappedXY[0], tappedXY[1], i, j);
+                client.movePiece(tappedXY[0], tappedXY[1], i, j);
 //                grid[i][j].setSprite(grid[tappedXY[0]][tappedXY[1]].getSprite());
 //                grid[tappedXY[0]][tappedXY[1]].setSprite(null);
             }
