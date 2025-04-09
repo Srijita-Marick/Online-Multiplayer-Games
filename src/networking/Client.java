@@ -93,14 +93,19 @@ public class Client {
         new Thread(new Runnable() {
             @Override
             public void run() {
+                Object messageFromServer;
+
                 while (socket.isConnected()) {
                     try{
-                        Object message;
-                        while ((message = streamReader.readObject()) != null) {
-                            analyzeMessage(message);
+                        try {
+                            messageFromServer = streamReader.readObject();
+                            System.out.println(this + " Received: " + messageFromServer);
+                            analyzeMessage(messageFromServer);
+                        } catch (ClassNotFoundException e) {
+                            break;
                         }
                     }
-                    catch (IOException | ClassNotFoundException e) {
+                    catch (IOException e) {
                         closeEverything(socket, streamReader, streamWriter);
                     }
                 }
