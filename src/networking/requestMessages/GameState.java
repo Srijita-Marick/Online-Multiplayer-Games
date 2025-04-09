@@ -23,22 +23,24 @@ public record GameState(Piece[][] board, PlayerControllerList players, GameStatu
                 if (piece != null) {
                     builder.append(piece);
                 } else {
-                    builder.append(" ");
+                    builder.append("-");
                 }
+                builder.append(" ");
             }
             builder.append("\n");
         }
-        builder.append("\nPlayers (*** is current player)\n");
+        builder.append("Players (*** is current player)\n");
         for (var player : players) {
             if (player == players.current()) {
-                builder.append("*** ").append(player);
+                builder.append("*** ").append(player.getPlayerID());
             } else {
-                builder.append(player);
+                builder.append(player.getPlayerID());
             }
             builder.append("\n");
         }
-        builder.append("\nGameStatus\n");
+        builder.append("GameStatus\n");
         builder.append(status);
+        builder.append("\n");
         return builder.toString();
     }
 }
