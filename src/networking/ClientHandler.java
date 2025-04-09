@@ -87,65 +87,44 @@ public class ClientHandler implements Runnable {
      * @param message Incoming Request Object
      */
     private void handleRequest(Object message) {
-        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
                     case FriendRequest m:
-                        if (m.userToFriend() != null) {
-                            int userToFriend = getPlayerIDFromUsername(m.userToFriend());
-                            boolean success = communityTab.sendFriendRequest(clientID, userToFriend);
-                            sendMessage(new BooleanResponse(success));
-                        }
-                        else {
-                            sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
-                        }
+                        friendRequest(m);
                         break;
                     case GetFriendRequests m:
-                        var result = new ArrayList<String>();
-                        for (int ID : profileDb.getFriendsRequests(clientID)) {
-                            result.add(profileDb.getPlayerUsername(ID));
-                        }
-                        sendMessage(new ObjectResponse(result));
+                        getFriendRequest(m);
                         break;
                     case AcceptFriendRequest m:
-                        int friendID = getPlayerIDFromUsername(m.sender());
-                        sendMessage(new BooleanResponse(communityTab.acceptFriendRequest(clientID, friendID)));
+                        acceptFriendRequest(m);
                         break;
                     case DenyFriendRequest m:
-                        int toDecline = getPlayerIDFromUsername(m.sender());
-                        sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
+                        denyFriendRequest(m);
                         break;
                     case BlockUser m:
-                        int toBlock = getPlayerIDFromUsername(m.userToBlock());
-                        sendMessage(new BooleanResponse(communityTab.blockUser(clientID, toBlock)));
+                        blockUser(m);
                         break;
                     case UnblockUser m:
-                        int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
-                        sendMessage(new BooleanResponse(communityTab.unBlockUser(clientID, toUnblock)));
+                        unblockUser(m);
                         break;
                     case GetBlockedUsers m:
-                        sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
+                        getBlockedUsers(m);
                         break;
                     case GetUsername m:
-                        sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
+                        getPlayerUsername(m);
                         break;
                     case GetBio m:
-                        sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
+                        getBio(m);
                         break;
                     case GetAvatar m:
-                        sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
+                        getAvatar(m);
                         break;
                     case GetGameStats m:
-                        sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
+                        getGameStat(m);
                         break;
                     case UpdateBio m:
-                        if (m.bio() != null) {
-                            boolean updateSuccess = updateBio(m.bio());
-                            sendMessage(new BooleanResponse(updateSuccess));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
-                        }
+                        updateBio(m);
                         break;
                     case UpdateEmail m:
                         String newEmail = m.newEmail();
@@ -380,6 +359,130 @@ public class ClientHandler implements Runnable {
         sendMessage(new MatchFoundResponse());
     }
 
+    private void friendRequest(FriendRequest m){
+        if (m.userToFriend() != null) {
+            int userToFriend = getPlayerIDFromUsername(m.userToFriend());
+            boolean success = communityTab.sendFriendRequest(clientID, userToFriend);
+            sendMessage(new BooleanResponse(success));
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
+        }
+    }
+
+    private void getFriendRequest(GetFriendRequests m){
+        var result = new ArrayList<String>();
+        for (int ID : profileDb.getFriendsRequests(clientID)) {
+            result.add(profileDb.getPlayerUsername(ID));
+        }
+        sendMessage(new ObjectResponse(result));
+    }
+
+    private void acceptFriendRequest(AcceptFriendRequest m){
+        if (m.sender() != null) {
+            int friendID = getPlayerIDFromUsername(m.sender());
+            try{
+                sendMessage(new BooleanResponse(communityTab.acceptFriendRequest(clientID, friendID)));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid friend request: sender cannot be null."));
+        }
+    }
+
+    private void denyFriendRequest(DenyFriendRequest m){
+        if (m.sender() != null) {
+            int toDecline = getPlayerIDFromUsername(m.sender());
+            try{
+                sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else{
+            sendMessage(new ExceptionResponse("Invalid friend request: sender cannot be null."));
+        }
+    }
+
+    private void blockUser(BlockUser m){
+        if (m.userToBlock() != null) {
+            int toBlock = getPlayerIDFromUsername(m.userToBlock());
+            try {
+                sendMessage(new BooleanResponse(communityTab.blockUser(clientID, toBlock)));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else{
+            sendMessage(new ExceptionResponse("Invalid block request: userToBlock cannot be null."));
+        }
+    }
+
+    private void unblockUser(UnblockUser m){
+        if (m.userToUnblock() != null) {
+            int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
+            try {
+                sendMessage(new BooleanResponse(communityTab.unBlockUser(clientID, toUnblock)));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else{
+            sendMessage(new ExceptionResponse("Invalid block request: userToUnblock cannot be null."));
+        }
+    }
+
+    private void getBlockedUsers(GetBlockedUsers m){
+        try{
+            sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    private void getPlayerUsername(GetUsername m){
+        try{
+            sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    private void getBio(GetBio m){
+        try{
+            sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    private void getAvatar(GetAvatar m){
+        try{
+            sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    private void getGameStat(GetGameStats m){
+        try{
+            sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
     /**
      ** Authenticates the user based on username and password.
      * This method calls the authentication methods from UserAuthentication class
@@ -470,17 +573,19 @@ public class ClientHandler implements Runnable {
 
     /**
      * Update the user profile bio
-     * @param newBio The new changed Bio of the user
-     * @return True when successfully changed the bio of the user profile, otherwise false
+     * @param m Object
      */
-    private boolean updateBio(String newBio) {
-        try{
-            return profileSettings.editBio(clientID, newBio);
+    private void updateBio(UpdateBio m) {
+        if (m.bio() != null) {
+            try{
+                sendMessage(profileSettings.editBio(clientID, m.bio()));
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        } else {
+            sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
         }
-        catch(Exception e){
-            sendMessage(new ExceptionResponse(e.getMessage()));
-        }
-        return false;
     }
 
     /**
