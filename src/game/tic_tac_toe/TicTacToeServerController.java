@@ -46,6 +46,9 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public GameState handleInput(GameAction input) {
+        if (status != GameStatus.PLAYING) {
+            throw new IllegalStateException("The game is over!");
+        }
             switch (input.action()) {
                 case PlacePiece action:
                     var player = input.playerID();
