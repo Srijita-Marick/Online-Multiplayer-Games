@@ -24,9 +24,9 @@ class ChessModelTest {
     @Test
     void castlingTest() {
         ChessModel model = new ChessModel();
-        Rook castle = new Rook(7,7,'W',ChessPiece.TEAM_1);
-        King king = new King(7,4,'W',ChessPiece.TEAM_1);
-        King king2 = new King(0,4,'W',ChessPiece.TEAM_2);
+        Rook castle = new Rook(7,7,ChessPiece.TEAM_1);
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
         model.setPieceAt( 7,7, castle );
         model.setPieceAt( 7,4, king );
         model.setPieceAt( 0,4, king2 );
@@ -40,7 +40,7 @@ class ChessModelTest {
         GameAction action = new GameAction( m, 23 );
         controllerCopy.handleInput( action );
 
-        System.out.println(king.getRow());
+
         assertEquals( 6, king.getRow() );
         //assertEquals( 5, .getCol() );
     }
