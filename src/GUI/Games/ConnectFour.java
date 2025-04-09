@@ -117,6 +117,8 @@ public class ConnectFour extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
+        // TODO TEMP
+        grid[i][j].setSprite(SPRITES[i%2]);
         client.placePiece(i, j);
     }
 
@@ -127,7 +129,7 @@ public class ConnectFour extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/tic_tac_toe/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }

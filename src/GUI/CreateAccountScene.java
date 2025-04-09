@@ -327,6 +327,8 @@ public class CreateAccountScene extends Scene {
             if (client.verifySignup(codeField.getText(),emailField.getText(), String.valueOf(passwordField.getPassword()), usernameField.getText(), String.valueOf(confirmPasswordField.getPassword()))) {
                 JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 showScene(App.LOGIN);
+            } else {
+                // TODO add show error
             }
             verificationDialog.dispose();
         });

@@ -377,6 +377,7 @@ public class ClientHandler implements Runnable {
         if (result) {
             manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
+            return true;
         }
         //handle fail login message
         return false;
