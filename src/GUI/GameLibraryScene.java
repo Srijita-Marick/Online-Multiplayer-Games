@@ -86,6 +86,7 @@ public class GameLibraryScene extends Scene {
 
     protected void initGameButtons() {
         GridBagConstraints gbc = new GridBagConstraints();
+        gbc.anchor = GridBagConstraints.NORTH;
         gbc.weightx = 1;
         gbc.weighty = 1;
         gbc.gridx = 0;
