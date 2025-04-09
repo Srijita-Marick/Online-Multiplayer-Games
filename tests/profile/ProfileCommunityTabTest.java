@@ -207,8 +207,40 @@ class ProfileCommunityTabTest {
     void declineFriendRequest() {
     }
 
+    /**
+     * This tests the case when the user tries to remove themselves as a friend
+     */
     @Test
-    void removeFriend() {
+    void removeFriend1() {
+        assertFalse(profileCommunityTab.removeFriend(1, 1));
+    }
+
+    /**
+     * This tests the case when the user tries to remove users that aren't their friends from their friends list
+     */
+    @Test
+    void removeFriend2() {
+        assertFalse(profileCommunityTab.removeFriend(1, 5));
+    }
+
+    /**
+     * This tests the case when the user tries to remove actual friends
+     */
+    @Test
+    void removeFriend3() {
+        assertTrue(profileCommunityTab.removeFriend(1, 2));
+        // After removal, 2 should no longer be in 1’s friend list
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("TideSurfer", 3);
+        assertEquals(expected, profileCommunityTab.viewFriendsList(1));
+    }
+
+    /**
+     * This tests the case when the user tries to remove a friend with an invalid id
+     */
+    @Test
+    void removeFriend4(){
+        assertFalse(profileCommunityTab.removeFriend(1,1234));
     }
 
     /**
