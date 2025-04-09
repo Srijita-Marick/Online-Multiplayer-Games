@@ -29,8 +29,8 @@ public class LoginScene extends Scene {
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
      */
-    public LoginScene(Client client) {
-        super(client);
+    public LoginScene(App app) {
+        super(app.getClient());
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
 
         //Custom JPanel for Background Image
@@ -208,6 +208,7 @@ public class LoginScene extends Scene {
                 final String password = String.valueOf(pword);
 
                 if (client.userLogin(uname, password)) {
+                    getApp().initScenes();
                     showScene(App.GAME_LIBRARY);
                 } else {
                     JOptionPane.showMessageDialog(null, "Login Failed", null, JOptionPane.INFORMATION_MESSAGE);
