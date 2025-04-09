@@ -19,6 +19,7 @@ class ChessModelTest {
 
     @Test
     void movePiece() {
+
     }
 
     @Test

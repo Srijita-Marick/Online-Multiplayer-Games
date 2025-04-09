@@ -8,6 +8,7 @@ import game.chess.ChessServerController;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
+import java.util.function.DoubleToIntFunction;
 
 public class Pawn extends ChessPiece {
     private boolean awaitingPromotion = false;   //awaiting promotion boolean to help determine when the game needs to wait for it to occur before proceeding
