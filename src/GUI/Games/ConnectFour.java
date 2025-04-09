@@ -93,8 +93,8 @@ public class ConnectFour extends GameScene {
                     @Override
                     public void mouseEntered(MouseEvent e) {
                         for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getIcon() == null) {
-                                grid[k][finalJ].setIcon(SPRITES[0]);
+                            if (grid[k][finalJ].getSprite() == null) {
+                                grid[k][finalJ].setSprite(SPRITES[0]);
                                 break;
                             }
                         }
@@ -103,8 +103,8 @@ public class ConnectFour extends GameScene {
                     @Override
                     public void mouseExited(MouseEvent e) {
                         for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getIcon() == SPRITES[0]) {
-                                grid[k][finalJ].setIcon(null);
+                            if (grid[k][finalJ].getSprite() == SPRITES[0]) {
+                                grid[k][finalJ].setSprite(null);
                                 break;
                             }
                         }
@@ -136,9 +136,9 @@ public class ConnectFour extends GameScene {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {
                 if (board[i][j] >= 0) {
-                    grid[i][j].setIcon((SPRITES[board[i][j]]));
+                    grid[i][j].setSprite((SPRITES[board[i][j]]));
                 } else {
-                    grid[i][j].setIcon(null);
+                    grid[i][j].setSprite(null);
                 }
             }
         }

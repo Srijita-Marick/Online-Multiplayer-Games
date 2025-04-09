@@ -271,6 +271,12 @@ public class CreateAccountScene extends Scene {
             return false;
         }
 
+        if (!client.userRegister(emailField.getText(), password, usernameField.getText(), confirmPassword)) {
+            // TODO add error
+            showError("userRegister fail");
+            return false;
+        }
+
         return true;
     }
 

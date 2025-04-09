@@ -39,8 +39,6 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                //int x = (getParent().getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
-                //int y = (getParent().getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
                 g.drawImage(backgroundImage.getImage(), 0, 0, getParent().getWidth(), getParent().getHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
@@ -172,33 +170,6 @@ public class LoginScene extends Scene {
 //        divUserInfoPanel.add(createAccountButton);
 
 
-
-        createAccountButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-//                loginPanel.setVisible(false);
-//                new CreateAccountScene();
-                showScene(App.CREATE_ACCOUNT);
-            }
-        });
-
-        submitButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                final String uname = usernameField.getText();
-                char[] pword = passwordField.getPassword();
-                final String password = String.valueOf(pword);
-
-                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
-//                loginPanel.setVisible(false);
-//                new GameLibraryScene();
-                showScene(App.GAME_LIBRARY);
-
-            }
-        });
-
-
         divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
         divLoginPanel.add(divUserInfoPanel);
         loginPanel.add(divLoginPanel);
@@ -208,6 +179,7 @@ public class LoginScene extends Scene {
 //        window.setVisible(true);
         loginPanel.revalidate();
         loginPanel.repaint();
+        setupListeners();
     }
 
     @Override
@@ -220,10 +192,28 @@ public class LoginScene extends Scene {
 
     @Override
     protected void setupListeners() {
-        /*
-        TODO: optional?
-        to make code neater
-         */
+        createAccountButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.CREATE_ACCOUNT);
+            }
+        });
+
+        submitButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                final String uname = usernameField.getText();
+                char[] pword = passwordField.getPassword();
+                final String password = String.valueOf(pword);
+
+                if (client.userLogin(uname, password)) {
+                    showScene(App.GAME_LIBRARY);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Login Failed", null, JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        });
     }
 
     @Override

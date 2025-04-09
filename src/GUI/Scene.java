@@ -1,10 +1,8 @@
 package GUI;
 
-import match_making.Game;
 import networking.Client;
 
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.ActionEvent;

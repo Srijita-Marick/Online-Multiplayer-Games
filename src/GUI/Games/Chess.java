@@ -225,7 +225,6 @@ public class Chess extends GameScene {
      * @param j X location of click
      */
     private void pieceClick(int i, int j) {
-        promotePawnScreen();
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
                 client.movePiece(tappedXY[0], tappedXY[1], i, j);

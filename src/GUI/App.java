@@ -89,13 +89,6 @@ public class App extends JFrame {
     public App() {
         super(TITLE);
         /*
-        Initializing graphical stuff.
-         */
-        SCENES = new CardLayout();
-        initAppDefaults();
-        initScenes();
-        setVisible(true);
-        /*
         Connecting to server.
 
         If you would like the server to leave you alone while testing,
@@ -120,7 +113,7 @@ public class App extends JFrame {
                                 "Unable to connect to server. Would you like to retry?",
                                 "Error",
                                 JOptionPane.YES_NO_OPTION)
-                        != JOptionPane.YES_OPTION
+                                != JOptionPane.YES_OPTION
                 ) {
                     throw new RuntimeException("User gave up on the server :(");
                 };
@@ -129,6 +122,13 @@ public class App extends JFrame {
         /*
         End of code for connecting to server.
          */
+        /*
+        Initializing graphical stuff.
+         */
+        SCENES = new CardLayout();
+        initAppDefaults();
+        initScenes();
+        setVisible(true);
     }
 
     /**

@@ -228,7 +228,7 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void exceptionOccurred(ServerExceptionEvent e) {
-                addMessage(e.getExceptionMessage(), Color.RED);
+                addMessage("<" + e.getExceptionMessage() + ">\n", Color.RED);
             }
         });
     }
