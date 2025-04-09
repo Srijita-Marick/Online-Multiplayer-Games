@@ -37,6 +37,7 @@ public class ProfileCommunityTab {
      * @return whether it was successful
      */
     public boolean sendFriendRequest(int senderID, int receiverID){
+        System.out.println(senderID+" wants to be friends with "+receiverID);
         if (usersValid(senderID,receiverID)){
             boolean receiverBlocked = isOnList(profileDatabaseManager.getHasBlocked(receiverID),senderID);
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
@@ -137,17 +138,22 @@ public class ProfileCommunityTab {
      */
 
     public boolean blockUser(int playerID, int blockedID){
+        if (usersValid(playerID,blockedID)){
+
+        }
+
         if (usersValid(playerID,blockedID)) {
             int[] blockedList = profileDatabaseManager.getHasBlocked(playerID);
             for (int i = 0; i < blockedList.length; i++) {
                 if (blockedList[i] == blockedID){
                     return false;
                 } else {
-                    profileDatabaseManager.addBlockedBy(blockedID, playerID);
-                    profileDatabaseManager.addHasBlocked(playerID, blockedID);
+
                     removeFriend(playerID,blockedID);
                     declineFriendRequest(playerID,blockedID);
                     declineFriendRequest(blockedID,playerID);
+                    profileDatabaseManager.addBlockedBy(blockedID, playerID);
+                    profileDatabaseManager.addHasBlocked(playerID, blockedID);
                     return true;
                 }
             }

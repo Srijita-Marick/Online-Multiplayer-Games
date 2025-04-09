@@ -1,5 +1,6 @@
 package profile;
 
+import game.tic_tac_toe.pieces.O;
 import networking.ProfileDatabaseManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,7 +29,7 @@ class ProfileCommunityTabTest {
             @Override
             public String getPlayerUsername(int playerID){
                 return switch (playerID) {
-                    case 1 -> "CoralReef";
+                    case 22 -> "CoralReef";
                     case 2 -> "OceanWhisperer";
                     case 3 -> "TideSurfer";
                     case 4 -> "DeepBlueWave";
@@ -49,13 +50,13 @@ class ProfileCommunityTabTest {
             @Override
             public int addFriend(int playerID, int friendID) {
                 getProfileByID(playerID).addFriend(friendID);
-                return 1;
+                return 11;
             }
 
             @Override
             public int removeFriend(int playerID, int friendID) {
                 getProfileByID(playerID).removeFriend(friendID);
-                return 1;
+                return 11;
             }
 
             @Override
@@ -90,25 +91,25 @@ class ProfileCommunityTabTest {
             @Override
             public int addHasBlocked(int playerID, int blockedID) {
                 getProfileByID(playerID).addBlocked(blockedID);
-                return 1;
+                return 11;
             }
 
             @Override
             public int removeHasBlocked(int playerID, int blockedID) {
                 getProfileByID(playerID).removeBlocked(blockedID);
-                return 1;
+                return 11;
             }
 
             @Override
             public int addBlockedBy(int playerID, int blockerID){
                 getProfileByID(playerID).addBlocker(blockerID);
-                return 1;
+                return 11;
             }
 
             @Override
             public int removeBlockedBy(int playerID, int blockerID){
                 getProfileByID(playerID).removeBlocker(blockerID);
-                return 1;
+                return 11;
             }
 
             @Override
@@ -122,33 +123,32 @@ class ProfileCommunityTabTest {
             @Override
             public int addRequest(int playerID1, int playerID2) {
                 getProfileByID(playerID1).addFriendRequest(playerID2);
-                return 1;
+                return 11;
             }
 
             @Override
             public int removeFriendRequest(int playerID1, int playerID2){
                 getProfileByID(playerID1).removeFriendRequest(playerID2);
-                return 1;
+                return 11;
             }
 
             @Override
             public int addNotification(int playerID, String notification){
-                return 1;
+                return 11;
             }
 
             @Override
             public int removeNotification(int playerID, String notification){
-                return 1;
+                return 11;
             }
         };
         profileCommunityTab = new ProfileCommunityTab(db);
-        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
+        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(Arrays.asList(4,5)), new ArrayList<Integer>(), db);
         OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
         SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-        PenguinDude6 = new Profile("WiseGirl",5,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-
+        PenguinDude6 = new Profile("WiseGirl",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
     }
 
     private Profile getProfileByID(int id){
@@ -165,9 +165,30 @@ class ProfileCommunityTabTest {
 
     @AfterEach
     void tearDown() {
+        CoralReef1 = null;
+        OceanWhisperer2 = null;
+        TideSurfer3 = null;
+        DeepBlueWave4 = null;
+        SeaweedBrain5 = null;
+        PenguinDude6 = null;
     }
 
 
+    @Test
+    void testTest(){
+        ArrayList<Profile> profiles = new ArrayList<>();
+        profiles.add(CoralReef1); profiles.add(OceanWhisperer2); profiles.add(TideSurfer3); profiles.add(DeepBlueWave4); profiles.add(SeaweedBrain5); profiles.add(PenguinDude6);
+        for (Profile profile: profiles){
+            System.out.println("--");
+            System.out.println(profile.getUsername());
+            System.out.println("Friends: "+Arrays.toString(profile.getFriendIDs()));
+            System.out.println("Requests: "+Arrays.toString(profile.getFriendRequests()));
+            System.out.println("Blocked: "+Arrays.toString(profile.getBlockedIDs()));
+            System.out.println("Blockers: "+Arrays.toString(profile.getBlockerIDs()));
+        }
+
+
+    }
     /**
      * This tests the case where a friend request is sent successfully.
      */

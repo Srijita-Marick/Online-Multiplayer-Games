@@ -221,7 +221,7 @@ public class Profile {
     }
 
     public  int[] getBlockedIDs(){
-        if (blockerIDs.isEmpty()){
+        if (blockedIDs.isEmpty()){
             return new int[]{};
         }
         int[] result = new int[blockedIDs.size()];
