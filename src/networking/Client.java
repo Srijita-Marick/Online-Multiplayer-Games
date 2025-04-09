@@ -301,9 +301,9 @@ public class Client {
      * Get the avatar of the current player.
      * @return The name of the avatar in the standard set of avatars.
      */
-    public String getAvatar() {
+    public int getAvatar() {
         sendMessage(new GetAvatar());
-        return (String) ((ObjectResponse) getResponse()).data();
+        return (int) ((ObjectResponse) getResponse()).data();
     }
 
     /**

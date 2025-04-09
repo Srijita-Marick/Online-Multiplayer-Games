@@ -165,10 +165,6 @@ public class PlatformServerManager extends AbstractNetworkManager {
     protected boolean requestMatch(int playerID, Game game) {
         var controller = matchMaker.findMatch(playerID, game);
         if (controller == null) {
-            ClientHandler handler = loggedInClients.get(playerID);
-            if (handler != null) {
-                handler.sendMessage("No match found.");
-            }
             return false;
         }
         var clients = new ArrayList<ClientHandler>();
