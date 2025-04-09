@@ -16,6 +16,8 @@ import javax.swing.border.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class LeaderboardScene extends Scene {
 
@@ -45,6 +47,7 @@ public class LeaderboardScene extends Scene {
     // Font
     private final Font FONT = new Font("Monospaced", Font.PLAIN, 16);
 
+    private Timer timer;
     private Leaderboard leaderboard;
 
     private String selectedGame;
@@ -251,35 +254,49 @@ public class LeaderboardScene extends Scene {
 
         footerPanel.add(sortButton);
 
-        JButton startGameButton = createPixelStyledButton("Start Game", POSITIVE_BUTTON_COLOR);
-        startGameButton.setFont(FONT);
-        startGameButton.addActionListener(e -> {
-            showScene(App.LOADING);
-            boolean foundGame = false;
-            while (!foundGame) {
-                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-                if (!foundGame) {
-                    if (
-                            JOptionPane.showConfirmDialog(
-                                    this,
-                                    "Unable to find a game. Would you like to retry?",
-                                    "OMG! (Online Multiplayer (Board) Games!)",
-                                    JOptionPane.YES_NO_OPTION)
-                                    != JOptionPane.YES_OPTION
-                    ) {
-                        break;
-                    }
-                }
-            }
-            if (foundGame) {
-                ListOfGames.getGame(getApp(), selectedGame, client);
-                showScene(selectedGame);
-            } else {
-                launchLeaderboard(selectedGame);
-            }
+        JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
+        joinQueueButton.setFont(FONT);
+        joinQueueButton.addActionListener(e -> {
+            timer = new Timer();
+            TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
+            timer.schedule(task, 0, 5000);
+//            showScene(App.LOADING);
+//            boolean foundGame = false;
+//            while (!foundGame) {
+//                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
+//                if (!foundGame) {
+//                    if (
+//                            JOptionPane.showConfirmDialog(
+//                                    this,
+//                                    "Unable to find a game. Would you like to retry?",
+//                                    "OMG! (Online Multiplayer (Board) Games!)",
+//                                    JOptionPane.YES_NO_OPTION)
+//                                    != JOptionPane.YES_OPTION
+//                    ) {
+//                        break;
+//                    }
+//                }
+//            }
+//            if (foundGame) {
+//                ListOfGames.getGame(getApp(), selectedGame, client);
+//                showScene(selectedGame);
+//            } else {
+//                launchLeaderboard(selectedGame);
+//            }
         });
 
-        footerPanel.add(startGameButton);
+        footerPanel.add(joinQueueButton);
+
+        JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
+        leaveQueueButton.setFont(FONT);
+        leaveQueueButton.addActionListener(e -> {
+            timer.cancel();
+            timer.purge();
+            client.leaveQueue(Game.valueOf(selectedGame));
+        });
+
+        footerPanel.add(leaveQueueButton);
+
         return footerPanel;
     }
 
