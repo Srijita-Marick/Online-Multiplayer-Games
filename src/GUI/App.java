@@ -178,7 +178,7 @@ public class App extends JFrame {
         add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
         add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
-        add(new LoadingScene(CLIENT), LOADING);
+//        add(new LoadingScene(CLIENT), LOADING);
 
         showScene(LOGIN);
     }

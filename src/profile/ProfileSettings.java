@@ -266,7 +266,7 @@ public class ProfileSettings {
      * @param newAvatar the new avatar value as a string
      * @return true if the avatar was updated successfully; false otherwise
      */
-    public boolean editAvatar(int userId, String newAvatar) {
+    public boolean editAvatar(int userId, int newAvatar) {
         int playerID;
         try {
             // Convert userId to an integer.
@@ -277,7 +277,7 @@ public class ProfileSettings {
         int avatar;
         try {
             // Convert the newAvatar string to an integer.
-            avatar = Integer.parseInt(newAvatar);
+            avatar = newAvatar;
         } catch (NumberFormatException e) {
             return false;
         }

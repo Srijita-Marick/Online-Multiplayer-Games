@@ -274,9 +274,9 @@ public class Client {
      * Get friend requests for the current player.
      * @return The list of friend request notifications.
      */
-    public ArrayList<Notification> getFriendRequests() {
+    public ArrayList<String> getFriendRequests() {
         sendMessage(new GetFriendRequests());
-        return (ArrayList<Notification>) ((ObjectResponse) getResponse()).data();
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -388,7 +388,7 @@ public class Client {
      * @param newAvatar New Avatar
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateAvatar(String newAvatar){
+    public boolean updateAvatar(int newAvatar){
         sendMessage(new UpdateAvatar(newAvatar));
         return ((BooleanResponse) getResponse()).bool();
     }
@@ -454,6 +454,14 @@ public class Client {
     public boolean acceptChallenge(MatchChallenge challenge) {
         sendMessage(new AcceptChallenge(challenge));
         return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * @return The list of all online players other than the current logged-in user.
+     */
+    public ArrayList<String> getOnlinePLayers() {
+        sendMessage(new RequestOnlinePlayers());
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**

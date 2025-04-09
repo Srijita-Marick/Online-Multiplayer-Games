@@ -192,14 +192,9 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateAvatar m:
-                        String newAvatar = m.newAvatar();
-
-                        if (newAvatar != null && !newAvatar.trim().isEmpty()) {
-                            boolean updateSuccess = updateAvatar(newAvatar);
-                            sendMessage(new BooleanResponse(updateSuccess));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
-                        }
+                        int newAvatar = m.newAvatar();
+                        boolean updateSuccess = updateAvatar(newAvatar);
+                        sendMessage(new BooleanResponse(updateSuccess));
                         break;
 
                     case RequestLeaderboard m:
@@ -495,7 +490,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    private boolean updateAvatar(String newAvatar) {
+    private boolean updateAvatar(int newAvatar) {
         return profileSettings.editAvatar(clientID, newAvatar);
     }
 

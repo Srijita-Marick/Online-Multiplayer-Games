@@ -72,7 +72,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditAvatarValid() {
-        String validAvatar = "3";
+        int validAvatar = 3;
 
         boolean result = profileSettings.editAvatar(testPlayerId, validAvatar);
         assertTrue(result, "editAvatar should return true for a valid avatar update");
@@ -83,7 +83,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditAvatarInvalid() {
-        String invalidAvatar = "10";
+        int invalidAvatar = 10;
 
         boolean result = profileSettings.editAvatar(testPlayerId, invalidAvatar);
         assertFalse(result, "editAvatar should return false when the avatar number is invalid");
