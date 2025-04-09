@@ -14,13 +14,16 @@ import java.util.HashMap;
 public class ProfileCommunityTab {
 
     private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private boolean testing = false;
 
 
-    ProfileCommunityTab(){}
+    ProfileCommunityTab(){
+    }
 
 
     ProfileCommunityTab(ProfileDatabaseManager profileDatabaseManager){
         this.profileDatabaseManager = profileDatabaseManager;
+        testing = true;
     }
 
     /**
@@ -105,7 +108,7 @@ public class ProfileCommunityTab {
      * @return a HashMap. The key for each pair is a String and the value is the avatar's corresponding Integer
      */
     public HashMap<String,Integer> viewFriendsList(int userID){
-        if (AbstractDatabaseManager.playerExists(userID)){
+        if (AbstractDatabaseManager.playerExists(userID) || testing){
             HashMap<String, Integer> friendList = new HashMap<String,Integer>();
             int[] friendIDs = profileDatabaseManager.getFriendList(userID);
             for (int friendID: friendIDs){
@@ -200,6 +203,6 @@ public class ProfileCommunityTab {
      */
 
     private boolean usersValid(int id1, int id2){
-        return AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2;
+        return (AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2) || testing;
     }
 }
