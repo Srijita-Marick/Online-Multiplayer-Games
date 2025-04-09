@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
@@ -35,8 +36,11 @@ public class ProfileHomepageScene extends Scene {
 
     private JFrame avatarSelectWindow;
 
+    private ArrayList<String> avatarsNames = new ArrayList<>();
+
     public ProfileHomepageScene(Client client) {
         super(client);
+        initAvatars();
         initializeComponents();
         setupListeners();
     }
@@ -131,15 +135,28 @@ public class ProfileHomepageScene extends Scene {
 
     }
 
+    private void initAvatars() {
+        avatarsNames.add("GreenSnorkelAvatar");
+        avatarsNames.add("BlueSnorkelAvatar");
+        avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("AaaaaCat");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+    }
+
     /**
      * Assigns images to components.
      */
     @Override
-    protected void assignImages() {
+    public void assignImages() {
         try {
             addMenuButtonImages();
             // TODO set avatar from client
-            avatarButton.setIcon(getButtonImage("avatars/GreenSnorkelAvatar.png", avatarButton.getWidth(), avatarButton.getHeight()));
+            avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -213,7 +230,7 @@ public class ProfileHomepageScene extends Scene {
                     avatarSelectWindow.dispose();
                 }
                 setupAvatarSelectWindow();
-                new AvatarSelectScene(avatarSelectWindow, client);
+                new AvatarSelectScene(avatarSelectWindow, client, avatarsNames);
             }
         });
     }

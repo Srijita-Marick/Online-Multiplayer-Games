@@ -16,23 +16,13 @@ import java.util.ArrayList;
 public class AvatarSelectScene extends Scene {
     private JPanel avatarsPanel = new JPanel();
     private JScrollPane avatarsScrollPane = new JScrollPane();
-    private ArrayList<String> avatarsNames = new ArrayList<>();
-
     private JFrame avatarSelectFrame;
+    private ArrayList<String> avatarsNames;
 
-    public AvatarSelectScene(JFrame frame, Client client) {
+    public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames) {
         super(client);
-        avatarsNames.add("GreenSnorkelAvatar");
-        avatarsNames.add("BlueSnorkelAvatar");
-        avatarsNames.add("FishAvatarTest");
-        avatarsNames.add("AaaaaCat");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
 
+        this.avatarsNames = avatarsNames;
         avatarSelectFrame = frame;
         avatarSelectFrame.add(this);
 
@@ -114,6 +104,7 @@ public class AvatarSelectScene extends Scene {
                 public void actionPerformed(ActionEvent e) {
                     // Assign to numbers for client
                     client.updateAvatar(finalI);
+                    // TODO update avatar
                 }
             });
             i++;
