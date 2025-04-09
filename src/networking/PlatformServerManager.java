@@ -137,6 +137,17 @@ public class PlatformServerManager extends AbstractNetworkManager {
     }
 
     /**
+     * @return Get the list of logged-in user's usernames.
+     */
+    protected ArrayList<String> getOnlineUsers() {
+        var result = new ArrayList<String>();
+        for (int otherUserID : loggedInClients.keySet()) {
+            result.add(profileDb.getPlayerUsername(otherUserID));
+        }
+        return result;
+    }
+
+    /**
      * Removes a client handler from the logged in clients list.
      * @param clientID the client's ID.
      */

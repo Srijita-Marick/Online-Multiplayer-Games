@@ -4,5 +4,5 @@ import profile.Notification;
 
 import java.io.Serializable;
 
-public record AcceptFriendRequest(Notification notification) implements Serializable {
+public record AcceptFriendRequest(String sender) implements Serializable {
 }
