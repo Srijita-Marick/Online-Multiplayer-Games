@@ -326,8 +326,13 @@ public class ClientHandler implements Runnable {
                         String loginPassword = m.password();
 
                         if (loginUsername != null && loginPassword != null) {
-                            boolean loginSuccess = userLogin(loginUsername, loginPassword);
-                            sendMessage(new BooleanResponse(loginSuccess));
+                            try{
+                                boolean loginSuccess = userLogin(loginUsername, loginPassword);
+                                sendMessage(new BooleanResponse(loginSuccess));
+                            }
+                            catch(Exception e){
+                                sendMessage(new ExceptionResponse(e.getMessage()));
+                            }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
