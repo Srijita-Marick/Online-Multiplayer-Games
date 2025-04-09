@@ -294,10 +294,4 @@ public class UserAuthentication {
     /*
     *Method reset and test on private static attributes/methods
      */
-    static void resetForTesting() {
-        loginAttempts = new HashMap<>();
-        timeoutTracker = new HashMap<>();
-        verificationCodes = new HashMap<>();
-        profileDatabaseManager = null; // Reset to null; test will reassign
-    }
 }

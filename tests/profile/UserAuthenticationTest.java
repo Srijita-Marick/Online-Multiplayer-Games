@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 
@@ -27,13 +28,13 @@ class UserAuthenticationTest {
     String email, user, password, confirmPass;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws NoSuchFieldException, IllegalAccessException {
         MockitoAnnotations.openMocks(this);
-        // Reset static fields for isolation
-        UserAuthentication.loginAttempts = new HashMap<>();
-        UserAuthentication.timeoutTracker = new HashMap<>();
-        UserAuthentication.verificationCodes = new HashMap<>();
-        UserAuthentication.profileDatabaseManager = profileDatabaseManager;
+        // Reset fields using reflection
+        resetField("loginAttempts", new HashMap<String, Integer>());
+        resetField("timeoutTracker", new HashMap<String, LocalDateTime>());
+        resetField("verificationCodes", new HashMap<String, String>());
+        setField("profileDatabaseManager", profileDatabaseManager); // Inject mock
         email = "user23@email.com";
         user = "user23";
         password = "GoodP4ssword!";
@@ -48,7 +49,6 @@ class UserAuthenticationTest {
         confirmPass = null;
     }
 
-    // login Tests
     @Test
     void loginSuccessTest() throws Exception {
         int userId = 1;
@@ -86,14 +86,16 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void loginTimeoutActiveTest() {
-        UserAuthentication.timeoutTracker.put(user, LocalDateTime.now().plusMinutes(10));
+    void loginTimeoutActiveTest() throws NoSuchFieldException, IllegalAccessException {
+        HashMap<String, LocalDateTime> timeoutTracker = getFieldValue("timeoutTracker");
+        timeoutTracker.put(user, LocalDateTime.now().plusMinutes(10));
         assertFalse(UserAuthentication.login(user, password), "Login fails when account is timed out");
     }
 
     @Test
     void loginTimeoutExpiredTest() throws Exception {
-        UserAuthentication.timeoutTracker.put(user, LocalDateTime.now().minusMinutes(20));
+        HashMap<String, LocalDateTime> timeoutTracker = getFieldValue("timeoutTracker");
+        timeoutTracker.put(user, LocalDateTime.now().minusMinutes(20));
         int userId = 1;
         when(profileDatabaseManager.getPlayerIDFromUsername(user)).thenReturn(userId);
         when(profileDatabaseManager.playerExists(userId)).thenReturn(true);
@@ -120,18 +122,19 @@ class UserAuthenticationTest {
         assertFalse(UserAuthentication.login(user, password), "Login fails when exception is thrown");
     }
 
-    // verify2FA Tests
     @Test
-    void verify2FASuccessTest() {
+    void verify2FASuccessTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
-        UserAuthentication.verificationCodes.put(user, code);
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, code);
         assertTrue(UserAuthentication.verify2FA(user, code), "2FA succeeds with correct code");
     }
 
     @Test
-    void verify2FAFailTest() {
+    void verify2FAFailTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
-        UserAuthentication.verificationCodes.put(user, "654321");
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, "654321");
         assertFalse(UserAuthentication.verify2FA(user, code), "2FA fails with incorrect code");
     }
 
@@ -146,7 +149,6 @@ class UserAuthenticationTest {
         assertFalse(UserAuthentication.verify2FA(user, null), "2FA fails with null code");
     }
 
-    // signup Tests
     @Test
     void signupInvalidCharacterUserTest() {
         String badUser = "user~";
@@ -215,8 +217,8 @@ class UserAuthenticationTest {
     void signupUserExistsTest() throws Exception {
         when(EmailManager.validateEmail(email)).thenReturn(true);
         when(PasswordManager.checkPasswordStrength(password)).thenReturn(true);
-        when(AbstractDatabaseManager.getAllUsernames()).thenReturn(new String[]{user});
-        when(AbstractDatabaseManager.getAllEmails()).thenReturn(new String[]{});
+        when(profileDatabaseManager.getAllUsernames()).thenReturn(new String[]{user});
+        when(profileDatabaseManager.getAllEmails()).thenReturn(new String[]{});
 
         Exception thrown = assertThrows(
                 Exception.class,
@@ -229,8 +231,8 @@ class UserAuthenticationTest {
     void signupEmailExistsTest() throws Exception {
         when(EmailManager.validateEmail(email)).thenReturn(true);
         when(PasswordManager.checkPasswordStrength(password)).thenReturn(true);
-        when(AbstractDatabaseManager.getAllUsernames()).thenReturn(new String[]{});
-        when(AbstractDatabaseManager.getAllEmails()).thenReturn(new String[]{email});
+        when(profileDatabaseManager.getAllUsernames()).thenReturn(new String[]{});
+        when(profileDatabaseManager.getAllEmails()).thenReturn(new String[]{email});
 
         Exception thrown = assertThrows(
                 Exception.class,
@@ -264,17 +266,17 @@ class UserAuthenticationTest {
     void signupSuccessTest() throws Exception {
         when(EmailManager.validateEmail(email)).thenReturn(true);
         when(PasswordManager.checkPasswordStrength(password)).thenReturn(true);
-        when(AbstractDatabaseManager.getAllUsernames()).thenReturn(new String[]{});
-        when(AbstractDatabaseManager.getAllEmails()).thenReturn(new String[]{});
+        when(profileDatabaseManager.getAllUsernames()).thenReturn(new String[]{});
+        when(profileDatabaseManager.getAllEmails()).thenReturn(new String[]{});
 
         assertTrue(UserAuthentication.signup(email, password, user, confirmPass), "Signup is successful");
     }
 
-    // verifySignup Tests
     @Test
-    void verifySignupSuccessTest() {
+    void verifySignupSuccessTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
-        UserAuthentication.verificationCodes.put(user, code);
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, code);
         when(PasswordManager.createSalt()).thenReturn("salt");
         when(PasswordManager.hashPassword(password, "salt")).thenReturn("hashedPass");
 
@@ -282,12 +284,12 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void verifySignupFailTest() {
-        UserAuthentication.verificationCodes.put(user, "123456");
+    void verifySignupFailTest() throws NoSuchFieldException, IllegalAccessException {
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, "123456");
         assertFalse(UserAuthentication.verifySignup("wrongCode", user, password, email), "Signup verification fails with wrong code");
     }
 
-    // contains Test
     @Test
     void containsTest() {
         String[] list = new String[]{"in", "over", "under"};
@@ -298,7 +300,6 @@ class UserAuthenticationTest {
         assertFalse(UserAuthentication.contains(list, out), "List does not contain String argument");
     }
 
-    // forgotPassword Tests
     @Test
     void forgotPasswordSuccessTest() {
         int userId = 1;
@@ -317,15 +318,15 @@ class UserAuthenticationTest {
         assertFalse(UserAuthentication.forgotPassword(invalidUserId), "Forgot password fails for non-existent user");
     }
 
-    // resetPassword Tests
     @Test
-    void resetPasswordSuccessTest() {
+    void resetPasswordSuccessTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
         int userId = 1;
         when(profileDatabaseManager.getPlayerIDFromUsername(user)).thenReturn(userId);
         when(profileDatabaseManager.playerExists(userId)).thenReturn(true);
         when(profileDatabaseManager.getPlayerUsername(userId)).thenReturn(user);
-        UserAuthentication.verificationCodes.put(user, code);
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, code);
         when(PasswordManager.checkPasswordStrength("NewP4ssword!")).thenReturn(true);
         when(PasswordManager.createSalt()).thenReturn("newSalt");
         when(PasswordManager.hashPassword("NewP4ssword!", "newSalt")).thenReturn("newHashedPass");
@@ -334,12 +335,13 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void resetPasswordInvalidCodeTest() {
+    void resetPasswordInvalidCodeTest() throws NoSuchFieldException, IllegalAccessException {
         int userId = 1;
         when(profileDatabaseManager.getPlayerIDFromUsername(user)).thenReturn(userId);
         when(profileDatabaseManager.playerExists(userId)).thenReturn(true);
         when(profileDatabaseManager.getPlayerUsername(userId)).thenReturn(user);
-        UserAuthentication.verificationCodes.put(user, "123456");
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, "123456");
 
         assertFalse(UserAuthentication.resetPassword(user, "wrongCode", "NewP4ssword!"), "Password reset fails with invalid code");
     }
@@ -354,25 +356,52 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void resetPasswordWeakPasswordTest() {
+    void resetPasswordWeakPasswordTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
         int userId = 1;
         when(profileDatabaseManager.getPlayerIDFromUsername(user)).thenReturn(userId);
         when(profileDatabaseManager.playerExists(userId)).thenReturn(true);
         when(profileDatabaseManager.getPlayerUsername(userId)).thenReturn(user);
-        UserAuthentication.verificationCodes.put(user, code);
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, code);
         when(PasswordManager.checkPasswordStrength("weak")).thenReturn(false);
 
         assertFalse(UserAuthentication.resetPassword(user, code, "weak"), "Password reset fails with weak password");
     }
 
     @Test
-    void resetPasswordNullInputsTest() {
+    void resetPasswordNullInputsTest() throws NoSuchFieldException, IllegalAccessException {
         String code = "123456";
-        UserAuthentication.verificationCodes.put(user, code);
+        HashMap<String, String> verificationCodes = getFieldValue("verificationCodes");
+        verificationCodes.put(user, code);
 
         assertFalse(UserAuthentication.resetPassword(null, code, "NewP4ssword!"), "Password reset fails with null username");
         assertFalse(UserAuthentication.resetPassword(user, null, "NewP4ssword!"), "Password reset fails with null code");
         assertFalse(UserAuthentication.resetPassword(user, code, null), "Password reset fails with null password");
+    }
+
+    // Reflection helper methods
+    private void resetField(String fieldName, Object value) throws NoSuchFieldException, IllegalAccessException {
+        Field field = UserAuthentication.class.getDeclaredField(fieldName);
+        field.setAccessible(true);
+        Field modifiersField = Field.class.getDeclaredField("modifiers");
+        modifiersField.setAccessible(true);
+        modifiersField.setInt(field, field.getModifiers() & ~java.lang.reflect.Modifier.FINAL);
+        field.set(null, value);
+    }
+
+    private void setField(String fieldName, Object value) throws NoSuchFieldException, IllegalAccessException {
+        Field field = UserAuthentication.class.getDeclaredField(fieldName);
+        field.setAccessible(true);
+        Field modifiersField = Field.class.getDeclaredField("modifiers");
+        modifiersField.setAccessible(true);
+        modifiersField.setInt(field, field.getModifiers() & ~java.lang.reflect.Modifier.FINAL);
+        field.set(null, value);
+    }
+
+    private <T> T getFieldValue(String fieldName) throws NoSuchFieldException, IllegalAccessException {
+        Field field = UserAuthentication.class.getDeclaredField(fieldName);
+        field.setAccessible(true);
+        return (T) field.get(null);
     }
 }
