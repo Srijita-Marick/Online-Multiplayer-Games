@@ -30,12 +30,12 @@ public class ChessModel extends GameModel {
     }
     protected void initializePieces() {
         int count = 0;
-        for (int row = 0; row < COLUMNS; row++) {
+        for (int col = 0; col < COLUMNS; col++) {
             // Initialize pawns for both teams at their respective starting positions
-            blackPieceArray[count] = new Pawn(1, row, TEAM_2);
-            setPieceAt(1, row, blackPieceArray[count]);
-            whitePieceArray[count] = new Pawn(6, row, TEAM_1);
-            setPieceAt(6, row, whitePieceArray[count]);
+            blackPieceArray[count] = new Pawn(1, col, TEAM_2);
+            setPieceAt(1, col, blackPieceArray[count]);
+            whitePieceArray[count] = new Pawn(6, col, TEAM_1);
+            setPieceAt(6, col, whitePieceArray[count]);
             count++;
         }
         // Initialize the Rooks for both teams
