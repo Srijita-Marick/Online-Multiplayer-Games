@@ -44,46 +44,62 @@ public class ChessModel extends GameModel {
         // Initialize the Rooks for both teams
         Rook wRook = new Rook(7, 0, TEAM_1);
         whitePieceArray[count] = wRook;
+        setPieceAt(7,0,wRook);
         Rook bRook = new Rook(0, 0, TEAM_2);
         blackPieceArray[count] = bRook;
+        setPieceAt(0,0,bRook);
         count++;
         Rook wRook2 = new Rook(7, 7, TEAM_1);
         whitePieceArray[count] = wRook2;
+        setPieceAt(7,7,wRook2);
         Rook bRook2 = new Rook(0, 7, TEAM_2);
         blackPieceArray[count] = bRook2;
+        setPieceAt(0,7,bRook2);
         count++;
         // Initialize the Knight for both teams
         Knight wKnight = new Knight(7, 1, TEAM_1);
         whitePieceArray[count] = wKnight;
+        setPieceAt(7,1,wKnight);
         Knight bKnight = new Knight(0, 1, TEAM_2);
         blackPieceArray[count] = bKnight;
+        setPieceAt(0,1,bKnight);
         count++;
         Knight wKnight2 = new Knight(7, 6, TEAM_1);
+        setPieceAt(7,6,wKnight2);
         whitePieceArray[count] = wKnight2;
         Knight bKnight2 = new Knight(0, 6, TEAM_2);
+        setPieceAt(0,6,bKnight2);
         blackPieceArray[count] = bKnight2;
         count++;
         // Initialize the bishops for both teams
         Bishop wBishop = new Bishop(7, 2, TEAM_1);
+        setPieceAt(7,2,wBishop);
         whitePieceArray[count] = wBishop;
         Bishop bBishop = new Bishop(0, 2, TEAM_2);
+        setPieceAt(0,2,bBishop);
         blackPieceArray[count] = bBishop;
         count++;
         Bishop wBishop2 = new Bishop(7, 5, TEAM_1);
+        setPieceAt(7,5,wBishop2);
         whitePieceArray[count] = wBishop2;
         Bishop bBishop2 = new Bishop(0, 5, TEAM_2);
+        setPieceAt(0,5,bBishop2);
         blackPieceArray[count] = bBishop2;
         count++;
         // Initialize the Queens for both teams
         Queen wQueen = new Queen(7, 3, TEAM_1);
+        setPieceAt(7,3,wQueen);
         whitePieceArray[count] = wQueen;
         Queen bQueen = new Queen(0, 3, TEAM_2);
+        setPieceAt(0,3,bQueen);
         blackPieceArray[count] = bQueen;
         count++;
         // Initialize the Kings for both teams
         King wKing = new King(7, 4, TEAM_1);
+        setPieceAt(7,4,wKing);
         whitePieceArray[count] = wKing;
         King bKing = new King(0, 4, TEAM_2);
+        setPieceAt(0,4,bKing);
         blackPieceArray[count] = bKing;
     }
     // TODO Maybe this should be a boolean since what if a move fails?
