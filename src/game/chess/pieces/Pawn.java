@@ -5,14 +5,15 @@ import game.Piece;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 import game.chess.ChessServerController;
+import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
 
 public class Pawn extends ChessPiece {
     private boolean awaitingPromotion = false;   //awaiting promotion boolean to help determine when the game needs to wait for it to occur before proceeding
 
-    public Pawn(int x, int y, char symbol, long ownerID) {
-        super(x, y, symbol, ownerID);
+    public Pawn(int x, int y, long ownerID) {
+        super(x, y, (ownerID == TEAM_1) ? PAWN_SOLID : PAWN_HOLLOW, ownerID);
     }
 
     public boolean isFirstMove() {
@@ -130,21 +131,21 @@ public class Pawn extends ChessPiece {
     }
 
     //choose which piece they want
-    private ChessPiece choosePromotionPiece(ChessPiece chosenPiece){
+    private ChessPiece choosePromotionPiece(PromotePawn.Promotion promotion){
         //promotion is now handled according to which piece the gui gives
         //choose a piece
-        return switch (chosenPiece) {
-            case Queen q -> new Queen(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
-            case Bishop b -> new Bishop(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
-            case Rook r -> new Rook(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
-            case Knight k-> new Knight(this.getRow(), this.getCol(), this.getSymbol(), this.getOwnerID());
+        return switch (promotion) {
+            case PromotePawn.Promotion.Queen -> new Queen(this.getRow(), this.getCol(), this.getOwnerID());
+            case PromotePawn.Promotion.Bishop -> new Bishop(this.getRow(), this.getCol(), this.getOwnerID());
+            case PromotePawn.Promotion.Rook -> new Rook(this.getRow(), this.getCol(), this.getOwnerID());
+            case PromotePawn.Promotion.Knight-> new Knight(this.getRow(), this.getCol(), this.getOwnerID());
             default -> throw new IllegalArgumentException("Invalid piece type for promotion");
         };
     }
-    public void promote(ChessModel model,int row,int col, ChessPiece chosenPiece){
+    public void promote(ChessModel model,int row,int col, PromotePawn.Promotion promotion) {
         //depending on what they want to promote to, call the helper method to choose a piece
         try{
-            ChessPiece promotionPiece = choosePromotionPiece(chosenPiece);
+            ChessPiece promotionPiece = choosePromotionPiece(promotion);
             model.setPieceAt(row,col, promotionPiece); //replace the piece
         }catch (Exception e){
             System.out.println("could not update piece"+e.getMessage());

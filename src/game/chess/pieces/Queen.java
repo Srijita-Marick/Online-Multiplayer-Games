@@ -3,8 +3,8 @@ import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 public class Queen extends ChessPiece {
-    public Queen(int x, int y, char symbol, long ownerID) {
-        super(x, y, symbol, ownerID);
+    public Queen(int x, int y, long ownerID) {
+        super(x, y, (ownerID == TEAM_1) ? QUEEN_SOLID : QUEEN_HOLLOW, ownerID);
     }
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {

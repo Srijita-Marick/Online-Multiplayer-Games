@@ -24,8 +24,8 @@ class ChessModelTest {
     @Test
     void castlingTest() {
         ChessModel model = new ChessModel();
-        Rook castle = new Rook(0,7,'W',ChessPiece.TEAM_1);
-        King king = new King(0,4,'W',ChessPiece.TEAM_1);
+        Rook castle = new Rook(0,7,ChessPiece.TEAM_1);
+        King king = new King(0,4,ChessPiece.TEAM_1);
         model.setPieceAt( 0,7, castle );
         model.setPieceAt( 0,4, king );
 

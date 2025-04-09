@@ -2,6 +2,7 @@ package game.chess;
 import game.GameModel;
 import game.Piece;
 import game.chess.pieces.*;
+import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
 
@@ -29,57 +30,57 @@ public class ChessModel extends GameModel {
     protected void initializePieces() {
         for (int count = 0; count < 8; count++) {
             for (int col = 0; col < COLUMNS; col++) {
-                Pawn pawn = new Pawn(1, col, 'B', TEAM_2);
+                Pawn pawn = new Pawn(1, col, TEAM_2);
                 blackPieceArray[count] = pawn;
-                Pawn pawn2 = new Pawn(6, col, 'W', TEAM_1);
+                Pawn pawn2 = new Pawn(6, col, TEAM_1);
                 whitePieceArray[count] = pawn;
             }
         }
         // Set the array index
         int count = 8;
         // Initialize the Rooks for both teams
-        Rook wRook = new Rook(7, 0, 'W', TEAM_1);
+        Rook wRook = new Rook(7, 0, TEAM_1);
         whitePieceArray[count] = wRook;
-        Rook bRook = new Rook(0, 0, 'B', TEAM_2);
+        Rook bRook = new Rook(0, 0, TEAM_2);
         blackPieceArray[count] = bRook;
         count++;
-        Rook wRook2 = new Rook(7, 7, 'W', TEAM_1);
+        Rook wRook2 = new Rook(7, 7, TEAM_1);
         whitePieceArray[count] = wRook2;
-        Rook bRook2 = new Rook(0, 7, 'B', TEAM_2);
+        Rook bRook2 = new Rook(0, 7, TEAM_2);
         blackPieceArray[count] = bRook2;
         count++;
         // Initialize the Knight for both teams
-        Knight wKnight = new Knight(7, 1, 'W', TEAM_1);
+        Knight wKnight = new Knight(7, 1, TEAM_1);
         whitePieceArray[count] = wKnight;
-        Knight bKnight = new Knight(0, 1, 'B', TEAM_2);
+        Knight bKnight = new Knight(0, 1, TEAM_2);
         blackPieceArray[count] = bKnight;
         count++;
-        Knight wKnight2 = new Knight(7, 6, 'W', TEAM_1);
+        Knight wKnight2 = new Knight(7, 6, TEAM_1);
         whitePieceArray[count] = wKnight2;
-        Knight bKnight2 = new Knight(0, 6, 'B', TEAM_2);
+        Knight bKnight2 = new Knight(0, 6, TEAM_2);
         blackPieceArray[count] = bKnight2;
         count++;
         // Initialize the bishops for both teams
-        Bishop wBishop = new Bishop(7, 2, 'W', TEAM_1);
+        Bishop wBishop = new Bishop(7, 2, TEAM_1);
         whitePieceArray[count] = wBishop;
-        Bishop bBishop = new Bishop(0, 2, 'B', TEAM_2);
+        Bishop bBishop = new Bishop(0, 2, TEAM_2);
         blackPieceArray[count] = bBishop;
         count++;
-        Bishop wBishop2 = new Bishop(7, 5, 'W', TEAM_1);
+        Bishop wBishop2 = new Bishop(7, 5, TEAM_1);
         whitePieceArray[count] = wBishop2;
-        Bishop bBishop2 = new Bishop(0, 5, 'B', TEAM_2);
+        Bishop bBishop2 = new Bishop(0, 5, TEAM_2);
         blackPieceArray[count] = bBishop2;
         count++;
         // Initialize the Queens for both teams
-        Queen wQueen = new Queen(7, 3, 'W', TEAM_1);
+        Queen wQueen = new Queen(7, 3, TEAM_1);
         whitePieceArray[count] = wQueen;
-        Queen bQueen = new Queen(0, 3, 'B', TEAM_2);
+        Queen bQueen = new Queen(0, 3, TEAM_2);
         blackPieceArray[count] = bQueen;
         count++;
         // Initialize the Kings for both teams
-        King wKing = new King(7, 4, 'W', TEAM_1);
+        King wKing = new King(7, 4, TEAM_1);
         whitePieceArray[count] = wKing;
-        King bKing = new King(0, 4, 'B', TEAM_2);
+        King bKing = new King(0, 4, TEAM_2);
         blackPieceArray[count] = bKing;
     }
     // TODO Maybe this should be a boolean since what if a move fails?
@@ -251,13 +252,13 @@ public class ChessModel extends GameModel {
     }
 
     //implement a  promotePawn that will handle promotion
-    public void promotePawn(Pawn pawn, int toRow, int toCol) {
-        if(pawn.isPromotionRow(toRow)){
-            ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
-            pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
+    public void promotePawn(int atRow, int atCol, PromotePawn.Promotion promotion) {
+        Pawn pawn = (Pawn) getPieceAt(atRow, atCol);
+        if(pawn.isPromotionRow(atRow)){
+            pawn.promote(this, atRow, atCol, promotion);//handle promotion
             // I should update the team array with a new piece at the place of the pawn
             //get the promoted piece
-            ChessPiece promotedPiece = (ChessPiece) getPieceAt(toRow,toCol); //get the new piece
+            ChessPiece promotedPiece = (ChessPiece) getPieceAt(atRow,atCol); //get the new piece
             //Determine array that should be updated based on the team of the pawn
             ChessPiece[] teamPieces = pawn.getOwnerID()==TEAM_1 ? whitePieceArray : blackPieceArray;
             //find the pawn's index and replace it

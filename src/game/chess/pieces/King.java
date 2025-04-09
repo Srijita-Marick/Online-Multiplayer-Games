@@ -3,8 +3,8 @@ import game.chess.ChessModel;
 import game.chess.ChessPiece;
 import game.GameModel;
 public class King extends ChessPiece {
-    public King(int x, int y, char symbol, long ownerID) {
-        super( x, y, symbol, ownerID );
+    public King(int x, int y, long ownerID) {
+        super( x, y, (ownerID == TEAM_1) ? KING_SOLID : KING_HOLLOW, ownerID );
     }
     public boolean hasMoved = false;
     @Override
