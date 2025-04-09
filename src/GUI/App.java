@@ -110,8 +110,8 @@ public class App extends JFrame {
                 if (
                         JOptionPane.showConfirmDialog(
                                 this,
-                                "Unable to connect to server. Would you like to retry?",
-                                "Error",
+                                "Unable to connect to the OMG! server. Would you like to retry?",
+                                "OMG! (Online Multiplayer (Board) Games!)",
                                 JOptionPane.YES_NO_OPTION)
                                 != JOptionPane.YES_OPTION
                 ) {
