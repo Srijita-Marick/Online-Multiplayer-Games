@@ -4,6 +4,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Base64;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordManagerTest {
@@ -45,7 +47,16 @@ class PasswordManagerTest {
     void createSaltTest() {
         String newSalt = PasswordManager.createSalt();
         assertNotNull(newSalt, "Valid non-null salt should be returned");
-        assertEquals(32, newSalt.length(), "Salt should have fixed length of 32 bytes");
+
+        byte[] decodedSalt = Base64.getDecoder().decode(newSalt);
+        assertEquals(32, decodedSalt.length, "Salt should have fixed length of 32 bytes");
+    }
+
+    @Test
+    void createSaltUniqueTest() {
+        String salt1 = PasswordManager.createSalt();
+        String salt2 = PasswordManager.createSalt();
+        assertNotEquals(salt1, salt2, "Salts should be random and unique");
     }
     @Test
     void verifyPasswordSuccessTest() {
