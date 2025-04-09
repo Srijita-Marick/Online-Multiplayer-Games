@@ -9,6 +9,7 @@ import leaderboard.Leaderboard;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
+import networking.responseMessages.MatchFoundResponse;
 import networking.responseMessages.ObjectResponse;
 import profile.ProfileCommunityTab;
 import profile.ProfileSettings;
@@ -367,6 +368,7 @@ public class ClientHandler implements Runnable {
      */
     public void setMatch(Match match) {
         this.match = match;
+        sendMessage(new MatchFoundResponse());
     }
 
     /**

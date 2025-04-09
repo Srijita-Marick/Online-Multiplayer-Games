@@ -18,6 +18,11 @@ public class Match {
      * @param clients arraylist of clients
      */
     public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
+        System.out.print("New match with ");
+        for (var c : clients) {
+            System.out.printf(c.clientID + ", ");
+        }
+        System.out.println("");
         this.gameController = gameController;
         this.clients = clients;
         for (var client : clients) {

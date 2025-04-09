@@ -6,7 +6,7 @@ import game.Piece;
 import networking.Client;
 import networking.server_events.ChatMessageEvent;
 import networking.server_events.GameStateEvent;
-import networking.server_events.ServerEventListener;
+import networking.server_events.GameEventListener;
 import networking.server_events.ServerExceptionEvent;
 
 import javax.swing.*;
@@ -215,7 +215,7 @@ public abstract class GameScene extends Scene {
 
     @Override
     protected void setupListeners() {
-        client.addEventListener(new ServerEventListener() {
+        client.addGameEventListener(new GameEventListener() {
             @Override
             public void chatMessageReceived(ChatMessageEvent e) {
                 addMessage(e.getMessage(), e.getSender());

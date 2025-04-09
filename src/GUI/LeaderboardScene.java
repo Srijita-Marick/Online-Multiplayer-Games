@@ -8,6 +8,8 @@ import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.Client;
+import networking.server_events.MatchFoundEvent;
+import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -342,6 +344,14 @@ public class LeaderboardScene extends Scene {
                 showScene(selectedGame);
             } else {
                 launchLeaderboard(selectedGame);
+            }
+        });
+
+        client.addServerEventListener(new ServerEventListener() {
+            @Override
+            public void matchFound(MatchFoundEvent e) {
+                ListOfGames.getGame(getApp(), selectedGame, client);
+                showScene(selectedGame);
             }
         });
     }
