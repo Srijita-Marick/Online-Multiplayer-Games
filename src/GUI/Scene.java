@@ -93,6 +93,7 @@ public abstract class Scene extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showScene(App.GAME_LIBRARY);
+                updateScene();
             }
         });
 
@@ -100,6 +101,7 @@ public abstract class Scene extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showScene(App.PROFILE_HOME);
+                updateScene();
             }
         });
 
@@ -107,6 +109,7 @@ public abstract class Scene extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showScene(App.PROFILE_SOCIAL);
+                updateScene();
             }
         });
 
@@ -114,6 +117,7 @@ public abstract class Scene extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showScene(App.PROFILE_SETTINGS);
+                updateScene();
             }
         });
     }
@@ -227,6 +231,11 @@ public abstract class Scene extends JPanel {
      * </p>
      */
     protected abstract void resizeComponents();
+
+    /**
+     * used to update the scene
+     */
+    protected abstract void updateScene();
 
     /**
      * Method for initializing the listeners for a scene.

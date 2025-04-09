@@ -350,4 +350,9 @@ public class CreateAccountScene extends Scene {
     protected void resizeComponents() {
         // Not needed for this implementation
     }
+
+    @Override
+    protected void updateScene() {
+
+    }
 }

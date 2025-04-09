@@ -2,8 +2,6 @@ package GUI;
 
 import match_making.MatchChallenge;
 import networking.Client;
-import networking.requestMessages.RegisterChallenge;
-import networking.requestMessages.RequestChallenges;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
@@ -136,13 +134,13 @@ public class ProfileSocialScene extends Scene {
         //createFriendInfoPanels(players); // TODO
         //createFriendNotificationPanels();
 
-        displayChallenegeEntries();
+        displayChallengeEntries();
 
         add(topPanel, BorderLayout.NORTH);
         add(scrollBoxsPanel, BorderLayout.CENTER);
     }
 
-    public void displayChallenegeEntries() {
+    public void displayChallengeEntries() {
         int i = 0;
 
         // Loop through challenges
@@ -377,6 +375,12 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+        //displayChallengeEntries();
+        System.out.println("AAAAAA");
+    }
+
     /**
      * Adds specific listeners to certain swing items
      */
@@ -384,43 +388,32 @@ public class ProfileSocialScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
-        /*
-        for (Component componentOuter : friendsEntriesPanel.getComponents()) {
-            JPanel panel = (JPanel) componentOuter;
-
-            for (Component componentInner: panel.getComponents()) {
-                if (componentInner.getName() != null && componentInner.getName().equals("ChallengeButton")) {
-                    JButton button = (JButton) componentInner;
-
-
-                    button.addActionListener(new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            if (playerSearchWindow != null) {
-                                playerSearchWindow.dispose();
-                            }
-
-                            gameSelectChallengePopup();
-                        }
-                    });
-                }
-            }
-        }
-
-         */
-
         for (Component componentOuter : notificationsChallengeEntriesPanel.getComponents()) {
             JPanel panel = (JPanel) componentOuter;
+            String username = "";
+            MatchChallenge challenge = null;
 
-            for (Component componentInner: panel.getComponents()) {
+            for (Component component : panel.getComponents()) {
+                if (component instanceof JTextField) {
+                    username = component.getName();
+                }
+            }
+
+            for (MatchChallenge userChallenge : client.getChallenges()) {
+                if (userChallenge.getChallenger().equals(username)) {
+                    challenge = userChallenge;
+                }
+            }
+
+
+                for (Component componentInner: panel.getComponents()) {
                 if (componentInner.getName() != null && componentInner.getName().equals("AcceptChallengeButton")) {
                     JButton button = (JButton) componentInner;
-
-
+                    MatchChallenge finalChallenge = challenge;
                     button.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
-                            //client.acceptChallenge(MatchChallenge ); // TODO
+                            client.acceptChallenge(finalChallenge);
                         }
                     });
                 }

@@ -577,4 +577,9 @@ public class LeaderboardScene extends Scene {
     protected void resizeComponents() {
         // Window resize handling if needed
     }
+
+    @Override
+    protected void updateScene() {
+
+    }
 }

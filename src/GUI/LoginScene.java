@@ -226,4 +226,9 @@ public class LoginScene extends Scene {
     protected void resizeComponents() {
 
     }
+
+    @Override
+    protected void updateScene() {
+
+    }
 }

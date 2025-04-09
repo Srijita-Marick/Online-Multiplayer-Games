@@ -63,6 +63,11 @@ public class ConnectFour extends GameScene {
     }
 
     @Override
+    protected void updateScene() {
+
+    }
+
+    @Override
     protected void assignImages() {
 
     }

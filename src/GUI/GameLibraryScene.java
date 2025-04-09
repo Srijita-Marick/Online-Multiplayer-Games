@@ -141,6 +141,10 @@ public class GameLibraryScene extends Scene {
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
 
 
     /**
