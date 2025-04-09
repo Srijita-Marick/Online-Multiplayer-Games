@@ -367,7 +367,7 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password) throws Exception {
         // Calls authentication methods for login
         //TODO: Need to be able to get player ID from username and password
         boolean result = UserAuthentication.login(username, password);
@@ -475,7 +475,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword) throws Exception{
         return UserAuthentication.forgotPassword(clientID);
     }
 
