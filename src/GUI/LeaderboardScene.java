@@ -1,9 +1,5 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.GameScene;
-import GUI.Games.TicTacToe;
 import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
@@ -18,10 +14,6 @@ import java.util.ArrayList;
 public class LeaderboardScene extends Scene {
 
     private JPanel leaderboardPanel;
-    private JButton startGameButton;
-    private JButton backButton;
-    private JScrollPane usersArea;
-    private JLabel gameNameLabel;
     private JPanel userListPanel;
 
     // Using the pixel art theme color palette from the image
@@ -43,8 +35,9 @@ public class LeaderboardScene extends Scene {
     // Font
     private final Font FONT = new Font("Monospaced", Font.PLAIN, 16);
 
-    private final Leaderboard leaderboard;
+    private Leaderboard leaderboard;
 
+    private String selectedGame;
     // User
     private class User{
         public String username;
@@ -59,21 +52,26 @@ public class LeaderboardScene extends Scene {
 
     }
 
+    private ArrayList<User> users = new ArrayList<>();
+
+    private boolean isFriendsSorted = false;
+
 
     public LeaderboardScene(Client client, String selectedGame) {
         super(client);
+        this.selectedGame = selectedGame;
         leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
-        initializeComponents(selectedGame);
-        setupListeners(selectedGame);
-        ArrayList<User> users = getUsers();
-        displayUsers(users, selectedGame);
-
+        getUsers(leaderboard.getData());
+        initializeComponents();
+        setupListeners();
+        displayUsers();
     }
 
-    private void initializeComponents(String selectedGame) {
+    @Override
+    protected void initializeComponents() {
         setupMainPanel();
-        JPanel headerPanel = createHeaderPanel(selectedGame);
-        JPanel containerPanel = createContentContainerPanel(selectedGame);
+        JPanel headerPanel = createHeaderPanel();
+        JPanel containerPanel = createContentContainerPanel();
         JPanel footerPanel = createFooterPanel();
 
         // Add all sections to main panel
@@ -93,18 +91,21 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
     }
 
-    private JPanel createHeaderPanel(String selectedGame) {
+    private JPanel createHeaderPanel() {
         // Create header panel for game title and back button
         JPanel headerPanel = new JPanel(new BorderLayout(15, 0));
         headerPanel.setOpaque(false);
 
         // Set up game name label with pixel art styling
-        gameNameLabel = new JLabel(selectedGame + " Leaderboard");
+        JLabel gameNameLabel = new JLabel(selectedGame + " Leaderboard");
         gameNameLabel.setFont(new Font("Monospaced", Font.BOLD, 36));
         gameNameLabel.setForeground(SECONDARY_ACCENT);
 
         // Create pixel art styled back button
-        backButton = createPixelStyledButton("← Back", BUTTON_COLOR);
+        JButton backButton = createPixelStyledButton("← Back", BUTTON_COLOR);
+        backButton.addActionListener(e -> {
+            showScene(App.GAME_LIBRARY);
+        });
 
         // Add game name and back button to header
         headerPanel.add(gameNameLabel, BorderLayout.CENTER);
@@ -113,7 +114,7 @@ public class LeaderboardScene extends Scene {
         return headerPanel;
     }
 
-    private JPanel createContentContainerPanel(String selectedGame) {
+    private JPanel createContentContainerPanel() {
         // Create a container panel with pixel art styling
         JPanel containerPanel = new JPanel(new BorderLayout(0, 15));
         containerPanel.setBackground(PANEL_COLOR);
@@ -133,7 +134,7 @@ public class LeaderboardScene extends Scene {
         userListPanel = createUserListPanel();
 
         // Create styled scroll pane for user list
-        usersArea = createScrollPane(userListPanel);
+        JScrollPane usersArea = createScrollPane(userListPanel);
 
         // Create attractive header for the leaderboard table
         JPanel tableHeader = createTableHeader();
@@ -219,14 +220,56 @@ public class LeaderboardScene extends Scene {
     }
 
     private JPanel createFooterPanel() {
-        // Create footer with start game button
-        JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        footerPanel.setOpaque(false);
+        // space the footer from left to right
+        JPanel footerPanel = new JPanel(new GridLayout(1, 2));
+        footerPanel.setBackground(PANEL_COLOR);
 
-        startGameButton = createPixelStyledButton("Start Game", POSITIVE_BUTTON_COLOR);
+        // sort if friend
+        JButton sortButton = createPixelStyledButton("Sort by Friends", POSITIVE_BUTTON_COLOR);
+        sortButton.setFont(FONT);
+        sortButton.setHorizontalAlignment(SwingConstants.LEFT);
+        sortButton.addActionListener(e -> {
+            if (!isFriendsSorted) {
+                getUsers(leaderboard.getFilteredByFriends().getData());
+            }
+            else{
+                getUsers(leaderboard.getData());
+            }
+            isFriendsSorted = !isFriendsSorted;
+            displayUsers();
+        });
+
+        footerPanel.add(sortButton);
+
+        JButton startGameButton = createPixelStyledButton("Start Game", POSITIVE_BUTTON_COLOR);
         startGameButton.setFont(FONT);
-        footerPanel.add(startGameButton);
+        startGameButton.addActionListener(e -> {
+            showScene(App.LOADING);
+            boolean foundGame = false;
+            while (!foundGame) {
+                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
+                if (!foundGame) {
+                    if (
+                            JOptionPane.showConfirmDialog(
+                                    this,
+                                    "Unable to find a game. Would you like to retry?",
+                                    "OMG! (Online Multiplayer (Board) Games!)",
+                                    JOptionPane.YES_NO_OPTION)
+                                    != JOptionPane.YES_OPTION
+                    ) {
+                        break;
+                    }
+                }
+            }
+            if (foundGame) {
+                ListOfGames.getGame(getApp(), selectedGame, client);
+                showScene(selectedGame);
+            } else {
+                launchLeaderboard(selectedGame);
+            }
+        });
 
+        footerPanel.add(startGameButton);
         return footerPanel;
     }
 
@@ -243,19 +286,42 @@ public class LeaderboardScene extends Scene {
         rankLabel.setFont(FONT);
         rankLabel.setForeground(TEXT_COLOR);
 
-        JLabel userLabel = new JLabel("Username");
+        JButton userLabel = createSimpleButton("Username");
         userLabel.setFont(FONT);
         userLabel.setForeground(TEXT_COLOR);
+        userLabel.setHorizontalAlignment(SwingConstants.LEFT);
 
-        JLabel eloLabel = new JLabel("ELO");
+        JButton eloLabel = createSimpleButton("ELO");
         eloLabel.setFont(FONT);
         eloLabel.setForeground(TEXT_COLOR);
         eloLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JLabel winRateLabel = new JLabel("Win Rate");
+        JButton winRateLabel = createSimpleButton("Win Rate");
         winRateLabel.setFont(FONT);
         winRateLabel.setForeground(TEXT_COLOR);
         winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+
+        // Add action listeners for sorting buttons
+        winRateLabel.addActionListener(e -> {
+            // Sort users by wins
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> Float.compare(u2.winRate, u1.winRate));
+            displayUsers();
+        });
+
+        eloLabel.addActionListener(e -> {
+            // Sort users by ELO
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
+            displayUsers();
+        });
+
+        userLabel.addActionListener(e -> {
+            // Sort users by name
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> u1.username.compareTo(u2.username));
+            displayUsers();
+        });
 
 
         headerPanel.add(rankLabel);
@@ -264,6 +330,15 @@ public class LeaderboardScene extends Scene {
         headerPanel.add(winRateLabel);
 
         return headerPanel;
+    }
+
+    private static JButton createSimpleButton(String text) {
+        JButton button = new JButton(text);
+        button.setForeground(Color.BLACK);
+        button.setBackground(Color.WHITE);
+        button.setBorder(null);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        return button;
     }
 
     private JButton createPixelStyledButton(String text, Color bgColor) {
@@ -314,41 +389,14 @@ public class LeaderboardScene extends Scene {
         });
     }
 
-    private void setupListeners(String selectedGame) {
-        backButton.addActionListener(e -> {
-            showScene(App.GAME_LIBRARY);
-        });
+    @Override
+    protected void setupListeners() {
 
-        startGameButton.addActionListener(e -> {
-            showScene(App.LOADING);
-            boolean foundGame = false;
-            while (!foundGame) {
-                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-                if (!foundGame) {
-                    if (
-                            JOptionPane.showConfirmDialog(
-                            this,
-                            "Unable to find a game. Would you like to retry?",
-                            "OMG! (Online Multiplayer (Board) Games!)",
-                            JOptionPane.YES_NO_OPTION)
-                            != JOptionPane.YES_OPTION
-                    ) {
-                        break;
-                    }
-                }
-            }
-            if (foundGame) {
-                ListOfGames.getGame(getApp(), selectedGame, client);
-                showScene(selectedGame);
-            } else {
-                launchLeaderboard(selectedGame);
-            }
-        });
+
     }
 
-    private ArrayList<User> getUsers() {
-        ArrayList<GameStatistics> stats = leaderboard.getData();
-        ArrayList<User> users = new ArrayList<>(stats.size());
+    private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {
+        users.clear();
         for (GameStatistics s : stats) {
             users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
         }
@@ -358,12 +406,12 @@ public class LeaderboardScene extends Scene {
         return users;
     }
 
-    private void displayUsers(ArrayList<User> users, String selectedGame) {
+    private void displayUsers() {
         userListPanel.removeAll(); // Clear old data
 
         int rank = 1;
         for (User user : users) {
-            JPanel userPanel = createUserRow(user, rank, selectedGame);
+            JPanel userPanel = createUserRow(user, rank);
             userListPanel.add(userPanel);
             rank++;
         }
@@ -372,7 +420,8 @@ public class LeaderboardScene extends Scene {
         userListPanel.repaint();
     }
 
-    private JPanel createUserRow(User user, int rank, String selectedGame) {
+
+    private JPanel createUserRow(User user, int rank) {
         JPanel rowPanel = new JPanel(new GridLayout(1, 3));
 
         // Apply styling based on rank
@@ -456,16 +505,6 @@ public class LeaderboardScene extends Scene {
             case 3: return BRONZE_COLOR;
             default: return SECONDARY_TEXT_COLOR;
         }
-    }
-
-    @Override
-    protected void initializeComponents() {
-        // Implementation handled in the parameterized version
-    }
-
-    @Override
-    protected void setupListeners() {
-        // Implementation handled in the parameterized version
     }
 
     @Override
