@@ -67,9 +67,79 @@ class ConnectFourModelTest {
     }
 
     @Test
-    void winBackwardDiagonal() {
+    void winBackwardDiagonalLeftEnd() {
+        //Tests that backslash at the left end of the board will recognize a win
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle( 5,3 );
+        //RedCircle rm = new RedCircle( 3,2 );
+        RedCircle r2 = new RedCircle( 4,2 );
+        RedCircle r3 = new RedCircle( 3,1 );
+        RedCircle r4 = new RedCircle( 2,0 );
+        model.setPieceAt( 5,3,r );
+        model.setPieceAt( 4,2,r2 );
+       // model.setPieceAt( 3,1,r3 );
+        //model.setPieceAt( 2,0,r4 );
+
+        model.setPieceAt( 3,1,r3 );
+        model.setPieceAt( 2,0,r4 );
+
+        assertTrue( model.winBackwardDiagonal( r2 ), "board \n" + Arrays.deepToString( model.getBoard() ) );
 
     }
+    @Test
+    void winBackwardDiagonalRightEnd() {
+        //Tests that backslash at the right end of the board will recognize a win
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle( 5,4 );
+        //RedCircle rm = new RedCircle( 3,2 );
+        RedCircle r2 = new RedCircle( 4,5 );
+        RedCircle r3 = new RedCircle( 3,6 );
+        RedCircle r4 = new RedCircle( 2,7 );
+        model.setPieceAt( 5,3,r );
+        model.setPieceAt( 4,2,r2 );
+        model.setPieceAt( 3,1,r3 );
+        model.setPieceAt( 2,0,r4 );
+
+        assertTrue( model.winBackwardDiagonal( r2 ), "board \n" + Arrays.deepToString( model.getBoard() ) );
+
+    }
+    @Test
+    void winBackwardDiagonalMiddle() {
+        //Tests for the bottom row not being 5 and that blue team can win
+        ConnectFourModel model = new ConnectFourModel();
+        BlueCircle r = new BlueCircle( 3,4 );
+        //RedCircle rm = new RedCircle( 3,2 );
+        BlueCircle r2 = new BlueCircle( 2,5 );
+        BlueCircle r3 = new BlueCircle( 1,6 );
+        BlueCircle r4 = new BlueCircle( 0,7 );
+        model.setPieceAt( 5,3,r );
+        model.setPieceAt( 4,2,r2 );
+        model.setPieceAt( 3,1,r3 );
+        model.setPieceAt( 2,0,r4 );
+
+        assertTrue( model.winBackwardDiagonal( r2 ), "board \n" + Arrays.deepToString( model.getBoard() ) );
+
+    }
+    @Test
+    void winBackwardDiagonalFailed() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle( 5,3 );
+        //RedCircle rm = new RedCircle( 3,2 );
+        RedCircle r2 = new RedCircle( 4,2 );
+        RedCircle r3 = new RedCircle( 3,1 );
+        //RedCircle r4 = new RedCircle( 2,0 );
+        model.setPieceAt( 5,3,r );
+        model.setPieceAt( 4,2,r2 );
+        // model.setPieceAt( 3,1,r3 );
+        //model.setPieceAt( 2,0,r4 );
+
+        model.setPieceAt( 3,1,r3 );
+        //model.setPieceAt( 2,0,r4 );
+
+        assertFalse( model.winBackwardDiagonal( r2 ), "board \n" + Arrays.deepToString( model.getBoard() ) );
+
+    }
+
     @Test
     void winforwardDiagonal() {
 
