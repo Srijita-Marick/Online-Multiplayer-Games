@@ -32,8 +32,8 @@ public class EmailManager {
     // Email configuration (replace with our app credentials - could be set as environment variable instead of hardcode for professionalism :})
     private static final String SMTP_HOST = "smtp.gmail.com";
     private static final String SMTP_PORT = "587"; // TLS port
-    private static final String SMTP_USER = "[email protected]"; // App Gmail address
-    private static final String SMTP_PASSWORD = "app-password"; // App Password
+    private static final String SMTP_USER = "seng300.w25.project@gmail.com"; // App Gmail address
+    private static final String SMTP_PASSWORD = "djxxmmizwtebbmtb"; //App password
 
     public static void sendEmail(String toEmail, String subject, String body) {
         Properties properties = new Properties();
