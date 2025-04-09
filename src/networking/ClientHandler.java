@@ -2,6 +2,7 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
+import java.rmi.server.ExportException;
 import java.util.ArrayList;
 
 import leaderboard.GameStatistics;
@@ -426,7 +427,12 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        return UserAuthentication.verifySignup(code, username, password,email);
+        try {
+            return UserAuthentication.verifySignup(code, username, password, email);
+        } catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+            return false;
+        }
     }
 
     /**
@@ -484,7 +490,12 @@ public class ClientHandler implements Runnable {
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
     private boolean updateEmail(String newEmail, String verificationCodeProvided){
-        return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
+        try {
+            return profileSettings.changeEmail(clientID, newEmail, verificationCodeProvided);
+        } catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+            return false;
+        }
     }
 
     /**
@@ -495,7 +506,12 @@ public class ClientHandler implements Runnable {
      * @return True when password has been successfully changed in the user profile
      */
     private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
-        return UserAuthentication.forgotPassword(clientID);
+        try{
+            return UserAuthentication.forgotPassword(clientID);
+        } catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+            return false;
+        }
     }
 
     /**
@@ -504,7 +520,12 @@ public class ClientHandler implements Runnable {
      * @return True when successfully changed the username of the user profile
      */
     private boolean updateUsername(String newUserName) {
-        return profileSettings.editUsername(clientID,newUserName);
+        try{
+            return profileSettings.editUsername(clientID,newUserName);
+        } catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+            return false;
+        }
     }
 
     /**
@@ -513,7 +534,12 @@ public class ClientHandler implements Runnable {
      * @return True when avatar has been successfully changed in user profile settign
      */
     private boolean updateAvatar(int newAvatar) {
-        return profileSettings.editAvatar(clientID, newAvatar);
+        try{
+            return profileSettings.editAvatar(clientID, String.valueOf(newAvatar));
+        } catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+            return false;
+        }
     }
 
     /**
