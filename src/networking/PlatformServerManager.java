@@ -130,12 +130,22 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param playerID the player's ID.
      */
     protected void registerLoggedInUser(int playerID, ClientHandler clientHandler) {
-        loggedInClients.put(playerID, clientHandler);
-        if (loggedInClients.containsKey(playerID)) {
-            System.out.println("Client " + playerID + " logged in");
-            System.out.println("Clients: " + loggedInClients.values());
+        try {
+            if (clientHandler != null) {
+                loggedInClients.put(playerID, clientHandler);
+                if (loggedInClients.containsKey(playerID)) {
+                    System.out.println("Client " + playerID + " logged in");
+                    System.out.println("Clients: " + loggedInClients.values());
+                }
+            } else {
+                System.err.println("Attempted to register null ClientHandler for player ID " + playerID);
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to register logged-in user: " + e.getMessage());
+            e.printStackTrace();
         }
     }
+
 
     /**
      * @return Get the list of logged-in user's usernames.
@@ -154,7 +164,12 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param clientID the client's ID.
      */
     protected void removeClientHandler(int clientID) {
-        loggedInClients.remove(clientID);
+        try{
+            loggedInClients.remove(clientID);
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+
     }
 
     /**
@@ -178,9 +193,16 @@ public class PlatformServerManager extends AbstractNetworkManager {
     }
 
     protected boolean leaveQueue(int playerID, Game game) {
-        matchMaker.leaveQueue(playerID, game);
-        return true;
+        try {
+            matchMaker.leaveQueue(playerID, game);
+            System.out.println("Player " + playerID + " left the queue for " + game);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
     }
+
 
     /**
      * Hosts a match for a player in a specific game.
@@ -188,7 +210,11 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param playerID the host player's ID.
      */
     protected void hostMatch(Game game, int playerID) {
-        matchMaker.hostMatch(playerID, game);
+       try{
+           matchMaker.hostMatch(playerID, game);
+        } catch (Exception e){
+           e.printStackTrace();
+       }
     }
 
     /**
@@ -197,7 +223,11 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param playerID the player's ID.
      */
     protected void unhostMatch(Game game, int playerID) {
-        matchMaker.unhostMatch(playerID, game);
+        try {
+            matchMaker.unhostMatch(playerID, game);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -206,7 +236,13 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @return an ArrayList of host identifiers.
      */
     protected ArrayList<String> getHosts(Game game) {
-        return matchMaker.getHosts(game);
+        try {
+            return matchMaker.getHosts(game);
+        } catch (Exception e){
+            System.err.println("Failed to retrieve hosts for game " + game + ": " + e.getMessage());
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
     }
 
     /**
@@ -256,7 +292,11 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param m the MatchChallenge object representing the challenge.
      */
     protected void deregisterChallenge(MatchChallenge m) {
-        matchMaker.unregisterChallenge(m);
+       try{
+           matchMaker.unregisterChallenge(m);
+       } catch(Exception e){
+           e.printStackTrace();
+       }
     }
 
     /**
@@ -295,6 +335,13 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @return The list of challenges for the given player.
      */
     protected ArrayList<MatchChallenge> getChallenges(int clientID) {
-        return matchMaker.getChallengesFor(clientID);
+        try {
+            return matchMaker.getChallengesFor(clientID);
+        } catch (Exception e) {
+            System.err.println("Failed to retrieve challenges for client " + clientID + ": " + e.getMessage());
+            e.printStackTrace();
+            return new ArrayList<>(); // return empty list to avoid breaking the app
+        }
     }
+
 }
