@@ -267,8 +267,30 @@ class ProfileCommunityTabTest {
         assertArrayEquals(expected,db.getFriendList(5));
     }
 
+    /**
+     * Tests a successful declination of a friend request
+     * Ensures that the method returns true, the request is dismissed, and the two players have not been added as friends
+     */
     @Test
-    void declineFriendRequest() {
+    void declineFriendRequest1() {
+        assertTrue(profileCommunityTab.declineFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1};  // Player 2's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests an unsuccessful declination of a friend request because there was no request to be declined
+     */
+    @Test
+    void declineFriendRequest2() {
+        assertFalse(profileCommunityTab.declineFriendRequest(5, 2));
     }
 
     /**
