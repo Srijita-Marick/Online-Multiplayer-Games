@@ -8,6 +8,7 @@ import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.ObjectResponse;
+import profile.ProfileCommunityTab;
 import profile.ProfileSettings;
 import profile.UserAuthentication;
 
@@ -25,6 +26,7 @@ public class ClientHandler implements Runnable {
     private boolean loggedIn;
     protected int clientID;
     private ProfileSettings profileSettings = new ProfileSettings();
+    private ProfileCommunityTab communityTab = new ProfileCommunityTab();
 
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
@@ -87,23 +89,24 @@ public class ClientHandler implements Runnable {
                 switch (message) {
                     case FriendRequest m:
                         if (m.userToFriend() != null) {
-//                            boolean success = makeFriendRequest(m.userToFriend());
-//                            sendMessage(new BooleanResponse(success));
+                            int userToFriend = getPlayerIDFromUsername(m.userToFriend());
+                            boolean success = communityTab.sendFriendRequest(clientID, userToFriend);
+                            sendMessage(new BooleanResponse(success));
                         }
                         else {
                             sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
                         }
                         break;
                     case GetFriendRequests m:
-//                        sendMessage(new ObjectResponse(getFriendRequests()));
+                        sendMessage(new ObjectResponse(profileDb.getFriendsRequests(clientID)));
                         break;
                     case AcceptFriendRequest m:
-//                        boolean success = acceptFriendRequest(m.notification());
-//                        sendMessage(new BooleanResponse(success));
+                        int friendID = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.acceptFriendRequest(clientID, friendID)));
                         break;
                     case DenyFriendRequest m:
-//                        boolean success = denyFriendRequest(m.notification());
-//                        sendMessage(new BooleanResponse(success));
+                        int toDecline = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
                         break;
                     case BlockUser m:
                         // TODO
@@ -238,9 +241,12 @@ public class ClientHandler implements Runnable {
 
                     case RequestHosts m:
                         sendMessage(new ObjectResponse(manager.getHosts(m.game())));
-                        System.out.println("Hosts queried");
                         break;
-
+                    case RequestOnlinePlayers m:
+                        var result = manager.getOnlineUsers();
+                        result.remove(clientID);
+                        sendMessage(new ObjectResponse(result));
+                        break;
                     case JoinMatch m:
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
                         if (m.game() != null) {
