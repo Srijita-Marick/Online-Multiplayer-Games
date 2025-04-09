@@ -5,7 +5,7 @@ import game.chess.pieces.*;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+
 
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
