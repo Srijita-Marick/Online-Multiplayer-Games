@@ -76,6 +76,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
+        System.out.println("That won't work");
         return false;
     }
 
@@ -217,6 +218,6 @@ public class ProfileCommunityTab {
      */
 
     private boolean usersValid(int id1, int id2){
-        return (AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2) || testing;
+        return id1 !=id2 && ((AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2))  || testing);
     }
 }

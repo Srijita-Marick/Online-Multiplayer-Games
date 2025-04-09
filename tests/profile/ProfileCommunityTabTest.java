@@ -55,7 +55,6 @@ class ProfileCommunityTabTest {
 
             @Override
             public int removeFriend(int playerID, int friendID) {
-                getProfileByID(playerID).removeFriend(friendID);
                 return 11;
             }
 
@@ -147,7 +146,7 @@ class ProfileCommunityTabTest {
         OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
-        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
         PenguinDude6 = new Profile("PenguinDude",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
     }
 
@@ -236,8 +235,36 @@ class ProfileCommunityTabTest {
     }
 
 
+    /**
+     * Tests that a friend request can be accepted successfully
+     * Makes sure that the method returns true, the request is dismissed, and each player is added to the other's friends
+     */
     @Test
     void acceptFriendRequest1() {
+        assertTrue(profileCommunityTab.acceptFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1,5};  // Player 2's friends
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3,2};  // Player 5's friends
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests that a friend request cannot be accepted if there is not already a request existing
+     */
+    @Test
+    void acceptFriendRequest2() {
+        assertFalse(profileCommunityTab.acceptFriendRequest(5,2));
+
+        int[] expected = new int[]{1};  // Player 2's friends (no player 5)
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends (no player 2)
+        assertArrayEquals(expected,db.getFriendList(5));
     }
 
     @Test
