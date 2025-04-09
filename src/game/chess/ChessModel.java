@@ -525,9 +525,9 @@ public class ChessModel extends GameModel {
     protected boolean isUnderAttack(int row, int col, long ownerID) {
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
-            opponentPieces =  whitePieceArray;
+            opponentPieces =  blackPieceArray;
         }else {
-            opponentPieces = blackPieceArray;
+            opponentPieces = whitePieceArray;
         }
 
         for (ChessPiece piece : opponentPieces) {

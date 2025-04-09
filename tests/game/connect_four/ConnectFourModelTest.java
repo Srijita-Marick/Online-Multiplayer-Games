@@ -8,29 +8,36 @@ class ConnectFourModelTest {
 
     @Test
     void winRow() {
+
     }
 
     @Test
     void winBackwardDiagonal() {
-    }
 
+    }
     @Test
     void winforwardDiagonal() {
+
     }
 
     @Test
     void winColumn() {
+
     }
 
     @Test
     void checkFull() {
+
     }
+
 
     @Test
     void draw() {
+
     }
 
     @Test
     void dropPiece() {
+
     }
 }
