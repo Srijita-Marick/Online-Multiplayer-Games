@@ -115,13 +115,15 @@ public class ClientHandler implements Runnable {
                         sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
                         break;
                     case BlockUser m:
-                        // TODO
+                        int toBlock = getPlayerIDFromUsername(m.userToBlock());
+                        sendMessage(new BooleanResponse(communityTab.blockUser(clientID, toBlock)));
                         break;
                     case UnblockUser m:
-                        // TODO
+                        int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
+                        sendMessage(new BooleanResponse(communityTab.unBlockUser(clientID, toUnblock)));
                         break;
                     case GetBlockedUsers m:
-                        // TODO
+                        sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
                         break;
                     case GetUsername m:
                         sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));

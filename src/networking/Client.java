@@ -316,6 +316,26 @@ public class Client {
     }
 
     /**
+     * Block the given user.
+     * @param toBlock The username of the user to block.
+     * @return If the request was successful.
+     */
+    public boolean blockUser(String toBlock) {
+        sendMessage(new BlockUser(toBlock));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Unblock the given user.
+     * @param toUnblock The username of the user to unblock.
+     * @return If the unblock was successful.
+     */
+    public boolean unblockUser(String toUnblock) {
+        sendMessage(new UnblockUser(toUnblock));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
      * Get the list of blocked users for the current user.
      * @return A list of usernames of blocked users.
      */
