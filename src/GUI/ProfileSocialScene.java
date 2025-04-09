@@ -186,7 +186,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton declineChallengeButton = new JButton();
             declineChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            declineChallengeButton.setIcon(getButtonImage("RemoveFriendButton.png", buttonSize, buttonSize)); // TODO rename RemoveFriendButton.png to declineButton
+            declineChallengeButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
             declineChallengeButton.setName("DeclineChallengeButton");
             playerInfoPanel.add(declineChallengeButton, gbc);
 
@@ -195,9 +195,19 @@ public class ProfileSocialScene extends Scene {
 
             JButton acceptChallengeButton = new JButton();
             acceptChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            acceptChallengeButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize)); // TODO rename AcceptChallengeButton.png to acceptButton
+            acceptChallengeButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
             acceptChallengeButton.setName("AcceptChallengeButton");
             playerInfoPanel.add(acceptChallengeButton, gbc);
+            acceptChallengeButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+                    client.acceptChallenge(challenge);
+
+                }
+            });
 
             gbc.gridy = i;
             gbc.weightx = 1;
@@ -324,7 +334,7 @@ public class ProfileSocialScene extends Scene {
 //
 //            JButton acceptFriendButton = new JButton();
 //            acceptFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            acceptFriendButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize));
+//            acceptFriendButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
 //            notificationInfoPanel.add(acceptFriendButton, gbc);
 //
 //            acceptFriendButton.addActionListener(new ActionListener() {
@@ -339,7 +349,7 @@ public class ProfileSocialScene extends Scene {
 //            gbc.weightx = 0;
 //            JButton declineFriendButton = new JButton();
 //            declineFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            declineFriendButton.setIcon(getButtonImage("DeclineChallengeButton.png", buttonSize, buttonSize));
+//            declineFriendButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
 //            notificationInfoPanel.add(declineFriendButton, gbc);
 //
 //            gbc.gridy = i;
@@ -377,8 +387,7 @@ public class ProfileSocialScene extends Scene {
 
     @Override
     protected void updateScene() {
-        //displayChallengeEntries();
-        System.out.println("AAAAAA");
+        displayChallengeEntries();
     }
 
     /**
@@ -388,6 +397,7 @@ public class ProfileSocialScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
+        /*
         for (Component componentOuter : notificationsChallengeEntriesPanel.getComponents()) {
             JPanel panel = (JPanel) componentOuter;
             String username = "";
@@ -419,6 +429,8 @@ public class ProfileSocialScene extends Scene {
                 }
             }
         }
+
+         */
 
         libraryButton.addActionListener(new ActionListener() {
             @Override
@@ -490,6 +502,7 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+    /*
     private void gameSelectChallengePopup() {
         JDialog challengePopup = new JDialog();
         challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
@@ -507,7 +520,7 @@ public class ProfileSocialScene extends Scene {
                     playerSearchWindow.dispose();
                 }
 
-                //client.registerChallenge(Game game, String challengedUsername);
+                client.registerChallenge(, String challengedUsername);
             }
         });
 
@@ -546,6 +559,8 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+     */
+
     /**
      * find and display friends according to a players search results.
      */
@@ -561,7 +576,6 @@ public class ProfileSocialScene extends Scene {
         for (String player : friends) { // TODO replace with friends from
             if (player.toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
                 visiblePlayers.add(player);
-                System.out.println(player);
             }
         }
 

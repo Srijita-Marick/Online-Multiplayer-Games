@@ -2,11 +2,12 @@ package match_making;
 
 import networking.ProfileDatabaseManager;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 
-public class MatchChallenge {
+public class MatchChallenge implements Serializable {
     private int challengerID;
     private String challenger;
     private int challengedID;
