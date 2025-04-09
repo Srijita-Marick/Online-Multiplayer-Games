@@ -8,10 +8,7 @@ import networking.server_events.*;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.EventObject;
-import java.util.HashMap;
-import java.util.Scanner;
+import java.util.*;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -25,7 +22,6 @@ public class Client {
     private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
     private ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
     private ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
-    EventObject event;
 
     /**
      * Constructor a client socket
@@ -142,9 +138,10 @@ public class Client {
      * @param message Object received from the server as a response
      */
     private void analyzeMessage(Object message) {
+        EventObject event;
         switch (message){
             case MatchFoundResponse m:
-                event = new MatchFoundEvent(this);
+                event = new MatchFoundEvent(this, m.GameState());
                 for (var listener : serverEventListeners) {
                     listener.matchFound((MatchFoundEvent) event);
                 }

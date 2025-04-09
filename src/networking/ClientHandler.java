@@ -7,10 +7,7 @@ import java.util.ArrayList;
 import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import networking.requestMessages.*;
-import networking.responseMessages.BooleanResponse;
-import networking.responseMessages.ExceptionResponse;
-import networking.responseMessages.MatchFoundResponse;
-import networking.responseMessages.ObjectResponse;
+import networking.responseMessages.*;
 import profile.ProfileCommunityTab;
 import profile.ProfileSettings;
 import profile.UserAuthentication;
@@ -374,7 +371,7 @@ public class ClientHandler implements Runnable {
      */
     public void setMatch(Match match) {
         this.match = match;
-        sendMessage(new MatchFoundResponse());
+        sendMessage(new MatchFoundResponse(match.getGameState()));
     }
 
     /**
@@ -515,6 +512,9 @@ public class ClientHandler implements Runnable {
      */
     protected void sendMessage(Object object) {
         System.out.println(this + " Sent: " + object);
+        if (object instanceof GameStateResponse) {
+            System.out.println(((GameStateResponse) object).gameState());
+        }
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
