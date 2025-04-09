@@ -21,6 +21,7 @@ public abstract class GameServerController {
      * When the game being run by this game server controller started.
      */
     protected final long timeStart;
+    protected long timeEnd;
     /**
      * Enum representing the current status of the game.
      */
@@ -41,7 +42,9 @@ public abstract class GameServerController {
         this.turnsPlayed = 0;
         this.timeStart = System.currentTimeMillis();
         this.status = GameStatus.PLAYING;
+        this.timeEnd = 0;
     }
+
 
     /**
      * Get a copy of the game's current board state.

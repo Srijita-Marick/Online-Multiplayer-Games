@@ -19,6 +19,7 @@ class ConnectFourServerControllerTest {
     public ConnectFourServerController controller;
     @Test
     void addPlayer() {
+
         controller = new ConnectFourServerController();
 
         //controller.addPlayer( 4 );
