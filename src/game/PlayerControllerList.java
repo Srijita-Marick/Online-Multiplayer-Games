@@ -6,11 +6,12 @@ import java.util.ArrayList;
  * A list for storing and iterating through player controllers.
  */
 public class PlayerControllerList extends ArrayList<PlayerController> {
-    private int maxPlayers;
+    private final int maxPlayers;
     private int currentIndex = 0;
 
     public PlayerControllerList(int initialCapacity) {
         super(initialCapacity);
+        this.maxPlayers = initialCapacity;
     }
 
     public PlayerController current() {
