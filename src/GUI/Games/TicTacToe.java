@@ -93,40 +93,26 @@ public class TicTacToe extends GameScene {
         return sprites;
     }
 
-    protected void updateBoard(int[][] board) {
-        System.out.println("Board Updated");
-        for (int i = 0; i < BOARD_LENGTH; i++) {
-            for (int j = 0; j < BOARD_LENGTH; j++) {
-                if (board[i][j] != 0) {
-                    grid[i][j].setSprite((SPRITES[board[i][j] - 1]));
-                } else {
+    protected void updateBoard(Piece[][] board) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (board[i][j] == null) {
                     grid[i][j].setSprite(null);
-                }
-            }
-        }
-    }
-
-    /**
-     * Should convert Piece[][] to int[][]
-     * @param board the board in a Piece[][]
-     * @return the board in an int[][]
-     */
-    protected int[][] boardConvert(Piece[][] board) {
-        int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
-        for (Piece[] i : board) {
-            for (Piece j : i) {
-                if (j != null) {
-                    switch (j.getSymbol()) {
+                    System.out.print(" ");
+                } else {
+                    switch (board[i][j].getSymbol()) {
                         case TicTacToePiece.SYMBOL_X:
-                            intBoard[j.getRow()][j.getCol()] = 1;
+                            System.out.print("X");
+                            grid[i][j].setSprite(SPRITES[0]);
                             break;
                         case TicTacToePiece.SYMBOL_O:
-                            intBoard[j.getRow()][j.getCol()] = 2;
+                            System.out.print("O");
+                            grid[i][j].setSprite(SPRITES[1]);
                             break;
                     }
                 }
             }
+            System.out.println();
         }
-        return intBoard;
     }
 }
