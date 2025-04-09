@@ -4,6 +4,8 @@ import GUI.Games.Chess;
 import GUI.Games.ConnectFour;
 import GUI.Games.GameScene;
 import GUI.Games.TicTacToe;
+import leaderboard.GameStatistics;
+import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.Client;
 
@@ -41,12 +43,31 @@ public class LeaderboardScene extends Scene {
     // Font
     private final Font FONT = new Font("Monospaced", Font.PLAIN, 16);
 
+    private final Leaderboard leaderboard;
+
+    // User
+    private class User{
+        public String username;
+        public int elo;
+        public float winRate;
+
+        public User(String username, int elo, float winRate) {
+            this.username = username;
+            this.elo = elo;
+            this.winRate = winRate;
+        }
+
+    }
+
+
     public LeaderboardScene(Client client, String selectedGame) {
         super(client);
+        leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
         initializeComponents(selectedGame);
         setupListeners(selectedGame);
         ArrayList<User> users = getUsers();
         displayUsers(users, selectedGame);
+
     }
 
     private void initializeComponents(String selectedGame) {
@@ -226,14 +247,21 @@ public class LeaderboardScene extends Scene {
         userLabel.setFont(FONT);
         userLabel.setForeground(TEXT_COLOR);
 
-        JLabel scoreLabel = new JLabel("Score");
-        scoreLabel.setFont(FONT);
-        scoreLabel.setForeground(TEXT_COLOR);
-        scoreLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        JLabel eloLabel = new JLabel("ELO");
+        eloLabel.setFont(FONT);
+        eloLabel.setForeground(TEXT_COLOR);
+        eloLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JLabel winRateLabel = new JLabel("Win Rate");
+        winRateLabel.setFont(FONT);
+        winRateLabel.setForeground(TEXT_COLOR);
+        winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+
 
         headerPanel.add(rankLabel);
         headerPanel.add(userLabel);
-        headerPanel.add(scoreLabel);
+        headerPanel.add(eloLabel);
+        headerPanel.add(winRateLabel);
 
         return headerPanel;
     }
@@ -318,16 +346,15 @@ public class LeaderboardScene extends Scene {
         });
     }
 
-    // ========================== Mock Data ==========================
     private ArrayList<User> getUsers() {
-        int numUsers = 20;
-        ArrayList<User> users = new ArrayList<>(numUsers);
-        for (int i = 1; i <= numUsers; i++) {
-            users.add(new User("Player" + i, (int)(Math.random() * 1000)));
+        ArrayList<GameStatistics> stats = leaderboard.getData();
+        ArrayList<User> users = new ArrayList<>(stats.size());
+        for (GameStatistics s : stats) {
+            users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
         }
 
         // Sort users by score (highest first)
-        users.sort((u1, u2) -> Integer.compare(u2.getGameScore(null), u1.getGameScore(null)));
+        users.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
         return users;
     }
 
@@ -355,19 +382,27 @@ public class LeaderboardScene extends Scene {
         JLabel rankLabel = createRankLabel(rank);
 
         // Username label with pixel art styling
-        JLabel nameLabel = new JLabel(user.getUsername());
+        JLabel nameLabel = new JLabel(user.username);
         nameLabel.setFont(FONT);
         nameLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
 
         // Score label
-        JLabel scoreLabel = new JLabel(String.valueOf(user.getGameScore(selectedGame)));
-        scoreLabel.setFont(FONT);
-        scoreLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
-        scoreLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        JLabel eloLabel = new JLabel(String.valueOf(user.elo));
+        eloLabel.setFont(FONT);
+        eloLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
+        eloLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // win rate
+        JLabel winRateLabel = new JLabel(String.format("%.2f%%", user.winRate * 100));
+        winRateLabel.setFont(FONT);
+        winRateLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
+        winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+
 
         rowPanel.add(rankLabel);
         rowPanel.add(nameLabel);
-        rowPanel.add(scoreLabel);
+        rowPanel.add(eloLabel);
+        rowPanel.add(winRateLabel);
 
         return rowPanel;
     }

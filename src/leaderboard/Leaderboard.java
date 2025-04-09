@@ -74,7 +74,7 @@ public class Leaderboard implements Serializable {
      *
      * @return A copy of the ArrayList of players that fit the sort and filters applied.
      */
-    public ArrayList<GameStatistics> getDate(){
+    public ArrayList<GameStatistics> getData(){
         return playerStats;
     }
 
