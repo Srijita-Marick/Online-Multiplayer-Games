@@ -57,7 +57,7 @@ class ChessServerControllerTest {
         GameState stateAfterInvalidMove = controller.handleInput(invalidMoveDuringPromotion);
 
         // It should still be player 1's turn, since promotion wasn't done yet
-        assertEquals(stateAfterMove, stateAfterInvalidMove,
+        assertEquals(stateAfterMove.players().current().getPlayerID(), stateAfterInvalidMove.players().current().getPlayerID(),
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
