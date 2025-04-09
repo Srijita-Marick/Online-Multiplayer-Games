@@ -13,7 +13,7 @@ import java.util.HashMap;
  */
 public class ProfileCommunityTab {
 
-    private ProfileDatabaseManager profileDatabaseManager;
+    private final ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
 
 
     /**
