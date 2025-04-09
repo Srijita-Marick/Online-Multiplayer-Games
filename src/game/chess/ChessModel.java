@@ -106,8 +106,11 @@ public class ChessModel extends GameModel {
     public boolean movePiece(int toRow, int toCol, Piece piece) {
         System.out.println("in movepiece");
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
+        System.out.println(targetPiece);
+        System.out.println(piece);
         int startCol = piece.getCol();
         int startRow = piece.getRow();
+        System.out.println("in moveif");
         /*
         TODO: Handle movement validation depending on piece type.
         The Knight does not need an unobstructed path.

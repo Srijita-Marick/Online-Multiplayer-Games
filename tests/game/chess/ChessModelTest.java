@@ -33,6 +33,61 @@ class ChessModelTest {
     void movePiece() {
 
     }
+    @Test
+    void castlingWhiteKingMoveTest() {
+        ChessModel model = new ChessModel();
+        Rook castle = new Rook(7,7,ChessPiece.TEAM_1);
+        King king = new King(6,4,ChessPiece.TEAM_1);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, castle );
+        model.setPieceAt( 6,4, king );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.whitePieceArray[10] = castle;
+        model.blackPieceArray[9] = king2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 23 );
+        controllerCopy.addPlayer( 22 );
+
+        MovePiece m = new MovePiece(6,4,7,4);
+        GameAction action = new GameAction( m, 23 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(7,4,7,6);
+        action = new GameAction( m, 23 );
+        controllerCopy.handleInput( action );
+
+        assertEquals( 7, castle.getCol() );
+        assertEquals( 4, king.getCol() );
+    }
+    @Test
+    void castlingWhiteRookMoveTest() {
+        ChessModel model = new ChessModel();
+        Rook castle = new Rook(6,7,ChessPiece.TEAM_1);
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 6,7, castle );
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.whitePieceArray[10] = castle;
+        model.blackPieceArray[9] = king2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 23 );
+        controllerCopy.addPlayer( 22 );
+
+
+        MovePiece m = new MovePiece(6,7,7,7);
+        GameAction action = new GameAction( m, 23 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(7,4,7,6);
+        action = new GameAction( m, 23 );
+        controllerCopy.handleInput( action );
+
+        assertEquals( 7, castle.getCol() );
+        assertEquals( 4, king.getCol() );
+    }
 
     @Test
     void castlingWhiteRightTest() {
@@ -87,6 +142,72 @@ class ChessModelTest {
         assertEquals( 3, castle.getCol() );
     }
     @Test
+    void castlingBlackKingMoveTest() {
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Rook castle = new Rook(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(1,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, castle );
+        model.setPieceAt( 1,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = castle;
+        model.blackPieceArray[9] = king2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(7,4,6,4);
+        GameAction action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(1,4,0,4);
+        action = new GameAction( m, 2 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(6,4,7,4);
+        action = new GameAction( m, 2 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(0,4,0,6);
+        action = new GameAction( m, 2 );
+        controllerCopy.handleInput( action );
+
+        assertEquals( 7, castle.getCol() );
+        assertEquals( 4, king2.getCol() );
+    }
+    @Test
+    void castlingBlackRookMoveTest() {
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Rook castle = new Rook(1,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 1,7, castle );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = castle;
+        model.blackPieceArray[9] = king2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(7,4,6,4);
+        GameAction action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(1,7,0,7);
+        action = new GameAction( m, 2 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(6,4,7,4);
+        action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(0,4,0,6);
+        action = new GameAction( m, 2 );
+        controllerCopy.handleInput( action );
+
+        assertEquals( 7, castle.getCol() );
+        assertEquals( 4, king2.getCol() );
+    }
+    @Test
     void castlingBlackRightTest() {
         ChessModel model = new ChessModel();
         King king = new King(7,4,ChessPiece.TEAM_1);
@@ -133,7 +254,7 @@ class ChessModelTest {
         MovePiece m = new MovePiece(7,4,6,4);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
-        m = new MovePiece(7,4,7,2);
+        m = new MovePiece(0,4,0,2);
         action = new GameAction( m, 2 );
         controllerCopy.handleInput( action );
 
@@ -141,6 +262,7 @@ class ChessModelTest {
         assertEquals( 2, king2.getCol() );
         assertEquals( 3, castle.getCol() );
     }
+
 
 
     @Test
