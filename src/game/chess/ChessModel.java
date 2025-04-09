@@ -6,6 +6,7 @@ import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 
 
 import static game.chess.ChessPiece.TEAM_1;
@@ -103,7 +104,7 @@ public class ChessModel extends GameModel {
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
-//        System.out.println("in movepiece");
+        System.out.println("in movepiece");
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
         int startCol = piece.getCol();
         int startRow = piece.getRow();
@@ -126,11 +127,10 @@ public class ChessModel extends GameModel {
         }
         else if (piece instanceof King) {
             King king = (King) piece;
-            System.out.println(king.hasMoved);
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
-//            System.out.println("=============================================================================");
-            System.out.println(king.hasMoved);
+            System.out.println("=============================================================================");
+
 //            return true;
             if (castle) {
                 long teamNum;
@@ -145,8 +145,6 @@ public class ChessModel extends GameModel {
                 }
                 if (toRow== kingRow && piece.getOwnerID() == teamNum) {
                     //Check that the king hasn't moved
-                    System.out.println("here");
-                    System.out.println(king.hasMoved);
                     if (!king.hasMoved) {
                         if (!check) {
                             int direction;
@@ -156,19 +154,26 @@ public class ChessModel extends GameModel {
                                 rookCol = 7;
                             }
                             else{
-                                 direction = -1;
-                                 rookCol = 0;
-                                }
+                                direction = -1;
+                                rookCol = 0;
+                            }
                             if (getPieceAt(toRow, rookCol) != NO_PIECE && getPieceAt(toRow, rookCol).getOwnerID() == teamNum && getPieceAt( toRow, rookCol ) instanceof Rook) {
                                 Rook rook = (Rook) getPieceAt(toRow, rookCol);
                                 if (!rook.hasMoved) {
                                     //check that the squares are empty
+//                                    System.out.println("here1");
                                     boolean canCastle = true;
-                                    for (int i = startCol + direction; i < ROWS - direction; i= i+direction) {
-                                        if (getPieceAt(toRow, i) != NO_PIECE ||isUnderAttack(toRow, i, king.getOwnerID()) ) {
+                                    for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
+                                        System.out.println(getPieceAt(toRow, i));
+                                        System.out.println(i);
+
+                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
+//                                    System.out.println("here");
+//                                    System.out.println(canCastle);
+
                                     if ( canCastle) {
                                         super.movePiece(toRow, toCol, king);
                                          super.movePiece(toRow, toCol - direction, rook);
