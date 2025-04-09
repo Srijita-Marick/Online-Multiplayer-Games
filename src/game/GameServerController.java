@@ -57,7 +57,7 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(model.getBoard(), players.current(), status);
+        return new GameState(model.getBoard(), players, status);
     }
 
     /**
@@ -67,7 +67,7 @@ public abstract class GameServerController {
     public ArrayList<Integer> getPlayerIDs() {
         var out = new ArrayList<Integer>();
         for (var player : players) {
-            out.add(player.playerID());
+            out.add(player.getPlayerID());
         }
         return out;
     }
@@ -81,7 +81,7 @@ public abstract class GameServerController {
      */
     @Deprecated
     public Integer getCurrentPlayerID() {
-        return players.current().playerID();
+        return players.current().getPlayerID();
     }
 
     /**

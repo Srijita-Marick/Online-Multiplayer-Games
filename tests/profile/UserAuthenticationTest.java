@@ -27,6 +27,7 @@ class UserAuthenticationTest {
 
     @Test
     void login() {
+        
     }
 
     @Test
@@ -49,6 +50,7 @@ class UserAuthenticationTest {
         );
         assertTrue(thrown.getMessage().contains("Invalid character in use: '~'"), "Database cannot store '~'");
     }
+
     @Test
     void signupInvalidCharacterPassTest() {
         String badPass = "Pa4ssword!~";
@@ -58,6 +60,7 @@ class UserAuthenticationTest {
         );
         assertTrue(thrown.getMessage().contains("Invalid character in use: '~'"), "Database cannot store '~'");
     }
+
     @Test
     void signupInvalidCharacterEmailTest() {
         String badEmail = "email~bad@outlook.ca";
@@ -87,6 +90,7 @@ class UserAuthenticationTest {
         );
         assertTrue(thrown.getMessage().contains("Password strength weak"), "Password does not meet security requirements");
     }
+
     @Test
     void signupDifferentPasswordsTest() {
         Exception thrown = assertThrows(
@@ -122,10 +126,12 @@ class UserAuthenticationTest {
         assertTrue(thrown.getMessage().contains("Username or email already exists!"), "Email is taken");
     }
     */
+
     @Test
     void signupSuccessTest() throws Exception {
         assertTrue(UserAuthentication.signup(email, password, user, confirmPass), "Signup is successful");
     }
+
     @Test
     void contains() {
         String[] list = new String[]{"in", "over", "under"};

@@ -8,5 +8,8 @@ import java.io.Serializable;
  * @param col the column location of the pawn to promote
  * @param promotion the piece class which the user would like the pawn to be promoted to
  */
-public record PromotePawn(Integer row, Integer col, Class<?> promotion) implements Serializable {
+public record PromotePawn(Integer row, Integer col, Promotion promotion) implements Serializable {
+    public enum Promotion {
+        Queen, Bishop, Rook, Knight
+    }
 }
