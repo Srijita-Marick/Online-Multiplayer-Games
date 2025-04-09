@@ -6,7 +6,6 @@ import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 
 
 import static game.chess.ChessPiece.TEAM_1;
@@ -106,8 +105,11 @@ public class ChessModel extends GameModel {
     public boolean movePiece(int toRow, int toCol, Piece piece) {
         System.out.println("in movepiece");
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
+        System.out.println(targetPiece);
+        System.out.println(piece);
         int startCol = piece.getCol();
         int startRow = piece.getRow();
+        System.out.println("in moveif");
         /*
         TODO: Handle movement validation depending on piece type.
         The Knight does not need an unobstructed path.
@@ -164,19 +166,21 @@ public class ChessModel extends GameModel {
 //                                    System.out.println("here1");
                                     boolean canCastle = true;
                                     for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
-                                        System.out.println(getPieceAt(toRow, i));
-                                        System.out.println(i);
-
                                         if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
-//                                    System.out.println("here");
-//                                    System.out.println(canCastle);
+                                    System.out.println("here");
+                                    System.out.println(canCastle);
+//                                    System.out.println("torow tocol");
+//                                    System.out.println(toRow);
+//                                    System.out.println(toCol);
 
                                     if ( canCastle) {
+                                        //System.out.println(Arrays.deepToString(board));
                                         super.movePiece(toRow, toCol, king);
-                                         super.movePiece(toRow, toCol - direction, rook);
+                                        super.movePiece(toRow, toCol - direction, rook);
+                                        //System.out.println(Arrays.deepToString(board));
                                         king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
@@ -462,7 +466,7 @@ public class ChessModel extends GameModel {
     return true if there is a knight on the opposing team at one of those locations
      */
     public boolean isCheckmate(long ownerID)  {
-        System.out.println("matematematematematemate");
+//        System.out.println("matematematematematemate");
         ChessPiece[] ourPieces;
         if (TEAM_1 == ownerID) {
             ourPieces =  whitePieceArray;

@@ -72,13 +72,16 @@ public abstract class GameModel {
      * @param piece the piece to set at the given location.
      */
     public void setPieceAt(int atRow, int atCol, Piece piece) {
+//        System.out.println("insetpiece");
         if (!isValidCoordinate(atRow, atCol)) {
             throw new IllegalArgumentException("Invalid position: " + atRow + ", " + atCol);
         }
         board[atRow][atCol] = piece;
         if(piece!=null){ //I added null condition check to avoid system attempting to setRow for a null pointer
+//            System.out.println("ooooooooooooo");
             piece.setRow(atRow);
             piece.setCol(atCol);
+//            System.out.println(getPieceAt(piece.getRow(), piece.getCol()));
         }
 //        System.out.println("setp");
 //        System.out.println(Arrays.deepToString(board));
@@ -110,6 +113,7 @@ public abstract class GameModel {
         int oldRow = piece.getRow();
         int oldCol = piece.getCol();
         if (isValidCoordinate(toRow, toCol)) {
+            System.out.println("works");
             setPieceAt(toRow, toCol, piece);
             board[oldRow][oldCol] = NO_PIECE;
             return true;
