@@ -34,6 +34,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditBioValid() {
+//        String userId = String.valueOf(testPlayerId);
         String validBio = "This is a valid bio with enough length.";
 
         boolean result = profileSettings.editBio(testPlayerId, validBio);
@@ -45,7 +46,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditBioInvalidLength() {
-        //String userId = String.valueOf(testPlayerId);
+//        String userId = String.valueOf(testPlayerId);
         String shortBio = "Too short";
 
         boolean result = profileSettings.editBio(testPlayerId, shortBio);
@@ -54,7 +55,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditUsernameValid() {
-        //String userId = String.valueOf(testPlayerId);
+//        String userId = String.valueOf(testPlayerId);
         String validUsername = "UserTest123";
 
         boolean result = profileSettings.editUsername(testPlayerId, validUsername);
@@ -66,7 +67,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditUsernameInvalidFormat() {
-        //String userId = String.valueOf(testPlayerId);
+//        String userId = String.valueOf(testPlayerId);
         String invalidUsername = "User-Name";
 
         boolean result = profileSettings.editUsername(testPlayerId, invalidUsername);
@@ -75,7 +76,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditAvatarValid() {
-        //String userId = String.valueOf(testPlayerId);
+//        String userId = String.valueOf(testPlayerId);
         String validAvatar = "3";
 
         boolean result = profileSettings.editAvatar(testPlayerId, validAvatar);
@@ -87,7 +88,7 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditAvatarInvalid() {
-        //String userId = String.valueOf(testPlayerId);
+//        String userId = String.valueOf(testPlayerId);
         String invalidAvatar = "10";
 
         boolean result = profileSettings.editAvatar(testPlayerId, invalidAvatar);
