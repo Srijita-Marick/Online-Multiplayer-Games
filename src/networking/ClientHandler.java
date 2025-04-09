@@ -398,7 +398,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Registers a new user
-     * Calls the registration method to register the new user
+     * Calls the registration method to register the new user. Does not log the user in.
      * @param email The email of the new user
      * @param password User entered a password
      * @param username User entered a username
@@ -406,10 +406,7 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        boolean result = UserAuthentication.verifySignup(code, username, password,email);
-        manager.registerLoggedInUser(clientID, this);
-        loggedIn = true;
-        return result;
+        return UserAuthentication.verifySignup(code, username, password,email);
     }
 
     /**
