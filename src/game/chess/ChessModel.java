@@ -238,9 +238,9 @@ public class ChessModel extends GameModel {
             ChessPiece[] opponentPieces;
             if (target != NO_PIECE){
                 if (TEAM_1 == target.getOwnerID()) {
-                    opponentPieces =  whitePieceArray;
+                    opponentPieces =  blackPieceArray;
                 }else {
-                    opponentPieces = blackPieceArray;
+                    opponentPieces = whitePieceArray;
                 }
                 for (int i = 0; i < opponentPieces.length; i++) {
                     if (opponentPieces[i] == NO_PIECE) {

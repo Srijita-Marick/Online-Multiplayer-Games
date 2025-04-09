@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class BishopTest {
 
     @Test
-    void isValidWrongMove() {
+    void isValidRightMove() {
         ChessModel model = new ChessModel();
         King wking = new King(0,0,ChessPiece.TEAM_1);
         King bking = new King(7,0,ChessPiece.TEAM_2);
@@ -45,7 +45,7 @@ class BishopTest {
         assertEquals( 4, bishop.getRow() );
     }
     @Test
-    void isValidRightMove() {
+    void isValidWrongMove() {
         ChessModel model = new ChessModel();
         King wking = new King(7,0,ChessPiece.TEAM_1);
         King bking = new King(0,0,ChessPiece.TEAM_2);
