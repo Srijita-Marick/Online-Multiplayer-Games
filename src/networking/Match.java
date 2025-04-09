@@ -1,7 +1,6 @@
 package networking;
 
 import game.GameServerController;
-import networking.requestMessages.ChatMessage;
 import networking.requestMessages.GameAction;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
@@ -12,6 +11,12 @@ public class Match {
     private GameServerController gameController;
     private ArrayList<ClientHandler> clients;
 
+    /**
+     * Match constructor
+     *
+     * @param gameController game server controller
+     * @param clients arraylist of clients
+     */
     public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
         this.gameController = gameController;
         this.clients = clients;
@@ -20,7 +25,12 @@ public class Match {
         }
     }
 
-    public void doAction(GameAction action) {
+    /**
+     * Make a move or place a piece in game
+     *
+     * @param action action of the player
+     */
+    protected void doAction(GameAction action) {
         // TODO: Get the update message by trying to make a move with the game controller
         /*
         DONE!!! ... I think
@@ -39,17 +49,26 @@ public class Match {
         }
     }
 
-    public boolean forfeitMatch(int playerID) {
+    /**
+     * THe method if a player forfeits a match
+     *
+     * @param playerID playerID
+     * @return boolean value
+     */
+    protected boolean forfeitMatch(int playerID) {
         // TODO: Forfeit the match and send a message to all clients
         return true;
     }
 
-    public void sendInGameMessage(int playerID, ChatMessage m) {
+    /**
+     * Send a chat message to the players in a game.
+     * @param username The username of the player sending the message.
+     * @param message The message being sent.
+     */
+    protected void sendInGameMessage(String username, String message) {
         for (var client : clients) {
-            if (client.clientID != playerID){
-                ChatMessageResponse chatMessageResponse = new ChatMessageResponse(m.message());
-                client.sendMessage(chatMessageResponse);
-            }
+            ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
+            client.sendMessage(chatMessageResponse);
         }
     }
 }

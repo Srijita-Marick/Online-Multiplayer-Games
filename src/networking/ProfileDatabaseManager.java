@@ -1,13 +1,21 @@
 package networking;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ * This is a class for all getters and setters related to profile and authentication
+ */
 public class ProfileDatabaseManager extends AbstractDatabaseManager{
 
-    public ProfileDatabaseManager() {
-
-    }
+    public ProfileDatabaseManager() {}
+    //---------------------USERNAME------------------------
+    /**
+     * getter for player username
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: the username as a string
+     */
     public String getPlayerUsername(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -15,20 +23,36 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             return values[1];
         }return null;
     }
-
+    /**
+     * the setter for username
+     * @param playerID: the ID of the player
+     * @param username: the chosen username
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setPlayerUsername(int playerID, String username) {
         String filename = "src/networking/database/player_profile_info.csv";
         return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, username, 1);
     }
 
-    public String getPlayerPass(int playerID) throws Exception {
+    //---------------------PASSWORD------------------------
+    /**
+     * getter for player password (the hash)
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: the password as a string
+     */
+    public String getPlayerPass(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
         if (!values[2].equals("null")) {
             return values[2];
         }return null;
     }
-
+    /**
+     * the setter for password
+     * @param playerID: the ID of the player
+     * @param playerPass: hash of the password
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setPlayerPass(int playerID, String playerPass){
         String filename = "src/networking/database/player_profile_info.csv";
         if (playerPass != null) {
@@ -36,7 +60,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return -1;
     }
-
+    //---------------------EMAIL------------------------
+    /**
+     * getter for player's email address
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: the email address as a string
+     */
     public String getEmail(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -44,7 +73,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             return values[3];
         }return null;
     }
-
+    /**
+     * the setter for email address
+     * @param playerID: the ID of the player
+     * @param email: email address to be stored
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setEmail(int playerID, String email) {
         String filename = "src/networking/database/player_profile_info.csv";
         if (email != null) {
@@ -52,7 +86,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return -1;
     }
-
+    //---------------------BIO------------------------
+    /**
+     * getter for player's bio
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: the bio as a string
+     */
     public String getBio(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -60,7 +99,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             return values[4];
         }return null;
     }
-
+    /**
+     * the setter for bio
+     * @param playerID: the ID of the player
+     * @param bio: bio to be stored
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setBio(int playerID, String bio) {
         String filename = "src/networking/database/player_profile_info.csv";
         if (bio != null) {
@@ -69,35 +113,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return -1;
     }
 
-    // WE ARE ASSUMING THE PRIVACY LEVEL WILL BE A STRING AS "LOW" "HIGH"... , MESSAGE NETWORKING IF WRONG
-    // COMMENTS FOR NOW IF WE EVER WANTED TO USE THEM.
-//    public static String getPrivacyLevel(int playerID) {
-//        String filename = "src/networking/database/player_profile_info.csv";
-//        try (BufferedReader fileReader = new BufferedReader(new FileReader(filename))) { // Read the file
-//            String line;
-//            while ((line = fileReader.readLine()) != null) {
-//                String[] values = line.split(","); // Split the string by comma
-//                if (values.length == TOTAL_VALUES_PROFILE && Integer.parseInt(values[0]) == playerID) {
-//                    fileReader.close();
-//                    return values[8];
-//                }
-//            }
-//            fileReader.close();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
-//        return "Privacy level not found";
-//    }
-//
-//    public static int setPrivacyLevel(int playerID, String privacyLevel) {
-//        String filename = "src/networking/database/player_profile_info.csv";
-//        if (privacyLevel != null) {
-//            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, privacyLevel, 8);
-//        }
-//        return -1;
-//    }
-
-    // RETURNS A LIST OF PLAYER IDs
+    //---------------------FRIENDS LIST------------------------
+    /**
+     * getter for player's friends
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: an int[] containing all friend's IDs
+     */
     public int[] getFriendList(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -112,7 +133,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return new int[0];
     }
-
+    /**
+     * the setter for friends list
+     * @param playerID: the ID of the player
+     * @param friendsList: the list of friends
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setFriendList(int playerID, int[] friendsList) {
         if (friendsList.length > 0) {
             int index_of_value = 6;
@@ -127,7 +153,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return -1;
     }
-
+    /**
+     * method for adding a friend to a list
+     * @param playerID: ID of the player
+     * @param friendID: ID of the friend that needs to be added
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int addFriend(int playerID, int friendID) {
         int[] currentFriendsList = getFriendList(playerID);
         int[] newFriendsList = new int[currentFriendsList.length + 1];
@@ -142,10 +173,13 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         setFriendList(playerID, newFriendsList);
         return 1;
     }
-
+    /**
+     * method for removing a friend to a list
+     * @param playerID: ID of the player
+     * @param friendID: ID of the friend that needs to be removed
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int removeFriend(int playerID, int friendID) {
-        String updatedFriends = null;
-        boolean playerFound = false;
         boolean friendFound = false;
         int[] friendsList = getFriendList(playerID);
         int[] newFriendsList = new int[friendsList.length];
@@ -169,7 +203,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return 1;
     }
 
-    // ASSUMED TO BE AN INT ALIGNING WITH A CERTAIN AVATAR ID BUT MESSAGE NETWORKING IF THIS IS NOT HOW IT SHOULD BE STORED
+    //---------------------AVATAR------------------------
+    /**
+     * getter for player's avatar(each avatar has a related integer)
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: an int related to the avatar
+     */
     public int getAvatar(int playerID) {
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -177,12 +216,23 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             return Integer.parseInt(values[7]);
         }return -1;
     }
-
+    /**
+     * the setter for avatar
+     * @param playerID: the ID of the player
+     * @param avatarID: the ID of the avatar
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setAvatar(int playerID, int avatarID) {
         String filename = "src/networking/database/player_profile_info.csv";
         return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, String.valueOf(avatarID), 7);
     }
 
+    //---------------------SALT------------------------
+    /**
+     * getter for player's password salt
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: salt as a string
+     */
     public String getPlayerSalt(int playerID){
         String filename = "src/networking/database/player_profile_info.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PROFILE);
@@ -190,14 +240,23 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
             return values[5];
         }return null;
     }
-
+    /**
+     * the setter for salt
+     * @param playerID: the ID of the player
+     * @param salt: the salt for the player
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setPlayerSalt(int playerID, String salt) {
         String filename = "src/networking/database/player_profile_info.csv";
         return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PROFILE, salt, 5);
     }
 
-    // NAMES ARE A BIT CONFUSING
-    // THESE METHODS ARE FOR GETTING A SETTING THE IDS THAT SPECIFIC ID HAS BLOCKED THEM
+    //---------------------BLOCK LIST------------------------
+    /**
+     * getter for IDs that specific player has blocked them
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: int[] containing the IDs that the player has blocked
+     */
     public int[] getHasBlocked(int playerID) {
         String filename = "src/networking/database/block_history.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_BLOCK_HISTORY);
@@ -212,7 +271,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return new int[0];
     }
-
+    /**
+     * the setter for the list that a player has blocked
+     * @param playerID: the ID of the player
+     * @param blockedUsers: the IDs that a player has blocked them
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setHasBlocked(int playerID, int[] blockedUsers) {
         if (blockedUsers.length > 0) {
             String filename = "src/networking/database/block_history.csv";
@@ -224,7 +288,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return -1;
     }
-
+    /**
+     * adding an ID to the IDs that a player has blocked
+     * @param playerID: ID of the player
+     * @param blockedID: the ID that has been blocked
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int addHasBlocked(int playerID, int blockedID) {
         int[] currentBlockedList = getHasBlocked(playerID);
         int[] newBlockedList = new int[currentBlockedList.length + 1];
@@ -239,7 +308,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         setHasBlocked(playerID, newBlockedList);
         return 1;
     }
-
+    /**
+     * removing an ID from the IDs that a player has blocked
+     * @param playerID: ID of the player
+     * @param blockedID: the ID that has been unblocked
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int removeHasBlocked(int playerID, int blockedID) {
         boolean userFound = false;
         int[] blockedList = getHasBlocked(playerID);
@@ -264,7 +338,11 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return 1;
     }
 
-    // THESE FUNCTIONS ARE FOR GETTING AND SETTING THE IDS THAT SPECIFIC USER IS BLOCKED BY THEM
+    /**
+     * getter for IDs that specific player has been blocked by them
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: int[] containing the IDs that the player has been blocked by
+     */
     public int[] getBlockedBy(int playerID){
         String filename = "src/networking/database/block_history.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_BLOCK_HISTORY);
@@ -279,7 +357,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return new int[0];
     }
-
+    /**
+     * the setter for the list that a player has been blocked by
+     * @param playerID: the ID of the player
+     * @param blockers: the IDs that a player has been blocked by them
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setBlockedBy(int playerID, int[] blockers){
         if (blockers.length > 0) {
             String filename = "src/networking/database/block_history.csv";
@@ -291,7 +374,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return -1;
     }
-
+    /**
+     * adding an ID to the IDs that a player has been blocked by
+     * @param playerID: ID of the player
+     * @param blockerID: the ID that has blocked the player
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int addBlockedBy(int playerID, int blockerID){
         int[] currentBlockersList = getBlockedBy(playerID);
         int[] newBlockersList = new int[currentBlockersList.length + 1];
@@ -306,7 +394,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         setBlockedBy(playerID, newBlockersList);
         return 1;
     }
-
+    /**
+     * removing an ID from the IDs that a player has been blocked by
+     * @param playerID: ID of the player
+     * @param blockerID: the ID that has unblocked the player
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int removeBlockedBy(int playerID, int blockerID){
         boolean userFound = false;
         int[] blockersList = getBlockedBy(playerID);
@@ -331,7 +424,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return 1;
     }
 
-    // FUNCTIONS FOR FRIEND REQUEST FEATURE
+    //---------------------FRIENDS REQUEST------------------------
+    /**
+     * getter for IDs that specific player got a friends request from
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: int[] containing the IDs that the player got a friends request from
+     */
     public int[] getFriendsRequests(int playerID){
         String filename = "src/networking/database/friend_requests.csv";
         String[] values = readDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_FRIEND_REQUESTS);
@@ -346,7 +444,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         return new int[0];
     }
-
+    /**
+     * the setter for the list that a player got a friends request from
+     * @param playerID: the ID of the player
+     * @param senderIDs: the IDs that send the friends request
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int setFriendsRequests(int playerID, int[] senderIDs){
         if (senderIDs.length > 0) {
             String filename = "src/networking/database/friend_requests.csv";
@@ -359,7 +462,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         return -1;
 
     }
-
+    /**
+     * adding an ID to the IDs that a player got a friends request from
+     * @param playerID1: ID of the player
+     * @param playerID2: the ID that has sent the request
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int addRequest(int playerID1, int playerID2) {
         int[] currentRequestsList = getFriendsRequests(playerID1);
         int[] newRequestsList = new int[currentRequestsList.length + 1];
@@ -374,8 +482,12 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         setFriendsRequests(playerID1, newRequestsList);
         return 1;
     }
-
-    // THIS FUNCTION MEANS THAT THE FRIEND REQUEST HAS BEEN ACCEPTED OR DENIED-WHATEVER HAPPENS THE SENDER IS NOT IN THE LIST ANYMORE
+    /**
+     * removing an ID from the IDs that a player got a friends request from (accepted or denied or deleted)
+     * @param playerID1: ID of the player that accepted or denied
+     * @param playerID2: the ID that has sent the request
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
     public int removeFriendRequest(int playerID1, int playerID2){
         boolean userFound = false;
         int[] requestsList = getFriendsRequests(playerID1);
@@ -398,5 +510,81 @@ public class ProfileDatabaseManager extends AbstractDatabaseManager{
         }
         setFriendsRequests(playerID1, newRequestsList);
         return 1;
+    }
+    //---------------------NOTIFICATIONS------------------------
+    /**
+     * getter for player's notifications
+     * @param playerID: the unique ID that distinguishes the player
+     * @return: String[] containing the notifications
+     */
+    public String[] getNotifications(int playerID){
+        String[] notifsConcat = readDatabaseFileForPlayerID("src/networking/database/player_notifications.csv", playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS);
+        String[] notifications = notifsConcat[1].split("-");
+        if (notifications.length > 0){
+            if (!notifications[0].equals("0") && !notifications[0].equals("null")) {
+                String[] notifList = new String[notifications.length];
+                for (int i = 0; i < notifications.length; i++){
+                    notifList[i] = notifications[i];
+                }return notifList;
+            }
+        }
+        return new String[0];
+    }
+    /**
+     * the setter for player's notifications
+     * @param playerID: the ID of the player
+     * @param notifications: the notifications for a player
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
+    public int setNotifications(int playerID, String[] notifications){
+        if(notifications.length > 0) {
+            String filename = "src/networking/database/player_notifications.csv";
+            String notifsConcat = String.join("-", notifications);
+            return writeValueToDatabaseFileForPlayerID(filename, playerID, TOTAL_VALUES_PLAYER_NOTIFICATIONS, notifsConcat, 1);
+        }
+        return -1;
+    }
+    /**
+     * adding a notification for a player
+     * @param playerID: ID of the player
+     * @param notification: the new notification
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
+    public int addNotification(int playerID, String notification){
+        String[] notifications = getNotifications(playerID);
+        String filename = "src/networking/database/player_notifications.csv";
+        if (notifications.length > 0) {
+            if (notifications[0] != null) {
+                String[] newNotifications = new String[notifications.length+1];
+                for (int i = 0; i < notifications.length; i++) {
+                    newNotifications[i] = notifications[i];
+                }
+                newNotifications[newNotifications.length-1] = notification;
+                return setNotifications(playerID, newNotifications);
+            }
+        }
+        String[] newNotifications = new String[1];
+        newNotifications[0] = notification;
+        return setNotifications(playerID, newNotifications);
+    }
+    /**
+     * removing a notification for a player
+     * @param playerID: ID of the player
+     * @param notification: the deleted notification
+     * @return: -1 for unsuccessful process and 1 for successful
+     */
+    public int removeNotification(int playerID, String notification){
+        String[] notifications = getNotifications(playerID);
+        if (notifications.length > 0) {
+            ArrayList<String> newNotifsArray = new ArrayList<>();
+            for (int i = 0; i < notifications.length; i++) {
+                if (!notifications[i].equals(notification)) {
+                    newNotifsArray.add(notifications[i]);
+                }
+            }
+            String[] newNotifications = newNotifsArray.toArray(new String[newNotifsArray.size()]);
+            return setNotifications(playerID, newNotifications);
+        }
+        return -1;
     }
 }

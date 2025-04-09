@@ -1,0 +1,104 @@
+package GUI;
+
+import javax.swing.*;
+import javax.swing.border.BevelBorder;
+import java.awt.*;
+import java.util.ArrayList;
+
+/**
+ * Displays UI components for selecting an avatar.
+ */
+public class AvatarSelectScene extends Scene {
+    private JPanel avatarsPanel = new JPanel();
+    private JScrollPane avatarsScrollPane = new JScrollPane();
+    private ArrayList<String> avatarsNames = new ArrayList<>();
+
+    private JFrame avatarSelectFrame;
+
+    public AvatarSelectScene(JFrame frame) {
+        avatarsNames.add("GreenSnorkelAvatar");
+        avatarsNames.add("BlueSnorkelAvatar");
+        avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("AaaaaCat");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+
+        avatarSelectFrame = frame;
+        avatarSelectFrame.add(this);
+
+        initializeComponents();
+        setupListeners();
+    }
+
+    /**
+     * Initializes the base information of components
+     */
+    @Override
+    protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
+
+        avatarsPanel.setBackground(CustomColor.BLUE_1);
+        avatarsPanel.setLayout(new GridLayout(0, 4, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
+
+        for (String name: avatarsNames) {
+            JButton gameButton = createButton(name);
+            avatarsPanel.add(gameButton);
+        }
+
+        avatarsScrollPane = new JScrollPane(avatarsPanel);
+        avatarsScrollPane.setBackground(CustomColor.BLUE_2);
+        avatarsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        avatarsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        avatarsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(avatarsScrollPane);
+
+        add(avatarsScrollPane, BorderLayout.CENTER);
+    }
+
+    /**
+     * Assigns images to components.
+     */
+    @Override
+    protected void assignImages() {
+        try {
+            for (Component component : avatarsPanel.getComponents()) {
+                JButton button = (JButton) component;
+                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    /**
+     * Resize components not already resized by a layout.
+     */
+    @Override
+    protected void resizeComponents() {
+        int numCols = 4;
+        int buttonSize = (int) ((double) this.getWidth() / numCols - avatarsScrollPane.getVerticalScrollBar().getWidth());
+        for (Component button : avatarsPanel.getComponents()) {
+            if (button instanceof JButton) {
+                button.setPreferredSize(new Dimension(buttonSize, buttonSize));
+                button.revalidate();
+            }
+        }
+
+        avatarsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.01), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.10), 0));
+    }
+
+    /**
+     * Adds specific listeners to components.
+     */
+    @Override
+    protected void setupListeners() {
+
+    }
+}
+
