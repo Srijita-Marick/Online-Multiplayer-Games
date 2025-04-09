@@ -34,7 +34,6 @@ public class ProfileSocialScene extends Scene {
     private JPanel scrollBoxsPanel = new JPanel();
     private JTextField notificationsField = new JTextField();
 
-
     private JFrame playerSearchWindow;
 
     private static ArrayList<String> friends = new ArrayList<>(); // TODO replace with proper integration
@@ -218,6 +217,7 @@ public class ProfileSocialScene extends Scene {
             JButton challengeButton = new JButton();
             challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
             challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            challengeButton.setName("ChallengeButton");
             playerInfoPanel.add(challengeButton, gbc);
 
             gbc.gridy = i;
@@ -324,6 +324,16 @@ public class ProfileSocialScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
+        for (Component componentOuter : friendsEntriesPanel.getComponents()) {
+            JPanel panel = (JPanel) componentOuter;
+
+            for (Component componentInner: panel.getComponents()) {
+                if (componentInner.getName() != null && componentOuter.getName().equals("ChallengeButton")) {
+                    gameSelectChallengePopup();
+                }
+            }
+        }
+
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -391,6 +401,35 @@ public class ProfileSocialScene extends Scene {
                 }
             }
         });
+
+    }
+
+    private void gameSelectChallengePopup() {
+        JDialog challengePopup = new JDialog();
+        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        challengePopup.setLayout(new FlowLayout());
+
+        JButton chessButton = new JButton("Chess");
+        JButton connect4Button = new JButton("Connect 4");
+        JButton ticTacToeButton = new JButton("Tic Tac Toe");
+
+        chessButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (playerSearchWindow != null) {
+                    playerSearchWindow.dispose();
+                }
+            }
+        });
+
+        Dimension buttonSize = new Dimension(100, 100);
+        chessButton.setPreferredSize(buttonSize);
+        connect4Button.setPreferredSize(buttonSize);
+        ticTacToeButton.setPreferredSize(buttonSize);
+
+        challengePopup.add(chessButton);
+        challengePopup.add(connect4Button);
+        challengePopup.add(ticTacToeButton);
 
     }
 
