@@ -1,9 +1,15 @@
 package GUI;
 
+import GUI.Games.Chess;
+import GUI.Games.ConnectFour;
+import GUI.Games.GameScene;
+import GUI.Games.TicTacToe;
 import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
 import networking.Client;
+import networking.server_events.MatchFoundEvent;
+import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -14,6 +20,10 @@ import java.util.ArrayList;
 public class LeaderboardScene extends Scene {
 
     private JPanel leaderboardPanel;
+    private JButton startGameButton;
+    private JButton backButton;
+    private JScrollPane usersArea;
+    private JLabel gameNameLabel;
     private JPanel userListPanel;
 
     // Using the pixel art theme color palette from the image
@@ -392,7 +402,39 @@ public class LeaderboardScene extends Scene {
     @Override
     protected void setupListeners() {
 
+        startGameButton.addActionListener(e -> {
+            showScene(App.LOADING);
+            boolean foundGame = false;
+            while (!foundGame) {
+                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
+                if (!foundGame) {
+                    if (
+                            JOptionPane.showConfirmDialog(
+                            this,
+                            "Unable to find a game. Would you like to retry?",
+                            "OMG! (Online Multiplayer (Board) Games!)",
+                            JOptionPane.YES_NO_OPTION)
+                            != JOptionPane.YES_OPTION
+                    ) {
+                        break;
+                    }
+                }
+            }
+            if (foundGame) {
+                ListOfGames.getGame(getApp(), selectedGame, client);
+                showScene(selectedGame);
+            } else {
+                launchLeaderboard(selectedGame);
+            }
+        });
 
+        client.addServerEventListener(new ServerEventListener() {
+            @Override
+            public void matchFound(MatchFoundEvent e) {
+                ListOfGames.getGame(getApp(), selectedGame, client);
+                showScene(selectedGame);
+            }
+        });
     }
 
     private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {

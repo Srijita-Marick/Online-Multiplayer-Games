@@ -105,6 +105,11 @@ public class MatchMaker {
         return getGameController(player1ID, opponentID, game);
     }
 
+    /**
+     * Removes the specified player from the matchmaking queue.
+     * @param playerID ID of player to remove
+     * @param game Game for which the player is queued
+     */
     public void leaveQueue(int playerID, Game game) {
         queueDB.removePlayerFromQueue(playerID, game);
         queueDB.setPlayerMatchmakingAttempts(playerID, game, 0);

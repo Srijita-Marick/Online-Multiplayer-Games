@@ -4,11 +4,7 @@ import match_making.Game;
 import match_making.MatchChallenge;
 import networking.requestMessages.*;
 import networking.responseMessages.*;
-import networking.server_events.ChatMessageEvent;
-import networking.server_events.GameStateEvent;
-import networking.server_events.ServerEventListener;
-import networking.server_events.ServerExceptionEvent;
-import profile.Notification;
+import networking.server_events.*;
 
 import java.io.*;
 import java.net.Socket;
@@ -27,7 +23,8 @@ public class Client {
     private ObjectInputStream streamReader;
     private ObjectOutputStream streamWriter;
     private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
-    private ArrayList<ServerEventListener> eventListeners = new ArrayList<>();
+    private ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
+    private ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
     EventObject event;
 
     /**
@@ -63,13 +60,17 @@ public class Client {
         }
     }
 
+    public void addServerEventListener(ServerEventListener listener) {
+        this.serverEventListeners.add(listener);
+    }
+
     /**
      * Add a listener to an array list of ServerEventListener
      *
      * @param listener an instance of ServerEventListener
      */
-    public void addEventListener(ServerEventListener listener) {
-        this.eventListeners.add(listener);
+    public void addGameEventListener(GameEventListener listener) {
+        this.gameEventListeners.add(listener);
     }
 
     /**
@@ -142,21 +143,27 @@ public class Client {
      */
     private void analyzeMessage(Object message) {
         switch (message){
+            case MatchFoundResponse m:
+                event = new MatchFoundEvent(this);
+                for (var listener : serverEventListeners) {
+                    listener.matchFound((MatchFoundEvent) event);
+                }
+                break;
             case ChatMessageResponse m:
                 event = new ChatMessageEvent(this, m.from(), m.message());
-                for (var listener : eventListeners) {
+                for (var listener : gameEventListeners) {
                     listener.chatMessageReceived((ChatMessageEvent) event);
                 }
                 break;
             case GameStateResponse m:
                 event = new GameStateEvent(this, m.gameState());
-                for (var listener : eventListeners) {
+                for (var listener : gameEventListeners) {
                     listener.gameStateChanged((GameStateEvent) event);
                 }
                 break;
             case ExceptionResponse m:
                 event = new ServerExceptionEvent(this, m.errorMessage());
-                for (var listener : eventListeners) {
+                for (var listener : gameEventListeners) {
                     listener.exceptionOccurred((ServerExceptionEvent) event);
                 }
                 break;
@@ -424,6 +431,11 @@ public class Client {
         return ((BooleanResponse) getResponse()).bool();
     }
 
+    public boolean leaveQueue(Game game) {
+        sendMessage(new LeaveQueue(game));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
     /**
      * Host a match of the given game, hosted by the player associated with this object.
      *
@@ -636,8 +648,8 @@ public class Client {
             }
         }
         System.out.println("----- Chat ------");
-        client.addEventListener(
-                new ServerEventListener() {
+        client.addGameEventListener(
+                new GameEventListener() {
                     @Override
                     public void chatMessageReceived(ChatMessageEvent e) {
                         System.out.printf("%s: %s\n", e.getSender(), e.getMessage());

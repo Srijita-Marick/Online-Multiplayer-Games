@@ -1,11 +1,8 @@
 package networking.server_events;
 
 import java.util.EventListener;
+import java.util.EventObject;
 
 public interface ServerEventListener extends EventListener {
-    public void chatMessageReceived(ChatMessageEvent e);
-
-    public void gameStateChanged(GameStateEvent e);
-
-    public void exceptionOccurred(ServerExceptionEvent e);
+    public void matchFound(MatchFoundEvent e);
 }
