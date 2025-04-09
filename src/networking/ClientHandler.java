@@ -65,6 +65,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
+                    System.out.println(this + " Received: " + messageFromClient);
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
