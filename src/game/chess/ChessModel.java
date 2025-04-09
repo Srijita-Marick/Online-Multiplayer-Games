@@ -295,14 +295,11 @@ public class ChessModel extends GameModel {
     }
     // check If any pawn is awaiting on a promotion at all
     public boolean isAwaitingPromotion() {
-        for (ChessPiece piece : whitePieceArray) {//loop through both arrays and check for pawns with the awaiting promotion flag true
-            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
-                return true;
-            }
-        }
-        for (ChessPiece piece : blackPieceArray) {
-            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
-                return true;
+        for (Piece[] array : board) {//loop through board and check for pawns with the awaiting promotion flag true
+            for (Piece piece : array) {
+                if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                    return true;
+                }
             }
         }
         return false;
