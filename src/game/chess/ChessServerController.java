@@ -101,6 +101,7 @@ private int findOtherPlayerIndex(){
                 }
             }
             // Block all other move-related actions while a pawn is awaiting promotion
+
             return getGameState();
         }
         // Ask about the playerID TURN BASED
@@ -145,6 +146,7 @@ private int findOtherPlayerIndex(){
             players.get( index ).setWantToDraw(false);
 
         }
+
         return getGameState();
     }
 }
