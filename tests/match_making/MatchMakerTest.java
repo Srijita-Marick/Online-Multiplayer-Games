@@ -17,77 +17,105 @@ class MatchMakerTest {
     private int invalidID;
 
     @BeforeEach
-    void setUp() {
-        //Basic constructor
-        matchDb = new MatchDatabaseManager();
-        queueDb = new QueueDatabaseManager();
-        profileDb = new ProfileDatabaseManager();
-        matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
-
+     void setUp() {
         //Setting test ID for test
-        validID1 = 88644260;
-        validID2 = 60045632;
-        validID3 = 65107056;
-        validID4 = 18992066;
+        this.validID1 = 1;
+        this.validID2 = 2;
+        this.validID3 = 3;
+        this.validID4 = 4;
 
         //Setting invalid ID for test
-        invalidID = 55723383;
+        this.invalidID = 5;
 
-        //Back up database
+        //Backup database
         AbstractDatabaseManager.backupDatabase();
 
-        //Create test user in database
+        //Create test user
         AbstractDatabaseManager.createNewProfile(validID1);
         AbstractDatabaseManager.createNewProfile(validID2);
         AbstractDatabaseManager.createNewProfile(validID3);
         AbstractDatabaseManager.createNewProfile(validID4);
 
-        // Set necessary user info
-        profileDb.setPlayerUsername(validID1, "1");
-        profileDb.setPlayerUsername(validID2, "2");
-        profileDb.setPlayerUsername(validID3, "3");
-        profileDb.setPlayerUsername(validID4, "4");
+        //Basic constructor
+        this.matchDb = new MatchDatabaseManager(){
+            @Override
+            public int getPlayerELO(int playerID, Game game) {
+                if (game == Game.Chess){
+                    if (playerID == validID1)
+                        return 351;
+                    else if (playerID == validID2)
+                        return 1647;
+                    else if (playerID == validID3)
+                        return 1378;
+                    else if (playerID == validID4)
+                        return 923;
+                } else if (game == Game.TicTacToe){
+                    if (playerID == validID1)
+                        return 1904;
+                    else if (playerID == validID2)
+                        return 198;
+                    else if (playerID == validID3)
+                        return 1262;
+                    else if (playerID == validID4)
+                        return 671;
+                } else if (game == Game.ConnectFour){
+                    if (playerID == validID1)
+                        return 1090;
+                    else if (playerID == validID2)
+                        return 921;
+                    else if (playerID == validID3)
+                        return 1359;
+                    else if (playerID == validID4)
+                        return 364;
+                }
+                return 0;
+            }
+        };
+        this.queueDb = new QueueDatabaseManager(){
+            @Override
+            public int addPlayerToQueue(int playerID,Game game){
+                return 1;
+            }
 
-        //Set ELO for test in database
-        matchDb.setPlayerELO(validID1, Game.Chess, 351);
-        matchDb.setPlayerELO(validID1, Game.TicTacToe, 1904);
-        matchDb.setPlayerELO(validID1, Game.ConnectFour, 1090);
+            @Override
+            public int[] getAllPlayersInQueue(Game game){
+                return switch (game){
+                    case Chess,TicTacToe,ConnectFour -> new int[]{validID1,validID2,validID3,validID4};
+                };
+            }
 
-        matchDb.setPlayerELO(validID2, Game.Chess, 1647);
-        matchDb.setPlayerELO(validID2, Game.TicTacToe, 198);
-        matchDb.setPlayerELO(validID2, Game.ConnectFour, 921);
+            @Override
+            public int getPlayerMatchmakingAttempts(int playerID, Game game) {
+                return 10;
+            }
 
-        matchDb.setPlayerELO(validID3, Game.Chess, 1378);
-        matchDb.setPlayerELO(validID3, Game.TicTacToe, 1262);
-        matchDb.setPlayerELO(validID3, Game.ConnectFour, 1359);
+            @Override
+            public void removePlayerFromQueue(int playerID, Game game){}
 
-        matchDb.setPlayerELO(validID4, Game.Chess, 923);
-        matchDb.setPlayerELO(validID4, Game.TicTacToe, 671);
-        matchDb.setPlayerELO(validID4, Game.ConnectFour, 364);
+            @Override
+            public int setPlayerMatchmakingAttempts(int playerID,Game game,int attempts){return 0;}
 
-        queueDb.addPlayerToQueue(validID1,Game.Chess);
-        queueDb.addPlayerToQueue(validID1,Game.TicTacToe);
-        queueDb.addPlayerToQueue(validID1,Game.ConnectFour);
+        };
+        this.profileDb = new ProfileDatabaseManager(){
+            @Override
+            public String getPlayerUsername(int playerID){
+                return switch (playerID){
+                    case 1 -> "1";
+                    case 2 -> "2";
+                    case 3 -> "3";
+                    case 4 -> "4";
+                    default -> null;
+                };
+            }
+        };
 
-        queueDb.addPlayerToQueue(validID2,Game.Chess);
-        queueDb.addPlayerToQueue(validID2,Game.TicTacToe);
-        queueDb.addPlayerToQueue(validID2,Game.ConnectFour);
+        matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
 
-        queueDb.addPlayerToQueue(validID3,Game.Chess);
-        queueDb.addPlayerToQueue(validID3,Game.TicTacToe);
-        queueDb.addPlayerToQueue(validID3,Game.ConnectFour);
 
-        queueDb.addPlayerToQueue(validID4,Game.Chess);
-        queueDb.addPlayerToQueue(validID4,Game.TicTacToe);
-        queueDb.addPlayerToQueue(validID4,Game.ConnectFour);
     }
-
     @AfterEach
-    void setDown() {
+    void setDown(){
         AbstractDatabaseManager.restoreDatabaseBackupAndOverrideCurrent();
-        queueDb.clearQueue(Game.Chess);
-        queueDb.clearQueue(Game.TicTacToe);
-        queueDb.clearQueue(Game.ConnectFour);
     }
 
     @Test
@@ -99,9 +127,32 @@ class MatchMakerTest {
 
     @Test
     void findMatchTest_EmptyQueue_ExpectNullReturns(){
-        queueDb.clearQueue(Game.Chess);
-        queueDb.clearQueue(Game.TicTacToe);
-        queueDb.clearQueue(Game.ConnectFour);
+        queueDb = new QueueDatabaseManager(){
+            @Override
+            public int addPlayerToQueue(int playerID,Game game){
+                return 1;
+            }
+
+            @Override
+            public int[] getAllPlayersInQueue(Game game){
+                return switch (game){
+                    case Chess,TicTacToe,ConnectFour -> new int[]{};
+                };
+            }
+
+            @Override
+            public int getPlayerMatchmakingAttempts(int playerID, Game game) {
+                return 10;
+            }
+
+            @Override
+            public void removePlayerFromQueue(int playerID, Game game){}
+
+            @Override
+            public int setPlayerMatchmakingAttempts(int playerID,Game game,int attempts){return 0;}
+
+        };
+        matchMaker = new MatchMaker(this.matchDb,queueDb,this.profileDb);
 
         assertNull(matchMaker.findMatch(validID1,Game.Chess));
         assertNull(matchMaker.findMatch(validID1,Game.TicTacToe));
@@ -110,21 +161,45 @@ class MatchMakerTest {
 
     @Test
     void findMatchTest_NoSuitableOpponent_ExpectNullReturns(){
+        queueDb = new QueueDatabaseManager(){
+            @Override
+            public int addPlayerToQueue(int playerID,Game game){
+                return 1;
+            }
+
+            @Override
+            public int[] getAllPlayersInQueue(Game game){
+                return switch (game){
+                    case Chess,TicTacToe,ConnectFour -> new int[]{validID1,validID2,validID3,validID4};
+                };
+            }
+
+            @Override
+            public int getPlayerMatchmakingAttempts(int playerID, Game game) {
+                return 0;
+            }
+
+            @Override
+            public void removePlayerFromQueue(int playerID, Game game){}
+
+            @Override
+            public int setPlayerMatchmakingAttempts(int playerID,Game game,int attempts){return 0;}
+
+        };
+        matchMaker = new MatchMaker(this.matchDb,queueDb,this.profileDb);
+
         assertNull(matchMaker.findMatch(validID1,Game.Chess));
         assertNull(matchMaker.findMatch(validID1,Game.TicTacToe));
         assertNull(matchMaker.findMatch(validID1,Game.ConnectFour));
     }
 
+
     @Test
     void findMatchTest_SuitableOpponentAvailable_ExpectNotNullReturns(){
-        matchDb.setPlayerELO(validID2, Game.Chess, 351);
-        matchDb.setPlayerELO(validID2, Game.TicTacToe, 1904);
-        matchDb.setPlayerELO(validID2, Game.ConnectFour, 1090);
-
         //Currently we cannot create GameServerController for Tictactoe and connect four
         assertNotNull(matchMaker.findMatch(validID1,Game.Chess));
         assertNotNull(matchMaker.findMatch(validID1,Game.TicTacToe));
-        //assertNotNull(MATCHMAKER.findMatch(VALIDID1,Game.ConnectFour));
+        assertNotNull(matchMaker.findMatch(validID1,Game.ConnectFour));
     }
 
     @Test
@@ -142,8 +217,8 @@ class MatchMakerTest {
 
     @Test
     void hostMatchTest_AddingAPlayerToHost(){
-        List<String> testList = new ArrayList<>();
-        testList.add("1");
+        ArrayList<String> testList = new ArrayList<>();
+        testList.add(Integer.toString(validID1));
         matchMaker.hostMatch(validID1,Game.Chess);
 
         assertEquals(testList, matchMaker.getHosts(Game.Chess));

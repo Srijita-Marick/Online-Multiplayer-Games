@@ -14,6 +14,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static networking.AbstractDatabaseManager.getAllPlayerIDs;
+import static networking.AbstractDatabaseManager.playerExists;
 
 public class MatchMaker {
     private MatchDatabaseManager matchDB;
@@ -51,7 +52,7 @@ public class MatchMaker {
      */
     public GameServerController findMatch(int player1ID, Game game) {
         //Check if player1ID exist in database
-        if(!AbstractDatabaseManager.playerExists(player1ID)){
+        if(!playerExists(player1ID)){
             throw new InvalidPlayerIDException("Player ID " + player1ID + " does not exist in the database");
         }
 
@@ -71,6 +72,9 @@ public class MatchMaker {
         if (playersIDList.length == 1 && playersIDList[0] == player1ID) {
             System.out.println("Empty queue");
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
+            return null;
+        }else if(playersIDList.length == 0){
+            queueDB.addPlayerToQueue(player1ID,game);
             return null;
         }
 
@@ -165,7 +169,7 @@ public class MatchMaker {
 
     public void hostMatch(int playerID, Game game) {
         //Check if player1ID exist in database
-        if(!AbstractDatabaseManager.playerExists(playerID)){
+        if(!playerExists(playerID)){
             throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
         }
         hosts.get(game).add(playerID);
@@ -173,7 +177,7 @@ public class MatchMaker {
 
     public void unhostMatch(int playerID, Game game) {
         //Check if player1ID exist in database
-        if(!AbstractDatabaseManager.playerExists(playerID)){
+        if(!playerExists(playerID)){
             throw new InvalidPlayerIDException("Player ID " + playerID + " does not exist in the database");
         }
         try{
