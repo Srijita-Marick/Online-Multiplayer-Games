@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record GetAvatar() {
+import java.io.Serializable;
+
+public record GetAvatar() implements Serializable {
 }

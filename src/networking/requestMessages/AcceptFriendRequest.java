@@ -2,5 +2,7 @@ package networking.requestMessages;
 
 import profile.Notification;
 
-public record AcceptFriendRequest(Notification notification) {
+import java.io.Serializable;
+
+public record AcceptFriendRequest(Notification notification) implements Serializable {
 }

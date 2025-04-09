@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record GetGameStats() {
+import java.io.Serializable;
+
+public record GetGameStats() implements Serializable {
 }

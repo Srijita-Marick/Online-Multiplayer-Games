@@ -2,5 +2,7 @@ package networking.requestMessages;
 
 import profile.Notification;
 
-public record DenyFriendRequest(Notification notification) {
+import java.io.Serializable;
+
+public record DenyFriendRequest(Notification notification) implements Serializable {
 }

@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record GetBio() {
+import java.io.Serializable;
+
+public record GetBio() implements Serializable {
 }
