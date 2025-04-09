@@ -139,20 +139,16 @@ public class ClientHandler implements Runnable {
                         sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
                         break;
                     case UpdateBio m:
-                        String bio = m.bio();
-
-                        if (bio != null) {
-                            boolean updateSuccess = updateBio(bio);
+                        if (m.bio() != null) {
+                            boolean updateSuccess = updateBio(m.bio());
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
                         }
                         break;
-
                     case UpdateEmail m:
                         String newEmail = m.newEmail();
                         String verificationCode = m.verificationCodeProvided();
-
                         if (newEmail != null && verificationCode != null) {
                             boolean emailUpdated = updateEmail(newEmail, verificationCode);
                             sendMessage(new BooleanResponse(emailUpdated));
@@ -160,15 +156,13 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
                         }
                         break;
-
                     case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
                         String retypeNewPassword = m.retypePassword();
-
                         if (newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
                                 sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
-                            } else {
+                            }else{
                                 boolean passwordUpdated = verifyPasswordChange(m.code(), clientID, newPassword, retypeNewPassword);
                                 sendMessage(new BooleanResponse(passwordUpdated));
                             }
