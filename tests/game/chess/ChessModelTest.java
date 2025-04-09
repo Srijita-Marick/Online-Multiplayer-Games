@@ -82,8 +82,8 @@ class ChessModelTest {
     @Test
     void isAwaitingPromotion(){
         // get the pawn of the team_1 which start at row 6\
-        Pawn pawn = (Pawn) chessModel.getPieceAt(1,0);
-        chessModel.movePiece(7,0,pawn);
+        Pawn pawn = (Pawn) chessModel.getPieceAt(6,7);
+        chessModel.movePiece(0,7,pawn);
         assertTrue(chessModel.isAwaitingPromotion(),"Pawn should be in promotion row");
     }
     @Test
