@@ -324,14 +324,10 @@ public class ClientHandler implements Runnable {
                     case LogIn m:
                         String loginUsername = m.username();
                         String loginPassword = m.password();
-
                         if (loginUsername != null && loginPassword != null) {
-                            try{
-                                boolean loginSuccess = userLogin(loginUsername, loginPassword);
-                                sendMessage(new BooleanResponse(loginSuccess));
-                            }
-                            catch(Exception e){
-                                sendMessage(new ExceptionResponse(e.getMessage()));
+                            boolean loginSuccess = userLogin(loginUsername, loginPassword);
+                            if (loginSuccess) {
+                                sendMessage(new BooleanResponse(true));
                             }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
@@ -396,16 +392,19 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) {
-        // Calls authentication methods for login
-        boolean result = UserAuthentication.login(username, password);
-        if (result) {
-            this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
-            return true;
+    private boolean userLogin(String username, String password) throws Exception {
+        try{
+            boolean result = UserAuthentication.login(username, password);
+            if (result) {
+                this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
+                manager.registerLoggedInUser(clientID, this);
+                loggedIn = true;
+                return true;
+            }
         }
-        //handle fail login message
+        catch(Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
         return false;
     }
 
@@ -414,16 +413,13 @@ public class ClientHandler implements Runnable {
      * @return Success boolean.
      */
     public boolean userSignup(String email, String password, String user, String confirmPass) {
-        // Calls authentication methods for register
-        UserAuthentication userAuthentication;
-        boolean result = false;
         try {
-            result = UserAuthentication.signup(email, password, user, confirmPass);
+            return UserAuthentication.signup(email, password, user, confirmPass);
         }
         catch(Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        return result;
+        return false;
     }
 
     /**
@@ -478,7 +474,13 @@ public class ClientHandler implements Runnable {
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
     private boolean updateBio(String newBio) {
-        return profileSettings.editBio(clientID, newBio);
+        try{
+            return profileSettings.editBio(clientID, newBio);
+        }
+        catch(Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+        return false;
     }
 
     /**
