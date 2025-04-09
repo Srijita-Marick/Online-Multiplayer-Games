@@ -86,7 +86,6 @@ public class PlatformServerManager extends AbstractNetworkManager {
         /*
         TODO: Database manipulations here are only for testing purposes, remove later
          */
-        clearDatabase();
         server.startServer();
         System.out.println("Server started");
     }
