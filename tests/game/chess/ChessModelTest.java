@@ -41,8 +41,8 @@ class ChessModelTest {
         controllerCopy.handleInput( action );
 
 
-        assertEquals( 6, king.getRow() );
-        //assertEquals( 5, .getCol() );
+        assertEquals( 6, king.getCol() );
+        assertEquals( 5, castle.getCol() );
     }
 
     @Test
