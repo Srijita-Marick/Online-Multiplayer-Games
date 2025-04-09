@@ -116,27 +116,29 @@ class ChessModelTest {
     @Test
     void castlingBlackLeftTest() {
         ChessModel model = new ChessModel();
-        Rook castle = new Rook(7,0,ChessPiece.TEAM_1);
         King king = new King(7,4,ChessPiece.TEAM_1);
         King king2 = new King(0,4,ChessPiece.TEAM_2);
-        model.setPieceAt( 7,0, castle );
+        Rook castle = new Rook(0,0,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, king );
         model.setPieceAt( 0,4, king2 );
+        model.setPieceAt( 0,0, castle );
         model.whitePieceArray[9] = king;
-        model.whitePieceArray[10] = castle;
+        model.blackPieceArray[10] = castle;
         model.blackPieceArray[9] = king2;
 
         ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 23 );
-        controllerCopy.addPlayer( 22 );
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
 
-
-        MovePiece m = new MovePiece(7,4,7,2);
-        GameAction action = new GameAction( m, 23 );
+        MovePiece m = new MovePiece(7,4,6,4);
+        GameAction action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(7,4,7,2);
+        action = new GameAction( m, 2 );
         controllerCopy.handleInput( action );
 
 
-        assertEquals( 2, king.getCol() );
+        assertEquals( 2, king2.getCol() );
         assertEquals( 3, castle.getCol() );
     }
 

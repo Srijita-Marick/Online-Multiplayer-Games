@@ -168,17 +168,17 @@ public class ChessModel extends GameModel {
                                             canCastle = false;
                                         }
                                     }
-//                                    System.out.println("here");
-//                                    System.out.println(canCastle);
+                                    System.out.println("here");
+                                    System.out.println(canCastle);
 //                                    System.out.println("torow tocol");
 //                                    System.out.println(toRow);
 //                                    System.out.println(toCol);
 
                                     if ( canCastle) {
-//                                        System.out.println(Arrays.deepToString(board));
+                                        System.out.println(Arrays.deepToString(board));
                                         super.movePiece(toRow, toCol, king);
                                         super.movePiece(toRow, toCol - direction, rook);
-//                                        System.out.println(Arrays.deepToString(board));
+                                        System.out.println(Arrays.deepToString(board));
                                         king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
