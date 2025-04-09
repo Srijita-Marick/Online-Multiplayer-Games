@@ -52,7 +52,6 @@ public class TicTacToeServerController extends GameServerController {
                     var row = action.row();
                     var col = action.col();
                     placePiece(player, row, col);
-                    players.next();
                     break;
                 default:
                     throw new IllegalArgumentException("Invalid action " + input);
