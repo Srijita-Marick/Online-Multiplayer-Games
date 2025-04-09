@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import static networking.AbstractDatabaseManager.clearDatabase;
+import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
 
 /**
  * PlatformServerManager manages client connections, match requests, hosting, joining,
@@ -217,7 +218,8 @@ public class PlatformServerManager extends AbstractNetworkManager {
     protected void joinMatch(Game game, int playerID, int hostID) {
         var controller = matchMaker.joinMatch(playerID, hostID, game);
         if (controller == null) {
-            throw new MatchNotFoundException("Join match failed for player " + playerID + " with host " + hostID, playerID);
+            throw new MatchNotFoundException("Join match failed for player " + playerID + " with host " + hostID, "");
+            //TODO: Generate match IDs properly instead of just giving this an empty string
         }
         ArrayList<ClientHandler> players = new ArrayList<>();
         ClientHandler hostHandler = loggedInClients.get(hostID);
@@ -268,14 +270,17 @@ public class PlatformServerManager extends AbstractNetworkManager {
         GameServerController controller = matchMaker.acceptChallenge(challenge);
         if (controller == null) {
             throw new MatchNotFoundException("MatchMaker failed to create a game session for challenge from player "
-                    + challenge.getChallengerID() + " to " + challenge.getChallengedID(),
-                    challenge.getChallengerID());
+                    + challenge.getChallenger() + " to " + challenge.getChallenged(),
+                    challenge.getChallenger());
+            // TODO: Generate match IDs properly
         }
-        ClientHandler challengerHandler = loggedInClients.get(challenge.getChallengerID());
-        ClientHandler challengedHandler = loggedInClients.get(challenge.getChallengedID());
+        int challengerID = getPlayerIDFromUsername(challenge.getChallenger());
+        int challengedID = getPlayerIDFromUsername(challenge.getChallenged());
+        ClientHandler challengerHandler = loggedInClients.get(challengerID);
+        ClientHandler challengedHandler = loggedInClients.get(challengedID);
         if (challengerHandler == null || challengedHandler == null) {
             throw new IllegalStateException("One or both players are not online for challenge from player "
-                    + challenge.getChallengerID() + " to " + challenge.getChallengedID());
+                    + challenge.getChallenger() + " to " + challenge.getChallenged());
         }
         ArrayList<ClientHandler> players = new ArrayList<>();
         players.add(challengerHandler);
@@ -287,10 +292,9 @@ public class PlatformServerManager extends AbstractNetworkManager {
     /**
      * Get the list of challenges for the given player
      * @param clientID The ID of the player for whom to get challenges
-     * @param game The game for which to get challenges
      * @return The list of challenges for the given player.
      */
-    protected ArrayList<MatchChallenge> getChallenges(int clientID, Game game) {
-        return matchMaker.getChallengesFor(clientID, game);
+    protected ArrayList<MatchChallenge> getChallenges(int clientID) {
+        return matchMaker.getChallengesFor(clientID);
     }
 }

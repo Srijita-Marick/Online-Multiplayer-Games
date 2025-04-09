@@ -3,6 +3,7 @@ package match_making;
 import match_making.Game;
 import networking.MatchDatabaseManager;
 import networking.MatchDatabaseManager;
+import networking.ProfileDatabaseManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +17,7 @@ public class MatchChallengeTest {
 
     @BeforeEach
     void setUp() {
-        challenge = new MatchChallenge(challengerID, challengedID);
+        challenge = new MatchChallenge(challengerID, challengedID, new ProfileDatabaseManager());
     }
 
     @Test
