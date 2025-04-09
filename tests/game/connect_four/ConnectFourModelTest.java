@@ -1,5 +1,6 @@
 package game.connect_four;
 
+import game.Piece;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.BlockUser;
@@ -138,6 +139,7 @@ class ConnectFourModelTest {
 
         assertFalse( model.winBackwardDiagonal( r2 ), "board \n" + Arrays.deepToString( model.getBoard() ) );
 
+        assertTrue(model.draw(), "Board should be in a draw state:\n" + Arrays.deepToString(model.getBoard()));
     }
 
     @Test
@@ -155,10 +157,16 @@ class ConnectFourModelTest {
 
     }
 
-
+//fill the top row and then test a draw.
     @Test
     void draw() {
-
+        ConnectFourModel model = new ConnectFourModel();
+        for (int col = 0; col < ConnectFourModel.COLUMNS; col++) {//loop through every column in the top row
+            Piece piece = (col % 2 == 0) ? new RedCircle(0, col) : new BlueCircle(0, col);// place red pieces at even columns of row and blue pieces at odd. hence alternating betwee the two on the board
+            model.setPieceAt(0, col, piece);
+        }
+        //draw because board[0] should be full
+        assertTrue(model.draw(), "Board should be in a draw state:\n" + Arrays.deepToString(model.getBoard()));
     }
 
     @Test
