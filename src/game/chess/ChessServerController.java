@@ -11,11 +11,13 @@ import networking.requestMessages.*;
 import java.util.ArrayList;
 
 import static game.GameModel.NO_PIECE;
+import static game.GameModel.moveList;
 import static game.connect_four.ConnectFourPiece.TEAM_1;
 import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 
 public class ChessServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
+    public static int numOfMovesMade = 0;
     public ChessServerController() {
         super(new ChessModel(), MAX_PLAYERS);
         ChessModel chessModel = (ChessModel) this.model;
@@ -65,6 +67,7 @@ public class ChessServerController extends GameServerController {
             if(players.current().getPlayerID() == input.playerID()){
                 //
                 players.current().setWantToDraw(true);
+                numOfMovesMade = moveList.size();
             }
             else{
 
@@ -75,6 +78,7 @@ public class ChessServerController extends GameServerController {
                     index = 1;
                 }
                 players.get( index ).setWantToDraw(true);
+                numOfMovesMade = moveList.size();
             }
             if(players.current().getWantToDraw() &&  players.get( index ).getWantToDraw()){
                 status = GameStatus.DRAW;
@@ -86,7 +90,7 @@ public class ChessServerController extends GameServerController {
         if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
             if (input.action() instanceof PromotePawn) {
                 Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
-                if(pawn != null && pawn.isAwaitingPromotion()){
+                if(pawn != NO_PIECE && pawn.isAwaitingPromotion()){
                     chessModel.promotePawn(pawn.getRow(), pawn.getCol(), ((PromotePawn) input.action()).promotion()); //perform pawn promotion
                     //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
                     players.next(); // Proceed to the next player after promotion
@@ -121,9 +125,21 @@ public class ChessServerController extends GameServerController {
                 }
             }
             else{
-                players.previous();
+                players.next();
                 status = GameStatus.WIN;
             }
+        }
+        if( numOfMovesMade == moveList.size() - 2){
+            players.current().setWantToDraw(false);
+            int index = players.indexOf( players.current() );
+            if (index == 1) {
+                index = 0;
+            }
+            else{
+                index = 1;
+            }
+            players.get( index ).setWantToDraw(false);
+
         }
         return getGameState();
     }

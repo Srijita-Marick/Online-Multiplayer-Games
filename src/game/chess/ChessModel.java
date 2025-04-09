@@ -266,7 +266,7 @@ public class ChessModel extends GameModel {
             ChessPiece[] teamPieces = pawn.getOwnerID()==TEAM_1 ? whitePieceArray : blackPieceArray;
             //find the pawn's index and replace it
             for (int i = 0; i < teamPieces.length; i++) {//loop through array
-                if (teamPieces[i]==pawn){ //check for this pawn
+                if (teamPieces[i]==pawn && teamPieces[i].getRow() == atRow && teamPieces[i].getCol() ==atCol ){ //check for this pawn
                     //TODO test is that pawn is the right pawn and not just the first pawn in the team array list, due to compare
                     teamPieces[i] = promotedPiece; //replace the pawn with the new piece
                     break;  //stop once pawn has been found and replaced
