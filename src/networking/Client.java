@@ -261,6 +261,16 @@ public class Client {
     }
 
     /**
+     * Accept the given friend request.
+     * @param sender The friend who sent the request.
+     * @return Success boolean.
+     */
+    public boolean acceptFriendRequest(String sender) {
+        sendMessage(new AcceptFriendRequest(sender));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
      * Get friend requests for the current player.
      * @return The list of friend request notifications.
      */
