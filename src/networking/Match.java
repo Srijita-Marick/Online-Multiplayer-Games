@@ -4,6 +4,7 @@ import game.GameServerController;
 import networking.requestMessages.GameAction;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
+import networking.responseMessages.ObjectResponse;
 
 import java.util.ArrayList;
 
@@ -43,7 +44,7 @@ public class Match {
         try {
             var update = gameController.handleInput(action);
             for (var client : clients) {
-                client.sendMessage(update);
+                client.sendMessage(new ObjectResponse(update));
             }
         } catch (Exception e) {
             for (var client : clients) {

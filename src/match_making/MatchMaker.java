@@ -74,7 +74,7 @@ public class MatchMaker {
             return null;
         }
 
-        System.out.println("Finding Match");
+        System.out.println("Finding Match for " + player1ID);
 
         //Setting ELO difference dependents on match making attempts
         int ELODifference;
