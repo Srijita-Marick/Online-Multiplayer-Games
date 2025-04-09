@@ -4,7 +4,6 @@ import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Random;
-import networking.AbstractDatabaseManager;
 
 /*
  * UserAuthentication class allows users to login and signup
@@ -16,9 +15,9 @@ public class UserAuthentication {
 
     private static final int MAX_LOGIN_ATTEMPTS = 5;
     private static final int TIMEOUT_MINUTES = 15;
-    private static final HashMap<String, Integer> loginAttempts = new HashMap<>();
-    private static final HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
-    private static final HashMap<String, String> verificationCodes = new HashMap<>();
+    private static HashMap<String, Integer> loginAttempts = new HashMap<>();
+    private static HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
+    private static HashMap<String, String> verificationCodes = new HashMap<>();
     private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
 
     /*
@@ -33,7 +32,7 @@ public class UserAuthentication {
         int userID = profileDatabaseManager.getPlayerIDFromUsername(username);
 
         // Check to see user exists in database
-        if (profileDatabaseManager.playerExists(userID) == false) {
+        if (!profileDatabaseManager.playerExists(userID)) {
             System.err.println("User does not exist");
             return false;
         }
@@ -135,7 +134,7 @@ public class UserAuthentication {
         return true;
     }
 
-    /**
+    /*
      * Create new profile after verify 2fa
      * @param code
      * @param username
@@ -290,5 +289,15 @@ public class UserAuthentication {
     private static void sendResetPasswordEmail(String email, String code) {
         EmailManager.sendEmail(email, "Password Reset Code",
                 "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
+    }
+
+    /*
+    *Method reset and test on private static attributes/methods
+     */
+    static void resetForTesting() {
+        loginAttempts = new HashMap<>();
+        timeoutTracker = new HashMap<>();
+        verificationCodes = new HashMap<>();
+        profileDatabaseManager = null; // Reset to null; test will reassign
     }
 }
