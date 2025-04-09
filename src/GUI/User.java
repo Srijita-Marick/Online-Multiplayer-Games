@@ -12,7 +12,7 @@ public class User {
         // Simulating score retrieval
     }
 
-    public int getGameScore(Game selectedGame) {
+    public int getGameScore(String selectedGame) {
         return score; // Placeholder for actual score retrieval
     }
 

@@ -61,12 +61,6 @@ public class GameLibraryScene extends Scene {
 
 
 
-        // Create buttons for the gamesPanel
-//        for (String name: gameNames) {
-//                JButton gameButton = createButton(name);
-//                orginalGameButtons.add(createButton(name));
-//                gamesPanel.add(gameButton);
-//        }
         initGameButtons();
 
         gameScrollPane = new JScrollPane(gamesPanel);
@@ -94,10 +88,10 @@ public class GameLibraryScene extends Scene {
 
         int i = 0;
 
-        for (Game game : Game.values()) {
+        for (String gameName : ListOfGames.getGameNames()) {
 
 
-            JButton gameButton = createButton(game.name());
+            JButton gameButton = createButton(gameName);
             orginalGameButtons.add(gameButton); // this appears to be used in the search
 
             gbc.gridx = i % 3;
@@ -179,7 +173,7 @@ public class GameLibraryScene extends Scene {
             button.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    launchGame(button.getName());
+                    launchLeaderboard(button.getName());
                 }
             });
         }

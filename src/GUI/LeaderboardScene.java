@@ -2,6 +2,7 @@ package GUI;
 
 import GUI.Games.Chess;
 import GUI.Games.ConnectFour;
+import GUI.Games.GameScene;
 import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
@@ -33,7 +34,7 @@ public class LeaderboardScene extends Scene {
     private final Color BUTTON_COLOR = CustomColor.BLUE_1;
     private final Color POSITIVE_BUTTON_COLOR = CustomColor.GREEN_2;
 
-    public LeaderboardScene(Game selectedGame, Client client) {
+    public LeaderboardScene(Client client, String selectedGame) {
         super(client);
         initializeComponents(selectedGame);
         setupListeners(selectedGame);
@@ -41,7 +42,7 @@ public class LeaderboardScene extends Scene {
         displayUsers(selectedGame);
     }
 
-    private void initializeComponents(Game selectedGame) {
+    private void initializeComponents(String selectedGame) {
         setupMainPanel();
         JPanel headerPanel = createHeaderPanel(selectedGame);
         JPanel containerPanel = createContentContainerPanel(selectedGame);
@@ -65,7 +66,7 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
     }
 
-    private JPanel createHeaderPanel(Game selectedGame) {
+    private JPanel createHeaderPanel(String selectedGame) {
         // Create header panel for game title and back button
         JPanel headerPanel = new JPanel(new BorderLayout(10, 0));
         headerPanel.setOpaque(false);
@@ -85,7 +86,7 @@ public class LeaderboardScene extends Scene {
         return headerPanel;
     }
 
-    private JPanel createContentContainerPanel(Game selectedGame) {
+    private JPanel createContentContainerPanel(String selectedGame) {
         // Create a container panel with rounded corners
         JPanel containerPanel = new JPanel(new BorderLayout(0, 15));
         containerPanel.setBackground(PANEL_COLOR);
@@ -232,19 +233,14 @@ public class LeaderboardScene extends Scene {
         });
     }
 
-    private void setupListeners(Game selectedGame) {
-//        backButton.addActionListener(e -> {
-//            leaderboardPanel.setVisible(false);
-//            new GameLibraryScene();
-//        });
+    private void setupListeners(String selectedGame) {
+        backButton.addActionListener(e -> {
+            showScene(App.GAME_LIBRARY);
+        });
 
         startGameButton.addActionListener(e -> {
-//            leaderboardPanel.setVisible(false);
-            switch (selectedGame) {
-                case Chess -> new Chess(client);
-                case TicTacToe -> new TicTacToe(client);
-                case ConnectFour -> new ConnectFour(client);
-            }
+            ListOfGames.getGame(getApp(), selectedGame, client);
+            showScene(selectedGame);
         });
     }
 
@@ -257,7 +253,7 @@ public class LeaderboardScene extends Scene {
         users.sort((u1, u2) -> Integer.compare(u2.getGameScore(null), u1.getGameScore(null)));
     }
 
-    private void displayUsers(Game selectedGame) {
+    private void displayUsers(String selectedGame) {
         userListPanel.removeAll(); // Clear old data
 
         int rank = 1;
@@ -271,7 +267,7 @@ public class LeaderboardScene extends Scene {
         userListPanel.repaint();
     }
 
-    private JPanel createUserRow(User user, int rank, Game selectedGame) {
+    private JPanel createUserRow(User user, int rank, String selectedGame) {
         JPanel rowPanel = new JPanel(new GridLayout(1, 3));
 
         // Apply styling based on rank

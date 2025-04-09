@@ -126,6 +126,7 @@ public class App extends JFrame {
         Initializing graphical stuff.
          */
         SCENES = new CardLayout();
+        new ListOfGames();
         initAppDefaults();
         initScenes();
         setVisible(true);
@@ -146,38 +147,6 @@ public class App extends JFrame {
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
     }
-
-    /**
-     * Loads a particular game. Will unload all other games.
-     * Do not use this to switch views back to an already started game.
-     * @param game the game to load
-     */
-    public void loadGame(String game) {
-        unloadGame();
-        currentGame = Enum.valueOf(Game.class, game);
-        currentGameScene = ListOfGames.createGameScene(currentGame, CLIENT);
-        assert currentGameScene != null;
-        add(currentGameScene, currentGame.toString());
-    }
-
-    /**
-     * Unloads the current game scene.
-     */
-    public void unloadGame() {
-        if (currentGameScene != null) {
-            remove(currentGameScene);
-        }
-    }
-
-    /**
-     * Swaps the scene to the game currently being played.
-     */
-    public void showGame() {
-        if (currentGame != null) {
-            showScene(currentGame.toString());
-        }
-    }
-
     /**
      * Initialize the default configurations for the application.
      */
@@ -205,15 +174,8 @@ public class App extends JFrame {
         add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
         add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
-        /*
-        TODO: it may eventually make more sense for games to be separate from the main application.
-         But for now they may remain, and we may not get a chance to change this before the deadline.
-         */
-        // part of LeaderboardScene and ListOfGames
-//        add(new Chess(), CHESS);
-//        add(new TicTacToe(), TIC_TAC_TOE);
-//        add(new ConnectFour(), CONNECT_FOUR);
 
-        showScene(LOGIN);
+
+        showScene(GAME_LIBRARY);
     }
 }

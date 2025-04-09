@@ -203,12 +203,12 @@ public abstract class Scene extends JPanel {
     }
 
     /**
-     * Call this method to launch a game.
+     * Call this method to launch a leaderBoard.
      * @param game the game to launch
      */
-    protected void launchGame(String game) {
-        getApp().loadGame(game);
-        getApp().showGame();
+    protected void launchLeaderboard(String game) {
+        getApp().add(new LeaderboardScene(client, game), "L"+game);
+        showScene("L"+game);
     }
 
     /**
