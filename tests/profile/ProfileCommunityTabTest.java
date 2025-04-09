@@ -75,6 +75,8 @@ class ProfileCommunityTabTest {
             @Override
             public int[] getHasBlocked(int playerID) {
                 if (getProfileByID(playerID) != null) {
+                    System.out.print("test "+ playerID+": ");
+                    System.out.println(Arrays.toString(getProfileByID(playerID).getBlockedIDs()));
                     return getProfileByID(playerID).getBlockedIDs();
                 }
                 return new int[]{};
@@ -142,11 +144,10 @@ class ProfileCommunityTabTest {
             }
         };
         profileCommunityTab = new ProfileCommunityTab(db);
-
-        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
-        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(Arrays.asList(4,5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
+        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
+        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
-        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)),new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
+        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
         SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
 
 
@@ -173,8 +174,8 @@ class ProfileCommunityTabTest {
      */
     @Test
     void sendFriendRequest1() {
-        assertTrue(profileCommunityTab.sendFriendRequest(4,1)); // make sure that the method returns true
-        int[] expected = new int[]{5,4};    // player 1 already has a friend request (5), but now there should be a new one from 4 as well
+        assertTrue(profileCommunityTab.sendFriendRequest(5,1)); // make sure that the method returns true
+        int[] expected = new int[]{5};    // there were no requests to begin with, so now there should just be the one from 5
         assertArrayEquals(db.getFriendsRequests(1),expected);   // make sure they're equal
     }
 
@@ -184,16 +185,17 @@ class ProfileCommunityTabTest {
     @Test
     void sendFriendRequest2() {
         assertFalse(profileCommunityTab.sendFriendRequest(2,1));    // make sure method returns false if unsuccessful
-        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
-        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
+        int[] expected = new int[]{};    // player 1 has no requests yet
+        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be empty still
     }
     /**
      * This tests the case where a friend request is sent unsuccessfully because one of the users blocked the other
      */
     @Test
     void sendFriendRequest3() {
+        // TODO fix this one lol, doesn't work yet
         assertFalse(profileCommunityTab.sendFriendRequest(4,1));    // make sure method returns false if unsuccessful
-        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
+        int[] expected = new int[]{};    // player 1 should not have any new requests
         assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
     }
 

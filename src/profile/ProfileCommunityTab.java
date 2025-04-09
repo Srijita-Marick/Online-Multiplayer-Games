@@ -3,6 +3,7 @@ package profile;
 import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -41,6 +42,13 @@ public class ProfileCommunityTab {
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
+            System.out.println(receiverBlocked);
+            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(receiverID)));
+            System.out.println(senderBlocker);
+            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(senderID)));
+            System.out.println(alreadyRequested);
+            System.out.println(alreadyFriends);
+
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
                 Notification notification = new Notification(receiverID,senderID,profileDatabaseManager);
