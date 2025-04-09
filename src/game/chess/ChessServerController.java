@@ -21,6 +21,11 @@ public class ChessServerController extends GameServerController {
         ChessModel chessModel = (ChessModel) this.model;
         chessModel.initializePieces();
     }
+    // Only for Testing!
+    public ChessServerController(ChessModel chessModel) {
+        super(chessModel, MAX_PLAYERS);
+    }
+
 
     @Override
     public void addPlayer(int playerID) {
