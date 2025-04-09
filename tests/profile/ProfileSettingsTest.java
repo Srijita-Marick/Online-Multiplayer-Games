@@ -34,10 +34,9 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditBioValid() {
-        String userId = String.valueOf(testPlayerId);
         String validBio = "This is a valid bio with enough length.";
 
-        boolean result = profileSettings.editBio(userId, validBio);
+        boolean result = profileSettings.editBio(testPlayerId, validBio);
         assertTrue(result, "editBio should return true for a valid bio update");
 
         String updatedBio = dbManager.getBio(testPlayerId);
@@ -46,19 +45,17 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditBioInvalidLength() {
-        String userId = String.valueOf(testPlayerId);
         String shortBio = "Too short";
 
-        boolean result = profileSettings.editBio(userId, shortBio);
+        boolean result = profileSettings.editBio(testPlayerId, shortBio);
         assertFalse(result, "editBio should return false when the bio is too short");
     }
 
     @Test
     public void testEditUsernameValid() {
-        String userId = String.valueOf(testPlayerId);
         String validUsername = "UserTest123";
 
-        boolean result = profileSettings.editUsername(userId, validUsername);
+        boolean result = profileSettings.editUsername(testPlayerId, validUsername);
         assertTrue(result, "editUsername should return true for a valid username update");
 
         String updatedUsername = dbManager.getPlayerUsername(testPlayerId);
@@ -67,19 +64,17 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditUsernameInvalidFormat() {
-        String userId = String.valueOf(testPlayerId);
         String invalidUsername = "User-Name";
 
-        boolean result = profileSettings.editUsername(userId, invalidUsername);
+        boolean result = profileSettings.editUsername(testPlayerId, invalidUsername);
         assertFalse(result, "editUsername should return false when the username contains disallowed characters");
     }
 
     @Test
     public void testEditAvatarValid() {
-        String userId = String.valueOf(testPlayerId);
         String validAvatar = "3";
 
-        boolean result = profileSettings.editAvatar(userId, validAvatar);
+        boolean result = profileSettings.editAvatar(testPlayerId, validAvatar);
         assertTrue(result, "editAvatar should return true for a valid avatar update");
 
         int updatedAvatar = dbManager.getAvatar(testPlayerId);
@@ -88,10 +83,9 @@ public class ProfileSettingsTest {
 
     @Test
     public void testEditAvatarInvalid() {
-        String userId = String.valueOf(testPlayerId);
         String invalidAvatar = "10";
 
-        boolean result = profileSettings.editAvatar(userId, invalidAvatar);
+        boolean result = profileSettings.editAvatar(testPlayerId, invalidAvatar);
         assertFalse(result, "editAvatar should return false when the avatar number is invalid");
     }
 
