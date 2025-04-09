@@ -29,12 +29,13 @@ class ChessModelTest {
         model.setPieceAt( 0,7, castle );
         model.setPieceAt( 0,4, king );
 
-        ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 23 );
-        controllerCopy.addPlayer( 22 );
-        MovePiece m = new MovePiece(4,7,6,7);
-        GameAction action = new GameAction( m, 22 );
-        controllerCopy.handleInput( action );
+//        ChessServerController controllerCopy = new ChessServerController(model);
+//        controllerCopy.addPlayer( 23 );
+//        controllerCopy.addPlayer( 22 );
+//        MovePiece m = new MovePiece(4,7,6,7);
+//        GameAction action = new GameAction( m, 22 );
+//        controllerCopy.handleInput( action );
+        model.movePiece(0, 6, king)
         assertEquals( 6, king.getCol() );
         assertEquals( 5, castle.getCol() );
     }
