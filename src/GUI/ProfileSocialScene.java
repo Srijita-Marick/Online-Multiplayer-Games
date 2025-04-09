@@ -147,7 +147,6 @@ public class ProfileSocialScene extends Scene {
 
         // Loop through challenges
         // replace people with all the challenges a player currently has
-        client.getChallenges();
 
         for (MatchChallenge challenge : client.getChallenges()) { //TODO Loop through challenges
             JPanel playerInfoPanel = new JPanel();
