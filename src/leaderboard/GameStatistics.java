@@ -1,11 +1,14 @@
 package leaderboard;
 
 import match_making.Game; // This isn't where I'd like it to be, perhaps we move this enum to networking?
+import match_making.InvalidPlayerIDException;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+
+import static networking.AbstractDatabaseManager.playerExists;
 
 public class GameStatistics {
     private final Integer accountID;
@@ -24,7 +27,10 @@ public class GameStatistics {
      * @param game Identifier of a game.
      */
     public GameStatistics(Integer accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
+        if (!playerExists(accountID))
+            throw new InvalidPlayerIDException("Player ID " + accountID + " does not exist in the database");
         this.accountID = accountID;
+        this.username = profileDB.getPlayerUsername(accountID);
         this.wins = matchDB.getGameWins(accountID, game);
         this.elo = matchDB.getPlayerELO(accountID, game);
         this.gamesPlayed = matchDB.getGamesPlayed(accountID, game);
@@ -89,7 +95,7 @@ public class GameStatistics {
         this.elo = newElo;  // Update the local field
     }
 
-    protected Integer getAccountID() {
+    public Integer getAccountID() {
         return accountID;
     }
 

@@ -4,6 +4,7 @@ import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
 
+import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import networking.requestMessages.*;
 import networking.responseMessages.BooleanResponse;
@@ -132,7 +133,7 @@ public class ClientHandler implements Runnable {
                         sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
                         break;
                     case GetGameStats m:
-                        // TODO
+                        sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
                         break;
                     case UpdateBio m:
                         String bio = m.bio();
@@ -156,7 +157,6 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
                         }
                         break;
-
 
                     case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
