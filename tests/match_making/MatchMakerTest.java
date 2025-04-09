@@ -238,4 +238,16 @@ class MatchMakerTest {
         });
     }
 
+    @Test
+    void joinMatchTest_NoMatchExist_ExpectsMatchNotFoundException(){
+        assertThrows(MatchNotFoundException.class, () ->{
+            matchMaker.joinMatch(validID1,validID2,Game.Chess);
+        });
+    }
+
+    @Test
+    void joinMatchTest_MatchExist_ExpectsNotNull(){
+        matchMaker.hostMatch(validID2,Game.Chess);
+        assertNotNull(matchMaker.joinMatch(validID1,validID2,Game.Chess));
+    }
 }
