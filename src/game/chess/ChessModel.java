@@ -108,6 +108,9 @@ public class ChessModel extends GameModel {
             King king = (King) piece;
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
+
+
+//            return true;
             if (castle) {
                 long teamNum;
                 int kingRow;
@@ -138,14 +141,14 @@ public class ChessModel extends GameModel {
                                 if (!rook.hasMoved) {
                                     //check that the squares are empty
                                     boolean canCastle = true;
-                                    for (int i = startCol+direction; i < ROWS; i= i+direction) {
-                                        if (getPieceAt(toRow, startCol + i) != NO_PIECE ||isUnderAttack(toRow, i, king.getOwnerID()) ) {
+                                    for (int i = startCol + direction; i < ROWS - direction; i= i+direction) {
+                                        if (getPieceAt(toRow, i) != NO_PIECE ||isUnderAttack(toRow, i, king.getOwnerID()) ) {
                                             canCastle = false;
                                         }
                                     }
                                     if ( canCastle) {
-                                        movePiece(toRow, toCol, king);
-                                        movePiece(toRow, toCol - direction, rook);
+                                        super.movePiece(toRow, toCol, king);
+                                         super.movePiece(toRow, toCol - direction, rook);
                                         king.hasMoved = true;
                                         rook.hasMoved = true;
                                         return true;
@@ -681,7 +684,7 @@ public class ChessModel extends GameModel {
 
         if (blackKingCount == 1 && whiteKingCount == 1 && moveList.size() >= 6) {
             // case 1: WBWBWB
-            for (int i = 0; i + 5 < moveList.size(); i += 2) {
+            for (int i = 0; i + 5 < moveList.size(); i += 2) {//why add 2
                 String w1 = moveList.get(i);
                 String b1 = moveList.get(i + 1);
                 String w2 = moveList.get(i + 2);
@@ -696,7 +699,7 @@ public class ChessModel extends GameModel {
             }
 
             // case2: BWBWBW
-            for (int i = 1; i + 5 < moveList.size(); i += 2) {
+            for (int i = 1; i + 5 < moveList.size(); i += 2) {//why add 2
                 String b1 = moveList.get(i);
                 String w1 = moveList.get(i + 1);
                 String b2 = moveList.get(i + 2);
