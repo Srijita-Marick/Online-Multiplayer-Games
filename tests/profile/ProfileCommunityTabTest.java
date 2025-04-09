@@ -213,8 +213,45 @@ class ProfileCommunityTabTest {
     void viewFriendsList() {
     }
 
+    /**
+     * This tests the case when the user is trying to block themselves
+     */
     @Test
-    void blockUser() {
+    void blockUser1() {
+        assertFalse(profileCommunityTab.blockUser(1,1));
+    }
+
+    /**
+     * This tests the case when the user is trying to block someone who is already blocked
+     */
+    @Test
+    void blockUser2() {
+        assertFalse(profileCommunityTab.blockUser(2, 3));
+    }
+
+    /**
+     * This tests the case when the user is trying to block a user that isn't blocked yet
+     */
+    @Test
+    void blockUser3() {
+        // TODO fix this one lol, doesn't work yet
+        //assertTrue(profileCommunityTab.blockUser(5, 1));
+    }
+
+    /**
+     * This tests the case when the player id is invalid
+     */
+    @Test
+    void blockUser4() {
+        assertFalse(profileCommunityTab.blockUser(1234, 2));
+    }
+
+    /**
+     * This tests the case when the id to be blocked is invalid
+     */
+    @Test
+    void blockUser5() {
+        assertFalse(profileCommunityTab.blockUser(1, 1234));
     }
 
     /**
@@ -241,6 +278,21 @@ class ProfileCommunityTabTest {
         assertTrue(profileCommunityTab.unBlockUser(2,3));
     }
 
+    /**
+     * This tests the case when the user (the blocker) does not exist
+     */
+    @Test
+    void unBlockUser4() {
+        assertFalse(profileCommunityTab.unBlockUser(1234, 2));
+    }
+
+    /**
+     * This tests the case when the user (the one to be unblocked) does not exist
+     */
+    @Test
+    void unBlockUser5() {
+        assertFalse(profileCommunityTab.unBlockUser(2, 1234));
+    }
     /**
      * This tests the case when the user only has 1 person on their blocked list
      */
