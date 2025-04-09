@@ -27,7 +27,7 @@ public class ProfileSettingsScene extends Scene {
     private JTextField changePasswordField = new JTextField();
 
     private JPanel extraComponentsPanel = new JPanel();
-    private JButton logoutButton = new JButton();
+    private JButton logoutAndExitButton = new JButton();
 
     public ProfileSettingsScene(Client client) {
         super(client);
@@ -134,14 +134,14 @@ public class ProfileSettingsScene extends Scene {
 
 
 
-        logoutButton.setFocusable(false);
-        logoutButton.setText("Logout");
-        logoutButton.setBackground(CustomColor.RED);
-        logoutButton.setForeground(CustomColor.WHITE_1);
+        logoutAndExitButton.setFocusable(false);
+        logoutAndExitButton.setText("Logout and Exit");
+        logoutAndExitButton.setBackground(CustomColor.RED);
+        logoutAndExitButton.setForeground(CustomColor.WHITE_1);
 
         extraComponentsPanel.setBackground(CustomColor.BLUE_2);
         extraComponentsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        extraComponentsPanel.add(logoutButton);
+        extraComponentsPanel.add(logoutAndExitButton);
 
         add(buttonPanel, BorderLayout.NORTH);
         add(changePanels, BorderLayout.CENTER);
@@ -177,10 +177,11 @@ public class ProfileSettingsScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
-        logoutButton.addActionListener(new ActionListener() {
+        logoutAndExitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 client.LogOut();
+                System.exit(0);
             }
         });
 
