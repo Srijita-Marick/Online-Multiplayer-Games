@@ -5,6 +5,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,10 +15,24 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProfileCommunityTabTest {
 
     private ProfileDatabaseManager db;
+    private ProfileCommunityTab profileCommunityTab;
+
+    Profile CoralReef1;
+    Profile OceanWhisperer2;
+    Profile TideSurfer3;
+    Profile DeepBlueWave4;
+    Profile SeaweedBrain5;
+
 
     @BeforeEach
     void setUp() {
+        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(4)), null, db);
+        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
+        TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)), null,  new ArrayList<Integer>(List.of(2)),db);
+        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)), null, null,db);
         db = new ProfileDatabaseManager() {
+
             @Override
             public String getPlayerUsername(int playerID){
                 return switch (playerID) {
@@ -72,6 +89,17 @@ class ProfileCommunityTabTest {
                     default -> new int[0];
                 };
             }
+            @Override
+            public int[] getBlockedBy(int playerID){
+                return switch (playerID){
+                    case 1 -> CoralReef1.getBlockerIDs();
+                    case 2 -> OceanWhisperer2.getBlockerIDs();
+                    case 3 -> TideSurfer3.getBlockerIDs();
+                    case 4 -> DeepBlueWave4.getBlockerIDs();
+                    case 5 -> SeaweedBrain5.getBlockerIDs();
+                    default -> new int[0];
+                };
+            }
 
             @Override
             public int addHasBlocked(int playerID, int blockedID) {
@@ -125,6 +153,11 @@ class ProfileCommunityTabTest {
                 return 1;
             }
         };
+        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(4)), null, db);
+        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
+        TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)), null,  new ArrayList<Integer>(List.of(2)),db);
+        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)), null, null,db);
     }
 
     @AfterEach
@@ -133,6 +166,7 @@ class ProfileCommunityTabTest {
 
     @Test
     void sendFriendRequest() {
+        System.out.println(Arrays.toString(db.getBlockedBy(1)));
     }
 
     @Test
