@@ -37,18 +37,11 @@ public class ProfileCommunityTab {
      * @return whether it was successful
      */
     public boolean sendFriendRequest(int senderID, int receiverID){
-        System.out.println(senderID+" wants to be friends with "+receiverID);
         if (usersValid(senderID,receiverID)){
             boolean receiverBlocked = isOnList(profileDatabaseManager.getHasBlocked(receiverID),senderID);
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
-            System.out.println(receiverBlocked);
-            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(receiverID)));
-            System.out.println(senderBlocker);
-            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(senderID)));
-            System.out.println(alreadyRequested);
-            System.out.println(alreadyFriends);
 
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
