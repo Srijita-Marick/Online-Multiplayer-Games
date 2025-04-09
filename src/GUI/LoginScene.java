@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.Arrays;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
@@ -17,8 +18,8 @@ public class LoginScene extends Scene {
     private JButton createAccountButton;        //Button to create an account
     private JButton submitButton;       //Button to submit the login information
     private JPasswordField passwordField;       //Password field for the password
-    private JFrame forgotPasswordPopup;
-    private JFrame changePasswordPopup;
+    private JFrame forgotPasswordPopup;     //JFrame for the popup when forgot password is clicked
+
     private JTextField usernameField;       //Username field for the username
     private JLabel labelToCreateAccount;        //the create account text
     private int width = 1000;
@@ -27,10 +28,9 @@ public class LoginScene extends Scene {
     private JLabel passwordLabel;       //label for password
     private ImageIcon backgroundImage;         //Background image for the login scene
 
-    private JLabel forgotPassword;
+    private JLabel forgotPassword;      //label for forgot password
 
-    private JPanel forgotPasswordPanel;
-    private JPanel changePasswordPanel;
+    private JPanel forgotPasswordPanel;     //JPanel for the forgotPassword popup
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
      * @param window
@@ -65,11 +65,13 @@ public class LoginScene extends Scene {
 
             @Override
             public void actionPerformed(ActionEvent e) {
+                if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", window)) return;
+                if(!checkIfPasswordFieldEmpty(passwordField, window)) return;
                 final String uname = usernameField.getText();
                 char[] pword = passwordField.getPassword();
                 final String password = String.valueOf(pword);
 
-                // Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
+                // TODO Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
                 //variable would be returned which is a boolean. If the variable is true then go the next scene else print an error message and ask the user to try signing in again.
 
                 loginPanel.setVisible(false);
@@ -81,10 +83,8 @@ public class LoginScene extends Scene {
 
 
 
-        loginPanel.add(divLoginPanel);
-//        window.setSize(width, height);  // Set a fixed size
-//        window.setResizable(false); // Optional: Prevent resizing
-        window.add(loginPanel);
+        loginPanel.add(divLoginPanel); //add the divloginPanel to the loginPanel
+        window.add(loginPanel);     //add the loginPanel to the window
 //        window.setVisible(true);
         loginPanel.revalidate();
         loginPanel.repaint();
@@ -220,6 +220,7 @@ public class LoginScene extends Scene {
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
 
         forgotPassword = new JLabel("<html><a href=''>Forgot Password?</a></html>");
+        forgotPassword.setFont(new Font ("Arial", Font.PLAIN, 15));
         forgotPassword.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         forgotPassword.addMouseListener(new MouseAdapter() {
@@ -231,7 +232,7 @@ public class LoginScene extends Scene {
 
                 forgotPasswordPopup = new JFrame();
                 forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                forgotPasswordPopup.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.5), (int) (window.getHeight() * 0.5));
+                forgotPasswordPopup.setBounds((int) (window.getWidth() * 0.25), (int) (window.getHeight() * 0.25), (int) (window.getWidth() * 0.35), (int) (window.getHeight() * 0.35));
                 forgotPasswordPopup.setTitle("Password Recovery");
                 forgotPasswordPopup.setResizable(false);
                 forgotPasswordPopup.setVisible(true);
@@ -306,13 +307,18 @@ public class LoginScene extends Scene {
     }
 
     private JPanel setForgotPasswordPopup(JFrame forgotPasswordPopup){
+        //Setting up label that contains the text to be displayed at the top of the popup
         JLabel Info = new JLabel("Enter your username to get reset code sent to your associated email");
         Info.setFont(new Font("Arial", Font.PLAIN, 15));
         Info.setForeground(CustomColor.WHITE_2);
         Info.setBorder(BorderFactory.createEmptyBorder(20,0,10,0));
+        Info. setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        //Setting up the text field for the username
         usernameField = createTextField("Username");
+        usernameField.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        //Setting up the submit button the user clicks after entering the username
         Box submitButtonBox = Box.createVerticalBox();
         JButton submitButton = new JButton("Submit");
         submitButton.setBorder(BorderFactory.createEmptyBorder(10,0,20,0));
@@ -321,10 +327,11 @@ public class LoginScene extends Scene {
         submitButton.setMaximumSize(new Dimension(100, 30));
         submitButton.setBackground(CustomColor.BLUE_1);
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        submitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         submitButtonBox.add(submitButton);
         submitButtonBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
-
+        //Setting up the panel that would be added to the popup which would contain all the components
         JPanel forgotPasswordPanel = new JPanel();
         forgotPasswordPanel.setLayout(new BoxLayout(forgotPasswordPanel, BoxLayout.Y_AXIS));
         forgotPasswordPanel.setBackground(CustomColor.BLUE_2);
@@ -334,7 +341,8 @@ public class LoginScene extends Scene {
         forgotPasswordPanel.add(submitButtonBox);
 
         Box codeFieldBox = Box.createVerticalBox();
-        JTextField codeField = createTextField("Code: ");
+        JTextField codeField = createTextField("Code");
+        codeField.setAlignmentX(Component.CENTER_ALIGNMENT);
         codeFieldBox.add(codeField);
         codeFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
@@ -344,48 +352,95 @@ public class LoginScene extends Scene {
         codeSubmitButton.setPreferredSize(new Dimension(100,30));
         codeSubmitButton.setBackground(CustomColor.BLUE_1);
         codeSubmitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        codeSubmitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         codeSubmitButtonBox.add(codeSubmitButton);
         codeSubmitButtonBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
         submitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
+                //TODO: add code to send the reset code to the email associated with the username
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
                 forgotPasswordPanel.revalidate();
                 forgotPasswordPanel.repaint();
 
+                //TODO: add code to validate the email input by the user
             }
         });
 
+        Box newPasswordFieldBox = Box.createVerticalBox();
+        JPasswordField newPasswordField = createPasswordField("New Password");
+        newPasswordField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        newPasswordFieldBox.add(newPasswordField);
+        newPasswordFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
-        JTextField newPasswordField = createTextField("New Password");
-        JTextField confirmNewPasswordField = createTextField("Confirm New Password");
+        Box confirmNewPasswordFieldBox = Box.createVerticalBox();
+        JPasswordField confirmNewPasswordField = createPasswordField("Confirm New Password");
+        confirmNewPasswordField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        confirmNewPasswordFieldBox.add(confirmNewPasswordField);
+        confirmNewPasswordFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
-        JButton newPasswordSubmit = new JButton("Submit");
+        JButton newPasswordSubmitButton = new JButton("Submit");
         Box newPasswordSubmitBox = Box.createVerticalBox();
-        newPasswordSubmit.setBorder(BorderFactory.createEmptyBorder(10,0,20,0));
-        newPasswordSubmit.setFont(new Font ("Arial", Font.PLAIN, 20));
-        newPasswordSubmit.setPreferredSize(new Dimension(100, 30));
-        newPasswordSubmit.setMaximumSize(new Dimension(100, 30));
-        newPasswordSubmit.setBackground(CustomColor.BLUE_1);
-        newPasswordSubmit.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
-        newPasswordSubmitBox.add(submitButton);
+        newPasswordSubmitButton.setBorder(BorderFactory.createEmptyBorder(10,0,20,0));
+        newPasswordSubmitButton.setFont(new Font ("Arial", Font.PLAIN, 20));
+        newPasswordSubmitButton.setPreferredSize(new Dimension(100, 30));
+        newPasswordSubmitButton.setMaximumSize(new Dimension(100, 30));
+        newPasswordSubmitButton.setBackground(CustomColor.BLUE_1);
+        newPasswordSubmitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        newPasswordSubmitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        newPasswordSubmitBox.add(newPasswordSubmitButton);
         newPasswordSubmitBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
         codeSubmitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                forgotPasswordPanel.add(newPasswordField);
-                forgotPasswordPanel.add(confirmNewPasswordField);
+                if(!checkIfTextFieldEmpty(codeField, "Code", "Please enter the code sent to your email", forgotPasswordPopup)) return;
+                forgotPasswordPanel.remove(Info);
+                forgotPasswordPanel.remove(usernameField);
+                forgotPasswordPanel.remove(submitButtonBox);
+                forgotPasswordPanel.remove(codeFieldBox);
+                forgotPasswordPanel.remove(codeSubmitButtonBox);
+
+                forgotPasswordPanel.add(newPasswordFieldBox);
+                forgotPasswordPanel.add(confirmNewPasswordFieldBox);
                 forgotPasswordPanel.add(newPasswordSubmitBox);
                 forgotPasswordPanel.revalidate();
                 forgotPasswordPanel.repaint();
+
+                //TODO: add code to store the new password and then user is sent back to login page to re-login
+            }
+        });
+
+        newPasswordSubmitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(!checkIfPasswordFieldEmpty(newPasswordField, forgotPasswordPopup)) return;
+                if(!checkIfPasswordFieldEmpty(confirmNewPasswordField, forgotPasswordPopup)) return;
+                forgotPasswordPopup.dispose();
             }
         });
 
 
         return forgotPasswordPanel;
+    }
+    private boolean checkIfTextFieldEmpty(JTextField field, String placeholder, String message, Component parent){
+        String text = field.getText();
+        if (text.isEmpty() || text.equals(placeholder)) {
+            JOptionPane.showMessageDialog(parent, message, "Missing Input", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+    private boolean checkIfPasswordFieldEmpty(JPasswordField field, Component parent){
+        char[] password = field.getPassword();
+        if(password.length ==0 || String.valueOf(password).equals("Password") || String.valueOf(password).equals("Confirm New Password")) {
+            JOptionPane.showMessageDialog(parent, "Please enter your password", "Missing Input", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
     }
 
 
