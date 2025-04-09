@@ -63,9 +63,10 @@ public class ChessServerController extends GameServerController {
             }
             else{
 
-                if (index ==1){
+                if (index == 1) {
                     index = 0;
-                }else{
+                }
+                else{
                     index = 1;
                 }
                 players.get( index ).setWantToDraw(true);
