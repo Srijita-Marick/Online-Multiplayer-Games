@@ -234,10 +234,10 @@ public abstract class GameModel {
         try {
             if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getForwardSlashLineLength(row-1, col-1, piece, true) + 1;
+                    return getForwardSlashLineLength(row+1, col-1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
+                    return 1 + getForwardSlashLineLength(row-1, col+1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -256,7 +256,7 @@ public abstract class GameModel {
     public int getBackwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
             if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
-                return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
+                return getBackwardSlashLineLength(row+1, col+1, piece, true) + 1 + getBackwardSlashLineLength(row-1, col-1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -277,10 +277,10 @@ public abstract class GameModel {
         try {
             if ( (getPieceAt(row, col)) !=null &&getPieceAt(row, col).getClass() == piece) {
                 if (down) {
-                    return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1;
+                    return getBackwardSlashLineLength(row+1, col+1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
+                    return 1 + getBackwardSlashLineLength(row-1, col-1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
