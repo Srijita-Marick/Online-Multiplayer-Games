@@ -2,6 +2,9 @@ package game.chess;
 import game.GameModel;
 import game.Piece;
 import game.chess.pieces.*;
+
+import java.util.ArrayList;
+
 import static game.chess.ChessPiece.TEAM_1;
 import static game.chess.ChessPiece.TEAM_2;
 public class ChessModel extends GameModel {
@@ -195,10 +198,14 @@ public class ChessModel extends GameModel {
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
                 //do the pawn move firstly so that promotion check can be executed
                 boolean didMove = super.movePiece(toRow, toCol, piece);
-                checkPawnPromotion(pawn,toRow,toCol); //check for promotion now that the pawn has moved
-               // return successMove; //true if move was successful, false otherwise
-                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)){
-                    return true;
+               // return didMove; //true if move was successful, false otherwise
+                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&&pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
+                    pawn.setAwaitingPromotion(true);  //set flag to true
+                    return true; // Move successful, awaiting promotion
+                }
+                // else if case to keep logic as it was just in case it is not in a promotion row
+                else if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+                    return true;   //literally same as it was before i included the pawn check :(
                 }
             }return false; //not a valid move if we get to this point
         }
@@ -243,8 +250,8 @@ public class ChessModel extends GameModel {
         }
     }
 
-    //implement a check promotion that will be called in move for a pawn
-    private void checkPawnPromotion(Pawn pawn,  int toRow, int toCol) {
+    //implement a  promotePawn that will handle promotion
+    public void promotePawn(Pawn pawn, int toRow, int toCol) {
         if(pawn.isPromotionRow(toRow)){
             ChessPiece chosenPiece = getPromotionChoice(); //TODO Get the piece type from GUI
             pawn.promote(this, toRow, toCol, chosenPiece);//handle promotion
@@ -263,8 +270,24 @@ public class ChessModel extends GameModel {
             }
         }
     }
+    // check If any pawn is awaiting on a promotion at all
+    public boolean isAwaitingPromotion() {
+        for (ChessPiece piece : whitePieceArray) {//loop through both arrays and check for pawns with the awaiting promotion flag true
+            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                return true;
+            }
+        }
+        for (ChessPiece piece : blackPieceArray) {
+            if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     private ChessPiece getPromotionChoice() {
-        // This method needs to interact with the GUI to get the actual choice
+        // This method needs to interact with the GUI to get the actual choice.
         // Return a default choice for now
         return null;  // This should be set based on GUI input
     }
@@ -568,7 +591,7 @@ public class ChessModel extends GameModel {
                 whiteKingCount == 1 &&
                         whiteOtherPieces == 0 &&
                         (
-                            (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
+                        (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
                                     (whiteKnights == 1 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
@@ -604,21 +627,91 @@ public class ChessModel extends GameModel {
                                 ))
                         );
 
-        boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
+
+        ArrayList<String> moveList = GameModel.getMoveList();
+
+        boolean whiteMadeFiftyMoves = false;
+        boolean blackMadeFiftyMoves = false;
 
 
-        boolean drawByFiftyMOveRule = false;
-        boolean drawByThreefoldRepetition = false;
-        return drawByInsufficientMaterial || drawByFiftyMOveRule || drawByThreefoldRepetition;
-    }
+        if (moveList.size() >= 50 && whiteKingCount == 1) {
+            int nonPawnMoveCount = 0;
 
+            for (int i = 0; i < moveList.size(); i++) {
+                if (i % 2 == 0) {
+                    String move = moveList.get(i);
 
-    public long getOpponentOwnerID(long ownerID) {
-        if (ownerID == TEAM_1) {
-            return TEAM_2;
-        } else if (ownerID == TEAM_2) {
-            return TEAM_1;
+                    if (!move.contains("P") && !move.contains("x")) {
+                        nonPawnMoveCount++;
+                    } else {
+                        nonPawnMoveCount = 0;
+                    }
+
+                    if (nonPawnMoveCount == 50) {
+                        whiteMadeFiftyMoves = true;
+                        break;
+                    }
+                }
+            }
         }
-        return -1;
+
+        if (moveList.size() >= 50 && blackKingCount == 1) {
+            int nonPawnMoveCount = 0;
+
+            for (int i = 1; i < moveList.size(); i++) {
+                if (i % 2 == 1) {
+                    String move = moveList.get(i);
+
+                    if (!move.contains("P") && !move.contains("x")) {
+                        nonPawnMoveCount++;
+                    } else {
+                        nonPawnMoveCount = 0;
+                    }
+
+                    if (nonPawnMoveCount == 50) {
+                        blackMadeFiftyMoves = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        boolean drawByThreefoldRepetition = false;
+
+        if (blackKingCount == 1 && whiteKingCount == 1 && moveList.size() >= 6) {
+            // case 1: WBWBWB
+            for (int i = 0; i + 5 < moveList.size(); i += 2) {
+                String w1 = moveList.get(i);
+                String b1 = moveList.get(i + 1);
+                String w2 = moveList.get(i + 2);
+                String b2 = moveList.get(i + 3);
+                String w3 = moveList.get(i + 4);
+                String b3 = moveList.get(i + 5);
+
+                if (w1.equals(w2) && w1.equals(w3) & b1.equals(b2) && b1.equals(b3)) {
+                    drawByThreefoldRepetition = true;
+                    break;
+                }
+            }
+
+            // case2: BWBWBW
+            for (int i = 1; i + 5 < moveList.size(); i += 2) {
+                String b1 = moveList.get(i);
+                String w1 = moveList.get(i + 1);
+                String b2 = moveList.get(i + 2);
+                String w2 = moveList.get(i + 3);
+                String b3 = moveList.get(i + 4);
+                String w3 = moveList.get(i + 5);
+
+                if (b1.equals(b2) && b1.equals(b3) && w1.equals(w2) && w1.equals(w3)) {
+                    drawByThreefoldRepetition = true;
+                    break;
+                }
+            }
+        }
+
+        boolean drawByInsufficientMaterial = whiteInsufficient && blackInsufficient;
+        boolean drawByFiftyMoveRule = whiteMadeFiftyMoves || blackMadeFiftyMoves;
+        return drawByInsufficientMaterial || drawByFiftyMoveRule || drawByThreefoldRepetition;
     }
 }

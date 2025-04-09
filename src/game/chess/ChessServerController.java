@@ -16,7 +16,6 @@ import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 
 public class ChessServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
-
     public ChessServerController() {
         super(new ChessModel(), MAX_PLAYERS);
         ChessModel chessModel = (ChessModel) this.model;
@@ -55,6 +54,7 @@ public class ChessServerController extends GameServerController {
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
 
+
         if(input.action() instanceof OfferDraw){
             int index = players.indexOf( players.current() );
             if(players.current().getPlayerID() == input.playerID()){
@@ -76,6 +76,20 @@ public class ChessServerController extends GameServerController {
                 return getGameState();
             }
         }
+
+        // Handle pawn promotion scenario
+        if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
+            if (input.action() instanceof PromotePawn) {
+                Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
+                if(pawn != null && pawn.isAwaitingPromotion()){
+                    chessModel.promotePawn(pawn,pawn.getRow(), pawn.getCol()); //perform pawn promotion
+                    //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
+                    players.next(); // Proceed to the next player after promotion
+                }
+            }
+            // Block all other move-related actions while a pawn is awaiting promotion
+            return getGameState();
+        }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
@@ -84,7 +98,11 @@ public class ChessServerController extends GameServerController {
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
-                            players.next();
+                            //Only switch turns once the promotion check is done
+                            if(!chessModel.isAwaitingPromotion()){
+                                players.next();
+                            }
+                            //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
                         }
                     }
