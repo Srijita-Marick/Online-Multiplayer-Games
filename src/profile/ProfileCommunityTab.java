@@ -17,7 +17,7 @@ public class ProfileCommunityTab {
     private boolean testing = false;
 
 
-    ProfileCommunityTab(){
+    public ProfileCommunityTab(){
     }
 
 

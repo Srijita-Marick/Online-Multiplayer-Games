@@ -334,8 +334,14 @@ public class ClientHandler implements Runnable {
                         System.out.println("User " + m.username() + " logged in.");
                         break;
 
+                    // TODO: Every other cases should catch the exception properly like this and return an exception
                     case Signup m:
-                        sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
+                        try{
+                            sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
+                        }
+                        catch(Exception e){
+                            sendMessage(new ExceptionResponse(e.getMessage()));
+                        }
                         break;
 
                     case VerifySignup m:
@@ -345,11 +351,12 @@ public class ClientHandler implements Runnable {
                         String confirmPass = m.confirmPass();
 
                         if (email != null && password != null && username != null && confirmPass != null) {
-                            if (!password.equals(confirmPass)) {
-                                sendMessage(new ExceptionResponse("Registration failed: Passwords do not match."));
-                            } else {
+                            try{
                                 boolean registrationSuccess = verifySignup(m.code(), email, password, username, confirmPass);
                                 sendMessage(new BooleanResponse(registrationSuccess));
+                            }
+                            catch(Exception e){
+                                sendMessage(new ExceptionResponse(e.getMessage()));
                             }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
