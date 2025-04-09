@@ -23,7 +23,7 @@ public class Profile {
     private int gamesPlayed;
     private int timePlayed;
     private ArrayList<Notification> notificationCentre = new ArrayList<>();
-    private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
     private static MatchDatabaseManager matchDatabaseManager = new MatchDatabaseManager();
 
 
@@ -50,6 +50,15 @@ public class Profile {
         profileDatabaseManager.setPlayerSalt(userID, salt);
         profileDatabaseManager.setEmail(userID, email);
         profileDatabaseManager.setAvatar(userID, avatar);
+    }
+
+    Profile(String username, int userID, ArrayList<Integer> friendIDs, ArrayList<Integer> blockedIDs, ArrayList<Integer> blockerIDs, ProfileDatabaseManager profileDatabaseManager){
+        this.username = username;
+        this.userID = userID;
+        this.friendIDs = friendIDs;
+        this.blockedIDs = blockedIDs;
+        this.blockerIDs = blockerIDs;
+        this.profileDatabaseManager = profileDatabaseManager;
     }
 
     /**
@@ -178,6 +187,26 @@ public class Profile {
     public void removeBlocked(int blockedID){
         blockedIDs.remove(blockedID);
         profileDatabaseManager.removeHasBlocked(userID,blockedID);
+    }
+
+    public int[] getBlockerIDs(){
+        int[] result = new int[blockerIDs.size()];
+        int i=0;
+        for (int blockerID : blockerIDs){
+            result[i]=blockerID;
+            i++;
+        }
+        return result;
+    }
+
+    public  int[] getBlockedIDs(){
+        int[] result = new int[blockedIDs.size()];
+        int i=0;
+        for (int blockedID : blockedIDs){
+            result[i]=blockedID;
+            i++;
+        }
+        return result;
     }
 
 }

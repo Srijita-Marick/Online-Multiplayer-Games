@@ -13,8 +13,15 @@ import java.util.HashMap;
  */
 public class ProfileCommunityTab {
 
-    private final ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
 
+
+    ProfileCommunityTab(){}
+
+
+    ProfileCommunityTab(ProfileDatabaseManager profileDatabaseManager){
+        this.profileDatabaseManager = profileDatabaseManager;
+    }
 
     /**
      * Sends a friend request from sender to receiver
@@ -33,7 +40,7 @@ public class ProfileCommunityTab {
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
-                Notification notification = new Notification(receiverID,senderID);
+                Notification notification = new Notification(receiverID,senderID,profileDatabaseManager);
                 profileDatabaseManager.addNotification(receiverID,notification.toString());
                 return true;
             }
@@ -53,7 +60,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeFriendRequest(userID, friendID);
             profileDatabaseManager.addFriend(userID,friendID);
             profileDatabaseManager.addFriend(friendID,userID);
-            Notification notification = new Notification(userID,friendID);
+            Notification notification = new Notification(userID,friendID,profileDatabaseManager);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
@@ -69,7 +76,7 @@ public class ProfileCommunityTab {
     public boolean declineFriendRequest(int userID, int senderID){
         if (usersValid(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
             profileDatabaseManager.removeFriendRequest(userID, senderID);
-            Notification notification = new Notification(userID,senderID);
+            Notification notification = new Notification(userID,senderID,profileDatabaseManager);
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
