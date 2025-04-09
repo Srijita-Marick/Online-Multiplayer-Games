@@ -98,21 +98,17 @@ public class TicTacToe extends GameScene {
             for (int j = 0; j < grid[i].length; j++) {
                 if (board[i][j] == null) {
                     grid[i][j].setSprite(null);
-                    System.out.print(" ");
                 } else {
                     switch (board[i][j].getSymbol()) {
                         case TicTacToePiece.SYMBOL_X:
-                            System.out.print("X");
                             grid[i][j].setSprite(SPRITES[0]);
                             break;
                         case TicTacToePiece.SYMBOL_O:
-                            System.out.print("O");
                             grid[i][j].setSprite(SPRITES[1]);
                             break;
                     }
                 }
             }
-            System.out.println();
         }
     }
 }
