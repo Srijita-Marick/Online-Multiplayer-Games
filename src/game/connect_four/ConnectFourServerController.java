@@ -4,6 +4,7 @@ import game.GameServerController;
 import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
+import game.chess.ChessModel;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.ForfeitMatch;
@@ -19,6 +20,9 @@ public class ConnectFourServerController extends GameServerController {
     //This is recommended might change
     public ConnectFourServerController() {
         super(new ConnectFourModel(), 2);
+    }
+    public ConnectFourServerController(ConnectFourModel connect4Model) {
+        super(connect4Model, 2);
     }
     // Maybe rethink this implementation
     //TODO NETWORKING these are what we would like to pass back to ClientServer

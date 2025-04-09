@@ -9,6 +9,7 @@ import networking.requestMessages.*;
 
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static game.GameModel.NO_PIECE;
 import static game.GameModel.moveList;
@@ -56,31 +57,34 @@ public class ChessServerController extends GameServerController {
             }
         }
     }
+private int findOtherPlayerIndex(){
+    int index = players.indexOf( players.current() );
+    if (index == 1) {
+        index = 0;
+    }
+    else{
+        index = 1;
+    }
+    return index;
 
-    @Override
+}
+@Override
     public GameState handleInput(GameAction input) {
         ChessModel chessModel = (ChessModel) this.model;
 
 
         if(input.action() instanceof OfferDraw){
-            int index = players.indexOf( players.current() );
+            int index = findOtherPlayerIndex();
             if(players.current().getPlayerID() == input.playerID()){
-                //
                 players.current().setWantToDraw(true);
                 numOfMovesMade = moveList.size();
             }
             else{
-
-                if (index == 1) {
-                    index = 0;
-                }
-                else{
-                    index = 1;
-                }
                 players.get( index ).setWantToDraw(true);
                 numOfMovesMade = moveList.size();
             }
             if(players.current().getWantToDraw() &&  players.get( index ).getWantToDraw()){
+
                 status = GameStatus.DRAW;
                 return getGameState();
             }
@@ -109,6 +113,7 @@ public class ChessServerController extends GameServerController {
                     if (input.action() instanceof MovePiece) {
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
@@ -116,6 +121,8 @@ public class ChessServerController extends GameServerController {
                             }
                             //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        }else{
+                            System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }
                     }
                     else if (input.action() instanceof ForfeitMatch) {
@@ -134,13 +141,7 @@ public class ChessServerController extends GameServerController {
         }
         if( numOfMovesMade == moveList.size() - 2){
             players.current().setWantToDraw(false);
-            int index = players.indexOf( players.current() );
-            if (index == 1) {
-                index = 0;
-            }
-            else{
-                index = 1;
-            }
+            int index = findOtherPlayerIndex();
             players.get( index ).setWantToDraw(false);
 
         }

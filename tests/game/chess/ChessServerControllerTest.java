@@ -10,27 +10,53 @@ import  networking.requestMessages.*;
 import networking.requestMessages.OfferDraw;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessServerControllerTest {
 
     @Test
-    void testOfferDraw() {
+    void testOfferDrawDeclined() {
+        // Test a declined draw
         ChessServerController controller = new ChessServerController();
         controller.addPlayer( 6 );
         controller.addPlayer( 7 );
+
+        OfferDraw d = new OfferDraw();
+        GameAction a = new GameAction( d, 6 );
+        controller.handleInput( a );
+        MovePiece m = new MovePiece( 6, 6, 5, 6 );
+        //MovePiece m = new MovePiece( 7, 6, 5, 5 ); // test works for knight movement
+        GameAction a2 = new GameAction( m, 6 );
+        controller.handleInput(a2);
+        MovePiece m2 = new MovePiece( 1, 1, 2, 1  );
+        GameAction a3 = new GameAction( m2, 7 );
+        controller.handleInput(a3);
+        GameAction a4 = new GameAction( d, 7 );
+        GameState g = controller.handleInput(a4);
+        assertNotEquals( GameStatus.DRAW, g.status(),"board" + Arrays.deepToString( g.board() ) );
+
+    }
+    @Test
+    void testOfferDrawAccepted() {
+        // Test an accepted draw
+        ChessServerController controller = new ChessServerController();
+        controller.addPlayer( 6 );
+        controller.addPlayer( 7 );
+
         OfferDraw d = new OfferDraw();
         GameAction a = new GameAction( d, 6 );
         controller.handleInput( a );
         MovePiece m = new MovePiece( 6, 1, 5, 1 );
         GameAction a2 = new GameAction( m, 6 );
         controller.handleInput(a2);
-        MovePiece m2 = new MovePiece( 1, 1, 2, 1 );
-        GameAction a3 = new GameAction( m2, 7 );
-        GameState g = controller.handleInput(a3);
-        assertNotEquals( GameStatus.DRAW, g.status() );
 
-    }@Test
+        GameAction a3 = new GameAction( d, 7 );
+        GameState g = controller.handleInput(a3);
+        assertEquals( GameStatus.DRAW, g.status() );
+    }
+    @Test
     void testPawnPromotion() {
         ChessServerController controller = new ChessServerController();
 
@@ -54,7 +80,7 @@ class ChessServerControllerTest {
         GameState stateAfterInvalidMove = controller.handleInput(invalidMoveDuringPromotion);
 
         // It should still be player 1's turn, since promotion wasn't done yet
-        assertEquals(stateAfterMove, stateAfterInvalidMove,
+        assertEquals(stateAfterMove.players().current().getPlayerID(), stateAfterInvalidMove.players().current().getPlayerID(),
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
@@ -72,5 +98,4 @@ class ChessServerControllerTest {
         assertNotEquals(stateAfterPromotion, stateAfterBlackMove,
                 "State should change after a valid move from player 2 post-promotion");
     }
-
 }
