@@ -42,14 +42,10 @@ class ProfileCommunityTabTest {
 
             @Override
             public int[] getFriendList(int playerID) {
-                return switch (playerID) {
-                    case 1 -> new int[]{2, 3};
-                    case 2 -> new int[]{1};
-                    case 3 -> new int[]{1, 4, 5};
-                    case 4 -> new int[]{3, 5};
-                    case 5 -> new int[]{3};
-                    default -> new int[0];
-                };
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getFriendIDs();
+                }
+                return new int[]{};
             }
 
             @Override
@@ -78,25 +74,17 @@ class ProfileCommunityTabTest {
 
             @Override
             public int[] getHasBlocked(int playerID) {
-                return switch (playerID) {
-                    case 1 -> new int[]{4};
-                    case 2 -> new int[]{3};
-                    case 3 -> new int[]{};
-                    case 4 -> new int[]{2};
-                    case 5 -> SeaweedBrain5.getBlockedIDs();
-                    default -> new int[0];
-                };
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getBlockedIDs();
+                }
+                return new int[]{};
             }
             @Override
             public int[] getBlockedBy(int playerID){
-                return switch (playerID){
-                    case 1 -> CoralReef1.getBlockerIDs();
-                    case 2 -> OceanWhisperer2.getBlockerIDs();
-                    case 3 -> TideSurfer3.getBlockerIDs();
-                    case 4 -> DeepBlueWave4.getBlockerIDs();
-                    case 5 -> SeaweedBrain5.getBlockerIDs();
-                    default -> new int[0];
-                };
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getBlockerIDs();
+                }
+                return new int[]{};
             }
 
             @Override
@@ -125,14 +113,10 @@ class ProfileCommunityTabTest {
 
             @Override
             public int[] getFriendsRequests(int playerID){
-                return switch (playerID) {
-                    case 1 -> new int[]{5};
-                    case 2 -> new int[]{4, 5};
-                    case 3 -> new int[]{};
-                    case 4 -> new int[]{1};
-                    case 5 -> new int[]{1, 2, 4};
-                    default -> new int[0];
-                };
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getFriendRequests();
+                }
+                return new int[]{};
             }
 
             @Override
