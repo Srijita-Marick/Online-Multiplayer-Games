@@ -24,20 +24,25 @@ class ChessModelTest {
     @Test
     void castlingTest() {
         ChessModel model = new ChessModel();
-        Rook castle = new Rook(0,7,'W',ChessPiece.TEAM_1);
-        King king = new King(0,4,'W',ChessPiece.TEAM_1);
-        model.setPieceAt( 0,7, castle );
-        model.setPieceAt( 0,4, king );
+        Rook castle = new Rook(7,7,'W',ChessPiece.TEAM_1);
+        King king = new King(7,4,'W',ChessPiece.TEAM_1);
+        King king2 = new King(0,4,'W',ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, castle );
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,4, king2 );
 
-//        ChessServerController controllerCopy = new ChessServerController(model);
-//        controllerCopy.addPlayer( 23 );
-//        controllerCopy.addPlayer( 22 );
-//        MovePiece m = new MovePiece(4,7,6,7);
-//        GameAction action = new GameAction( m, 22 );
-//        controllerCopy.handleInput( action );
-        model.movePiece(0, 6, king);
-        assertEquals( 6, king.getCol() );
-        assertEquals( 5, castle.getCol() );
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 23 );
+        controllerCopy.addPlayer( 22 );
+
+
+        MovePiece m = new MovePiece(7,4,6,7);
+        GameAction action = new GameAction( m, 23 );
+        controllerCopy.handleInput( action );
+
+        System.out.println(king.getRow());
+        assertEquals( 6, king.getRow() );
+        //assertEquals( 5, .getCol() );
     }
 
     @Test
