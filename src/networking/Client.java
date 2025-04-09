@@ -270,6 +270,15 @@ public class Client {
     }
 
     /**
+     * Get the username of the current player.
+     * @return the username as a String.
+     */
+    public String getUsername() {
+        sendMessage(new GetUsername());
+        return (String) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
      * Get the biography of the current player.
      * @return The biography in text form.
      */
