@@ -20,15 +20,14 @@ public class GameLibraryScene extends Scene {
     private JTextField gameSearchArea = new JTextField();
     private JPanel gamesPanel = new JPanel();
     private JScrollPane gameScrollPane = new JScrollPane();
-
+    /**
+     * This array list seems to be used to help with filtering games by name.
+     */
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
-    private ArrayList<String> gameNames;
     /**
      * Base constructor
      */
     public GameLibraryScene() {
-        gameNames = ListOfGames.getGameNames();
-
         initializeComponents();
         setupListeners();
     }
@@ -59,11 +58,12 @@ public class GameLibraryScene extends Scene {
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
 
         // Create buttons for the gamesPanel
-        for (String name: gameNames) {
-                JButton gameButton = createButton(name);
-                orginalGameButtons.add(createButton(name));
-                gamesPanel.add(gameButton);
-        }
+//        for (String name: gameNames) {
+//                JButton gameButton = createButton(name);
+//                orginalGameButtons.add(createButton(name));
+//                gamesPanel.add(gameButton);
+//        }
+        initGameButtons();
 
         gameScrollPane = new JScrollPane(gamesPanel);
         gameScrollPane.setBackground(CustomColor.BLUE_2);
@@ -79,6 +79,14 @@ public class GameLibraryScene extends Scene {
         add(searchPanel, BorderLayout.CENTER);
     }
 
+
+    protected void initGameButtons() {
+        for (Game game : Game.values()) {
+            JButton gameButton = createButton(game.name());
+            orginalGameButtons.add(gameButton); // this appears to be used in the search
+            gamesPanel.add(gameButton);
+        }
+    }
 
     /**
      * Assigns images to components.
@@ -143,6 +151,15 @@ public class GameLibraryScene extends Scene {
                 }
             }
         });
+
+        for (JButton button : orginalGameButtons) {
+            button.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    launchGame(button.getName());
+                }
+            });
+        }
     }
 
     private void findGameSearchResults() {
@@ -154,7 +171,7 @@ public class GameLibraryScene extends Scene {
 
         for (Component gameButton : orginalGameButtons) {
             if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                gamesPanel.add(createButton(gameButton.getName()));
+                gamesPanel.add(gameButton);
             }
         }
 

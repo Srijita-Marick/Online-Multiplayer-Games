@@ -1,13 +1,8 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
 import GUI.Games.GameScene;
-import GUI.Games.TicTacToe;
 import match_making.Game;
 import networking.Client;
-import networking.server_events.ChatMessageEvent;
-import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -88,7 +83,8 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
-    private GameScene currentGame;
+    private Game currentGame = null;
+    private GameScene currentGameScene = null;
 
     public App() {
         super(TITLE);
@@ -156,10 +152,30 @@ public class App extends JFrame {
      * Do not use this to switch views back to an already started game.
      * @param game the game to load
      */
-    public void loadGame(Game game) {
-        SCENES.removeLayoutComponent(currentGame);
-        currentGame = ListOfGames.createGameScene(game);
-        SCENES.addLayoutComponent(currentGame, game.toString());
+    public void loadGame(String game) {
+        unloadGame();
+        currentGame = Enum.valueOf(Game.class, game);
+        currentGameScene = ListOfGames.createGameScene(currentGame);
+        assert currentGameScene != null;
+        add(currentGameScene, currentGame.toString());
+    }
+
+    /**
+     * Unloads the current game scene.
+     */
+    public void unloadGame() {
+        if (currentGameScene != null) {
+            remove(currentGameScene);
+        }
+    }
+
+    /**
+     * Swaps the scene to the game currently being played.
+     */
+    public void showGame() {
+        if (currentGame != null) {
+            showScene(currentGame.toString());
+        }
     }
 
     /**

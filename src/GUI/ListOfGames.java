@@ -35,8 +35,11 @@ public class ListOfGames {
 
     /**
      * Creates an ArrayList of game names from the Game enum.
+     * <br>
+     * This method does not seem to have much utility, so it has been marked as deprecated.
      * @return An ArrayList of the game names.
      */
+    @Deprecated
     public static ArrayList<String> getGameNames() {
         ArrayList<String> gameNames = new ArrayList<>();
         for (Game game : Game.values()) {
