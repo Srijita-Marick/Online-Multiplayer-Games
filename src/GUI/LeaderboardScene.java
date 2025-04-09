@@ -448,6 +448,8 @@ public class LeaderboardScene extends Scene {
         client.addServerEventListener(new ServerEventListener() {
             @Override
             public void matchFound(MatchFoundEvent e) {
+                timer.cancel();
+                timer.purge();
                 ListOfGames.getGame(getApp(), selectedGame, client);
                 showScene(selectedGame);
             }
