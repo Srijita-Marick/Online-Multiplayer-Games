@@ -252,7 +252,7 @@ public class ChessModel extends GameModel {
         return false;
     }
     private boolean checkToUndoMove(int startRow, int startCol, Piece piece, Piece target){
-        if (isKingUnderAttack(piece.getOwnerID())) {
+        if (isKingUnderAttack(piece.getOwnerID())&&(target!=null)) {//added input validation in case the target is null then we should not execute some of these queries
             super.movePiece(startRow, startCol ,piece);
             ChessPiece[] opponentPieces;
             if (TEAM_1 == target.getOwnerID()) {
@@ -295,22 +295,14 @@ public class ChessModel extends GameModel {
     }
     // check If any pawn is awaiting on a promotion at all
     public boolean isAwaitingPromotion() {
-        for (Piece[] array : board) {//loop through board and check for pawns with the awaiting promotion flag true
-            for (Piece piece : array) {
+        for (Piece[] row : board) {//loop through board and check for pawns with the awaiting promotion flag true
+            for (Piece piece : row) {
                 if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
                     return true;
                 }
             }
         }
         return false;
-    }
-
-
-    private ChessPiece getPromotionChoice() {
-        // This method needs to interact with the GUI to get the actual choice.
-        // Return a default choice for now
-         // This should be set based on GUI input
-        return null;
     }
     private boolean squareUnderAttack(int row, int col, long otherPlayer){
         ChessPiece[] opponentPieces;

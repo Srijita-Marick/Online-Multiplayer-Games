@@ -6,6 +6,7 @@ import networking.requestMessages.GameAction;
 import networking.requestMessages.MovePiece;
 import game.chess.ChessPiece;
 import game.chess.pieces.*;
+import networking.requestMessages.PromotePawn;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ class ChessModelTest {
     @BeforeEach
     void setUp() {
         chessModel = new ChessModel();
-        //chessModel.initializePieces(); //set up the board in an initial configuration
+        chessModel.initializePieces(); //set up the board in an initial configuration
     }
     @Test
     void initializePieces() {
@@ -83,13 +84,20 @@ class ChessModelTest {
     @Test
     void isAwaitingPromotion(){
        //simulate a pawn is one move away from promoting
-        Pawn pawn = new Pawn(1,7,1); //assume pawn is from team 1 and started at index 6, it should promote in row 0. i set it to row1 so that the move will not be blocked
+        Pawn pawn =(Pawn) chessModel.getPieceAt(6,7); //assume pawn is from team 1 and started at index 6, it should promote in row 0. i set it to row1 so that the move will not be blocked
         chessModel.setPieceAt(1,7,pawn); // set the piece  1 move away from promotion
+        chessModel.setPieceAt(0,7,null); //set this to null to allow pawn movement
         chessModel.movePiece(0,7,pawn);
         assertTrue(chessModel.isAwaitingPromotion(),"Pawn should be in promotion row");
     }
     @Test
     void correctPawnRemovedFromList(){
+        Pawn pawn = (Pawn) chessModel.getPieceAt(1,0); //pawn should be team 2 now
+        chessModel.setPieceAt(6,0,pawn); //set the pawn one move away from promotion
+        chessModel.movePiece(7,0,pawn);
+
+        chessModel.promotePawn(7,0, PromotePawn.Promotion.Queen);
+
     }
     @Test
     void promotPawn(){
