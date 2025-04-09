@@ -1,6 +1,8 @@
 package game;
 
-public class PlayerController {
+import java.io.Serializable;
+
+public class PlayerController implements Serializable {
     private final int playerID;
     private final int ownerID;
     private boolean wantToDraw;
