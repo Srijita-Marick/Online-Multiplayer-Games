@@ -4,6 +4,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Base64;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordManagerTest {
@@ -30,6 +32,7 @@ class PasswordManagerTest {
         assertEquals(firstHash, secondHash, "Password hashing should return same hash with the same password and salt");
         assertNotNull(PasswordManager.hashPassword(password, salt), "Valid non-null hash should be returned");
     }
+
     @Test
     void hashPasswordInvalidKeyTest() {
         String badSalt = "a -n[]tA_Go#=S@lt";
@@ -45,12 +48,23 @@ class PasswordManagerTest {
     void createSaltTest() {
         String newSalt = PasswordManager.createSalt();
         assertNotNull(newSalt, "Valid non-null salt should be returned");
-        assertEquals(32, newSalt.length(), "Salt should have fixed length of 32 bytes");
+
+        byte[] decodedSalt = Base64.getDecoder().decode(newSalt);
+        assertEquals(32, decodedSalt.length, "Salt should have fixed length of 32 bytes");
     }
+
+    @Test
+    void createSaltUniqueTest() {
+        String salt1 = PasswordManager.createSalt();
+        String salt2 = PasswordManager.createSalt();
+        assertNotEquals(salt1, salt2, "Salts should be random and unique");
+    }
+
     @Test
     void verifyPasswordSuccessTest() {
         assertTrue(PasswordManager.verifyPassword(hashedPassword, password, salt), "Returns true as passwords match");
     }
+
     @Test
     void verifyPasswordFailTest() {
         assertFalse(PasswordManager.verifyPassword(hashedPassword, "Diff3rentPass!", salt), "Returns false as passwords are different");
