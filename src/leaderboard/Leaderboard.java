@@ -5,6 +5,7 @@ import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
 import javax.swing.*;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.concurrent.Executors;
@@ -12,7 +13,7 @@ import java.util.function.ToIntFunction;
 
 import static networking.AbstractDatabaseManager.getAllPlayerIDs;
 
-public class Leaderboard {
+public class Leaderboard implements Serializable {
     private final int accountID;
     private final ArrayList<GameStatistics> playerStats;
 

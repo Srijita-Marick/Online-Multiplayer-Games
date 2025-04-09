@@ -5,12 +5,13 @@ import match_making.InvalidPlayerIDException;
 import networking.MatchDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
 import static networking.AbstractDatabaseManager.playerExists;
 
-public class GameStatistics {
+public class GameStatistics implements Serializable {
     private final Integer accountID;
     private final String username;
     private final Integer wins;
