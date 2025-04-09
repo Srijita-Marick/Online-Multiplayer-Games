@@ -3,10 +3,7 @@ package GUI;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 
 /**
  * Displays UI components for editing a players profile.
@@ -26,6 +23,9 @@ public class ProfileSettingsScene extends Scene {
     private JTextField changeUsernameField = new JTextField();
     private JTextField changeEmailField = new JTextField();
     private JTextField changePasswordField = new JTextField();
+
+    private JPanel extraComponentsPanel = new JPanel();
+    private JButton logoutButton = new JButton();
 
     public ProfileSettingsScene() {
         initializeComponents();
@@ -129,8 +129,20 @@ public class ProfileSettingsScene extends Scene {
         initializeMenuButtons();
         settingsButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
 
+
+
+        logoutButton.setFocusable(false);
+        logoutButton.setText("Logout");
+        logoutButton.setBackground(CustomColor.RED);
+        logoutButton.setForeground(CustomColor.WHITE_1);
+
+        extraComponentsPanel.setBackground(CustomColor.BLUE_2);
+        extraComponentsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        extraComponentsPanel.add(logoutButton);
+
         add(buttonPanel, BorderLayout.NORTH);
         add(changePanels, BorderLayout.CENTER);
+        add(extraComponentsPanel, BorderLayout.SOUTH);
 
     }
 
@@ -161,6 +173,13 @@ public class ProfileSettingsScene extends Scene {
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
+
+        logoutButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // TODO Logout Integration
+            }
+        });
 
         changeUsernameField.addFocusListener(new FocusAdapter() {
             @Override
@@ -221,7 +240,7 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
                     String newUsername = changeUsernameField.getText();
-                    System.out.println(newUsername);
+                    // TODO Integration set new username here
 
                     changeUsernameField.setText("");
                 }
@@ -233,8 +252,7 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeEmailField.isFocusOwner()) {
                     String newEmail = changeEmailField.getText();
-                    System.out.println(newEmail);
-                    // TODO Set new password here
+                    // TODO Integration set new email here
 
                     changeEmailField.setText("");
                 }
@@ -246,8 +264,7 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changePasswordField.isFocusOwner()) {
                     String newPassword = changePasswordField.getText();
-                    System.out.println(newPassword);
-                    // TODO Set new password and password constraints here
+                    // TODO Integration set new password here
 
                     changePasswordField.setText("");
                 }

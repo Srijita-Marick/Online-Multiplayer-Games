@@ -1,8 +1,12 @@
 package GUI;
 
+import networking.requestMessages.UpdateBio;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 /**
@@ -98,7 +102,16 @@ public class AvatarSelectScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        for (Component component : avatarsPanel.getComponents()) {
+            JButton button = (JButton) component;
 
+            button.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // TODO Integration for setting the current players avatar to the button clicked
+                }
+            });
+        }
     }
 }
 

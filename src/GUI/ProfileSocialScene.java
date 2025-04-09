@@ -185,14 +185,14 @@ public class ProfileSocialScene extends Scene {
 
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
             playerInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(player); // TODO: replace with player name
+            usernameField.setText(player); // TODO: Integration replace with player name
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);
@@ -251,14 +251,14 @@ public class ProfileSocialScene extends Scene {
 
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));  // TODO Integration replace ProfileButton.png with getAvatar
             notificationInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(player);
+            usernameField.setText(player); // TODO: Integration replace with player name
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);

@@ -6,6 +6,8 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
@@ -148,12 +150,23 @@ public class ProfileHomepageScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
+        bioTextArea.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && bioTextArea.isFocusOwner()) {
+                    updateBio();
+                }
+            }
+        });
+
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -163,6 +176,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -172,6 +187,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -181,6 +198,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -207,5 +226,12 @@ public class ProfileHomepageScene extends Scene {
         avatarSelectWindow.setResizable(false);
         avatarSelectWindow.setVisible(true);
         avatarSelectWindow.requestFocusInWindow();
+    }
+
+    /**
+     * Calls client method to update bio.
+     */
+    private void updateBio() {
+        // TODO Integration update bio of player a player on server.
     }
 }
