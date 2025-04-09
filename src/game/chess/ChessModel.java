@@ -5,7 +5,7 @@ import game.chess.pieces.*;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
-
+import java.util.Arrays;
 
 
 import static game.chess.ChessPiece.TEAM_1;
@@ -104,6 +104,7 @@ public class ChessModel extends GameModel {
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
         System.out.println("in movepiece");
+        System.out.println(Arrays.deepToString(board));
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
         System.out.println(targetPiece);
         System.out.println(piece);
@@ -122,18 +123,18 @@ public class ChessModel extends GameModel {
             Bishop bishop = (Bishop) piece;
             if (bishop.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
-//                    System.out.println("hehe");
                     return true;
                 }
             }
         }
         else if (piece instanceof King) {
+            System.out.println("we in king");
             King king = (King) piece;
             boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
-            System.out.println("=============================================================================");
 
-//            return true;
+            System.out.println("=============================================================================");
+            System.out.println(castle);
             if (castle) {
                 long teamNum;
                 int kingRow;
@@ -212,7 +213,12 @@ public class ChessModel extends GameModel {
             }
             else {
                 if (king.isValid(startRow, startCol, toRow, toCol, this)) {
+                    System.out.println("move and chectoundo");
+                    System.out.println(super.movePiece(toRow, toCol, piece));
+                    System.out.println(checkToUndoMove(startRow, startCol, piece, targetPiece));
                     if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+                        System.out.println("hehe");
+                        System.out.println(Arrays.deepToString(board));
                         return true;
                     }
                 }else {
@@ -281,6 +287,8 @@ public class ChessModel extends GameModel {
                     }
                 }
                 setPieceAt(target.getRow(), target.getCol(), target);
+                System.out.println("aaaaaaaaaaaaaaaaaaaaaaaa");
+
                 return false;
             }else {
                 return true;
