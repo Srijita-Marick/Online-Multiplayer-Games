@@ -176,6 +176,11 @@ public class PlatformServerManager extends AbstractNetworkManager {
         return true;
     }
 
+    protected boolean leaveQueue(int playerID, Game game) {
+        matchMaker.leaveQueue(playerID, game);
+        return true;
+    }
+
     /**
      * Hosts a match for a player in a specific game.
      * @param game the game to be hosted.
@@ -277,5 +282,15 @@ public class PlatformServerManager extends AbstractNetworkManager {
         players.add(challengedHandler);
         new Match(controller, players);
         return true;
+    }
+
+    /**
+     * Get the list of challenges for the given player
+     * @param clientID The ID of the player for whom to get challenges
+     * @param game The game for which to get challenges
+     * @return The list of challenges for the given player.
+     */
+    protected ArrayList<MatchChallenge> getChallenges(int clientID, Game game) {
+        return matchMaker.getChallengesFor(clientID, game);
     }
 }

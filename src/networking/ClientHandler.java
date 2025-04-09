@@ -222,6 +222,9 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
                         }
                         break;
+                    case LeaveQueue m:
+                        sendMessage(new BooleanResponse(manager.leaveQueue(clientID, m.game())));
+                        break;
 
                     case HostMatch m:
                         if (m.game() != null) {
@@ -276,6 +279,9 @@ public class ClientHandler implements Runnable {
 //                        } else {
 //                            sendMessage("Invalid deregister challenge request. Missing required fields.");
 //                        }
+                        break;
+                    case RequestChallenges m:
+                        sendMessage(new ObjectResponse(manager.getChallenges(clientID, m.game())));
                         break;
 
                     case AcceptChallenge m:

@@ -431,6 +431,11 @@ public class Client {
         return ((BooleanResponse) getResponse()).bool();
     }
 
+    public boolean leaveQueue(Game game) {
+        sendMessage(new LeaveQueue(game));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
     /**
      * Host a match of the given game, hosted by the player associated with this object.
      *
