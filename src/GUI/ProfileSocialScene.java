@@ -1,6 +1,9 @@
 package GUI;
 
+import match_making.MatchChallenge;
 import networking.Client;
+import networking.requestMessages.RegisterChallenge;
+import networking.requestMessages.RequestChallenges;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
@@ -144,7 +147,9 @@ public class ProfileSocialScene extends Scene {
 
         // Loop through challenges
         // replace people with all the challenges a player currently has
-        for (String player : people) { //TODO
+        client.getChallenges();
+
+        for (MatchChallenge challenge : client.getChallenges()) { //TODO Loop through challenges
             JPanel playerInfoPanel = new JPanel();
             playerInfoPanel.setLayout(new GridBagLayout());
             playerInfoPanel.setBackground(CustomColor.BLUE_1);
@@ -170,7 +175,7 @@ public class ProfileSocialScene extends Scene {
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(player); // TODO: Integration replace with player name
+            usernameField.setText(challenge.getChallenged()); // TODO: Integration replace with player name
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);
@@ -416,7 +421,7 @@ public class ProfileSocialScene extends Scene {
                     button.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
-                            //client.acceptChallenge(); // TODO
+                            //client.acceptChallenge(MatchChallenge ); // TODO
                         }
                     });
                 }

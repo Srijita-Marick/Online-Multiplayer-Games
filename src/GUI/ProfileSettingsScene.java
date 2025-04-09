@@ -180,7 +180,7 @@ public class ProfileSettingsScene extends Scene {
         logoutButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // TODO Logout Integration
+                client.LogOut();
             }
         });
 
