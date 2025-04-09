@@ -26,8 +26,8 @@ class ChessServerControllerTest {
         OfferDraw d = new OfferDraw();
         GameAction a = new GameAction( d, 6 );
         controller.handleInput( a );
-        MovePiece m = new MovePiece( 6, 6, 5, 6 );
-        //MovePiece m = new MovePiece( 7, 6, 5, 5 ); // test works for knight movement
+        //MovePiece m = new MovePiece( 6, 6, 5, 6 );
+        MovePiece m = new MovePiece( 7, 6, 5, 5 ); // test works for knight movement
         GameAction a2 = new GameAction( m, 6 );
         controller.handleInput(a2);
         MovePiece m2 = new MovePiece( 1, 1, 2, 1  );
