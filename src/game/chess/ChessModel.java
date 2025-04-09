@@ -5,8 +5,7 @@ import game.chess.pieces.*;
 import networking.requestMessages.PromotePawn;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
+
 
 
 import static game.chess.ChessPiece.TEAM_1;
@@ -462,7 +461,7 @@ public class ChessModel extends GameModel {
     return true if there is a knight on the opposing team at one of those locations
      */
     public boolean isCheckmate(long ownerID)  {
-        System.out.println("matematematematematemate");
+//        System.out.println("matematematematematemate");
         ChessPiece[] ourPieces;
         if (TEAM_1 == ownerID) {
             ourPieces =  whitePieceArray;

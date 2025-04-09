@@ -85,32 +85,246 @@ class ChessModelTest {
 
 
     @Test
-    void isClearPath() {
+    void testClearPathHorizontal() {
+        ChessModel model = new ChessModel();
+        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
+        model.setPieceAt(3, 3, rook);
+
+        boolean result = model.isClearPath(3, 3, 3, 7, model);
+        assertTrue(result);
+
+        Pawn pawn = new Pawn(3, 5, ChessPiece.TEAM_2);
+        model.setPieceAt(3, 5, pawn);
+        result = model.isClearPath(3, 3, 3, 7, model);
+        assertFalse(result);
     }
 
     @Test
-    void isStalemate() {
+    void testClearPathVertical() {
+        ChessModel model = new ChessModel();
+        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
+        model.setPieceAt(3, 3, rook);
+
+        boolean result = model.isClearPath(3, 3, 7, 3, model);
+        assertTrue(result);
+
+        Pawn pawn = new Pawn(5, 3, ChessPiece.TEAM_2);
+        model.setPieceAt(5, 3, pawn);
+        result = model.isClearPath(3, 3, 7, 3, model);
+        assertFalse(result);
     }
+
+    @Test
+    void testClearPathDiagonal() {
+        ChessModel model = new ChessModel();
+        Bishop bishop = new Bishop(3, 3, ChessPiece.TEAM_1);
+        model.setPieceAt(3, 3, bishop);
+
+        boolean result = model.isClearPath(3, 3, 7, 7, model);
+        assertTrue(result);
+
+        Pawn pawn = new Pawn(5, 5, ChessPiece.TEAM_2);
+        model.setPieceAt(5, 5, pawn);
+        result = model.isClearPath(3, 3, 7, 7, model);
+        assertFalse(result);
+    }
+
+    @Test
+    void testClearPathNoPiece() {
+        ChessModel model = new ChessModel();
+        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
+        model.setPieceAt(3, 3, rook);
+
+        boolean result = model.isClearPath(3, 3, 7, 7, model);
+        assertTrue(result);
+    }
+
+    @Test
+    void testClearPathPieceAtDestination() {
+        ChessModel model = new ChessModel();
+        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
+        model.setPieceAt(3, 3, rook);
+
+        Pawn pawn = new Pawn(7, 7, ChessPiece.TEAM_2);
+        model.setPieceAt(7, 7, pawn);
+        boolean result = model.isClearPath(3, 3, 7, 7, model);
+        assertFalse(result);
+    }
+
+
+    @Test
+    void isStalemateTest() {
+        ChessModel model = new ChessModel();
+
+        King whiteKing = new King(7, 7, ChessPiece.TEAM_1);
+        model.setPieceAt(7, 7, whiteKing);
+        model.whitePieceArray[9] = whiteKing;
+
+        King blackKing = new King(0, 0, ChessPiece.TEAM_2);
+        Queen blackQueen = new Queen(6, 6, ChessPiece.TEAM_2);
+
+        model.setPieceAt(0, 0, blackKing);
+        model.setPieceAt(6, 6, blackQueen);
+        model.blackPieceArray[9] = blackKing;
+        model.blackPieceArray[8] = blackQueen;
+
+        assertEquals(true, model.isStalemate());
+
+        ChessModel model2 = new ChessModel();
+
+        King whiteKing2 = new King(7, 7, ChessPiece.TEAM_1);
+        model2.setPieceAt(7, 7, whiteKing2);
+        model2.whitePieceArray[9] = whiteKing2;
+
+        King blackKing2 = new King(0, 0, ChessPiece.TEAM_2);
+        Queen blackQueen2 = new Queen(5, 5, ChessPiece.TEAM_2);
+
+        model2.setPieceAt(0, 0, blackKing2);
+        model2.setPieceAt(5, 5, blackQueen2);
+        model2.blackPieceArray[9] = blackKing2;
+        model2.blackPieceArray[8] = blackQueen2;
+
+        assertEquals(false, model2.isStalemate());
+    }
+
 
     @Test
     void isCheckmate() {
+        @Test
+        void isCheckmateTest() {
+            ChessModel model = new ChessModel();
+
+            King whiteKing = new King(7, 4, ChessPiece.TEAM_1);
+            model.setPieceAt(7, 4, whiteKing);
+            model.whitePieceArray[9] = whiteKing;
+
+            Rook blackRook1 = new Rook(6, 3, ChessPiece.TEAM_2);
+            Rook blackRook2 = new Rook(6, 5, ChessPiece.TEAM_2);
+            Queen blackQueen = new Queen(5, 4, ChessPiece.TEAM_2);
+            King blackKing = new King(0, 4, ChessPiece.TEAM_2);
+
+            model.setPieceAt(6, 3, blackRook1);
+            model.setPieceAt(6, 5, blackRook2);
+            model.setPieceAt(5, 4, blackQueen);
+            model.setPieceAt(0, 4, blackKing);
+
+            model.blackPieceArray[0] = blackRook1;
+            model.blackPieceArray[1] = blackRook2;
+            model.blackPieceArray[2] = blackQueen;
+            model.blackPieceArray[9] = blackKing;
+
+            assertEquals(true, model.isCheckmate(ChessPiece.TEAM_1));
+        }
+
     }
 
     @Test
-    void isKingUnderAttack() {
+    void testIsKingUnderAttack() {
+        ChessModel model = new ChessModel();
+
+        King whiteKing = new King(7, 4, ChessPiece.TEAM_1);
+        Rook blackRook = new Rook(4, 4, ChessPiece.TEAM_2);
+        Queen blackQueen = new Queen(3, 4, ChessPiece.TEAM_2);
+
+        model.setPieceAt(7, 4, whiteKing);
+        model.setPieceAt(4, 4, blackRook);
+        model.setPieceAt(3, 4, blackQueen);
+
+        model.whitePieceArray[0] = whiteKing;
+        model.blackPieceArray[0] = blackRook;
+        model.blackPieceArray[1] = blackQueen;
+
+        assertTrue(model.isKingUnderAttack(ChessPiece.TEAM_1), "White King should be under attack by the Rook at (4,4)");
+
+        model.setPieceAt(4, 4, NO_PIECE);
+        assertTrue(model.isKingUnderAttack(ChessPiece.TEAM_1), "White King should be under attack by the Queen at (3,4)");
+
+        model.setPieceAt(3, 4, NO_PIECE);
+        assertFalse(model.isKingUnderAttack(ChessPiece.TEAM_1), "White King should not be under attack when no pieces can attack it");
     }
 
     @Test
-    void isUnderAttack() {
+    void testIsUnderAttack() {
+        ChessModel model = new ChessModel();
+
+        Rook whiteRook = new Rook(5, 0, ChessPiece.TEAM_1);
+        Knight whiteKnight = new Knight(2, 2, ChessPiece.TEAM_1);
+        King blackKing = new King(7, 4, ChessPiece.TEAM_2);
+        Queen blackQueen = new Queen(3, 3, ChessPiece.TEAM_2);
+
+        model.setPieceAt(5, 0, whiteRook);
+        model.setPieceAt(2, 2, whiteKnight);
+        model.setPieceAt(7, 4, blackKing);
+        model.setPieceAt(3, 3, blackQueen);
+
+        model.whitePieceArray[0] = whiteRook;
+        model.whitePieceArray[1] = whiteKnight;
+        model.blackPieceArray[0] = blackKing;
+        model.blackPieceArray[1] = blackQueen;
+
+        long ownerID = ChessPiece.TEAM_1;
+
+        assertTrue(model.isUnderAttack(5, 3, ownerID), "Square (5,3) should be under attack by the Rook at (5,0)");
+
+        assertTrue(model.isUnderAttack(4, 3, ownerID), "Square (4,3) should be under attack by the Knight at (2,2)");
+
+        assertTrue(model.isUnderAttack(3, 5, ChessPiece.TEAM_2), "Square (3,5) should be under attack by the Queen at (3,3)");
+
+        assertFalse(model.isUnderAttack(6, 6, ownerID), "Square (6,6) should not be under attack");
     }
+
 
     @Test
     void isDraw() {
+        @Test
+        void isDraw() {
+            // Insufficient Material
+            ChessModel model1 = new ChessModel();
+            King whiteKing1 = new King(7, 4, ChessPiece.TEAM_1);
+            Knight whiteKnight1 = new Knight(6, 3, ChessPiece.TEAM_1);
+            King blackKing1 = new King(0, 4, ChessPiece.TEAM_2);
+            model1.setPieceAt(7, 4, whiteKing1);
+            model1.setPieceAt(6, 3, whiteKnight1);
+            model1.setPieceAt(0, 4, blackKing1);
+            model1.whitePieceArray[9] = whiteKing1;
+            model1.whitePieceArray[10] = whiteKnight1;
+            model1.blackPieceArray[9] = blackKing1;
+            assertEquals(true, model1.isDraw());
+
+            // Fifty-Move Rule
+            ChessModel model2 = new ChessModel();
+            King whiteKing2 = new King(7, 4, ChessPiece.TEAM_1);
+            King blackKing2 = new King(0, 4, ChessPiece.TEAM_2);
+            model2.setPieceAt(7, 4, whiteKing2);
+            model2.setPieceAt(0, 4, blackKing2);
+            model2.whitePieceArray[9] = whiteKing2;
+            model2.blackPieceArray[9] = blackKing2;
+            ArrayList<String> moveList2 = GameModel.getMoveList();
+            moveList2.clear();
+            for (int i = 0; i < 50; i++) {
+                moveList2.add("Kf1");
+                moveList2.add("Kf8");
+            }
+            assertEquals(true, model2.isDraw());
+
+            // Threefold Repetition
+            ChessModel model3 = new ChessModel();
+            King whiteKing3 = new King(7, 4, ChessPiece.TEAM_1);
+            King blackKing3 = new King(0, 4, ChessPiece.TEAM_2);
+            model3.setPieceAt(7, 4, whiteKing3);
+            model3.setPieceAt(0, 4, blackKing3);
+            model3.whitePieceArray[9] = whiteKing3;
+            model3.blackPieceArray[9] = blackKing3;
+            ArrayList<String> moveList3 = GameModel.getMoveList();
+            moveList3.clear();
+            moveList3.add("Ke1"); moveList3.add("Ke8");
+            moveList3.add("Ke1"); moveList3.add("Ke8");
+            moveList3.add("Ke1"); moveList3.add("Ke8");
+            assertEquals(true, model3.isDraw());
+        }
+
     }
 
-    @Test
-    void getOpponentOwnerID() {
-    }
     @Test
     void isAwaitingPromotion(){
        //simulate a pawn is one move away from promoting
