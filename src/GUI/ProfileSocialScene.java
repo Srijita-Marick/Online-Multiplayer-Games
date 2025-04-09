@@ -36,10 +36,10 @@ public class ProfileSocialScene extends Scene {
     private JFrame playerSearchWindow;
 
     private static ArrayList<String> friends = new ArrayList<>(); // TODO replace with proper integration
-    private static int fakeFriendsCount = 100;
+    private static int fakeFriendsCount = 10;
 
     private static ArrayList<String> notifications = new ArrayList<>(); // TODO replace with proper integration
-    private static int fakeNotificationsCount = 15;
+    private static int fakeNotificationsCount = 10;
 
     public ProfileSocialScene() {
         initializeComponents();
@@ -68,7 +68,7 @@ public class ProfileSocialScene extends Scene {
         friendsField.setBackground(CustomColor.BLUE_2);
 
         friendsEntriesPanel.setBackground(CustomColor.BLUE_1);
-        friendsEntriesPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
+        friendsEntriesPanel.setLayout(new GridBagLayout());
 
         friendsScrollPane = new JScrollPane(friendsEntriesPanel);
         friendsScrollPane.setBackground(CustomColor.BLUE_2);
@@ -108,7 +108,7 @@ public class ProfileSocialScene extends Scene {
         notificationsField.setBackground(CustomColor.BLUE_2);
 
         notificationsEntriesPanel.setBackground(CustomColor.BLUE_1);
-        notificationsEntriesPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
+        notificationsEntriesPanel.setLayout(new GridBagLayout());
 
         notificationsScrollPane = new JScrollPane(notificationsEntriesPanel);
         notificationsScrollPane.setBackground(CustomColor.BLUE_2);
@@ -164,13 +164,18 @@ public class ProfileSocialScene extends Scene {
      * @param people a list of players that are friends.
      */
     public void createFriendInfoPanels(ArrayList<String> people) {
+        int i = 0;
+
         for (String player : people) {
             JPanel playerInfoPanel = new JPanel();
             playerInfoPanel.setLayout(new GridBagLayout());
+            playerInfoPanel.setBackground(CustomColor.BLUE_1);
+            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
+
 
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.fill = GridBagConstraints.BOTH;
-            gbc.weighty = 1;
+            gbc.weighty = 0;
 
             gbc.gridx = 0;
             gbc.gridy = 0;
@@ -212,7 +217,12 @@ public class ProfileSocialScene extends Scene {
             challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
             playerInfoPanel.add(challengeButton, gbc);
 
-            friendsEntriesPanel.add(playerInfoPanel);
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            friendsEntriesPanel.add(playerInfoPanel, gbc);
+            i++;
         }
     }
 
@@ -221,13 +231,17 @@ public class ProfileSocialScene extends Scene {
      * @param notifications a list of notifications for playing games.
      */
     public void createNotificationPanels(ArrayList<String> notifications) {
+        int i = 0;
+
         for (String player : notifications) {
-            JPanel playerInfoPanel = new JPanel();
-            playerInfoPanel.setLayout(new GridBagLayout());
+            JPanel notificationInfoPanel = new JPanel();
+            notificationInfoPanel.setLayout(new GridBagLayout());
+            notificationInfoPanel.setBackground(CustomColor.BLUE_1);
+            notificationInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
 
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.fill = GridBagConstraints.BOTH;
-            gbc.weighty = 1;
+            gbc.weighty = 0;
 
             gbc.gridx = 0;
             gbc.gridy = 0;
@@ -238,30 +252,42 @@ public class ProfileSocialScene extends Scene {
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
             playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(playerAvatar, gbc);
+            notificationInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(player); // TODO: replace with player name
+            usernameField.setText(player);
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);
             usernameField.setHorizontalAlignment(JTextField.CENTER);
             usernameField.setBorder(null);
             usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
-            playerInfoPanel.add(usernameField, gbc);
+            notificationInfoPanel.add(usernameField, gbc);
 
             gbc.gridx = 2;
             gbc.weightx = 0;
 
-            JButton challengeButton = new JButton();
-            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            challengeButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(challengeButton, gbc);
+            JButton acceptChallengeButton = new JButton();
+            acceptChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            acceptChallengeButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize));
+            notificationInfoPanel.add(acceptChallengeButton, gbc);
 
-            notificationsEntriesPanel.add(playerInfoPanel);
+            gbc.gridx = 3;
+            gbc.weightx = 0;
+            JButton declineChallengeButton = new JButton();
+            declineChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            declineChallengeButton.setIcon(getButtonImage("DeclineChallengeButton.png", buttonSize, buttonSize));
+            notificationInfoPanel.add(declineChallengeButton, gbc);
+
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            notificationsEntriesPanel.add(notificationInfoPanel, gbc);
+            i++;
         }
     }
 

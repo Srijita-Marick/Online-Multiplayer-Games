@@ -21,7 +21,7 @@ public class PlayerSearchScene extends Scene {
 
     private static ArrayList<String> players = new ArrayList<>(); // TODO replace with proper integration
 
-    private static int fakePeopleCount = 100;
+    private static int fakePeopleCount = 7;
 
     public PlayerSearchScene(JFrame frame) {
         playerSearchFrame = frame;
@@ -40,7 +40,7 @@ public class PlayerSearchScene extends Scene {
         setLayout(new BorderLayout());
 
         playersPanel.setBackground(CustomColor.BLUE_1);
-        playersPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
+        playersPanel.setLayout(new GridBagLayout());
 
         playersScrollPane = new JScrollPane(playersPanel);
         playersScrollPane.setBackground(CustomColor.BLUE_2);
@@ -66,13 +66,17 @@ public class PlayerSearchScene extends Scene {
      * @param people list of players to create an info panel for.
      */
     public void createPlayerInfoPanels(ArrayList<String> people) {
+        int i = 0;
+
         for (String player : people) {
             JPanel playerInfoPanel = new JPanel();
             playerInfoPanel.setLayout(new GridBagLayout());
+            playerInfoPanel.setBackground(CustomColor.BLUE_1);
+            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
 
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.fill = GridBagConstraints.BOTH;
-            gbc.weighty = 1;
+            gbc.weighty = 0;
 
             gbc.gridx = 0;
             gbc.gridy = 0;
@@ -114,7 +118,12 @@ public class PlayerSearchScene extends Scene {
             challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
             playerInfoPanel.add(challengeButton, gbc);
 
-            playersPanel.add(playerInfoPanel);
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            playersPanel.add(playerInfoPanel, gbc);
+            i++;
         }
     }
 

@@ -222,7 +222,6 @@ public class ProfileSettingsScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
                     String newUsername = changeUsernameField.getText();
                     System.out.println(newUsername);
-                    // TODO Set new password here
 
                     changeUsernameField.setText("");
                 }
