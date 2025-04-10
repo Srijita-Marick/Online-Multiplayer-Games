@@ -75,7 +75,7 @@ public class TicTacToeServerController extends GameServerController {
 
     private void placePiece(Integer player, Integer row, Integer col) {
         if (!player.equals(players.current().getPlayerID())) {
-            throw new IllegalStateException("Current player's turn: " + players.current().getPlayerID());
+            throw new IllegalStateException("It is not your turn!");
         }
         switch(players.current().getOwnerID()) {
             case TEAM_1:
