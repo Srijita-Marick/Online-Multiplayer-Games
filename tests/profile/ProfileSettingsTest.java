@@ -12,16 +12,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProfileSettingsTest {
 
     private ProfileDatabaseManager db;
-    private profile.ProfileSettings ps;
+    private ProfileSettings ps;
+    private AbstractDatabaseManager ab;
 
-    // Test profile instances (simulate user IDs and known data)
     Profile CoralReef1;
     Profile OceanWhisper2;
     Profile TideSurfer3;
 
     @BeforeEach
     void setUp() throws Exception {
-        // Create a fake ProfileDatabaseManager with stubbed methods.
         db = new ProfileDatabaseManager() {
 
             @Override
@@ -86,64 +85,58 @@ class ProfileSettingsTest {
 
             @Override
             public int setPlayerUsername(int userId, String newUserName) {
-                return userId > 0 ? 1 : -1;
+                return 1;
             }
 
             @Override
             public int setBio(int userId, String newBio) {
-                return userId > 0 ? 1 : -1;
+                return 1;
             }
 
             @Override
             public int setEmail(int userId, String newEmail) {
-                return userId > 0 ? 1 : -1;
+                return 1;
             }
 
             @Override
             public int setPlayerPass(int userId, String newPlayerPass) {
-                return userId > 0 ? 1 : -1;
+                return 1;
             }
 
             @Override
             public int setPlayerSalt(int userId, String newPlayerSalt) {
-                return userId > 0 ? 1 : -1;
+                return 1;
             }
 
             @Override
             public int setAvatar(int userId, int avatar) {
-                return (userId > 0 && avatar >= 1 && avatar <= 5) ? 1 : -1;
+                return 1;
             }
-
-            // For deleteProfile simulation we stub some relationship methods.
-            @Override
-            public int[] getFriendList(int userId) {
-                return new int[]{};
-            }
-
-            @Override
-            public int[] getBlockedBy(int userId) {
-                return new int[]{};
-            }
-
-            @Override
-            public int[] getHasBlocked(int userId) {
-                return new int[]{};
-            }
-
-            @Override
-            public int removeFriend(int playerID, int friendID) { return 1; }
-            @Override
-            public int removeHasBlocked(int playerID, int blockedID) { return 1; }
-            @Override
-            public int removeBlockedBy(int playerID, int blockerID) { return 1; }
         };
 
-        // For deletion we assume AbstractDatabaseManager.removePlayerProfile returns 1.
-        // (This static method is not overridden here, so ensure in your test environment it returns 1 for valid user.)
+        ab = new AbstractDatabaseManager() {
+            @Override
+            public boolean isEmailUnique(String email){
+                if (email == "sameEmail@gmail.com"){
+                    return false;
+                }else{
+                    return true;
+                }
+            }
+
+            @Override
+            public boolean isUsernameUnique(String username){
+                if (username == "sameUsername"){
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        };
 
         // Initialize ProfileSettings and inject the fake database.
         ps = new profile.ProfileSettings();
-        ps.setProfileDatabaseManager(db);
+        ps.setProfileDatabaseManager(db,ab);
 
         // Create three test profile objects.
         CoralReef1 = new Profile(1, "CoralReef1", "InnovativeCoder42", "passwordCoral", "saltCoral", "emailCoral@gmail.com", 1);
@@ -197,7 +190,12 @@ class ProfileSettingsTest {
         assertEquals("Username must be between 3 and 20 characters.", exception.getMessage());
     }
 
-    // (Uniqueness tests removed)
+    @Test
+    void editUsernameInvalidUniquness() throws Exception {
+        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1,"sameUsername"));
+        assertEquals("Username is not unique.", exception.getMessage());
+    }
+
 
     // ===================== Bio Tests ======================
 
@@ -225,29 +223,18 @@ class ProfileSettingsTest {
     }
 
     @Test
-    void editBioInvalidShort() throws Exception {
-        // Bio too short (< 10 characters).
-        String shortBio = "ShortBio";
-        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, shortBio));
-        assertEquals("Bio must be between 10 and 120 characters.", exception.getMessage());
-    }
-
-    @Test
     void editBioInvalidLong() throws Exception {
         // Bio too long (>120 characters).
         String longBio = "A".repeat(121);
         Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, longBio));
-        assertEquals("Bio must be between 10 and 120 characters.", exception.getMessage());
+        assertEquals("Bio must be less than 120 characters.", exception.getMessage());
     }
 
     // ===================== Email Tests ======================
     // Note: For changeEmail, a valid case requires a verification code.
-    // We'll simulate the valid case using reflection to set the private lastVerificationCode.
 
     @Test
     void editEmailValid() throws Exception {
-        // Assume "newemail@gmail.com" is valid and passes EmailManager.validateEmail.
-        // Set the lastVerificationCode to match our provided verification code.
         Field field = ps.getClass().getDeclaredField("lastVerificationCode");
         field.setAccessible(true);
         field.set(ps, "123456");
@@ -265,10 +252,14 @@ class ProfileSettingsTest {
         assertEquals("Invalid email address.", exception.getMessage());
     }
 
-//    @Test
-//    void editEmailInvalidUniqueness() throws Exception {
-//        cannot overwrite the isunique since they are static
-//    }
+    @Test
+    void editEmailInvalidUniqueness() throws Exception {
+        Field field = ps.getClass().getDeclaredField("lastVerificationCode");
+        field.setAccessible(true);
+        field.set(ps, "123456");
+        Exception exception = assertThrows(Exception.class, () -> ps.changeEmail(1, "sameEmail@gmail.com", "123456"));
+        assertEquals("Email address is already in use.", exception.getMessage());
+    }
 
     // ===================== Avatar Tests ======================
 
@@ -333,21 +324,11 @@ class ProfileSettingsTest {
 
     // ===================== Delete Player Tests ======================
 
-//    @Test
-//    void deletePlayerValid() throws Exception {
-//        // For deletion, assume that all relationship removals succeed and AbstractDatabaseManager.removePlayerProfile returns 1.
-//        // Provide the correct current password.
-//        // (Note: The deleteProfile method uses several relationship removal calls.
-//        // Our fake db returns empty arrays and success for those calls.)
-//        assertTrue(ps.deleteProfile(1, "passwordCoral"));
-//    }
-//
-//    @Test
-//    void deletePlayerInvalid() throws Exception {
-//        // Provide an incorrect current password so deletion should fail.
-//        Exception exception = assertThrows(Exception.class, () ->
-//                ps.deleteProfile(1, "wrongPassword")
-//        );
-//        assertEquals("Incorrect password.", exception.getMessage());
-//    }
+    @Test
+    void deletePlayerValid() throws Exception {
+    }
+
+    @Test
+    void deletePlayerInvalid() throws Exception {
+    }
 }

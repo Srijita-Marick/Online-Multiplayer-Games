@@ -12,6 +12,7 @@ public class ProfileSettings {
 
     private ProfileDatabaseManager profileDatabaseManager;
     private String lastVerificationCode;
+    private AbstractDatabaseManager abstractDatabaseManage;
 
     /**
      * Edits the bio of the user.
@@ -27,8 +28,8 @@ public class ProfileSettings {
             throw new Exception("Bio contains invalid character '~'.");
         }
         // Validate bio length.
-        if (newBio.length() < 10 || newBio.length() > 120) {
-            throw new Exception("Bio must be between 10 and 120 characters.");
+        if (newBio.length() > 120) {
+            throw new Exception("Bio must be less than 120 characters.");
         }
         // Validate that the bio contains only alphanumeric characters.
         if (!newBio.matches("^[a-zA-Z0-9]+$")) {
@@ -64,7 +65,7 @@ public class ProfileSettings {
             throw new Exception("Username must contain only alphanumeric characters.");
         }
         // Check uniqueness of the username.
-        if (!AbstractDatabaseManager.isUsernameUnique(newUserName)) {
+        if (!abstractDatabaseManage.isUsernameUnique(newUserName)) {
             throw new Exception("Username is not unique.");
         }
         // Update the username in the database.
@@ -91,7 +92,7 @@ public class ProfileSettings {
             throw new Exception("Invalid email address.");
         }
         // Check if email is unique.
-        if (!AbstractDatabaseManager.isEmailUnique(newEmail)) {
+        if (!abstractDatabaseManage.isEmailUnique(newEmail)) {
             throw new Exception("Email address is already in use.");
         }
         // If no verification code is provided, generate one and send an email.
@@ -266,7 +267,8 @@ public class ProfileSettings {
     }
 
     // Setter to allow dependency injection of the ProfileDatabaseManager.
-    public void setProfileDatabaseManager(ProfileDatabaseManager db) {
+    public void setProfileDatabaseManager(ProfileDatabaseManager db, AbstractDatabaseManager ab) {
         this.profileDatabaseManager = db;
+        this.abstractDatabaseManage = ab;
     }
 }
