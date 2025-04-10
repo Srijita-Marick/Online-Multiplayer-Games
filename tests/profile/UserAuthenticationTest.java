@@ -1,5 +1,6 @@
 package profile;
 
+import networking.AbstractDatabaseManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -8,6 +9,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -51,27 +53,28 @@ class UserAuthenticationTest {
 
     @Test
     void loginSuccess() {
-//        String salt = PasswordManager.createSalt();
-//        Profile profile = new Profile(user, PasswordManager.hashPassword(password, salt), salt, email,1);
+        String salt = PasswordManager.createSalt();
+        new Profile(user, PasswordManager.hashPassword(password, salt), salt, email,1);
         try {
             assertTrue(UserAuthentication.login(user, password));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
+        int id = AbstractDatabaseManager.getPlayerIDFromUsername(user);
+        AbstractDatabaseManager.removePlayerProfile(id);
     }
 
     @Test
-    void loginFail() throws Exception{
+    void loginFail() {
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.login("Test123","Wrong")
+                () -> UserAuthentication.login("JoeSwanson","Wrong")
         );
         assertTrue(thrown.getMessage().contains("Username or Password is incorrect"),
                 "Username or Password is incorrect");
     }
     @Test
-    void loginUserNotExistTest() throws Exception {
+    void loginUserNotExistTest() {
         Exception thrown = assertThrows(
                 Exception.class,
                 () -> UserAuthentication.login("nonexistent", password)
@@ -175,12 +178,10 @@ class UserAuthenticationTest {
         assertTrue(thrown.getMessage().contains("Passwords do not match!"), "Passwords entered are different");
     }
 
-    /*
-    @Test
-    void signupUserExistsTest() throws Exception {
-        UserAuthentication.signup(email, password, user, confirmPass);
 
-        String takenUser = "user23";
+    @Test
+    void signupUserExistsTest() {
+        String takenUser = "BrianGriffin";
         Exception thrown = assertThrows(
                 Exception.class,
                 () -> UserAuthentication.signup("email@email.com", password, takenUser, confirmPass)
@@ -190,21 +191,29 @@ class UserAuthenticationTest {
 
 
     @Test
-    void signupEmailExistsTest() throws Exception {
-        UserAuthentication.signup(email, password, user, confirmPass);
-
-        String takenEmail = "user23@email.com";
+    void signupEmailExistsTest() {
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(takenEmail, password, "different_user", confirmPass)
+                () -> UserAuthentication.signup("cheesedanishboy@gmail.com", password, "different_user", confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Username or email already exists!"), "Email is taken");
     }
-    */
 
     @Test
     void signupSuccessTest() throws Exception {
-        assertTrue(UserAuthentication.signup(email, password, user, confirmPass), "Signup is successful");
+        String letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        StringBuilder sb = new StringBuilder();
+        Random random = new Random();
+
+        for (int i = 0; i < 6; i++) {
+            sb.append(letters.charAt(random.nextInt(letters.length())));
+        }
+        String newUser = sb.toString();
+        String newEmail = newUser + "@outlook.ca";
+        assertTrue(UserAuthentication.signup(newEmail, password, newUser, confirmPass), "Signup is successful");
+
+        int newid = AbstractDatabaseManager.getPlayerIDFromUsername(newUser);
+        AbstractDatabaseManager.removePlayerProfile(newid);
     }
 
     @Test
