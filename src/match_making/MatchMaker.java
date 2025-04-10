@@ -260,7 +260,7 @@ public class MatchMaker {
             System.out.println("Challenge blocked: one of the players has blocked the other.");
             return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
         }
-        
+
         challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
     }
 
