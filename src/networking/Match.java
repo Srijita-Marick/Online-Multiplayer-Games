@@ -2,6 +2,7 @@ package networking;
 
 import game.GameServerController;
 import game.GameStatus;
+import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.responseMessages.ChatMessageResponse;
@@ -69,14 +70,11 @@ public class Match {
     }
 
     /**
-     * THe method if a player forfeits a match
-     *
-     * @param playerID playerID
-     * @return boolean value
+     * The method if a player forfeits a match
+     * @param playerID ID of the player forfeiting
      */
-    protected boolean forfeitMatch(int playerID) {
-        // TODO: Forfeit the match and send a message to all clients
-        return true;
+    protected void forfeitMatch(int playerID) {
+        doAction(new GameAction(new ForfeitMatch(), playerID));
     }
 
     /**
