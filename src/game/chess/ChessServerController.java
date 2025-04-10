@@ -118,16 +118,18 @@ private int findOtherPlayerIndex(){
 //            System.out.println(Arrays.toString(chessModel.whitePieceArray));
 //            System.out.println(Arrays.toString(chessModel.blackPieceArray));
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
-  //              System.out.println("2------------------");
+//                System.out.println("2------------------");
                 if(!chessModel.isStalemate()||! chessModel.isDraw()){
-                   // System.out.println("3------------------");
+//                    System.out.println("3------------------");
                     if (input.action() instanceof MovePiece) {
-                     //   System.out.println("4------------------");
+//                        System.out.println("4------------------");
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
-
+//                        System.out.println("controll");
+//                        System.out.println(piece);
+//                        System.out.println(targetPiece);
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
-                       //     System.out.println("5------------------");
+//                            System.out.println("5------------------");
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
                                 players.next();

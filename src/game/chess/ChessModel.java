@@ -103,11 +103,11 @@ public class ChessModel extends GameModel {
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
-        //System.out.println("in movepiece");
+        System.out.println("in movepiece");
         //System.out.println(Arrays.deepToString(board));
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
        // System.out.println(targetPiece);
-        //System.out.println(piece);
+        System.out.println(piece);
         int startCol = piece.getCol();
         int startRow = piece.getRow();
         //System.out.println("in moveif");
@@ -536,7 +536,7 @@ public class ChessModel extends GameModel {
             }
         }
         if (king == NO_PIECE || !isKingUnderAttack(ownerID)) {
-            System.out.println("::;:::;:;;:");
+//            System.out.println("::;:::;:;;:");
             return false;
         }
         //System.out.println("[;[;[;][;][;][;][;][;][;][;");
