@@ -765,4 +765,117 @@ class ChessModelTest {
         chessModel.promotePawn(6, 0, PromotePawn.Promotion.Queen);
         assertFalse(chessModel.getPieceAt(6, 0) instanceof Queen, "Pawn should not be promoted since the move was invalid");
     }
+    @Test
+    void whiteCheckmateTestcase1(){
+        ChessModel model = new ChessModel();
+        King wking = new King(7,7, ChessPiece.TEAM_1);
+        King bking = new King(0,0,ChessPiece.TEAM_2);
+        Queen bqeeun = new Queen( 6,7,ChessPiece.TEAM_2);
+        Queen bqeeun2 = new Queen(0,6,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, wking);
+        model.setPieceAt( 0,0, bking);
+        model.setPieceAt( 6,7, bqeeun);
+        model.setPieceAt( 0,6, bqeeun2);
+        model.whitePieceArray[9] = wking;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[1] = bqeeun;
+        model.blackPieceArray[2] = bqeeun2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        assertFalse(model.amIInCheckmate(1, model));
+    }
+    @Test
+    void whiteCheckmateTestcase2(){
+        ChessModel model = new ChessModel();
+        King wking = new King(7,7, ChessPiece.TEAM_1);
+        King bking = new King(0,0,ChessPiece.TEAM_2);
+        Queen bqeeun = new Queen( 6,7,ChessPiece.TEAM_2);
+        Queen bqeeun2 = new Queen(6,6,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, wking);
+        model.setPieceAt( 0,0, bking);
+        model.setPieceAt( 6,7, bqeeun);
+        model.setPieceAt( 6,6, bqeeun2);
+        model.whitePieceArray[9] = wking;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[1] = bqeeun;
+        model.blackPieceArray[2] = bqeeun2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(7,7,6,7);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controllerCopy.handleInput( action );
+//        System.out.println(g.status());
+
+        assertEquals( 7, wking.getRow());
+        assertEquals( 7, wking.getCol());
+    }
+    @Test
+    void whiteCheckmateTestcase3(){
+        ChessModel model = new ChessModel();
+        King wking = new King(7,7, ChessPiece.TEAM_1);
+        Rook wrook = new Rook(5 ,5 , ChessPiece.TEAM_1);
+        King bking = new King(0,0,ChessPiece.TEAM_2);
+        Queen bqeeun = new Queen( 0,7,ChessPiece.TEAM_2);
+        Queen bqeeun2 = new Queen(0,6,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, wking);
+        model.setPieceAt(5, 5, wrook);
+        model.setPieceAt( 0,0, bking);
+        model.setPieceAt( 6,7, bqeeun);
+        model.setPieceAt( 6,6, bqeeun2);
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[1] = wrook;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[1] = bqeeun;
+        model.blackPieceArray[2] = bqeeun2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(5,5,5,7);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controllerCopy.handleInput( action );
+//        System.out.println(g.status());
+
+        assertEquals( 7, wking.getRow());
+        assertEquals( 7, wking.getCol());
+    }
+    @Test
+    void whiteCheckmateTestcase4(){
+        ChessModel model = new ChessModel();
+        King wking = new King(7,7, ChessPiece.TEAM_1);
+        Rook wrook = new Rook(1 ,5 , ChessPiece.TEAM_1);
+        King bking = new King(0,0,ChessPiece.TEAM_2);
+        Queen bqeeun = new Queen( 1,7,ChessPiece.TEAM_2);
+        Queen bqeeun2 = new Queen(0,6,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,7, wking);
+        model.setPieceAt(1, 5, wrook);
+        model.setPieceAt( 0,0, bking);
+        model.setPieceAt( 6,7, bqeeun);
+        model.setPieceAt( 6,6, bqeeun2);
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[1] = wrook;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[1] = bqeeun;
+        model.blackPieceArray[2] = bqeeun2;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(1,5,1,7);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controllerCopy.handleInput( action );
+//        System.out.println(g.status());
+
+        assertEquals( 7, wking.getRow());
+        assertEquals( 7, wking.getCol());
+    }
+
 }
