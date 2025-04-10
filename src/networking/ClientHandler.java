@@ -508,7 +508,7 @@ public class ClientHandler implements Runnable {
     /**
      * Updating the user's Avatar
      * @param newAvatar The new Avatar of the user
-     * @return True when avatar has been successfully changed in user profile settign
+     * @return True when avatar has been successfully changed in user profile setting
      */
     private boolean updateAvatar(int newAvatar) {
         return profileSettings.editAvatar(clientID, newAvatar);
