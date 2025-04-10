@@ -213,7 +213,7 @@ public class ChessModel extends GameModel {
             }
             else {
                 if (king.isValid(startRow, startCol, toRow, toCol, this)) {
-                    System.out.println("move and chectoundo");
+                    System.out.println("move and chectoundo ))))))))))))))))))))))))))))))");
                     System.out.println(super.movePiece(toRow, toCol, piece));
                     System.out.println(checkToUndoMove(startRow, startCol, piece, targetPiece));
                     if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){

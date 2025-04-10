@@ -168,7 +168,7 @@ class KingTest {
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[1] = wpawn;
         model.blackPieceArray[9] = bking;
-        model.whitePieceArray[1] = bpawn;
+        model.blackPieceArray[1] = bpawn;
 
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
@@ -177,14 +177,18 @@ class KingTest {
         MovePiece m = new MovePiece(7,4,6,3);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
+        System.out.println("-----------------------------------------");
+        System.out.println(Arrays.toString(model.blackPieceArray));
+        System.out.println(Arrays.toString(model.whitePieceArray));
+        System.out.println("-----------------------------------------");
         m = new MovePiece(0,4,1,4);
         action = new GameAction( m, 2 );
 //        controllerCopy.handleInput( action );
         GameState b = controllerCopy.handleInput( action );
         System.out.println(Arrays.deepToString(b.board()));
 
-        assertEquals( 1, bking.getRow() );
         assertEquals( 4, bking.getCol() );
+        assertEquals( 1, bking.getRow() );
     }
     @Test
     void movingPieceTwoTimes() {
