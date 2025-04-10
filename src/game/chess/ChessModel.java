@@ -508,7 +508,7 @@ public class ChessModel extends GameModel {
         return false;
     }
 
-    public boolean amIInCheckmate(long ownerID){
+    public boolean amIInCheckmate(long ownerID, ChessModel game){
         ChessPiece[] opponentPieces;
         ChessPiece[] myTeam;
         int myTeamNum;
@@ -527,6 +527,8 @@ public class ChessModel extends GameModel {
         int myKingCol = 0;
         for (int i = 0; i < myTeam.length; i++){
             if (myTeam[i] instanceof King){
+                myKingRow = myTeam[i].getRow();
+                myKingCol = myTeam[i].getCol();
                 myTeamHasKing = true;
             }
             if (opponentPieces[i] instanceof King){
@@ -551,29 +553,97 @@ public class ChessModel extends GameModel {
             //king can't run away
             if (! canKingRun){
                 boolean canBlockAttack = false;
-                ChessPiece[] piecesAttackingKing = new ChessPiece[16];
+                boolean canBeTaken = false;
+                ArrayList<Piece> piecesAttackingKing = new ArrayList<>();
+                int opponentPieceRow = 0;
+                int opponentPieceCol = 0;
                 for (int i = 0; i < opponentPieces.length; i++){
                     if (opponentPieces[i] != null || opponentPieces[i] != NO_PIECE){
                         if (opponentPieces[i] instanceof Bishop){
-
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                canBlockAttack = true;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else {
+                                canBlockAttack = false;
+                            }
+                        } else if (opponentPieces[i] instanceof King) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                System.out.println("checking king in checkmate");
+                                canBlockAttack = false;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else {
+                                canBlockAttack = false;
+                            }
+                        } else if (opponentPieces[i] instanceof Knight) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                canBlockAttack = false;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else{
+                                canBlockAttack = false;
+                            }
+                        }else if (opponentPieces[i] instanceof Pawn){
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                canBlockAttack = false;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else{
+                                canBlockAttack = false;
+                            }
+                        } else if (opponentPieces[i] instanceof Queen) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                canBlockAttack = true;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else{
+                                canBlockAttack = false;
+                            }
+                        } else if (opponentPieces[i] instanceof Rook) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                canBlockAttack = true;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }else{
+                                canBlockAttack = false;
+                            }
+                        }
+                    }
+                }
+                if (piecesAttackingKing.size() > 1){//funny size
+                    canBlockAttack = false;
+                }
+                if (canBlockAttack){
+                    int deltaColToKing;
+                    int deltaRowToKing;
+                    for (int i = 0; i < piecesAttackingKing.size(); i++){
+                        deltaColToKing = piecesAttackingKing.get(i).getCol() - myKingCol;
+                        deltaRowToKing = piecesAttackingKing.get(i).getRow() - myKingRow;
+                        if (deltaColToKing == 0 || deltaRowToKing == 0){
+                            canBlockAttack = false;
                         }
                     }
                 }
                 for (int i = 0; i < myTeam.length; i++){
-                    if (myTeam[i] != null || myTeam[i] != NO_PIECE){
-
+                    for (int j = 0; j < piecesAttackingKing.size(); j++){
+                        if (myTeam[i] != null || myTeam[i] != NO_PIECE){
+                            if (myTeam[i] instanceof King){
+                                if (myTeam[i].isValid(myTeam[i].getRow(), myTeam[i].getCol(), piecesAttackingKing.get(j).getRow(), piecesAttackingKing.get(j).getCol(), game)){
+                                    canBeTaken = true;
+                                }
+                            }
+                        }
                     }
                 }
-            }
-        }else {
-            if (myTeamHasKing){
-                return true;
+                if (canBeTaken || canBlockAttack){
+                    return false;
+                }else {
+                    return true;
+                }
             }else {
                 return false;
             }
         }
-        System.out.println("you should never see this");
-        return false;
+        if (myTeamHasKing){
+            return false;
+        }else {
+            return true;
+        }
     }
 
     protected boolean isDraw() {

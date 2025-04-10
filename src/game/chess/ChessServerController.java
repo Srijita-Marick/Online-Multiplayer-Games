@@ -137,7 +137,7 @@ private int findOtherPlayerIndex(){
                     hasKing = true;
                 }
             }
-            if (hasKing){
+            if (hasKing){//check if a piece can take the king
                 // System.out.println("3------------------");
                 if (input.action() instanceof MovePiece) {
                     //   System.out.println("4------------------");
