@@ -64,7 +64,8 @@ public class AbstractDatabaseManagerTest {
 
     @Test
     public void removePlayerWithNoPlayers() {
-        assertThrows(RuntimeException.class, () -> {AbstractDatabaseManager.removePlayerProfile(testPlayerId1);});
+        int result = AbstractDatabaseManager.removePlayerProfile(testPlayerId1);
+        assertEquals(-1, result);
     }
 
     @Test
