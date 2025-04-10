@@ -43,10 +43,11 @@ public abstract class GameScene extends Scene {
     private LookAndFeel defaultLAF;
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
-    protected int currentPlayer;
+    private int currentPlayer;
 
     GameScene (Client client) {
         super(client);
+        currentPlayer = -1;
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
 
@@ -228,19 +229,18 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
-                currentPlayer = e.getGameState().players().current().getOwnerID();
                 updateBoard(e.getGameState().board());
                 var status = e.getGameState().status();
                 if (status == GameStatus.WIN) {
                     var winner = e.getWinner();
-                    if (winner.equals(client.getUsername())) {
-                        getApp().add(new GameOverScene(client, true), App.VICTORY);
-                        showScene(App.VICTORY);
-                    }
-                    else {
-                        getApp().add(new GameOverScene(client, false), App.GAME_OVER);
-                        showScene(App.GAME_OVER);
-                    }
+//                    if (winner.equals(client.getUsername())) {
+//                        getApp().add(new GameOverScene(client, true), App.VICTORY);
+//                        showScene(App.VICTORY);
+//                    }
+//                    else {
+                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    showScene(App.GAME_OVER);
+//                    }
                 }
                 else if (status == GameStatus.DRAW) {
                     getApp().add(new GameOverScene(client, false), App.GAME_OVER);
@@ -256,6 +256,15 @@ public abstract class GameScene extends Scene {
     }
 
     public abstract void updateBoard(Piece[][] board);
+    public void initBoard(Piece[][] board, int currentPlayer) {
+        this.currentPlayer = currentPlayer;
+        System.out.println("In game scene: " + this.currentPlayer);
+        updateBoard(board);
+    }
+
+    protected int getPlayer1() {
+        return currentPlayer;
+    }
 
     /**
      * Adds a message to the chat section

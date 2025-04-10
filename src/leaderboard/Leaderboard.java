@@ -29,7 +29,11 @@ public class Leaderboard implements Serializable {
         int[] players = getAllPlayerIDs();
         playerStats = new ArrayList<>();
         for (int player : players) {
-            playerStats.add(new GameStatistics(player, game, matchDB, profileDB)); // TODO: If a player hasn't played a game before what do we put here instead?
+            playerStats.add(new GameStatistics(player, game, matchDB, profileDB));
+        }
+        playerStats.sort(Comparator.comparingInt(GameStatistics::getELO).reversed());
+        for (int i = 0; i < playerStats.size(); i++) {
+            playerStats.get(i).setRank(i+1);
         }
     }
 
@@ -51,12 +55,13 @@ public class Leaderboard implements Serializable {
      */
     public Leaderboard getSortedBy(boolean greatestToLeast, ToIntFunction<GameStatistics> sortBy) {
         if (greatestToLeast) {
-            playerStats.sort(Comparator.comparingInt(sortBy));
-        } else {
             playerStats.sort(Comparator.comparingInt(sortBy).reversed());
+        } else {
+            playerStats.sort(Comparator.comparingInt(sortBy));
         }
         return new Leaderboard(accountID, playerStats);
     }
+
     /**
      * Gets a copy of the leaderboard to filter so it only include friends of the user.
      * @return A leaderboard so you can chain like,

@@ -20,6 +20,7 @@ public class GameStatistics implements Serializable {
     private final Integer timePlayed;
     private float winRate;
     private final ArrayList<Integer> friendIDs;
+    private int rank;
 
     /**
      * Construct based on account ID and game. This should only be used on the server side since
@@ -40,6 +41,14 @@ public class GameStatistics implements Serializable {
         for (int ID : profileDB.getFriendList(accountID)) {
             this.friendIDs.add(ID);
         }
+    }
+
+    public void setRank(int rank) {
+        this.rank = rank;
+    }
+
+    public int getRank() {
+        return rank;
     }
 
     public Integer getWins() {

@@ -38,8 +38,8 @@ public class Chess extends GameScene {
         nimbusLookAndFeel();
 
         // TODO fix getID
-        //System.out.println("getID: " + client.getID());
-        //System.out.println("currentPlayer" + currentPlayer);
+        System.out.println("getID: " + client.getMyID());
+        System.out.println("currentPlayer: " + getPlayer1());
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
