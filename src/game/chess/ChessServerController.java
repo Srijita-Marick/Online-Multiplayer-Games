@@ -31,6 +31,8 @@ public class ChessServerController extends GameServerController {
         for (int arrayOfPlayer : arrayOfPlayers) {
             addPlayer( arrayOfPlayer );
         }
+        ChessModel chessModel = (ChessModel) this.model;
+        chessModel.initializePieces();
     }
     // Only for Testing!
     public ChessServerController(ChessModel chessModel) {
