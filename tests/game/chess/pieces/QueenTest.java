@@ -344,11 +344,11 @@ class QueenTest {
     @Test
     void validBlackQueenDiagonalRightDownMove() {
         ChessModel model = new ChessModel();
-        King wking = new King(7,4, ChessPiece.TEAM_1);
+        King wking = new King(0,0, ChessPiece.TEAM_1);
         Queen bqueen = new Queen( 5,3,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
-        model.setPieceAt( 7,4, wking);
+        model.setPieceAt( 0,0, wking);
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 5,3, bqueen);
         model.setPieceAt( 1,1, bpawn );
@@ -361,7 +361,7 @@ class QueenTest {
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
 
-        MovePiece m = new MovePiece(7,4,7,5);
+        MovePiece m = new MovePiece(0,0,0,1);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
         m = new MovePiece(5,3,7,5);
