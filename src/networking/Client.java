@@ -79,6 +79,7 @@ public class Client {
             if (socket.isConnected()) {
                 streamWriter.writeObject(message);
                 streamWriter.flush();
+                System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + socket + ":\n" + message + "\n");
             }
         }
         catch (IOException e){
@@ -99,7 +100,7 @@ public class Client {
                     try{
                         try {
                             messageFromServer = streamReader.readObject();
-                            System.out.println(this + " Received: " + messageFromServer);
+                            System.out.println("\nRECEIVED MESSAGE:\nTO " + this + " FROM " + socket + ":\n" + messageFromServer + "\n");
                             analyzeMessage(messageFromServer);
                         } catch (ClassNotFoundException e) {
                             break;
