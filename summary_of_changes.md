@@ -70,14 +70,51 @@ authenticate every time.
 
 ## Feature Proposal Document 1
 ### Feature  1: Matchmaking System with ELO
+Our system already planned to include an ELO ranking system, and we believe our
+implementation meets the expectations listed adequately. Our system matches players
+based on their ELO rankings to ensure matches remain fair, and our matchmaking system
+allows players to queue for a match until an opponent of a similar ELO ranking is found.
+These rankings are then recalculated at the end of each match based on the results for each player.
+One expectation our team did not implement was the suggested "confidence" variable. We investigated
+the addition of such a factor, and found that although relatively straightforward to implement
+the factor would be of limited benefit for the user since they would only be added information, rather
+than an improvement to ELO accuracy. For details about out ELO calculation and ELO based matchmaking
+please see the below files.
 
+`ELOCalculator.java`
+
+`MatchMaker.java`
+
+`leaderboardREADME.md`
 
 ### Feature 2: Friend Request Enhancement
 
+We planned to have an "Add friend" feature already for our system, and our implementation meets the 
+expectations outlined in the request. Users have the ability to check their notifications for friend requests and accept
+or decline the requests as they see fit. They can add a friend via the friends playerID  We also allow for privacy controls in the form of a Blocked list which allows users
+to block specific players if the desire. For further detail please see the below files.
+
+`ProfileDatabaseManager.java`
+
+`Profile.java`
+
+`profileREADME.md`
 
 ## Feature Proposal Document 2
 
 ### Feature 1: Forfeit Option for Tic-Tac-Toe and Connect 4
 
+Forfeit match was a feature we had planned to include for chess during our Iteration 1 process. It makes
+logical sense to have a forfeit function for players who might need to leave a match
+abruptly. We have added the ability to forfeit matches at any time, resulting in a loss for the 
+player forfeiting and a win for their opponent. For further details, please see the below files.
+
+`src/game`
 
 ### Feature 2: Multi-Factor Authentication (MFA) for Enhanced
+
+Our team has added the MFA ability to provide extra security if desired for a users account,
+as suggested by the reviewing team. Users have the option to be sent an email containing a One-Time-Code
+which they enter in order to authenticate and gain access to their account/profile. Certain features such as
+"Remember this Device" and a backup method were not implemented due to time constraints, but the core functionality
+of the feature is present. 
