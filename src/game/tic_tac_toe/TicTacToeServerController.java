@@ -21,6 +21,9 @@ public class TicTacToeServerController extends GameServerController {
             addPlayer( j );
         }
     }
+    public TicTacToeServerController() {
+        super(new TicTacToeModel(), MAX_PLAYERS);
+    }
 
     @Override
     public void addPlayer(int playerID) {
