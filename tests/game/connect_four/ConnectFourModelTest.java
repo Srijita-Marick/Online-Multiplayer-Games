@@ -143,8 +143,18 @@ class ConnectFourModelTest {
     }
 
     @Test
-    void winforwardDiagonal() {
+    void winforwardDiagonalSucess() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle( 5,1 );
+        RedCircle r2 = new RedCircle( 4,2 );
+        RedCircle r3 = new RedCircle( 3,3);
+        RedCircle r4 = new RedCircle( 2,4);
+        model.setPieceAt( 5,1,r );
+        model.setPieceAt( 4,2,r2 );
+        model.setPieceAt( 3,3,r3 );
+        model.setPieceAt( 2,4,r4 );
 
+        assertTrue(model.winforwardDiagonal(new RedCircle(2, 4)), "Diagonal win should be detected.");
     }
 
     @Test
