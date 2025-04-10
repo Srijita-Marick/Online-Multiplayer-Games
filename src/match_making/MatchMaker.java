@@ -247,6 +247,20 @@ public class MatchMaker {
         if (!containsChallenged) {
             throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
         }
+
+        // Block check
+        int[] challengerBlocked = profileDB.getHasBlocked(challengerID);
+        int[] challengedBlocked = profileDB.getHasBlocked(challengedID);
+
+        boolean blockedEitherWay =
+                Arrays.stream(challengerBlocked).anyMatch(id -> id == challengedID) ||
+                        Arrays.stream(challengedBlocked).anyMatch(id -> id == challengerID);
+
+        if (blockedEitherWay) {
+            System.out.println("Challenge blocked: one of the players has blocked the other.");
+            return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
+        }
+        
         challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
     }
 
