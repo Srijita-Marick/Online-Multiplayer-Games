@@ -367,15 +367,20 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) throws Exception {
+    private boolean userLogin(String username, String password){
         // Calls authentication methods for login
         //TODO: Need to be able to get player ID from username and password
-        boolean result = UserAuthentication.login(username, password);
-        if (result) {
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
+        try {
+            boolean result = UserAuthentication.login(username, password);
+            if (result) {
+                manager.registerLoggedInUser(clientID, this);
+                loggedIn = true;
+                return true;
+            }
+            //handle fail login message
+        }catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        //handle fail login message
         return false;
     }
 
