@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,8 +46,17 @@ class ConnectFourServerControllerTest {
     }
 
 
+    /**
+     * Tests that a player is removed successfully
+     */
     @Test
     void removePlayer() {
+        // add player 5
+        controller = new ConnectFourServerController(new int[]{5});
+        // remove player 5
+        controller.removePlayer(5);
+        // now check to make sure that player 5 is gone
+        assertEquals(controller.getPlayerIDs(), new ArrayList<>());
     }
 
     @Test
