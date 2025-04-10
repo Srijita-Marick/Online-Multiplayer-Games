@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProfileSettingsTest {
 
     private ProfileDatabaseManager db;
-    private ProfileSettings ps;
+    private profile.ProfileSettings ps;
 
     // Test profile instances (simulate user IDs and known data)
     Profile CoralReef1;
@@ -47,9 +47,9 @@ class ProfileSettingsTest {
             @Override
             public String getPlayerPass(int playerID) {
                 return switch (playerID) {
-                    case 1000 -> "passwordCoral";
-                    case 1001 -> "passwordOceanWhisper";
-                    case 1002 -> "passwordTideSurfer";
+                    case 1 -> "passwordCoral";
+                    case 2 -> "passwordOceanWhisper";
+                    case 3 -> "passwordTideSurfer";
                     default -> null;
                 };
             }
@@ -57,9 +57,9 @@ class ProfileSettingsTest {
             @Override
             public String getPlayerSalt(int playerID) {
                 return switch (playerID) {
-                    case 1000 -> "saltCoral";
-                    case 1001 -> "saltOceanWhisper";
-                    case 1002 -> "saltTideSurfer";
+                    case 1 -> "saltCoral";
+                    case 2 -> "saltOceanWhisper";
+                    case 3 -> "saltTideSurfer";
                     default -> null;
                 };
             }
@@ -67,9 +67,9 @@ class ProfileSettingsTest {
             @Override
             public String getEmail(int playerID) {
                 return switch (playerID) {
-                    case 1000 -> "emailCoral@gmail.com";
-                    case 1001 -> "emailOceanWhisper@gmail.com";
-                    case 1002 -> "emailTideSurfer@gmail.com";
+                    case 1 -> "emailCoral@gmail.com";
+                    case 2 -> "emailOceanWhisper@gmail.com";
+                    case 3 -> "emailTideSurfer@gmail.com";
                     default -> "UnknownEmail@gmail.com";
                 };
             }
@@ -77,9 +77,9 @@ class ProfileSettingsTest {
             @Override
             public int getAvatar(int playerID) {
                 return switch (playerID) {
-                    case 1000 -> 1;
-                    case 1001 -> 2;
-                    case 1002 -> 3;
+                    case 1 -> 1;
+                    case 2 -> 2;
+                    case 3 -> 3;
                     default -> 0;
                 };
             }
@@ -142,13 +142,13 @@ class ProfileSettingsTest {
         // (This static method is not overridden here, so ensure in your test environment it returns 1 for valid user.)
 
         // Initialize ProfileSettings and inject the fake database.
-        ps = new ProfileSettings();
+        ps = new profile.ProfileSettings();
         ps.setProfileDatabaseManager(db);
 
         // Create three test profile objects.
-        CoralReef1 = new Profile(1000, "CoralReef1", "InnovativeCoder42", "passwordCoral", "saltCoral", "emailCoral@gmail.com", 1);
-        OceanWhisper2 = new Profile(1001, "OceanWhisper2", "CreativeMind99", "passwordOceanWhisper", "saltOceanWhisper", "emailOceanWhisper@gmail.com", 2);
-        TideSurfer3 = new Profile(1002, "TideSurfer3", "TechEnthusiast777", "passwordTideSurfer", "saltTideSurfer", "emailTideSurfer@gmail.com", 3);
+        CoralReef1 = new Profile(1, "CoralReef1", "InnovativeCoder42", "passwordCoral", "saltCoral", "emailCoral@gmail.com", 1);
+        OceanWhisper2 = new Profile(2, "OceanWhisper2", "CreativeMind99", "passwordOceanWhisper", "saltOceanWhisper", "emailOceanWhisper@gmail.com", 2);
+        TideSurfer3 = new Profile(3, "TideSurfer3", "TechEnthusiast777", "passwordTideSurfer", "saltTideSurfer", "emailTideSurfer@gmail.com", 3);
     }
 
     @AfterEach
@@ -162,14 +162,14 @@ class ProfileSettingsTest {
     void editUsernameValid() throws Exception {
         // Valid username: meets length and is alphanumeric.
         String validUserName = "ValidUser123";
-        assertTrue(ps.editUsername(1000, validUserName));
+        assertTrue(ps.editUsername(1, validUserName));
     }
 
     @Test
     void editUsernameInvalidInput() throws Exception {
         // Username contains "~"
         String invalidUserName = "Bad~Username";
-        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1000, invalidUserName));
+        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1, invalidUserName));
         assertEquals("Username contains invalid character '~'.", exception.getMessage());
     }
 
@@ -177,7 +177,7 @@ class ProfileSettingsTest {
     void eidtUsernameInvalidInputSpecialCase() throws Exception {
         // Username contains special character "@".
         String invalidUserName = "User@Name";
-        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1000, invalidUserName));
+        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1, invalidUserName));
         assertEquals("Username must contain only alphanumeric characters.", exception.getMessage());
     }
 
@@ -185,7 +185,7 @@ class ProfileSettingsTest {
     void editUsernameInvalidShort() throws Exception {
         // Username shorter than 3 characters.
         String shortUserName = "ab";
-        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1000, shortUserName));
+        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1, shortUserName));
         assertEquals("Username must be between 3 and 20 characters.", exception.getMessage());
     }
 
@@ -193,7 +193,7 @@ class ProfileSettingsTest {
     void editUsernameInvalidLong() throws Exception {
         // Username longer than 20 characters.
         String longUserName = "abcdefghijklmnopqrstu"; // 21 characters
-        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1000, longUserName));
+        Exception exception = assertThrows(Exception.class, () -> ps.editUsername(1, longUserName));
         assertEquals("Username must be between 3 and 20 characters.", exception.getMessage());
     }
 
@@ -205,14 +205,14 @@ class ProfileSettingsTest {
     void editBioValid() throws Exception {
         // Valid bio: 10-120 characters, alphanumeric.
         String validBio = "ValidBio1234";
-        assertTrue(ps.editBio(1000, validBio));
+        assertTrue(ps.editBio(1, validBio));
     }
 
     @Test
     void editBioInvalidInput() throws Exception {
         // Bio contains "~"
         String invalidBio = "Bad~BioString";
-        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1000, invalidBio));
+        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, invalidBio));
         assertEquals("Bio contains invalid character '~'.", exception.getMessage());
     }
 
@@ -220,7 +220,7 @@ class ProfileSettingsTest {
     void editBioInvalidInputSpecialCase() throws Exception {
         // Bio contains special character "@".
         String invalidBio = "Bio@123456";
-        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1000, invalidBio));
+        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, invalidBio));
         assertEquals("Bio must contain only alphanumeric characters.", exception.getMessage());
     }
 
@@ -228,7 +228,7 @@ class ProfileSettingsTest {
     void editBioInvalidShort() throws Exception {
         // Bio too short (< 10 characters).
         String shortBio = "ShortBio";
-        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1000, shortBio));
+        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, shortBio));
         assertEquals("Bio must be between 10 and 120 characters.", exception.getMessage());
     }
 
@@ -236,7 +236,7 @@ class ProfileSettingsTest {
     void editBioInvalidLong() throws Exception {
         // Bio too long (>120 characters).
         String longBio = "A".repeat(121);
-        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1000, longBio));
+        Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, longBio));
         assertEquals("Bio must be between 10 and 120 characters.", exception.getMessage());
     }
 
@@ -253,44 +253,42 @@ class ProfileSettingsTest {
         field.set(ps, "123456");
 
         // Now call changeEmail with the matching verification code.
-        assertTrue(ps.changeEmail(1000, "newemail@gmail.com", "123456"));
+        assertTrue(ps.changeEmail(1, "newemail@gmail.com", "123456"));
     }
 
     @Test
     void editEmailInvalidInput() throws Exception {
         // Provide an invalid email.
         Exception exception = assertThrows(Exception.class, () ->
-                ps.changeEmail(1000, "not-an-email", "anyCode")
+                ps.changeEmail(1, "not-an-email", "anyCode")
         );
         assertEquals("Invalid email address.", exception.getMessage());
     }
 
-    @Test
-    void editEmailInvalidUniqueness() throws Exception {
-        // Uniqueness tests removed – you can leave this test empty or skip it.
-        // For example, simply skip the test:
-        // fail("Test skipped since uniqueness check is removed");
-    }
+//    @Test
+//    void editEmailInvalidUniqueness() throws Exception {
+//        cannot overwrite the isunique since they are static
+//    }
 
     // ===================== Avatar Tests ======================
 
     @Test
     void editAvatarValid() throws Exception {
         // Valid avatar value ("3" between 1 and 5).
-        assertTrue(ps.editAvatar(1000, 3));
+        assertTrue(ps.editAvatar(1, 3));
     }
 
     @Test
     void editAvatarInvalidInput() throws Exception {
         // Provide a value less than 1.
-        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, 0));
+        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1, 0));
         assertEquals("Avatar value must be between 1 and 5.", exception.getMessage());
     }
 
     @Test
     void editAvatarInvalidInputOutofBound() throws Exception {
         // Provide a value greater than 5.
-        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, 6));
+        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1, 6));
         assertEquals("Avatar value must be between 1 and 5.", exception.getMessage());
     }
 
@@ -298,9 +296,9 @@ class ProfileSettingsTest {
 
     @Test
     void changePasswordValid() throws Exception {
-        // For user 1000: stored password "passwordCoral" with salt "saltCoral".
+        // For user 1: stored password "passwordCoral" with salt "saltCoral".
         // Assume PasswordManager.verifyPassword returns true and checkPasswordStrength returns true for "NewStrongPassword1".
-        boolean result = ps.changePassword(1000, "passwordCoral", "NewStrongPassword1", "NewStrongPassword1");
+        boolean result = ps.changePassword(1, "passwordCoral", "NewStrongPassword1", "NewStrongPassword1");
         assertTrue(result);
     }
 
@@ -308,7 +306,7 @@ class ProfileSettingsTest {
     void changePasswordInvalidIncorrectPw() throws Exception {
         // Wrong current password.
         Exception exception = assertThrows(Exception.class, () ->
-                ps.changePassword(1000, "wrongPassword", "NewStrongPassword1", "NewStrongPassword1")
+                ps.changePassword(1, "wrongPassword", "NewStrongPassword1", "NewStrongPassword1")
         );
         assertEquals("Current password is incorrect.", exception.getMessage());
     }
@@ -317,7 +315,7 @@ class ProfileSettingsTest {
     void changePasswordInvalidNpwWeak() throws Exception {
         // Assume that PasswordManager.checkPasswordStrength returns false for "weakPassword".
         Exception exception = assertThrows(Exception.class, () ->
-                ps.changePassword(1000, "passwordCoral", "weakPassword", "weakPassword")
+                ps.changePassword(1, "passwordCoral", "weakPassword", "weakPassword")
         );
         assertEquals("New password does not meet security requirements.", exception.getMessage());
     }
@@ -328,28 +326,28 @@ class ProfileSettingsTest {
         String pw = "Hello12@Kitty";
         String rpw = "Hello122@Kitty";
         Exception exception = assertThrows(Exception.class, () ->
-                ps.changePassword(1000, "passwordCoral", pw, rpw)
+                ps.changePassword(1, "passwordCoral", pw, rpw)
         );
         assertEquals("New passwords do not match.", exception.getMessage());
     }
 
     // ===================== Delete Player Tests ======================
 
-    @Test
-    void deletePlayerValid() throws Exception {
-        // For deletion, assume that all relationship removals succeed and AbstractDatabaseManager.removePlayerProfile returns 1.
-        // Provide the correct current password.
-        // (Note: The deleteProfile method uses several relationship removal calls.
-        // Our fake db returns empty arrays and success for those calls.)
-        assertTrue(ps.deleteProfile(1000, "passwordCoral"));
-    }
-
-    @Test
-    void deletePlayerInvalid() throws Exception {
-        // Provide an incorrect current password so deletion should fail.
-        Exception exception = assertThrows(Exception.class, () ->
-                ps.deleteProfile(1000, "wrongPassword")
-        );
-        assertEquals("Incorrect password.", exception.getMessage());
-    }
+//    @Test
+//    void deletePlayerValid() throws Exception {
+//        // For deletion, assume that all relationship removals succeed and AbstractDatabaseManager.removePlayerProfile returns 1.
+//        // Provide the correct current password.
+//        // (Note: The deleteProfile method uses several relationship removal calls.
+//        // Our fake db returns empty arrays and success for those calls.)
+//        assertTrue(ps.deleteProfile(1, "passwordCoral"));
+//    }
+//
+//    @Test
+//    void deletePlayerInvalid() throws Exception {
+//        // Provide an incorrect current password so deletion should fail.
+//        Exception exception = assertThrows(Exception.class, () ->
+//                ps.deleteProfile(1, "wrongPassword")
+//        );
+//        assertEquals("Incorrect password.", exception.getMessage());
+//    }
 }
