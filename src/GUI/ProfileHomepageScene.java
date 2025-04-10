@@ -146,11 +146,6 @@ public class ProfileHomepageScene extends Scene {
         avatarsNames.add("FishAvatarTest");
         avatarsNames.add("AaaaaCat");
         avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
     }
 
     /**
@@ -245,7 +240,7 @@ public class ProfileHomepageScene extends Scene {
     private void setupAvatarSelectWindow() {
         avatarSelectWindow = new JFrame();
         avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        avatarSelectWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        avatarSelectWindow.setBounds((int) (this.getParent().getWidth() * 0.25), (int) (this.getParent().getHeight() * 0.25), (int) (this.getParent().getWidth() * 0.5), (int) (this.getParent().getHeight() * 0.5));
         avatarSelectWindow.setTitle("Avatar Select");
         avatarSelectWindow.setResizable(false);
         avatarSelectWindow.setVisible(true);
