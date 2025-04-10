@@ -121,7 +121,15 @@ private int findOtherPlayerIndex(){
 //            System.out.println(Arrays.toString(chessModel.blackPieceArray));
            // if(!chessModel.isCheckmate(players.current().getOwnerID())) {
   //              System.out.println("2------------------");
-               if(!chessModel.isStalemate()||! chessModel.isDraw()){
+               //if(!chessModel.isStalemate()||! chessModel.isDraw()){
+//            if(players.current().getOwnerID() == TEAM_1){
+//                ChessPiece[] myPiece;
+//                if (ChessPiece.TEAM_1 == otherPlayer) {
+//                    myPiece =  whitePieceArray;
+//                }else {
+//                    myPiece = ;
+//                }
+//            }
                    // System.out.println("3------------------");
                     if (input.action() instanceof MovePiece) {
                      //   System.out.println("4------------------");
@@ -141,12 +149,13 @@ private int findOtherPlayerIndex(){
                         }else{
                             System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }
-                    }
+//                    }
                // }
                 //else {
                   //  this.timeEnd = System.currentTimeMillis();
                   //  status = GameStatus.DRAW;
                // }
+
             }
             else{
                 players.next();

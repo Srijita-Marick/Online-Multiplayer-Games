@@ -61,7 +61,7 @@ public class TicTacToeServerController extends GameServerController {
                 var col = action.col();
                 placePiece(player, row, col);
             }
-            case ForfeitMatch _ -> {
+            case ForfeitMatch action_ -> {
                 var player = input.playerID();
                 forfeitMatch(player);
             }
