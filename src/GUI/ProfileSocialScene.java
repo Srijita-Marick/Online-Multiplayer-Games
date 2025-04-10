@@ -29,11 +29,21 @@ public class ProfileSocialScene extends Scene {
     private JTextField friendSearchField = new JTextField();
 
     private JPanel notificationsPanel = new JPanel();
-    private JScrollPane notificationsScrollPane = new JScrollPane();
-    private JPanel notificationsChallengeEntriesPanel = new JPanel();
+
+    private JPanel challengeNotificationsPanel = new JPanel();
+    private JPanel challengeNotificationsEntriesPanel = new JPanel();
+    private JScrollPane challengeNotificationsScrollPane = new JScrollPane();
+    private JTextField challengeNotificationsField = new JTextField();
+
+    private JPanel friendsRequestsNotificationsPanel = new JPanel();
+    private JPanel friendsRequestsNotificationsEntriesPanel = new JPanel();
+    private JScrollPane friendsRequestsNotificationsScrollPane = new JScrollPane();
+    private JTextField friendsRequestsNotificationsField = new JTextField();
+
+
     private JPanel innerNotificationsPanel = new JPanel();
     private JPanel scrollBoxsPanel = new JPanel();
-    private JTextField notificationsField = new JTextField();
+
 
     private JFrame playerSearchWindow;
 
@@ -100,29 +110,57 @@ public class ProfileSocialScene extends Scene {
         friendSearchField.setBackground(CustomColor.WHITE_1);
         friendSearchField.setForeground(CustomColor.GRAY);
 
-        notificationsField.setText("Notifications");
-        notificationsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
-        notificationsField.setFocusable(false);
-        notificationsField.setBorder(null);
-        notificationsField.setForeground(CustomColor.GREEN_2);
-        notificationsField.setBackground(CustomColor.BLUE_2);
 
-        notificationsChallengeEntriesPanel.setBackground(CustomColor.BLUE_1);
-        notificationsChallengeEntriesPanel.setLayout(new GridBagLayout());
+        challengeNotificationsField.setText("Challenge Notifications");
+        challengeNotificationsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        challengeNotificationsField.setFocusable(false);
+        challengeNotificationsField.setBorder(null);
+        challengeNotificationsField.setForeground(CustomColor.GREEN_2);
+        challengeNotificationsField.setBackground(CustomColor.BLUE_2);
 
-        notificationsScrollPane = new JScrollPane(notificationsChallengeEntriesPanel);
-        notificationsScrollPane.setBackground(CustomColor.BLUE_2);
-        notificationsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        notificationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        notificationsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
-        editUIScrollPane(notificationsScrollPane);
+        challengeNotificationsEntriesPanel.setBackground(CustomColor.BLUE_1);
+        challengeNotificationsEntriesPanel.setLayout(new GridBagLayout());
 
-        notificationsPanel.setLayout(new BorderLayout());
+        challengeNotificationsScrollPane = new JScrollPane(challengeNotificationsEntriesPanel);
+        challengeNotificationsScrollPane.setBackground(CustomColor.BLUE_2);
+        challengeNotificationsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        challengeNotificationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        challengeNotificationsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(challengeNotificationsScrollPane);
+
+        challengeNotificationsPanel.setLayout(new BorderLayout());
+        challengeNotificationsPanel.setBackground(CustomColor.BLUE_2);
+        challengeNotificationsPanel.add(challengeNotificationsField, BorderLayout.NORTH);
+        challengeNotificationsPanel.add(challengeNotificationsScrollPane, BorderLayout.CENTER);
+
+
+        friendsRequestsNotificationsField.setText("Friend Notifications");
+        friendsRequestsNotificationsField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
+        friendsRequestsNotificationsField.setFocusable(false);
+        friendsRequestsNotificationsField.setBorder(null);
+        friendsRequestsNotificationsField.setForeground(CustomColor.GREEN_2);
+        friendsRequestsNotificationsField.setBackground(CustomColor.BLUE_2);
+
+        friendsRequestsNotificationsEntriesPanel.setBackground(CustomColor.BLUE_1);
+        friendsRequestsNotificationsEntriesPanel.setLayout(new GridBagLayout());
+
+        friendsRequestsNotificationsScrollPane = new JScrollPane(friendsRequestsNotificationsEntriesPanel);
+        friendsRequestsNotificationsScrollPane.setBackground(CustomColor.BLUE_2);
+        friendsRequestsNotificationsScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        friendsRequestsNotificationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        friendsRequestsNotificationsScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(friendsRequestsNotificationsScrollPane);
+
+        friendsRequestsNotificationsPanel.setLayout(new BorderLayout());
+        friendsRequestsNotificationsPanel.setBackground(CustomColor.BLUE_2);
+        friendsRequestsNotificationsPanel.add(friendsRequestsNotificationsField, BorderLayout.NORTH);
+        friendsRequestsNotificationsPanel.add(friendsRequestsNotificationsScrollPane, BorderLayout.CENTER);
+
+        notificationsPanel.setLayout(new GridLayout(2, 1));
         notificationsPanel.setBackground(CustomColor.BLUE_2);
-        notificationsPanel.add(notificationsField, BorderLayout.NORTH);
-        notificationsPanel.add(notificationsScrollPane, BorderLayout.CENTER);
+        notificationsPanel.add(challengeNotificationsPanel);
+        notificationsPanel.add(friendsRequestsNotificationsPanel);
 
-        innerNotificationsPanel.setLayout(new BorderLayout());
         innerFriendsPanel.setLayout(new BorderLayout());
         innerFriendsPanel.add(friendsField, BorderLayout.NORTH);
         innerFriendsPanel.add(friendsPanel, BorderLayout.CENTER);
@@ -131,10 +169,8 @@ public class ProfileSocialScene extends Scene {
         scrollBoxsPanel.add(innerFriendsPanel);
         scrollBoxsPanel.add(notificationsPanel);
 
-        //createFriendInfoPanels(players); // TODO
-        //createFriendNotificationPanels();
-
         displayChallengeEntries();
+        displayFriendRequestEntries();
 
         add(topPanel, BorderLayout.NORTH);
         add(scrollBoxsPanel, BorderLayout.CENTER);
@@ -142,10 +178,6 @@ public class ProfileSocialScene extends Scene {
 
     public void displayChallengeEntries() {
         int i = 0;
-
-        // Loop through challenges
-        // replace people with all the challenges a player currently has
-
         for (MatchChallenge challenge : client.getChallenges()) { //TODO Loop through challenges
             JPanel playerInfoPanel = new JPanel();
             playerInfoPanel.setLayout(new GridBagLayout());
@@ -225,154 +257,99 @@ public class ProfileSocialScene extends Scene {
             gbc.weightx = 1;
             gbc.weighty = 0;
 
-            notificationsChallengeEntriesPanel.add(playerInfoPanel, gbc);
+            challengeNotificationsEntriesPanel.add(playerInfoPanel, gbc);
             i++;
         }
 
     }
 
 
-    /**
-     * Create a panel for each player that is a friend.
-     * @param people a list of players that are friends.
-     */
-//    public void createFriendInfoPanels(ArrayList<String> people) {
-//        int i = 0;
-//
-//        for (String player : people) {
-//            JPanel playerInfoPanel = new JPanel();
-//            playerInfoPanel.setLayout(new GridBagLayout());
-//            playerInfoPanel.setBackground(CustomColor.BLUE_1);
-//            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
-//
-//
-//            GridBagConstraints gbc = new GridBagConstraints();
-//            gbc.fill = GridBagConstraints.BOTH;
-//            gbc.weighty = 0;
-//
-//            gbc.gridx = 0;
-//            gbc.gridy = 0;
-//            gbc.weightx = 0;
-//
-//            int buttonSize = (int) (this.getWidth() * 0.04);
-//
-//            JButton playerAvatar = new JButton();
-//            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
-//            playerInfoPanel.add(playerAvatar, gbc);
-//
-//            gbc.gridx = 1;
-//            gbc.weightx = 1;
-//
-//            JTextField usernameField = new JTextField();
-//            usernameField.setText(player); // TODO: Integration replace with player name
-//            usernameField.setFocusable(false);
-//            usernameField.setBackground(CustomColor.BLUE_2);
-//            usernameField.setForeground(CustomColor.GREEN_2);
-//            usernameField.setHorizontalAlignment(JTextField.CENTER);
-//            usernameField.setBorder(null);
-//            usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
-//            playerInfoPanel.add(usernameField, gbc);
-//
-//            gbc.gridx = 2;
-//            gbc.weightx = 0;
-//
-//            JButton removeFriendButton = new JButton();
-//            removeFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            removeFriendButton.setIcon(getButtonImage("RemoveFriendButton.png", buttonSize, buttonSize));
-//            playerInfoPanel.add(removeFriendButton, gbc);
-//
-//            gbc.gridx = 3;
-//            gbc.weightx = 0;
-//
-//            JButton challengeButton = new JButton();
-//            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
-//            challengeButton.setName("ChallengeButton");
-//            playerInfoPanel.add(challengeButton, gbc);
-//
-//            gbc.gridy = i;
-//            gbc.weightx = 1;
-//            gbc.weighty = 0;
-//
-//            friendsEntriesPanel.add(playerInfoPanel, gbc);
-//            i++;
-//        }
-//    }
-//
-//    /**
-//     * Create the panel for each notification.
-//     */
-//    public void createFriendNotificationPanels() {
-//        //TODO removed challenge notifications and add friend notification instead
-//        int i = 0;
-//
-//        for (var notification : client.getFriendRequests()) {
-//            JPanel notificationInfoPanel = new JPanel();
-//            notificationInfoPanel.setLayout(new GridBagLayout());
-//            notificationInfoPanel.setBackground(CustomColor.BLUE_1);
-//            notificationInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
-//
-//            GridBagConstraints gbc = new GridBagConstraints();
-//            gbc.fill = GridBagConstraints.BOTH;
-//            gbc.weighty = 0;
-//
-//            gbc.gridx = 0;
-//            gbc.gridy = 0;
-//            gbc.weightx = 0;
-//
-//            int buttonSize = (int) (this.getWidth() * 0.04);
-//
-//            JButton playerAvatar = new JButton();
-//            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));  // TODO Integration replace ProfileButton.png with getAvatar
-//            notificationInfoPanel.add(playerAvatar, gbc);
-//
-//            gbc.gridx = 1;
-//            gbc.weightx = 1;
-//
-//            JTextField usernameField = new JTextField();
-//            usernameField.setText(notification);
-//            usernameField.setFocusable(false);
-//            usernameField.setBackground(CustomColor.BLUE_2);
-//            usernameField.setForeground(CustomColor.GREEN_2);
-//            usernameField.setHorizontalAlignment(JTextField.CENTER);
-//            usernameField.setBorder(null);
-//            usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
-//            notificationInfoPanel.add(usernameField, gbc);
-//
-//            gbc.gridx = 2;
-//            gbc.weightx = 0;
-//
-//            JButton acceptFriendButton = new JButton();
-//            acceptFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            acceptFriendButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
-//            notificationInfoPanel.add(acceptFriendButton, gbc);
-//
-//            acceptFriendButton.addActionListener(new ActionListener() {
-//                @Override
-//                public void actionPerformed(ActionEvent e) {
-//                    notificationsChallengeEntriesPanel.remove(notificationInfoPanel);
-//                    // TODO Integration add a friend
-//                }
-//            });
-//
-//            gbc.gridx = 3;
-//            gbc.weightx = 0;
-//            JButton declineFriendButton = new JButton();
-//            declineFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            declineFriendButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
-//            notificationInfoPanel.add(declineFriendButton, gbc);
-//
-//            gbc.gridy = i;
-//            gbc.weightx = 1;
-//            gbc.weighty = 0;
-//
-//            notificationsChallengeEntriesPanel.add(notificationInfoPanel, gbc);
-//            i++;
-//        }
-//    }
+    private void displayFriendRequestEntries() {
+        int i = 0;
+        for (MatchChallenge challenge : client.getChallenges()) { //TODO Loop through challenges
+            JPanel playerInfoPanel = new JPanel();
+            playerInfoPanel.setLayout(new GridBagLayout());
+            playerInfoPanel.setBackground(CustomColor.BLUE_1);
+            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
 
+
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.fill = GridBagConstraints.BOTH;
+            gbc.weighty = 0;
+
+            gbc.gridx = 0;
+            gbc.gridy = 0;
+            gbc.weightx = 0;
+
+            int buttonSize = (int) (this.getWidth() * 0.04);
+
+            JButton playerAvatar = new JButton();
+            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
+            playerInfoPanel.add(playerAvatar, gbc);
+
+            gbc.gridx = 1;
+            gbc.weightx = 1;
+
+            JTextField usernameField = new JTextField();
+            usernameField.setText(challenge.getChallenged()); // TODO: Integration replace with player name
+            usernameField.setFocusable(false);
+            usernameField.setBackground(CustomColor.BLUE_2);
+            usernameField.setForeground(CustomColor.GREEN_2);
+            usernameField.setHorizontalAlignment(JTextField.CENTER);
+            usernameField.setBorder(null);
+            usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getWidth() * 0.015)));
+            playerInfoPanel.add(usernameField, gbc);
+
+            gbc.gridx = 2;
+            gbc.weightx = 0;
+
+            JButton declineFriendRequestButton = new JButton();
+            declineFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            declineFriendRequestButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
+            declineFriendRequestButton.setName("DeclineFriendRequestButton");
+            playerInfoPanel.add(declineFriendRequestButton, gbc);
+
+            declineFriendRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+
+                    // TODO Decline challenge method missing in client.
+
+                }
+            });
+
+            gbc.gridx = 3;
+            gbc.weightx = 0;
+
+            JButton acceptFriendRequestButton = new JButton();
+            acceptFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            acceptFriendRequestButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
+            acceptFriendRequestButton.setName("AcceptFriendRequestButton");
+            playerInfoPanel.add(acceptFriendRequestButton, gbc);
+            acceptFriendRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+                    client.acceptChallenge(challenge);
+
+                }
+            });
+
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            friendsRequestsNotificationsEntriesPanel.add(playerInfoPanel, gbc);
+            i++;
+        }
+
+    }
 
     /**
      * Assigns images to components.
@@ -410,7 +387,7 @@ public class ProfileSocialScene extends Scene {
         setupMenuButtonListeners();
 
         /*
-        for (Component componentOuter : notificationsChallengeEntriesPanel.getComponents()) {
+        for (Component componentOuter : challengeNotificationsEntriesPanel.getComponents()) {
             JPanel panel = (JPanel) componentOuter;
             String username = "";
             MatchChallenge challenge = null;
