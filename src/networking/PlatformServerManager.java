@@ -9,6 +9,8 @@ import match_making.MatchChallenge;
 import match_making.MatchMaker;
 import match_making.MatchNotFoundException;
 import networking.requestMessages.GameState;
+import networking.requestMessages.HostMatch;
+import networking.requestMessages.UnhostMatch;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -220,7 +222,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @param m Object
      * @param playerID the host player's ID.
      */
-    protected void hostMatch(HostMatch m,int playerID) throws Exception {
+    protected void hostMatch(HostMatch m, int playerID) throws Exception {
         if (m.game() != null) {
             try{
                 matchMaker.hostMatch(playerID, m.game());
