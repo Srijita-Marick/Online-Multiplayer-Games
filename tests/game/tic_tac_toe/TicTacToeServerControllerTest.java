@@ -27,7 +27,7 @@ class TicTacToeServerControllerTest {
         // double check that the error message is correct
         String expectedMessage = "No more players may join the game.";
         assertEquals(exception.getMessage(),expectedMessage);
-
+        controller.getPlayerIDs();
     }
 
     /**
