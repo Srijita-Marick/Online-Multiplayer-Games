@@ -421,7 +421,14 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        return UserAuthentication.verifySignup(code, username, password,email);
+        if (UserAuthentication.verify2FA(username, code)){
+            boolean result = UserAuthentication.verifySignup(code, username, password,email);
+            manager.registerLoggedInUser(clientID, this);
+            loggedIn = true;
+            return result;
+        }
+        //handle fail verify code message
+        return false;
     }
 
     /**
@@ -434,15 +441,16 @@ public class ClientHandler implements Runnable {
     private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
-        if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
-            try {
-                String currentPassword = profileDb.getPlayerPass(clientID);
-                return profileSettings.changePassword(clientID, currentPassword, newPassword, retypeNewPassword);
-            } catch (Exception e) {
-                sendMessage(new ExceptionResponse(e.getMessage()));
-            }
+        boolean result = false;
+        try {
+            result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
+        } catch (Exception e) {
+            sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        return false;
+//        if (!result){
+//            //Handle message when reset fail
+//        }
+        return result;
     }
 
     /**
@@ -477,7 +485,7 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Update the password user's
+     * Send verify code to user's email to process changing password
      * @param currentPassword The current password of the user
      * @param newPassword The new password the user
      * @param retypeNewPassword Retyping the new password of the user
