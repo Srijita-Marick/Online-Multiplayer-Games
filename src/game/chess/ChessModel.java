@@ -1056,4 +1056,46 @@ public class ChessModel extends GameModel {
         return true;
     }
 
+    protected boolean isStalemateN() {
+        return isTeamInStalemateN(whitePieceArray, TEAM_1) || isTeamInStalemateN(blackPieceArray, TEAM_2);
+    }
+
+    private boolean isTeamInStalemateN(ChessPiece[] teamPieces, long teamOwnerID) {
+        ChessPiece king = (ChessPiece) NO_PIECE;
+
+        for (ChessPiece piece : teamPieces) {
+            if (piece instanceof King) {
+                king = piece;
+                break;
+            }
+        }
+
+        if (king == NO_PIECE) return false;
+
+        int kingRow = king.getRow();
+        int kingCol = king.getCol();
+
+        if (isUnderAttack(kingRow, kingCol, teamOwnerID)) {
+            return false;
+        }
+
+        for (ChessPiece piece : teamPieces) {
+            if (piece == NO_PIECE) continue;
+
+            int fromRow = piece.getRow();
+            int fromCol = piece.getCol();
+
+            for (int toRow = 0; toRow < ROWS; toRow++) {
+                for (int toCol = 0; toCol < COLUMNS; toCol++) {
+                    if (piece.isValid(fromRow, fromCol, toRow, toCol, this)) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+
 }
