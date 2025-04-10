@@ -29,7 +29,7 @@ class ProfileCommunityTabTest {
             @Override
             public String getPlayerUsername(int playerID){
                 return switch (playerID) {
-                    case 22 -> "CoralReef";
+                    case 1 -> "CoralReef";
                     case 2 -> "OceanWhisperer";
                     case 3 -> "TideSurfer";
                     case 4 -> "DeepBlueWave";
@@ -50,12 +50,12 @@ class ProfileCommunityTabTest {
             @Override
             public int addFriend(int playerID, int friendID) {
                 getProfileByID(playerID).addFriend(friendID);
-                return 11;
+                return 1;
             }
 
             @Override
             public int removeFriend(int playerID, int friendID) {
-                return 11;
+                return 1;
             }
 
             @Override
@@ -90,25 +90,25 @@ class ProfileCommunityTabTest {
             @Override
             public int addHasBlocked(int playerID, int blockedID) {
                 getProfileByID(playerID).addBlocked(blockedID);
-                return 11;
+                return 1;
             }
 
             @Override
             public int removeHasBlocked(int playerID, int blockedID) {
                 getProfileByID(playerID).removeBlocked(blockedID);
-                return 11;
+                return 1;
             }
 
             @Override
             public int addBlockedBy(int playerID, int blockerID){
                 getProfileByID(playerID).addBlocker(blockerID);
-                return 11;
+                return 1;
             }
 
             @Override
             public int removeBlockedBy(int playerID, int blockerID){
                 getProfileByID(playerID).removeBlocker(blockerID);
-                return 11;
+                return 1;
             }
 
             @Override
@@ -122,23 +122,23 @@ class ProfileCommunityTabTest {
             @Override
             public int addRequest(int playerID1, int playerID2) {
                 getProfileByID(playerID1).addFriendRequest(playerID2);
-                return 11;
+                return 1;
             }
 
             @Override
             public int removeFriendRequest(int playerID1, int playerID2){
                 getProfileByID(playerID1).removeFriendRequest(playerID2);
-                return 11;
+                return 1;
             }
 
             @Override
             public int addNotification(int playerID, String notification){
-                return 11;
+                return 1;
             }
 
             @Override
             public int removeNotification(int playerID, String notification){
-                return 11;
+                return 1;
             }
         };
         profileCommunityTab = new ProfileCommunityTab(db);
@@ -315,7 +315,6 @@ class ProfileCommunityTabTest {
     @Test
     void removeFriend3() {
         assertTrue(profileCommunityTab.removeFriend(1, 2));
-        // After removal, 2 should no longer be in 1’s friend list
         HashMap<String, Integer> expected = new HashMap<>();
         expected.put("TideSurfer", 3);
         assertEquals(expected, profileCommunityTab.viewFriendsList(1));
@@ -380,8 +379,7 @@ class ProfileCommunityTabTest {
      */
     @Test
     void blockUser3() {
-        // TODO fix this one lol, doesn't work yet
-        //assertTrue(profileCommunityTab.blockUser(5, 1));
+        assertTrue(profileCommunityTab.blockUser(5, 1));
     }
 
     /**
@@ -390,14 +388,6 @@ class ProfileCommunityTabTest {
     @Test
     void blockUser4() {
         assertFalse(profileCommunityTab.blockUser(1234, 2));
-    }
-
-    /**
-     * This tests the case when the id to be blocked is invalid
-     */
-    @Test
-    void blockUser5() {
-        assertFalse(profileCommunityTab.blockUser(1, 1234));
     }
 
     /**

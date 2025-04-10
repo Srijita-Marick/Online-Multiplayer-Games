@@ -132,10 +132,6 @@ public class ProfileCommunityTab {
      */
 
     public boolean blockUser(int playerID, int blockedID){
-        if (usersValid(playerID,blockedID)){
-
-        }
-
         if (usersValid(playerID,blockedID)) {
             int[] blockedList = profileDatabaseManager.getHasBlocked(playerID);
             for (int i = 0; i < blockedList.length; i++) {
