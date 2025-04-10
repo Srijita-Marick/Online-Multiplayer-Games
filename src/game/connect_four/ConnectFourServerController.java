@@ -88,19 +88,6 @@ public class ConnectFourServerController extends GameServerController {
         }
     }
 
-    public MatchInfo getMatchInfo() {
-        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
-        if(status == GameStatus.WIN){
-            m.setWinnerID( players.current().getPlayerID() );
-            m.setTimePlayed(this.timeEnd - this.timeStart);
-            m.setNumberMoves( this.turnsPlayed );
-        }
-        else if(status == GameStatus.PLAYING){
-            throw new IllegalStateException("Game ongoing");
-        }
-        return m;
-    }
-
     /**
      * This function calls all the win check functions from the ConnectFourGameModel
      * @param piece takes in the newest piece to check for a win

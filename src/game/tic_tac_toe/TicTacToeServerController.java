@@ -50,18 +50,7 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.getPlayerID() == playerID);
     }
 
-    public MatchInfo getMatchInfo() {
-        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
-        if(status == GameStatus.WIN){
-            m.setWinnerID( players.current().getPlayerID() );
-            m.setTimePlayed(this.timeEnd - this.timeStart);
-            m.setNumberMoves( this.turnsPlayed );
-        }
-        else if(status == GameStatus.PLAYING){
-            throw new IllegalStateException("Game ongoing");
-        }
-        return m;
-    }
+
 
     @Override
     public GameState handleInput(GameAction input) {

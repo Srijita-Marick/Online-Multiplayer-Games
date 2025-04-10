@@ -32,18 +32,6 @@ public class ChessServerController extends GameServerController {
             addPlayer( arrayOfPlayer );
         }
     }
-    public MatchInfo getMatchInfo() {
-        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
-        if(status == GameStatus.WIN){
-            m.setWinnerID( players.current().getPlayerID() );
-            m.setTimePlayed(this.timeEnd - this.timeStart);
-            m.setNumberMoves( this.turnsPlayed );
-        }
-        else if(status == GameStatus.PLAYING){
-            throw new IllegalStateException("Game ongoing");
-        }
-        return m;
-    }
     // Only for Testing!
     public ChessServerController(ChessModel chessModel) {
         super(chessModel, MAX_PLAYERS);
