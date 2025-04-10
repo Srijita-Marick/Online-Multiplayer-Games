@@ -20,6 +20,7 @@ class PawnTest {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn pawn = new Pawn(6, 1, ChessPiece.TEAM_1);
+
         Pawn bpawn = new Pawn(1,1, ChessPiece.TEAM_2);
         King bking = new King(0,4,ChessPiece.TEAM_2);
 

@@ -94,7 +94,9 @@ class ChessModelTest {
     void castlingWhiteRightTest() {
         ChessModel model = new ChessModel();
         Rook castle = new Rook(7,7,ChessPiece.TEAM_1);
+
         King king = new King(7,4,ChessPiece.TEAM_1);
+
         King king2 = new King(0,4,ChessPiece.TEAM_2);
         model.setPieceAt( 7,7, castle );
         model.setPieceAt( 7,4, king );
@@ -106,7 +108,6 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 23 );
         controllerCopy.addPlayer( 22 );
-
 
         MovePiece m = new MovePiece(7,4,7,6);
         GameAction action = new GameAction( m, 23 );
@@ -228,6 +229,8 @@ class ChessModelTest {
         MovePiece m = new MovePiece(7,4,6,4);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
+
+
         m = new MovePiece(0,4,0,6);
         action = new GameAction( m, 2 );
         controllerCopy.handleInput( action );
@@ -496,13 +499,16 @@ class ChessModelTest {
         ChessModel model = new ChessModel();
 
         Rook whiteRook = new Rook(5, 0, ChessPiece.TEAM_1);
-        Knight whiteKnight = new Knight(2, 2, ChessPiece.TEAM_1);
-        King blackKing = new King(7, 4, ChessPiece.TEAM_2);
-        Queen blackQueen = new Queen(3, 3, ChessPiece.TEAM_2);
 
+        Knight whiteKnight = new Knight(2, 2, ChessPiece.TEAM_1);
+        King whiteKing = new King(7, 4, ChessPiece.TEAM_1);
+        King blackKing = new King(0, 4, ChessPiece.TEAM_2);
+        Queen blackQueen = new Queen(3, 3, ChessPiece.TEAM_2);
+//TODO
+        model.setPieceAt( 7,4,whiteKing );
         model.setPieceAt(5, 0, whiteRook);
         model.setPieceAt(2, 2, whiteKnight);
-        model.setPieceAt(7, 4, blackKing);
+        model.setPieceAt(0, 4, blackKing);
         model.setPieceAt(3, 3, blackQueen);
 
         model.whitePieceArray[0] = whiteRook;

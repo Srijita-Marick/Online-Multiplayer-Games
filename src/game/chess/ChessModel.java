@@ -103,7 +103,7 @@ public class ChessModel extends GameModel {
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
-        //System.out.println("in movepiece");
+        System.out.println("in movepiece");
         //System.out.println(Arrays.deepToString(board));
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
        // System.out.println(targetPiece);
@@ -130,7 +130,7 @@ public class ChessModel extends GameModel {
         else if (piece instanceof King) {
            // System.out.println("we in king");
             King king = (King) piece;
-            boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
+            boolean check = isUnderAttackCastle(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
 
            // System.out.println("=============================================================================");
@@ -160,14 +160,16 @@ public class ChessModel extends GameModel {
                                 direction = -1;
                                 rookCol = 0;
                             }
+                            System.out.println("?????????????????");
                             if (getPieceAt(toRow, rookCol) != NO_PIECE && getPieceAt(toRow, rookCol).getOwnerID() == teamNum && getPieceAt( toRow, rookCol ) instanceof Rook) {
                                 Rook rook = (Rook) getPieceAt(toRow, rookCol);
                                 if (!rook.hasMoved) {
                                     //check that the squares are empty
 //                                    System.out.println("here1");
                                     boolean canCastle = true;
+                                    System.out.println(COLUMNS - direction);
                                     for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
-                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
+                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttackCastle(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
@@ -366,79 +368,79 @@ public class ChessModel extends GameModel {
      * @return True, iff there is a clear path along the line between the two positions.
      */
 
-//    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
-//        //System.out.println("clearpathclearpathclearpathclearpathclearpath make me false");
-////        System.out.println(game.getPieceAt(fromRow, fromCol));
-////        System.out.println(Arrays.toString(whitePieceArray));
-////        System.out.println(Arrays.toString(blackPieceArray));
-//        if (getPieceAt(fromRow, fromCol) instanceof Pawn){
-//            Pawn pawn = (Pawn) getPieceAt(fromRow, fromCol);
-//            if (! pawn.isFirstMove()){
-//                int direction;
-//                if (pawn.getOwnerID() == TEAM_1){
-//                    direction = -1;
-//                }else{
-//                    direction = 1;
-//                }
-//                if (isValidCoordinate(fromRow + direction, fromCol + 1)) {
-//                    if (getPieceAt(fromRow + direction, fromCol + 1) instanceof King) {
-//                        return true;
-//                    }
-//                }
-//                if (isValidCoordinate(fromRow + direction, fromCol - 1)){
-//                    if (getPieceAt(fromRow + direction, fromCol - 1) instanceof King) {
-//                        return true;
-//                    }
-//                }
-//                return false;
-//            }
-//            return false;
-//        } else if (getPieceAt(fromRow, fromCol) instanceof Knight) {
-//            return false;
-//        }else{
-//          //  System.out.println(getPieceAt(fromRow, fromCol));
-//            int deltaRow = toRow - fromRow;
-//            int deltaCol = toCol - fromCol;
-//
-//            int rowStep = Integer.compare(deltaRow, 0);//talk about this
-//            int colStep = Integer.compare(deltaCol, 0);
-//
-//            boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
-//            boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
-//            boolean isVertical = deltaCol == 0 && deltaRow != 0;
-//
-////        System.out.println(isDiagonal);
-////        System.out.println(isHorizontal);
-////        System.out.println(isVertical);
-//
-//            if (!(isDiagonal || isHorizontal || isVertical)) {
-////            System.out.println("we in clearpath");
-//                return false;
-//            }
-//
-//            int row = fromRow + rowStep;
-//            int col = fromCol + colStep;
-////        System.out.println(row);
-////        System.out.println(col);
-////        System.out.println(fromRow);
-////        System.out.println(fromCol);
-////        System.out.println(rowStep);
-////        System.out.println(colStep);
-//
-//            while (row != toRow || col != toCol) {//does this ever run //talk about this
-//                ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
-//                // If there is a piece, and it's not the King, the path is blocked
-//                if (piece != NO_PIECE && !(piece instanceof King)) {
-//                    return false;
-//                }
-//                row += rowStep;
-//                col += colStep;
-//            }
-////        System.out.println(Arrays.toString(whitePieceArray));
-////        System.out.println(Arrays.toString(blackPieceArray));
-//            return true;
-//        }
-//    }
+    public boolean isClearPathCastle(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+        //System.out.println("clearpathclearpathclearpathclearpathclearpath make me false");
+//        System.out.println(game.getPieceAt(fromRow, fromCol));
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
+        if (getPieceAt(fromRow, fromCol) instanceof Pawn){
+            Pawn pawn = (Pawn) getPieceAt(fromRow, fromCol);
+            if (! pawn.isFirstMove()){
+                int direction;
+                if (pawn.getOwnerID() == TEAM_1){
+                    direction = -1;
+                }else{
+                    direction = 1;
+                }
+                if (isValidCoordinate(fromRow + direction, fromCol + 1)) {
+                    if (getPieceAt(fromRow + direction, fromCol + 1) instanceof King) {
+                        return true;
+                    }
+                }
+                if (isValidCoordinate(fromRow + direction, fromCol - 1)){
+                    if (getPieceAt(fromRow + direction, fromCol - 1) instanceof King) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
+        } else if (getPieceAt(fromRow, fromCol) instanceof Knight) {
+            return false;
+        }else{
+          //  System.out.println(getPieceAt(fromRow, fromCol));
+            int deltaRow = toRow - fromRow;
+            int deltaCol = toCol - fromCol;
+
+            int rowStep = Integer.compare(deltaRow, 0);//talk about this
+            int colStep = Integer.compare(deltaCol, 0);
+
+            boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+            boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+            boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+//        System.out.println(isDiagonal);
+//        System.out.println(isHorizontal);
+//        System.out.println(isVertical);
+
+            if (!(isDiagonal || isHorizontal || isVertical)) {
+//            System.out.println("we in clearpath");
+                return false;
+            }
+
+            int row = fromRow + rowStep;
+            int col = fromCol + colStep;
+//        System.out.println(row);
+//        System.out.println(col);
+//        System.out.println(fromRow);
+//        System.out.println(fromCol);
+//        System.out.println(rowStep);
+//        System.out.println(colStep);
+
+            while (row != toRow || col != toCol) {//does this ever run //talk about this
+                ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+                // If there is a piece, and it's not the King, the path is blocked
+                if (piece != NO_PIECE && !(piece instanceof King)) {
+                    return false;
+                }
+                row += rowStep;
+                col += colStep;
+            }
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
+            return true;
+        }
+    }
 
 
     protected boolean isStalemate() {
@@ -624,6 +626,26 @@ public class ChessModel extends GameModel {
             }
 
             if (piece.isClearPathInPiece(piece.getRow(), piece.getCol(), row, col, this)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    protected boolean isUnderAttackCastle(int row, int col, long ownerID) {
+        ChessPiece[] opponentPieces = (ownerID == TEAM_1) ? blackPieceArray : whitePieceArray;
+
+        for (ChessPiece piece : opponentPieces) {
+            if (piece == NO_PIECE|| piece == null) {
+                continue;
+            }
+
+            if (piece instanceof King) {
+                continue;
+            }
+
+            if (isClearPathCastle(piece.getRow(), piece.getCol(), row, col, this)) {
                 return true;
             }
         }
