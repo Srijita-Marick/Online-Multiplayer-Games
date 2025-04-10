@@ -243,10 +243,6 @@ public class ProfileSettings {
         } catch (NumberFormatException e) {
             throw new Exception("Invalid avatar format, expected an integer value.");
         }
-        // Validate that the avatar integer is within the allowed range.
-        if (avatar < 1 || avatar > 5) {
-            throw new Exception("Avatar value must be between 1 and 5.");
-        }
         // Update the avatar in the database.
         int result = profileDatabaseManager.setAvatar(userId, avatar);
         if (result == -1) {
