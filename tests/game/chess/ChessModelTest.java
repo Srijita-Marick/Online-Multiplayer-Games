@@ -90,7 +90,6 @@ class ChessModelTest {
         assertEquals( 7, castle.getCol() );
         assertEquals( 4, king.getCol() );
     }
-
     @Test
     void castlingWhiteRightTest() {
         ChessModel model = new ChessModel();
@@ -423,9 +422,6 @@ class ChessModelTest {
         assertEquals( 3, wking.getCol() );
         assertEquals( 6, wking.getRow() );
     }
-
-
-
     @Test
     void testIsKingUnderAttack() {//doesn't work
         ChessModel model = new ChessModel();
@@ -450,7 +446,6 @@ class ChessModelTest {
         model.setPieceAt(3, 4, GameModel.NO_PIECE);
         assertFalse(model.isKingUnderAttack(ChessPiece.TEAM_1), "White King should not be under attack when no pieces can attack it");
     }
-
     @Test
     void testIsUnderAttack() {//doesn't work
         ChessModel model = new ChessModel();
