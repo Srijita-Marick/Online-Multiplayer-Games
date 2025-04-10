@@ -52,6 +52,11 @@ public class GameOverScene extends Scene{
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Method for initializing the listeners for a scene.
      * <p>
