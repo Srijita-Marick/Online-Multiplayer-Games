@@ -317,7 +317,7 @@ class ChessModelTest {
         model.whitePieceArray[9] = king;
         model.blackPieceArray[10] = q;
         model.blackPieceArray[9] = king2;
-        assertFalse(model.isUnderAttack( 0,0,ChessPiece.TEAM_1 ));
+        assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
     }
     @Test
     void isUnderAttackTest4(){
