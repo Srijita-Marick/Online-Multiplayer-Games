@@ -417,7 +417,7 @@ public class LeaderboardScene extends Scene {
                 timer.purge();
                 var scene = ListOfGames.getGame(getApp(), selectedGame, client);
                 scene.updateBoard(e.getGameState().board());
-                showScene(selectedGame);
+                showScene(App.GAME_SCENE);
             }
         });
     }

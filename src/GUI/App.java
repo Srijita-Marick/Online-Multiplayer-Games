@@ -6,6 +6,8 @@ import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * Top level of the application: OMG!
@@ -66,6 +68,10 @@ public class App extends JFrame {
      * Title for the victory scene.
      */
     public static final String VICTORY = "Victory";
+    /**
+     * Title for the game scene.
+     */
+    public static final String GAME_SCENE = "Game Scene";
 
     /**
      * The layout for the top level of the application.
@@ -144,6 +150,11 @@ public class App extends JFrame {
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
     }
+
+//    public void removeScene(String title) {
+//        remove(Arrays.stream(getContentPane().getComponents()).anyMatch(x -> Objects.equals(x.getName(), title)));
+//        remove();
+//    }
     /**
      * Initialize the default configurations for the application.
      */

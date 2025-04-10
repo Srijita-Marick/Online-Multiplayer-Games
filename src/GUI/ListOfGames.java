@@ -60,7 +60,7 @@ public class ListOfGames {
         }
         try {
             GameScene gameScene = gameClass.getDeclaredConstructor(Client.class).newInstance(client);
-            app.add(gameScene, gameName);
+            app.add(gameScene, App.GAME_SCENE);
             return gameScene;
         } catch (NoSuchMethodException e) {
             throw new IllegalArgumentException("Game scene " + gameName + " does not exist.");

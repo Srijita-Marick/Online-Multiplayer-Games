@@ -42,6 +42,7 @@ public class GameOverScene extends Scene{
         setBackground(CustomColor.BLUE_2);
 
         continueButton.setName("Continue");
+        continueButton.setText("Continue");
         continueButton.setBackground(CustomColor.GREEN_2);
 
         gameOverPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -79,7 +80,8 @@ public class GameOverScene extends Scene{
         continueButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // TODO set scene to game library
+                showScene(App.GAME_LIBRARY);
+//                getApp().
             }
         });
     }
