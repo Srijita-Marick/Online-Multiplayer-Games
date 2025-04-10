@@ -142,7 +142,7 @@ class ProfileCommunityTabTest {
             }
         };
         profileCommunityTab = new ProfileCommunityTab(db);
-        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(Arrays.asList(4,5)), new ArrayList<Integer>(), db);
+        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
         OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
@@ -193,8 +193,8 @@ class ProfileCommunityTabTest {
      */
     @Test
     void sendFriendRequest1() {
-        assertTrue(profileCommunityTab.sendFriendRequest(5,1)); // make sure that the method returns true
-        int[] expected = new int[]{5};    // there were no requests to begin with, so now there should just be the one from 5
+        assertTrue(profileCommunityTab.sendFriendRequest(6,1)); // make sure that the method returns true
+        int[] expected = new int[]{6};    // there were no requests to begin with, so now there should just be the one from 5
         assertArrayEquals(db.getFriendsRequests(1),expected);   // make sure they're equal
     }
 
