@@ -143,7 +143,7 @@ class ConnectFourModelTest {
     }
 
     @Test
-    void winforwardDiagonalSucess() {
+    void winforwardDiagonalSucess() { ///bottom left to top right
         ConnectFourModel model = new ConnectFourModel();
         RedCircle r = new RedCircle( 5,1 );
         RedCircle r2 = new RedCircle( 4,2 );
@@ -153,9 +153,36 @@ class ConnectFourModelTest {
         model.setPieceAt( 4,2,r2 );
         model.setPieceAt( 3,3,r3 );
         model.setPieceAt( 2,4,r4 );
-
-        assertTrue(model.winforwardDiagonal(new RedCircle(2, 4)), "Diagonal win should be detected.");
+        assertTrue(model.winforwardDiagonal(new RedCircle(5, 1)), "Diagonal win should be detected.");
     }
+    @Test
+    void winForwardDiagonalAtEdge() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r1 = new RedCircle(3, 0);
+        RedCircle r2 = new RedCircle(2, 1);
+        RedCircle r3 = new RedCircle(1, 2);
+        RedCircle r4 = new RedCircle(0, 3);
+        model.setPieceAt(3, 0, r1);  // Start at the middle left corner of the visible board
+        model.setPieceAt(2, 1, r2);
+        model.setPieceAt(1, 2, r3);
+        model.setPieceAt(0, 3, r4);
+        assertTrue(model.winforwardDiagonal(r1), "Diagonal win at the board edge should be detected.");
+    }
+
+    @Test
+    void winForwardDiagonalIncomplete() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(5, 1);
+        BlueCircle b = new BlueCircle(4, 2);
+        RedCircle r2 = new RedCircle(3, 3);
+        RedCircle r3 = new RedCircle(2, 4);
+        model.setPieceAt(5, 1, r);
+        model.setPieceAt(4, 2, b);  // Intentional break in pattern with a blue piece
+        model.setPieceAt(3, 3, r2);
+        model.setPieceAt(2, 4, r3);
+        assertFalse(model.winforwardDiagonal(r), "Incomplete diagonal should not trigger a win.");
+    }
+
 
     @Test
     void winColumn() {
