@@ -16,7 +16,11 @@ public class PlayerController implements Serializable {
         this.playerID = playerID;
         this.ownerID = ownerID;
         this.wantToDraw = wantToDraw;
-
+    }
+    public PlayerController(PlayerController player) {
+        this.playerID = player.getPlayerID();
+        this.ownerID = player.getOwnerID();
+        this.wantToDraw = player.getWantToDraw();
     }
     public int getPlayerID() {
         return playerID;
