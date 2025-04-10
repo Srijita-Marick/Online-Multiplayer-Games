@@ -1,5 +1,6 @@
 package GUI;
 
+import networking.Client;
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
@@ -33,9 +34,9 @@ public class LoginScene extends Scene {
     private JPanel forgotPasswordPanel;     //JPanel for the forgotPassword popup
     /**
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
-     * @param window
      */
-    public LoginScene(Window window) {
+    public LoginScene(App app) {
+        super(app.getClient());
         //Image is AI generated using ChatGPT
         backgroundImage = new ImageIcon("src/GUI/images/backgroundImageLogin.png");       //setting the background image
 
@@ -45,44 +46,23 @@ public class LoginScene extends Scene {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;   //setting the x position of the image on the window
-                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2; //setting the y position of the image on the window
-                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
+                g.drawImage(backgroundImage.getImage(), 0, 0, getParent().getWidth(), getParent().getHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
             }
         };
         loginPanel.setBackground(CustomColor.DARK_BLUE_2);
 
 //        loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel(new BorderLayout());
-        createDivUserInfoPanel(window, divLoginPanel);
-
-        submitButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", window)) return;
-                if(!checkIfPasswordFieldEmpty(passwordField, window)) return;
-                final String uname = usernameField.getText();
-                char[] pword = passwordField.getPassword();
-                final String password = String.valueOf(pword);
-
-                // TODO Implementation of user authentication login method returns boolean. If true go to next scene which is game library scene but if not give an error message.
-                //variable would be returned which is a boolean. If the variable is true then go the next scene else print an error message and ask the user to try signing in again.
-
-                loginPanel.setVisible(false);
-                new GameLibraryScene(window);
-
-
-            }
-        });
+        createDivUserInfoPanel(app, divLoginPanel);
 
 
 
         loginPanel.add(divLoginPanel); //add the divloginPanel to the loginPanel
-        window.add(loginPanel);     //add the loginPanel to the window
+        this.add(loginPanel);     //add the loginPanel to the window
 //        window.setVisible(true);
         loginPanel.revalidate();
         loginPanel.repaint();
+        setupListeners();
     }
 
     /**
@@ -201,7 +181,7 @@ public class LoginScene extends Scene {
             @Override
             public void mouseClicked(MouseEvent e) {
                 loginPanel.setVisible(false);
-                new CreateAccountScene(window);
+                showScene(App.CREATE_ACCOUNT);
             }
         });
         labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
@@ -437,6 +417,32 @@ public class LoginScene extends Scene {
         }
         return true;
     }
+    protected void setupListeners() {
+        createAccountButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showScene(App.CREATE_ACCOUNT);
+            }
+        });
+
+        submitButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                final String uname = usernameField.getText();
+                char[] pword = passwordField.getPassword();
+                final String password = String.valueOf(pword);
+
+                if (client.userLogin(uname, password)) {
+                    getApp().initScenes();
+                    showScene(App.GAME_LIBRARY);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Login Failed", null, JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        });
+    }
+
 
 
 }
