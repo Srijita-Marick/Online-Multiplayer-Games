@@ -241,7 +241,7 @@ class KnightTest {
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
 
-        MovePiece m = new MovePiece(7,2,7,5);
+        MovePiece m = new MovePiece(7,4,7,5);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
         m = new MovePiece(7,2,5,3);
