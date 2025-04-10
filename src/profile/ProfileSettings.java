@@ -147,10 +147,15 @@ public class ProfileSettings {
         if (!PasswordManager.checkPasswordStrength(newPassword)) {
             throw new Exception("New password does not meet security requirements.");
         }
-        // Generate a new salt and hash the new password.
+        // Generate a new salt.
         String newSalt = PasswordManager.createSalt();
-        String newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
-
+        String newHashedPassword;
+        try {
+            // Try to hash the new password. If any crypto-related error occurs, catch it and throw our custom message.
+            newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
+        } catch (Exception e) {
+            throw new Exception("New password does not meet security requirements.");
+        }
         // Update the password and salt in the database.
         int passUpdated = profileDatabaseManager.setPlayerPass(userId, newHashedPassword);
         int saltUpdated = profileDatabaseManager.setPlayerSalt(userId, newSalt);
@@ -258,9 +263,12 @@ public class ProfileSettings {
      * @return a randomly generated six-digit verification code.
      */
     private String generateVerificationCode() {
-        // Create a new Random object.
         Random random = new Random();
-        // Generate a random integer less than 1,000,000 and format it as a 6-digit string.
         return String.format("%06d", random.nextInt(1000000));
+    }
+
+    // Setter to allow dependency injection of the ProfileDatabaseManager.
+    public void setProfileDatabaseManager(ProfileDatabaseManager db) {
+        this.profileDatabaseManager = db;
     }
 }
