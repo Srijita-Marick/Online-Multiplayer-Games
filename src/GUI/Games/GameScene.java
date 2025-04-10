@@ -232,16 +232,16 @@ public abstract class GameScene extends Scene {
                 if (status == GameStatus.WIN) {
                     var winner = e.getWinner();
                     if (Objects.equals(winner, client.getUsername())) {
-                        getApp().add(new GameOverScene(client), App.VICTORY);
+                        getApp().add(new GameOverScene(client, true), App.VICTORY);
                         showScene(App.VICTORY);
                     }
                     else {
-                        getApp().add(new GameOverScene(client), App.GAME_OVER);
+                        getApp().add(new GameOverScene(client, false), App.GAME_OVER);
                         showScene(App.GAME_OVER);
                     }
                 }
                 else if (status == GameStatus.DRAW) {
-                    getApp().add(new GameOverScene(client), App.GAME_OVER);
+                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
                 }
             }
