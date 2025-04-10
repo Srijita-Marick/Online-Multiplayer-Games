@@ -1,12 +1,8 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.TicTacToe;
+import GUI.Games.GameScene;
 import match_making.Game;
 import networking.Client;
-import networking.server_events.ChatMessageEvent;
-import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -59,6 +55,10 @@ public class App extends JFrame {
      */
     public static String PROFILE_SETTINGS = "Profile Settings";
     /**
+     *
+     */
+    public static String LOADING = "Loading";
+    /**
      * Title for the Chess scene.
      * TODO: game scenes probably do not belong in the top level of the app.
      * This may not be changed before the deadline.
@@ -87,17 +87,12 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
+
+    private Game currentGame = null;
+    private GameScene currentGameScene = null;
+
     public App() {
         super(TITLE);
-        // initialize the game
-        new ListOfGames();
-        /*
-        Initializing graphical stuff.
-         */
-        SCENES = new CardLayout();
-        initAppDefaults();
-        initScenes();
-        setVisible(true);
         /*
         Connecting to server.
 
@@ -120,10 +115,10 @@ public class App extends JFrame {
                 if (
                         JOptionPane.showConfirmDialog(
                                 this,
-                                "Unable to connect to server. Would you like to retry?",
-                                "Error",
+                                "Unable to connect to the OMG! server. Would you like to retry?",
+                                "OMG! (Online Multiplayer (Board) Games!)",
                                 JOptionPane.YES_NO_OPTION)
-                        != JOptionPane.YES_OPTION
+                                != JOptionPane.YES_OPTION
                 ) {
                     throw new RuntimeException("User gave up on the server :(");
                 };
@@ -132,6 +127,16 @@ public class App extends JFrame {
         /*
         End of code for connecting to server.
          */
+        /*
+        Initializing graphical stuff.
+         */
+        SCENES = new CardLayout();
+        new ListOfGames();
+        initAppDefaults();
+        add(new LoginScene(this), LOGIN);
+        add(new CreateAccountScene(CLIENT), CREATE_ACCOUNT);
+        showScene(GAME_LIBRARY);
+        setVisible(true);
     }
 
     /**
@@ -149,7 +154,6 @@ public class App extends JFrame {
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
     }
-
     /**
      * Initialize the default configurations for the application.
      */
@@ -170,23 +174,10 @@ public class App extends JFrame {
     /**
      * Initialize the scenes for the application.
      */
-    private void initScenes() {
-        add(new LoginScene(), LOGIN);
-        add(new CreateAccountScene(), CREATE_ACCOUNT);
-        add(new GameLibraryScene(), GAME_LIBRARY);
-        add(new LeaderboardScene(Game.TicTacToe), LEADERBOARD);
-        add(new ProfileHomepageScene(), PROFILE_HOME);
-        add(new ProfileSocialScene(), PROFILE_SOCIAL);
-        add(new ProfileSettingsScene(), PROFILE_SETTINGS);
-        /*
-        TODO: it may eventually make more sense for games to be separate from the main application.
-         But for now they may remain, and we may not get a chance to change this before the deadline.
-         */
-        // part of LeaderboardScene and ListOfGames
-//        add(new Chess(), CHESS);
-//        add(new TicTacToe(), TIC_TAC_TOE);
-//        add(new ConnectFour(), CONNECT_FOUR);
-
-        showScene(LOGIN);
+    public void initScenes() {
+        add(new GameLibraryScene(CLIENT), GAME_LIBRARY);
+        add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
+        add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
+        add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
     }
 }

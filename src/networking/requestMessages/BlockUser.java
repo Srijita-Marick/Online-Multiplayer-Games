@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record BlockUser(String useToBlock) {
+import java.io.Serializable;
+
+public record BlockUser(String userToBlock) implements Serializable {
 }

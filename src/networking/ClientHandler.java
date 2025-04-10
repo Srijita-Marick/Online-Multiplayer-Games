@@ -2,12 +2,13 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
 
+import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import networking.requestMessages.*;
-import networking.responseMessages.BooleanResponse;
-import networking.responseMessages.ExceptionResponse;
-import networking.responseMessages.ObjectResponse;
+import networking.responseMessages.*;
+import profile.ProfileCommunityTab;
 import profile.ProfileSettings;
 import profile.UserAuthentication;
 
@@ -25,6 +26,7 @@ public class ClientHandler implements Runnable {
     private boolean loggedIn;
     protected int clientID;
     private ProfileSettings profileSettings = new ProfileSettings();
+    private ProfileCommunityTab communityTab = new ProfileCommunityTab();
 
     // TODO: Remove this when integrating actual authentication
     static int ID = 0;
@@ -63,6 +65,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
+                    System.out.println(this + " Received: " + messageFromClient);
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
@@ -87,41 +90,51 @@ public class ClientHandler implements Runnable {
                 switch (message) {
                     case FriendRequest m:
                         if (m.userToFriend() != null) {
-//                            boolean success = makeFriendRequest(m.userToFriend());
-//                            sendMessage(new BooleanResponse(success));
+                            int userToFriend = getPlayerIDFromUsername(m.userToFriend());
+                            boolean success = communityTab.sendFriendRequest(clientID, userToFriend);
+                            sendMessage(new BooleanResponse(success));
                         }
                         else {
                             sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
                         }
                         break;
                     case GetFriendRequests m:
-//                        sendMessage(new ObjectResponse(getFriendRequests()));
+                        var result = new ArrayList<String>();
+                        for (int ID : profileDb.getFriendsRequests(clientID)) {
+                            result.add(profileDb.getPlayerUsername(ID));
+                        }
+                        sendMessage(new ObjectResponse(result));
                         break;
                     case AcceptFriendRequest m:
-//                        boolean success = acceptFriendRequest(m.notification());
-//                        sendMessage(new BooleanResponse(success));
+                        int friendID = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.acceptFriendRequest(clientID, friendID)));
                         break;
                     case DenyFriendRequest m:
-//                        boolean success = denyFriendRequest(m.notification());
-//                        sendMessage(new BooleanResponse(success));
+                        int toDecline = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
                         break;
                     case BlockUser m:
-                        // TODO
+                        int toBlock = getPlayerIDFromUsername(m.userToBlock());
+                        sendMessage(new BooleanResponse(communityTab.blockUser(clientID, toBlock)));
                         break;
                     case UnblockUser m:
-                        // TODO
+                        int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
+                        sendMessage(new BooleanResponse(communityTab.unBlockUser(clientID, toUnblock)));
                         break;
                     case GetBlockedUsers m:
-                        // TODO
+                        sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
+                        break;
+                    case GetUsername m:
+                        sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
                         break;
                     case GetBio m:
-                        // TODO
+                        sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
                         break;
                     case GetAvatar m:
-                        // TODO
+                        sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
                         break;
                     case GetGameStats m:
-                        // TODO
+                        sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
                         break;
                     case UpdateBio m:
                         String bio = m.bio();
@@ -145,7 +158,6 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
                         }
                         break;
-
 
                     case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
@@ -186,14 +198,9 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateAvatar m:
-                        String newAvatar = m.newAvatar();
-
-                        if (newAvatar != null && !newAvatar.trim().isEmpty()) {
-                            boolean updateSuccess = updateAvatar(newAvatar);
-                            sendMessage(new BooleanResponse(updateSuccess));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
-                        }
+                        int newAvatar = m.newAvatar();
+                        boolean updateSuccess = updateAvatar(newAvatar);
+                        sendMessage(new BooleanResponse(updateSuccess));
                         break;
 
                     case RequestLeaderboard m:
@@ -212,6 +219,9 @@ public class ClientHandler implements Runnable {
                         } else {
                             sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
                         }
+                        break;
+                    case LeaveQueue m:
+                        sendMessage(new BooleanResponse(manager.leaveQueue(clientID, m.game())));
                         break;
 
                     case HostMatch m:
@@ -235,9 +245,10 @@ public class ClientHandler implements Runnable {
 
                     case RequestHosts m:
                         sendMessage(new ObjectResponse(manager.getHosts(m.game())));
-                        System.out.println("Hosts queried");
                         break;
-
+                    case RequestOnlinePlayers m:
+                        sendMessage(new ObjectResponse(manager.getOnlineUsers(clientID)));
+                        break;
                     case JoinMatch m:
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
                         if (m.game() != null) {
@@ -266,6 +277,9 @@ public class ClientHandler implements Runnable {
 //                        } else {
 //                            sendMessage("Invalid deregister challenge request. Missing required fields.");
 //                        }
+                        break;
+                    case RequestChallenges m:
+                        sendMessage(new ObjectResponse(manager.getChallenges(clientID)));
                         break;
 
                     case AcceptChallenge m:
@@ -358,6 +372,7 @@ public class ClientHandler implements Runnable {
      */
     public void setMatch(Match match) {
         this.match = match;
+        sendMessage(new MatchFoundResponse(match.getGameState()));
     }
 
     /**
@@ -367,13 +382,14 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) throws Exception {
+    private boolean userLogin(String username, String password) {
         // Calls authentication methods for login
-        //TODO: Need to be able to get player ID from username and password
         boolean result = UserAuthentication.login(username, password);
         if (result) {
+            this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
             manager.registerLoggedInUser(clientID, this);
             loggedIn = true;
+            return true;
         }
         //handle fail login message
         return false;
@@ -398,7 +414,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Registers a new user
-     * Calls the registration method to register the new user
+     * Calls the registration method to register the new user. Does not log the user in.
      * @param email The email of the new user
      * @param password User entered a password
      * @param username User entered a username
@@ -406,14 +422,7 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        if (UserAuthentication.verify2FA(username, code)){
-            boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
-            return result;
-        }
-        //handle fail wrong code message
-        return false;
+        return UserAuthentication.verifySignup(code, username, password,email);
     }
 
     /**
@@ -454,7 +463,7 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    private boolean updateBio(String newBio) throws Exception {
+    private boolean updateBio(String newBio) {
         return profileSettings.editBio(clientID, newBio);
     }
 
@@ -464,7 +473,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    private boolean updateEmail(String newEmail, String verificationCodeProvided) throws Exception {
+    private boolean updateEmail(String newEmail, String verificationCodeProvided){
         return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
     }
 
@@ -475,7 +484,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword) throws Exception{
+    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
         return UserAuthentication.forgotPassword(clientID);
     }
 
@@ -484,7 +493,7 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    private boolean updateUsername(String newUserName) throws Exception {
+    private boolean updateUsername(String newUserName) {
         return profileSettings.editUsername(clientID,newUserName);
     }
 
@@ -493,7 +502,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    private boolean updateAvatar(String newAvatar) throws Exception {
+    private boolean updateAvatar(int newAvatar) {
         return profileSettings.editAvatar(clientID, newAvatar);
     }
 
@@ -503,10 +512,10 @@ public class ClientHandler implements Runnable {
      * @param object request/ response objects
      */
     protected void sendMessage(Object object) {
-        System.out.println(this + " Sent: " + object);
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
+            System.out.println(this + " Sent: " + object);
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);

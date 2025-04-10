@@ -1,6 +1,8 @@
 package game;
 
-public class PlayerController {
+import java.io.Serializable;
+
+public class PlayerController implements Serializable {
     private final int playerID;
     private final int ownerID;
     private boolean wantToDraw;
@@ -14,7 +16,11 @@ public class PlayerController {
         this.playerID = playerID;
         this.ownerID = ownerID;
         this.wantToDraw = wantToDraw;
-
+    }
+    public PlayerController(PlayerController player) {
+        this.playerID = player.getPlayerID();
+        this.ownerID = player.getOwnerID();
+        this.wantToDraw = player.getWantToDraw();
     }
     public int getPlayerID() {
         return playerID;

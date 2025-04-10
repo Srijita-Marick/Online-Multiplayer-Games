@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -24,7 +26,8 @@ public class CreateAccountScene extends Scene {
      * This is the constructor for the create account scene. It creates the account creation page
      * and displays all the components.
      */
-    public CreateAccountScene() {
+    public CreateAccountScene(Client client) {
+        super(client);
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
 
         createAccountPanel = new JPanel(new GridBagLayout()) {
@@ -268,6 +271,12 @@ public class CreateAccountScene extends Scene {
             return false;
         }
 
+        if (!client.userRegister(emailField.getText(), password, usernameField.getText(), confirmPassword)) {
+            // TODO add error
+            showError("userRegister fail");
+            return false;
+        }
+
         return true;
     }
 
@@ -315,9 +324,13 @@ public class CreateAccountScene extends Scene {
         verificationDialog.add(verificationPanel, BorderLayout.CENTER);
 
         verifyButton.addActionListener(e -> {
+            if (client.verifySignup(codeField.getText(),emailField.getText(), String.valueOf(passwordField.getPassword()), usernameField.getText(), String.valueOf(confirmPasswordField.getPassword()))) {
+                JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                showScene(App.LOGIN);
+            } else {
+                // TODO add show error
+            }
             verificationDialog.dispose();
-            JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-            showScene(App.LOGIN);
         });
 
         verificationDialog.setVisible(true);
@@ -336,5 +349,10 @@ public class CreateAccountScene extends Scene {
     @Override
     protected void resizeComponents() {
         // Not needed for this implementation
+    }
+
+    @Override
+    protected void updateScene() {
+
     }
 }

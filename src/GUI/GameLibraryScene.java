@@ -1,5 +1,8 @@
 package GUI;
 
+import match_making.Game;
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
@@ -18,15 +21,15 @@ public class GameLibraryScene extends Scene {
     private JTextField gameSearchArea = new JTextField();
     private JPanel gamesPanel = new JPanel();
     private JScrollPane gameScrollPane = new JScrollPane();
-
+    /**
+     * This array list seems to be used to help with filtering games by name.
+     */
     private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
-    private ArrayList<String> gameNames;
     /**
      * Base constructor
      */
-    public GameLibraryScene() {
-        gameNames = ListOfGames.getGameNames();
-
+    public GameLibraryScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }
@@ -53,15 +56,12 @@ public class GameLibraryScene extends Scene {
         gameSearchArea.setForeground(CustomColor.GRAY);
 
         gamesPanel.setBackground(CustomColor.BLUE_1);
-        gamesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.035), (int) (this.getWidth() * 0.035)));
+        gamesPanel.setLayout(new GridBagLayout());
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
 
-        // Create buttons for the gamesPanel
-        for (String name: gameNames) {
-                JButton gameButton = createButton(name);
-                orginalGameButtons.add(createButton(name));
-                gamesPanel.add(gameButton);
-        }
+
+
+        initGameButtons();
 
         gameScrollPane = new JScrollPane(gamesPanel);
         gameScrollPane.setBackground(CustomColor.BLUE_2);
@@ -78,6 +78,33 @@ public class GameLibraryScene extends Scene {
     }
 
 
+    protected void initGameButtons() {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.anchor = GridBagConstraints.NORTH;
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+        int i = 0;
+
+        for (String gameName : ListOfGames.getGameNames()) {
+
+
+            JButton gameButton = createButton(gameName);
+            orginalGameButtons.add(gameButton); // this appears to be used in the search
+
+            gbc.gridx = i % 3;
+            if (i % 3 == 0) {
+                gbc.gridy++;
+            }
+
+            gamesPanel.add(gameButton, gbc);
+
+            i++;
+        }
+    }
+
     /**
      * Assigns images to components.
      */
@@ -90,6 +117,7 @@ public class GameLibraryScene extends Scene {
                 JButton button = (JButton) component;
                 button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
+
 
         } catch (Exception e) {
             System.out.println(e);
@@ -113,6 +141,10 @@ public class GameLibraryScene extends Scene {
         gamesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.30), 0));
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
 
 
     /**
@@ -141,6 +173,15 @@ public class GameLibraryScene extends Scene {
                 }
             }
         });
+
+        for (JButton button : orginalGameButtons) {
+            button.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    launchLeaderboard(button.getName());
+                }
+            });
+        }
     }
 
     private void findGameSearchResults() {
@@ -152,7 +193,7 @@ public class GameLibraryScene extends Scene {
 
         for (Component gameButton : orginalGameButtons) {
             if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                gamesPanel.add(createButton(gameButton.getName()));
+                gamesPanel.add(gameButton);
             }
         }
 

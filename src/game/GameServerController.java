@@ -2,10 +2,12 @@ package game;
 
 import leaderboard.MatchInfo;
 import match_making.Game;
+import game.tic_tac_toe.TicTacToePiece;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.
@@ -49,12 +51,34 @@ public abstract class GameServerController {
 
 
     /**
-     * Get a copy of the game's current board state.
+     * Get a COPY of the game's current board state. Model's should not use this.
      * @return A two-dimensional array of pieces representing the game's current state.
      */
-    @Deprecated
     public Piece[][] getBoard() {
-        return model.getBoard();
+        Piece[][] board = new Piece[model.board.length][model.board[0].length];
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
+                Piece piece = model.board[i][j];
+                if (piece != null) {
+                    board[i][j] = new Piece(model.board[i][j]);
+                } else {
+                    board[i][j] = null;
+                }
+            }
+        }
+        return board;
+    }
+
+    /**
+     * Get a COPY of the game's current player list state. Model's should not use this.
+     * @return An array list of the current player list state.
+     */
+    public PlayerControllerList getPlayers() {
+        PlayerControllerList pcl = new PlayerControllerList(players.getMaxPlayers());
+        for (int i = 0; i < players.getMaxPlayers(); i++) {
+            pcl.add(new PlayerController(players.get(i)));
+        }
+        return pcl;
     }
 
     /**
@@ -62,7 +86,9 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(model.getBoard(), players, status);
+        Piece[][] board = getBoard();
+        PlayerControllerList pcl = getPlayers();
+        return new GameState(board, pcl, status);
     }
 
     /**

@@ -124,6 +124,9 @@ public class UserAuthentication {
         // Send welcome email with verification
         String verificationCode = generateVerificationCode();
         sendVerificationEmail(email, verificationCode);
+        verificationCodes.put(user, verificationCode);
+
+        //System.out.println("User successfully signed up. Please verify your email.");
         return true;
     }
 

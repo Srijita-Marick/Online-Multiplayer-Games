@@ -223,11 +223,20 @@ public class ProfileSettings {
      * @return True if the avatar was updated successfully.
      * @throws Exception if parsing fails, validation fails, or the update fails.
      */
-    public boolean editAvatar(int userId, String newAvatar) throws Exception {
+    public boolean editAvatar(int userId, int newAvatar) throws Exception {
+        int playerID;
+        try {
+            // Convert userId to an integer.
+            playerID = userId;
+        } catch (NumberFormatException e) {
+            return false;
+        }
         int avatar;
         try {
             // Attempt to parse the avatar string to an integer.
             avatar = Integer.parseInt(newAvatar);
+            // Convert the newAvatar string to an integer.
+            avatar = newAvatar;
         } catch (NumberFormatException e) {
             throw new Exception("Invalid avatar format, expected an integer value.");
         }
