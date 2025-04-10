@@ -64,8 +64,17 @@ class TicTacToeServerControllerTest {
     }
 
 
+    /**
+     * Tests that a player is removed successfully
+     */
     @Test
     void removePlayer() {
+        // add player 5
+        controller.addPlayer(5);
+        // remove player 5
+        controller.removePlayer(5);
+        // now check to make sure that player 5 is gone
+        assertEquals(controller.getPlayerIDs(), new ArrayList<>());
     }
 
     @Test
