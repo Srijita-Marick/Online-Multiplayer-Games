@@ -258,6 +258,8 @@ public class ChessModel extends GameModel {
         }
         else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
+            System.out.println(queen.isValid(startRow, startCol, toRow, toCol, this));
+
             if (queen.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
                     return true;

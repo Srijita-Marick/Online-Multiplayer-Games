@@ -8,35 +8,46 @@ public class Queen extends ChessPiece {
     }
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+//        System.out.println("ppppppppp");
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
+//            System.out.println("1");
             return false;
         }
         ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
         if (piece == GameModel.NO_PIECE || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Queen)) {
+//            System.out.println("2");
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+//            System.out.println("3");
             return false;
         }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
         boolean vertical = false;
         boolean horizontal = false;
-        if (deltaRow != 0 && deltaCol != 0){
-            return false;
-        } else if (deltaRow != deltaCol) {
+        if (deltaRow != 0 && deltaCol != 0 && deltaRow != deltaCol){
+//            System.out.println("4");
             return false;
         }
-        if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
-            if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
-                return false;
-            }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
-                return super.capture(startRow, startCol, endRow, endCol, game);
-            }else{
-                return true;
+//        System.out.println(startCol);
+//        System.out.println(startRow);
+//        System.out.println(endCol);
+//        System.out.println(endRow);
+        if ((deltaCol== 0 && deltaRow != 0) || (deltaCol!= 0 && deltaRow == 0) || (deltaCol == deltaRow)){
+            if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
+                if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+//                    System.out.println("5");
+                    return false;
+                }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
+                    return super.capture(startRow, startCol, endRow, endCol, game);
+                }else{
+                    return true;
+                }
             }
         }
+//        System.out.println("6");
         return false;
     }
 }
