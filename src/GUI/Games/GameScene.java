@@ -43,11 +43,11 @@ public abstract class GameScene extends Scene {
     private LookAndFeel defaultLAF;
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
-    private int currentPlayer;
+    private int player1;
 
     GameScene (Client client) {
         super(client);
-        currentPlayer = -1;
+        player1 = -1;
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
 
@@ -256,14 +256,13 @@ public abstract class GameScene extends Scene {
     }
 
     public abstract void updateBoard(Piece[][] board);
-    public void initBoard(Piece[][] board, int currentPlayer) {
-        this.currentPlayer = currentPlayer;
-        System.out.println("In game scene: " + this.currentPlayer);
+    public void initBoard(Piece[][] board, int player1) {
+        this.player1 = player1;
         updateBoard(board);
     }
 
     protected int getPlayer1() {
-        return currentPlayer;
+        return player1;
     }
 
     /**

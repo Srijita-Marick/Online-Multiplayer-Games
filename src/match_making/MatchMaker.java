@@ -260,7 +260,7 @@ public class MatchMaker {
             return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
         }
 
-        challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
+        challenges.add(new MatchChallenge(challengerID, challengedID, profileDB, game));
     }
 
     public void unregisterChallenge(MatchChallenge challenge) {
