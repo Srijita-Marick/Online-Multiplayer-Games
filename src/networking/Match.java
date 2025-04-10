@@ -1,19 +1,18 @@
 package networking;
 
 import game.GameServerController;
+import game.GameStatus;
 import networking.requestMessages.GameAction;
-import networking.requestMessages.GameState;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.GameStateResponse;
-import networking.responseMessages.ObjectResponse;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Match {
     private GameServerController gameController;
     private ArrayList<ClientHandler> clients;
+    private RecordEloCallback recordEloCallback;
 
     /**
      * Match constructor
@@ -21,7 +20,7 @@ public class Match {
      * @param gameController game server controller
      * @param clients arraylist of clients
      */
-    public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
+     Match(GameServerController gameController, ArrayList<ClientHandler> clients, RecordEloCallback recordEloCallback) {
         System.out.print("New match with ");
         for (var c : clients) {
             System.out.printf(c.clientID + ", ");
@@ -32,6 +31,7 @@ public class Match {
         for (var client : clients) {
             client.setMatch(this);
         }
+        this.recordEloCallback = recordEloCallback;
     }
 
     /**
@@ -50,7 +50,11 @@ public class Match {
             GameStateResponse gsr = new GameStateResponse(update);
             System.out.println("From gsr:\n" + gsr.gameState());
             for (var client : clients) {
-                client.sendMessage(gsr);
+                client.sendMessage(new GameStateResponse(update));
+            }
+            var matchInfo = gameController.getMatchInfo();
+            if (update.status() == GameStatus.WIN || update.status() == GameStatus.DRAW) {
+                recordEloCallback.matchOver(update, matchInfo);
             }
         } catch (Exception e) {
             for (var client : clients) {
@@ -59,10 +63,6 @@ public class Match {
                 }
             }
         }
-    }
-
-    public GameState getGameState() {
-        return gameController.getGameState();
     }
 
     /**

@@ -1,10 +1,15 @@
 package networking;
 
 import game.GameServerController;
+import leaderboard.ELOCalculator;
+import leaderboard.GameStatistics;
+import leaderboard.MatchInfo;
 import match_making.Game;
 import match_making.MatchChallenge;
 import match_making.MatchMaker;
 import match_making.MatchNotFoundException;
+import networking.requestMessages.GameState;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -12,8 +17,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import static networking.AbstractDatabaseManager.clearDatabase;
-import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
+
+import static networking.AbstractDatabaseManager.*;
 
 /**
  * PlatformServerManager manages client connections, match requests, hosting, joining,
@@ -50,6 +55,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
     private final QueueDatabaseManager queueDb = new QueueDatabaseManager();
     /** The MatchMaker instance for handling match and challenge logic. */
     private final MatchMaker matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
+    private final ELOCalculator eloCalculator = new ELOCalculator();
 
     /**
      * Construct a server manager running on a particular network port.
@@ -157,6 +163,14 @@ public class PlatformServerManager extends AbstractNetworkManager {
         loggedInClients.remove(clientID);
     }
 
+    private void recordElo(GameState status, MatchInfo matchInfo) {
+        var player1Stats = new GameStatistics(matchInfo.getPlayer1ID(), matchInfo.getGame(), matchDb, profileDb);
+        var player2Stats = new GameStatistics(matchInfo.getPlayer2ID(), matchInfo.getGame(), matchDb, profileDb);
+        eloCalculator.updateScores(player1Stats, player2Stats, matchInfo);
+        matchDb.setPlayerELO(matchInfo.getPlayer1ID(), matchInfo.getGame(), player1Stats.getELO());
+        matchDb.setPlayerELO(matchInfo.getPlayer2ID(), matchInfo.getGame(), player2Stats.getELO());
+    }
+
     /**
      * Requests a match for a player in a specific game.
      * @param playerID the player's ID.
@@ -173,7 +187,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
             var client = loggedInClients.get(ID);
             clients.add(client);
         }
-        new Match(controller, clients);
+        new Match(controller, clients, this::recordElo);
         return true;
     }
 
@@ -230,7 +244,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
         if (joiningHandler != null) {
             players.add(joiningHandler);
         }
-        new Match(controller, players);
+        new Match(controller, players, this::recordElo);
     }
 
     /**
@@ -285,7 +299,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
         ArrayList<ClientHandler> players = new ArrayList<>();
         players.add(challengerHandler);
         players.add(challengedHandler);
-        new Match(controller, players);
+        new Match(controller, players, this::recordElo);
         return true;
     }
 
