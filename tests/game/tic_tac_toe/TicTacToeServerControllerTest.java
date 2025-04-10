@@ -1,13 +1,33 @@
 package game.tic_tac_toe;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TicTacToeServerControllerTest {
 
+    TicTacToeServerController controller;
+    @BeforeEach
+    void setUp(){
+        controller = new TicTacToeServerController();
+    }
+
+    /**
+     * Tests what happens when you try to add too many players
+     */
     @Test
-    void addPlayer() {
+    void addPlayer1() {
+        // start by adding two players so that we are at max capacity
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        // when we try to add another player, it should throw an IllegalStateException
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () ->controller.addPlayer(3) );
+
+        // double check that the error message is correct
+        String expectedMessage = "No more players may join the game.";
+        assertEquals(exception.getMessage(),expectedMessage);
+
     }
 
     @Test

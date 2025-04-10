@@ -29,7 +29,7 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public void addPlayer(int playerID) {
-        if (players.size() > MAX_PLAYERS) {
+        if (players.size() >= MAX_PLAYERS) {
             throw new IllegalStateException("No more players may join the game.");
         }
         int team;
