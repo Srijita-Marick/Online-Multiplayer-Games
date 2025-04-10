@@ -165,6 +165,11 @@ public class PlayerSearchScene extends Scene {
     protected void resizeComponents() {
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */

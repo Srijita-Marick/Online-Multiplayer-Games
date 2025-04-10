@@ -37,6 +37,10 @@ public class PlayerControllerList extends ArrayList<PlayerController> implements
         return (size() == maxPlayers);
     }
 
+    public int getMaxPlayers() {
+        return maxPlayers;
+    }
+
     @Override
     public boolean add(PlayerController player) {
         if (contains(player)) {

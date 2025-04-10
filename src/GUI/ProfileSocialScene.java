@@ -2,8 +2,6 @@ package GUI;
 
 import match_making.MatchChallenge;
 import networking.Client;
-import networking.requestMessages.RegisterChallenge;
-import networking.requestMessages.RequestChallenges;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
@@ -136,13 +134,13 @@ public class ProfileSocialScene extends Scene {
         //createFriendInfoPanels(players); // TODO
         //createFriendNotificationPanels();
 
-        displayChallenegeEntries();
+        displayChallengeEntries();
 
         add(topPanel, BorderLayout.NORTH);
         add(scrollBoxsPanel, BorderLayout.CENTER);
     }
 
-    public void displayChallenegeEntries() {
+    public void displayChallengeEntries() {
         int i = 0;
 
         // Loop through challenges
@@ -188,18 +186,40 @@ public class ProfileSocialScene extends Scene {
 
             JButton declineChallengeButton = new JButton();
             declineChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            declineChallengeButton.setIcon(getButtonImage("RemoveFriendButton.png", buttonSize, buttonSize)); // TODO rename RemoveFriendButton.png to declineButton
+            declineChallengeButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
             declineChallengeButton.setName("DeclineChallengeButton");
             playerInfoPanel.add(declineChallengeButton, gbc);
+
+            declineChallengeButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+
+                    // TODO Decline challenge method missing in client.
+
+                }
+            });
 
             gbc.gridx = 3;
             gbc.weightx = 0;
 
             JButton acceptChallengeButton = new JButton();
             acceptChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            acceptChallengeButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize)); // TODO rename AcceptChallengeButton.png to acceptButton
+            acceptChallengeButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
             acceptChallengeButton.setName("AcceptChallengeButton");
             playerInfoPanel.add(acceptChallengeButton, gbc);
+            acceptChallengeButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+                    client.acceptChallenge(challenge);
+
+                }
+            });
 
             gbc.gridy = i;
             gbc.weightx = 1;
@@ -326,7 +346,7 @@ public class ProfileSocialScene extends Scene {
 //
 //            JButton acceptFriendButton = new JButton();
 //            acceptFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            acceptFriendButton.setIcon(getButtonImage("AcceptChallengeButton.png", buttonSize, buttonSize));
+//            acceptFriendButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
 //            notificationInfoPanel.add(acceptFriendButton, gbc);
 //
 //            acceptFriendButton.addActionListener(new ActionListener() {
@@ -341,7 +361,7 @@ public class ProfileSocialScene extends Scene {
 //            gbc.weightx = 0;
 //            JButton declineFriendButton = new JButton();
 //            declineFriendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-//            declineFriendButton.setIcon(getButtonImage("DeclineChallengeButton.png", buttonSize, buttonSize));
+//            declineFriendButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
 //            notificationInfoPanel.add(declineFriendButton, gbc);
 //
 //            gbc.gridy = i;
@@ -377,6 +397,11 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+        displayChallengeEntries();
+    }
+
     /**
      * Adds specific listeners to certain swing items
      */
@@ -385,22 +410,32 @@ public class ProfileSocialScene extends Scene {
         setupMenuButtonListeners();
 
         /*
-        for (Component componentOuter : friendsEntriesPanel.getComponents()) {
+        for (Component componentOuter : notificationsChallengeEntriesPanel.getComponents()) {
             JPanel panel = (JPanel) componentOuter;
+            String username = "";
+            MatchChallenge challenge = null;
 
-            for (Component componentInner: panel.getComponents()) {
-                if (componentInner.getName() != null && componentInner.getName().equals("ChallengeButton")) {
+            for (Component component : panel.getComponents()) {
+                if (component instanceof JTextField) {
+                    username = component.getName();
+                }
+            }
+
+            for (MatchChallenge userChallenge : client.getChallenges()) {
+                if (userChallenge.getChallenger().equals(username)) {
+                    challenge = userChallenge;
+                }
+            }
+
+
+                for (Component componentInner: panel.getComponents()) {
+                if (componentInner.getName() != null && componentInner.getName().equals("AcceptChallengeButton")) {
                     JButton button = (JButton) componentInner;
-
-
+                    MatchChallenge finalChallenge = challenge;
                     button.addActionListener(new ActionListener() {
                         @Override
                         public void actionPerformed(ActionEvent e) {
-                            if (playerSearchWindow != null) {
-                                playerSearchWindow.dispose();
-                            }
-
-                            gameSelectChallengePopup();
+                            client.acceptChallenge(finalChallenge);
                         }
                     });
                 }
@@ -408,24 +443,6 @@ public class ProfileSocialScene extends Scene {
         }
 
          */
-
-        for (Component componentOuter : notificationsChallengeEntriesPanel.getComponents()) {
-            JPanel panel = (JPanel) componentOuter;
-
-            for (Component componentInner: panel.getComponents()) {
-                if (componentInner.getName() != null && componentInner.getName().equals("AcceptChallengeButton")) {
-                    JButton button = (JButton) componentInner;
-
-
-                    button.addActionListener(new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            //client.acceptChallenge(MatchChallenge ); // TODO
-                        }
-                    });
-                }
-            }
-        }
 
         libraryButton.addActionListener(new ActionListener() {
             @Override
@@ -497,6 +514,7 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+    /*
     private void gameSelectChallengePopup() {
         JDialog challengePopup = new JDialog();
         challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
@@ -514,7 +532,7 @@ public class ProfileSocialScene extends Scene {
                     playerSearchWindow.dispose();
                 }
 
-                //client.registerChallenge(Game game, String challengedUsername);
+                client.registerChallenge(, String challengedUsername);
             }
         });
 
@@ -553,6 +571,8 @@ public class ProfileSocialScene extends Scene {
 
     }
 
+     */
+
     /**
      * find and display friends according to a players search results.
      */
@@ -568,7 +588,6 @@ public class ProfileSocialScene extends Scene {
         for (String player : friends) { // TODO replace with friends from
             if (player.toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
                 visiblePlayers.add(player);
-                System.out.println(player);
             }
         }
 

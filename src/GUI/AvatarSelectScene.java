@@ -90,6 +90,11 @@ public class AvatarSelectScene extends Scene {
         avatarsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.01), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.10), 0));
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */

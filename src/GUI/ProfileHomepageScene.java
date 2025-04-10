@@ -135,6 +135,11 @@ public class ProfileHomepageScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     private void initAvatars() {
         avatarsNames.add("GreenSnorkelAvatar");
         avatarsNames.add("BlueSnorkelAvatar");

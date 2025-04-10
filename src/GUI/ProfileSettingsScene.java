@@ -170,6 +170,11 @@ public class ProfileSettingsScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */
