@@ -1,12 +1,10 @@
 package GUI;
 
-import match_making.Game;
 import networking.Client;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
@@ -24,7 +22,7 @@ public class GameLibraryScene extends Scene {
     /**
      * This array list seems to be used to help with filtering games by name.
      */
-    private ArrayList<JButton> orginalGameButtons = new ArrayList<>();
+    private ArrayList<JButton> originalGameButtons = new ArrayList<>();
     /**
      * Base constructor
      */
@@ -92,7 +90,10 @@ public class GameLibraryScene extends Scene {
 
 
             JButton gameButton = createButton(gameName);
-            orginalGameButtons.add(gameButton); // this appears to be used in the search
+
+            if (originalGameButtons.size() != 3) {
+                originalGameButtons.add(gameButton); // Used in search
+            }
 
             gbc.gridx = i % 3;
             if (i % 3 == 0) {
@@ -174,7 +175,7 @@ public class GameLibraryScene extends Scene {
             }
         });
 
-        for (JButton button : orginalGameButtons) {
+        for (JButton button : originalGameButtons) {
             button.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -184,6 +185,9 @@ public class GameLibraryScene extends Scene {
         }
     }
 
+    /**
+     * determine which buttons are valid to display
+     */
     private void findGameSearchResults() {
         String enteredText = gameSearchArea.getText();
 
@@ -191,14 +195,52 @@ public class GameLibraryScene extends Scene {
         gamesPanel.revalidate();
         gamesPanel.repaint();
 
-        for (Component gameButton : orginalGameButtons) {
+        ArrayList<JButton> displayButtons = new ArrayList<>();
+
+        for (Component gameButton : originalGameButtons) {
             if (gameButton.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                gamesPanel.add(gameButton);
+                displayButtons.add((JButton) gameButton);
             }
         }
 
+        updateSearchResults(displayButtons);
         resizeComponents();
         assignImages();
 
+
+    }
+
+    /**
+     * puts valid buttons onto the screen
+     * @param displayButtons buttons to display
+     */
+    private void updateSearchResults(ArrayList<JButton> displayButtons) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.anchor = GridBagConstraints.NORTH;
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+        int i = 0;
+
+        for (JButton button : displayButtons) {
+
+
+            JButton gameButton = createButton(button.getName());
+
+            if (originalGameButtons.size() != 3) {
+                originalGameButtons.add(gameButton); // Used in search
+            }
+
+            gbc.gridx = i % 3;
+            if (i % 3 == 0) {
+                gbc.gridy++;
+            }
+
+            gamesPanel.add(gameButton, gbc);
+
+            i++;
+        }
     }
 }
