@@ -387,6 +387,7 @@ public class ClientHandler implements Runnable {
         try {
             boolean result = UserAuthentication.login(username, password);
             if (result) {
+                clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
                 manager.registerLoggedInUser(clientID, this);
                 loggedIn = true;
                 return true;
@@ -429,8 +430,6 @@ public class ClientHandler implements Runnable {
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
         if (UserAuthentication.verify2FA(username, code)){
             boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
             return result;
         }
         //handle fail verify code message
