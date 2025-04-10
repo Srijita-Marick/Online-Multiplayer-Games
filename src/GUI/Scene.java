@@ -218,6 +218,10 @@ public abstract class Scene extends JPanel {
         getApp().showScene(title);
     }
 
+//    protected void removeScene(String title) {
+//        getApp().
+//    }
+
     /**
      * Call this method to launch a leaderBoard.
      * @param game the game to launch
