@@ -243,7 +243,7 @@ public class ProfileHomepageScene extends Scene {
     private void setupAvatarSelectWindow() {
         avatarSelectWindow = new JFrame();
         avatarSelectWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        avatarSelectWindow.setBounds((int) (this.getParent().getWidth() * 0.25), (int) (this.getParent().getHeight() * 0.25), (int) (this.getParent().getWidth() * 0.5), (int) (this.getParent().getHeight() * 0.5));
+        avatarSelectWindow.setBounds((int) (screenSize.getWidth() * 0.25), (int) (screenSize.getHeight() * 0.25), (int) (screenSize.getWidth() * 0.50), (int) (screenSize.getHeight() * 0.50));
         avatarSelectWindow.setTitle("Avatar Select");
         avatarSelectWindow.setResizable(false);
         avatarSelectWindow.setVisible(true);
