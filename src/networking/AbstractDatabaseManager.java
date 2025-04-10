@@ -393,7 +393,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
      * @param usernameToCheck: the username that needs to be checked
      * @return: true if it is unique, false if not
      */
-    public static boolean isUsernameUnique(String usernameToCheck) {
+    public boolean isUsernameUnique(String usernameToCheck) {
         String[] usernames = getAllUsernames();
         for (String username : usernames) {
             if (username.equals(usernameToCheck)) {
@@ -408,7 +408,7 @@ public abstract class AbstractDatabaseManager extends AbstractNetworkManager{
      * @return: true if it is unique, false if not
      */
 
-    public static boolean isEmailUnique(String emailToCheck) {
+    public  boolean isEmailUnique(String emailToCheck) {
         String[] emails = getAllEmails();
         for (String email: emails) {
             if (email.equals(emailToCheck)) {

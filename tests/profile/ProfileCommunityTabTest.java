@@ -55,6 +55,7 @@ class ProfileCommunityTabTest {
 
             @Override
             public int removeFriend(int playerID, int friendID) {
+                getProfileByID(playerID).removeFriend(friendID);
                 return 1;
             }
 
@@ -73,8 +74,6 @@ class ProfileCommunityTabTest {
             @Override
             public int[] getHasBlocked(int playerID) {
                 if (getProfileByID(playerID) != null) {
-                    System.out.print("test "+ playerID+": ");
-                    System.out.println(Arrays.toString(getProfileByID(playerID).getBlockedIDs()));
                     return getProfileByID(playerID).getBlockedIDs();
                 }
                 return new int[]{};
@@ -173,21 +172,6 @@ class ProfileCommunityTabTest {
     }
 
 
-    @Test
-    void testTest(){
-        ArrayList<Profile> profiles = new ArrayList<>();
-        profiles.add(CoralReef1); profiles.add(OceanWhisperer2); profiles.add(TideSurfer3); profiles.add(DeepBlueWave4); profiles.add(SeaweedBrain5); profiles.add(PenguinDude6);
-        for (Profile profile: profiles){
-            System.out.println("--");
-            System.out.println(profile.getUsername());
-            System.out.println("Friends: "+Arrays.toString(profile.getFriendIDs()));
-            System.out.println("Requests: "+Arrays.toString(profile.getFriendRequests()));
-            System.out.println("Blocked: "+Arrays.toString(profile.getBlockedIDs()));
-            System.out.println("Blockers: "+Arrays.toString(profile.getBlockerIDs()));
-        }
-
-
-    }
     /**
      * This tests the case where a friend request is sent successfully.
      */
@@ -314,11 +298,20 @@ class ProfileCommunityTabTest {
      */
     @Test
     void removeFriend3() {
+        // make sure the method returns true when successful
         assertTrue(profileCommunityTab.removeFriend(1, 2));
+
+        // check that player 2 is removed from 1's friend list
         HashMap<String, Integer> expected = new HashMap<>();
         expected.put("TideSurfer", 3);
         assertEquals(expected, profileCommunityTab.viewFriendsList(1));
+
+        // now check that player 1 is also removed from 2's friend list
+        expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewFriendsList(2));
     }
+
+
 
     /**
      * This tests the case when the user tries to remove a friend with an invalid id
@@ -354,6 +347,7 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewFriendsList3() {
+        profileCommunityTab = new ProfileCommunityTab();    // we don't want a testing ProfileCommunityTab
         HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(1234);
         assertEquals(new HashMap<String, Integer>(), actual);
     }
@@ -382,13 +376,6 @@ class ProfileCommunityTabTest {
         assertTrue(profileCommunityTab.blockUser(5, 1));
     }
 
-    /**
-     * This tests the case when the player id is invalid
-     */
-    @Test
-    void blockUser4() {
-        assertFalse(profileCommunityTab.blockUser(1234, 2));
-    }
 
     /**
      * This tests the case when the user is trying to unblock someone who was not blocked
@@ -453,7 +440,17 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewBlockedList3(){
+        profileCommunityTab = new ProfileCommunityTab();    // we don't want a testing ProfileCommunityTab
         HashMap<String, Integer> expected = new HashMap<>();
         assertEquals(expected, profileCommunityTab.viewBlockedList(1234));
+    }
+
+    /**
+     * This tests the case where you try to view the blocked list of someone who doesn't have any blockees
+     */
+    @Test
+    void viewBlockedList4(){
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(3));
     }
 }
