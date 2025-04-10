@@ -38,16 +38,10 @@ public class TicTacToeServerController extends GameServerController {
         } else {
             team = TEAM_2;
         }
-
-        // check that no existing players have the same ID
-        for (PlayerController player: players){
-            if (player.getPlayerID()==playerID){
-                throw new IllegalStateException("Player already joined.");
-            }
-        }
-
-        // if all the checks have been passed, then we can add a new player object to "players"
         PlayerController player = new PlayerController(playerID, team);
+        if (this.getPlayerIDs().contains(playerID)) {
+            throw new IllegalStateException("Player already joined.");
+        }
         players.add(player);
     }
 
