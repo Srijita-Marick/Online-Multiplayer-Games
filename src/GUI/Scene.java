@@ -11,6 +11,12 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
 public abstract class Scene extends JPanel {
+    public static final String UI_ICON_ROOT = "resources/images/ui_icons/";
+    public static final String UI_ICON_SETTINGS = "SettingButton.png";
+    public static final String UI_ICON_SOCIAL = "SocialButton.png";
+    public static final String UI_ICON_PROFILE = "ProfileButton.png";
+    public static final String UI_ICON_GAME_LIBRARY = "GameLibraryButton.png";
+
     public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
     public JPanel buttonPanel = new JPanel();
@@ -74,10 +80,10 @@ public abstract class Scene extends JPanel {
 
         int buttonSize = (int) (this.getHeight() * 0.0925);
 
-        libraryButton = createButton("Library", buttonSize, buttonSize);
-        homepageButton = createButton("Homepage", buttonSize, buttonSize);
-        socialButton = createButton("Social", buttonSize, buttonSize);
-        settingsButton = createButton("Settings", buttonSize, buttonSize);
+        libraryButton = createButton(App.GAME_LIBRARY, buttonSize, buttonSize);
+        homepageButton = createButton(App.PROFILE_HOME, buttonSize, buttonSize);
+        socialButton = createButton(App.PROFILE_SOCIAL, buttonSize, buttonSize);
+        settingsButton = createButton(App.PROFILE_SETTINGS, buttonSize, buttonSize);
 
         buttonPanel.add(libraryButton);
         buttonPanel.add(homepageButton);
@@ -127,10 +133,10 @@ public abstract class Scene extends JPanel {
      * Adds Images to the menu buttons related to scene switching used in game library and profile scenes.
      */
     public void addMenuButtonImages() {
-        settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
-        socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
-        homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
-        libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+        settingsButton.setIcon(getButtonImage(UI_ICON_SETTINGS, settingsButton.getWidth(), settingsButton.getHeight()));
+        socialButton.setIcon(getButtonImage(UI_ICON_SOCIAL, socialButton.getWidth(), socialButton.getHeight()));
+        homepageButton.setIcon(getButtonImage(UI_ICON_PROFILE, homepageButton.getWidth(), homepageButton.getHeight()));
+        libraryButton.setIcon(getButtonImage(UI_ICON_GAME_LIBRARY, libraryButton.getWidth(), libraryButton.getHeight()));
     }
 
     /**
@@ -141,7 +147,7 @@ public abstract class Scene extends JPanel {
      * @return the resized image.
      */
     public ImageIcon getButtonImage(String fileName, int width, int height) {
-        ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
+        ImageIcon original = new ImageIcon(UI_ICON_ROOT + fileName);
         ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
         return resized;
     }
@@ -207,10 +213,6 @@ public abstract class Scene extends JPanel {
         getApp().showScene(title);
     }
 
-//    protected void removeScene(String title) {
-//        getApp().
-//    }
-
     /**
      * Call this method to launch a leaderBoard.
      * @param game the game to launch
@@ -222,53 +224,26 @@ public abstract class Scene extends JPanel {
 
     /**
      * Method for initializing the components of a scene.
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
     protected abstract void initializeComponents();
 
     /**
      * Method for resizing the components for a scene.
-     * <p>
-     *
-     * </p>
      */
     protected abstract void resizeComponents();
 
     /**
-     * used to update the scene
+     * Used to update the scene.
      */
     protected abstract void updateScene(); // TODO Bug where it only updates the scene when you click off the scene
 
     /**
      * Method for initializing the listeners for a scene.
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
     protected abstract void setupListeners();
 
     /**
-     * Method for assigning images
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
+     * Method for assigning images.
      */
     protected abstract void assignImages();
-
-    /*
-    TODO: It would be good to add an abstract method for setting the size of scene components
-     in relation to the result of getParent() or some constants when a parent is not available. (getParent() == null)
-    Motivation: size cannot always be set on construction using the getParent() method,
-    because a scene may not always have access to a parent reference, particularly not during initial construction.
-    SO: if there were an updateSize() method or something of the like it would be helpful to call that method
-    on componentResized events (see the addComponentListener chunk of code in the constructor for Scene above).
-    And in the updateSize() method, it could check if there is a parent available, and if so,
-    size and space the components in the scene in relation to that parent, and if no parent is available,
-    size and space the components in the scene in relation to some constants.
-     */
 }
