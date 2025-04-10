@@ -8,6 +8,7 @@ import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -88,6 +89,9 @@ class TicTacToeServerControllerTest {
         assertEquals(controller.getPlayerIDs(), new ArrayList<>());
     }
 
+    /**
+     * Tests standard input handling, just makes sure that the state is correct and everything if input is correct
+     */
     @Test
     void handleInput1() {
         controller = new TicTacToeServerController(new int[]{1,2});
@@ -114,28 +118,84 @@ class TicTacToeServerControllerTest {
         assertEquals(exception.getMessage(),expectedMessage);
     }
 
+    /**
+     * Tests the case when an action is attempted but the game is over
+     */
     @Test
-    void handleInputMoveDraw() {
-        /*TicTacToeModel model = new TicTacToeModel();
-        X x = new X();
-        O o = new O();
-
-        model.setPieceAt(0,0,x);
-        model.setPieceAt(0,1,x);
-        model.setPieceAt(0,2,o);
-        model.setPieceAt(1,0,x);
-        model.setPieceAt(1,1,x);
-        model.setPieceAt(1,2,o);
-        model.setPieceAt(2,0,o);
-        model.setPieceAt(2,1,o);
-        model.setPieceAt(2,2,x);
-
+    void handleInput3() {
         controller = new TicTacToeServerController(new int[]{1,2});
 
-        Piece[][] board = model.getBoard();
-        PlacePiece p = new PlacePiece(2,2);
-        GameAction a = new GameAction(p, 1);
-        GameState g = controller.handleInput(a);
-        assertEquals(g.status(), GameStatus.DRAW);*/
+        // the order that the cells will be filled
+        int[] rows = new int[]{0,0,0,1,1,1,2,2,2};
+        int[] cols = new int[]{0,1,2,1,0,2,1,0,2};
+
+        // make all the moves until the board is full
+        for (int i=0;i<rows.length;i++){
+            controller.handleInput(makeGameAction(rows[i],cols[i],(i%2+1)));
+        }
+
+        // try to take an extra move
+        Exception exception = assertThrows(IllegalStateException.class, () -> controller.handleInput(makeGameAction(1,1,1)));
+
+        // double check that the error message is correct
+        String expectedMessage = "The game is over!";
+        assertEquals(exception.getMessage(),expectedMessage);
+    }
+
+    /**
+     * Tests the case where there is a draw. Makes sure that the status is correct.
+     */
+    @Test
+    void handleInputMove4() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        // order that the cells are filled
+        int[] rows = new int[]{0,0,0,1,1,1,2,2};
+        int[] cols = new int[]{0,1,2,1,0,2,1,0};
+
+        // make all the moves
+        for (int i=0;i<rows.length;i++){
+            controller.handleInput(makeGameAction(rows[i],cols[i],(i%2+1)));
+        }
+
+        // check that it ends in a draw
+        GameState gameState = controller.handleInput(makeGameAction(2,2,1));
+        assertEquals(GameStatus.DRAW, gameState.status());
+    }
+
+    /**
+     * Tests the case where a player forfeits.
+     */
+    @Test
+    void handleInputMove5() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        // order that the cells are filled
+        int[] rows = new int[]{0,0,0,1,1,1,2,2};
+        int[] cols = new int[]{0,1,2,1,0,2,1,0};
+
+        // make all the moves
+        for (int i=0;i<rows.length;i++){
+            controller.handleInput(makeGameAction(rows[i],cols[i],(i%2+1)));
+        }
+
+        ForfeitMatch f = new ForfeitMatch();
+
+        GameState g = controller.handleInput(new GameAction(f,1));
+
+        assertEquals( GameStatus.WIN, g.status() );
+        assertEquals( 2, g.players().current().getPlayerID() );
+    }
+
+    /**
+     * A helper function for taking actions in one line
+     * @param row is the row coordinate
+     * @param col is the column coordinate
+     * @param playerID is the player taking their turn
+     * @return the GameAction that it results in
+     */
+    private GameAction makeGameAction(int row, int col, int playerID){
+        PlacePiece p = new PlacePiece(row,col);
+        return new GameAction(p, playerID);
     }
 }
