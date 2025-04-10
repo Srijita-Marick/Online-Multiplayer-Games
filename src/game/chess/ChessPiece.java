@@ -68,6 +68,7 @@ public abstract class ChessPiece extends Piece {
         boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
         boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
         boolean isVertical = deltaCol == 0 && deltaRow != 0;
+        //This causes some tests to fail
         if (game.getPieceAt(fromRow, fromCol) instanceof Pawn) {
             Pawn pawn = (Pawn) game.getPieceAt( fromRow, fromCol );
             if (!pawn.isFirstMove()) {
