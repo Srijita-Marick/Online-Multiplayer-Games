@@ -66,7 +66,6 @@ public class ProfileHomepageScene extends Scene {
 
         avatarButton = createButton("AvatarSelect", buttonSize, buttonSize);
 
-        //usernameField.setText("Username");
         usernameField.setText(client.getUsername());
         usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
         usernameField.setFocusable(false);
@@ -97,7 +96,7 @@ public class ProfileHomepageScene extends Scene {
         personalizedPanel.add(profileBioPanel);
 
 
-        statsPanel.setBackground(CustomColor.BLUE_2);//TODO
+        statsPanel.setBackground(CustomColor.BLUE_2);
         statsPanel.setLayout(new BorderLayout());
         statsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.02), 0, (int) (this.getWidth() * 0.02)));
 
@@ -143,9 +142,13 @@ public class ProfileHomepageScene extends Scene {
     private void initAvatars() {
         avatarsNames.add("GreenSnorkelAvatar");
         avatarsNames.add("BlueSnorkelAvatar");
-        avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("FishAvatar");
+        avatarsNames.add("PenguinAvatar");
+        avatarsNames.add("SharkAvatar");
+        avatarsNames.add("TurtleAvatar");
+        avatarsNames.add("StarfishAvatar");
+        avatarsNames.add("WeirdFishAvatar");
         avatarsNames.add("AaaaaCat");
-        avatarsNames.add("StarfishAvatarTest");
     }
 
     /**
@@ -251,7 +254,6 @@ public class ProfileHomepageScene extends Scene {
      * Calls client method to update bio.
      */
     private void updateBio() {
-        // TODO Integration update bio of player a player on server.
         client.updateBio(bioTextArea.getText());
     }
 }
