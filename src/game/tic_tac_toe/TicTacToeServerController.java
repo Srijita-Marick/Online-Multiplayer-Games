@@ -100,6 +100,5 @@ public class TicTacToeServerController extends GameServerController {
             players.next();
             this.turnsPlayed++;
         }
-        turnsPlayed++;
     }
 }
