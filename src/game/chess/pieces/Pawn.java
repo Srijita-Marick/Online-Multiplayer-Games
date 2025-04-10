@@ -72,6 +72,7 @@ public class Pawn extends ChessPiece {
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
+            System.out.println("pawnvalid"+rankAdvancingDisplacement);
             if (targetPiece == GameModel.NO_PIECE) {
                 ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
                 ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
@@ -91,6 +92,7 @@ public class Pawn extends ChessPiece {
 
                 } else if (rightPiece != GameModel.NO_PIECE) {
                     sidePiece = rightPiece;
+
                 }
                 else{
                     return false;
@@ -115,6 +117,7 @@ public class Pawn extends ChessPiece {
                             }
                             return true;
                         }else {
+
                             return false;
                         }
                     }else {
