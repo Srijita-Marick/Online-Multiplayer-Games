@@ -5,6 +5,8 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -48,7 +50,18 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.getPlayerID() == playerID);
     }
 
-
+    public MatchInfo getMatchInfo() {
+        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
+        if(status == GameStatus.WIN){
+            m.setWinnerID( players.current().getPlayerID() );
+            m.setTimePlayed(this.timeEnd - this.timeStart);
+            m.setNumberMoves( this.turnsPlayed );
+        }
+        else if(status == GameStatus.PLAYING){
+            throw new IllegalStateException("Game ongoing");
+        }
+        return m;
+    }
 
     @Override
     public GameState handleInput(GameAction input) {
@@ -81,14 +94,17 @@ public class TicTacToeServerController extends GameServerController {
                 /*
                 This case should not be reached.
                  */
+                this.timeEnd = System.currentTimeMillis();
                 status = GameStatus.DRAW;
                 throw new IllegalStateException("Anomalous owner ID: " + players.current().getOwnerID());
         }
         TicTacToeModel m = (TicTacToeModel) model;
         if (m.isWin(row, col)) {
+            this.timeEnd = System.currentTimeMillis();
             status = GameStatus.WIN;
         } else {
             players.next();
+            this.turnsPlayed++;
         }
     }
 }
