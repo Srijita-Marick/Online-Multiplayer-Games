@@ -69,7 +69,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
-                    System.out.println("RECEIVED MESSAGE:\nTO " + this + " FROM " + socket + ":\n" + messageFromClient + "\n");
+                    System.out.println("RECEIVED MESSAGE:\nTO " + this + " FROM " + clientID + " / " + socket + ":\n" + messageFromClient + "\n");
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
@@ -538,7 +538,7 @@ public class ClientHandler implements Runnable {
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
-            System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + socket + ":\n" + object + "\n");
+            System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + clientID + " / " + socket + ":\n" + object + "\n");
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);
