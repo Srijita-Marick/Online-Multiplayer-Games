@@ -309,19 +309,76 @@ class ChessModelTest {
         //To see what we are working with, check square the rook attacks
         ChessModel model = new ChessModel();
         King king = new King(7,4,ChessPiece.TEAM_1);
-        //Rook castle = new Queen(0,7,ChessPiece.TEAM_2);
+        Queen q  = new Queen(0,7,ChessPiece.TEAM_2);
         King king2 = new King(0,4,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, king );
-        //model.setPieceAt( 0,7, castle );
+        model.setPieceAt( 0,7, q );
         model.setPieceAt( 0,4, king2 );
         model.whitePieceArray[9] = king;
-        //model.blackPieceArray[10] = castle;
+        model.blackPieceArray[10] = q;
         model.blackPieceArray[9] = king2;
         assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
-
     }
-
-
+    @Test
+    void isUnderAttackTest4(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Bishop b  = new Bishop(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, b );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = b;
+        model.blackPieceArray[9] = king2;
+        assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
+    }
+    @Test
+    void isUnderAttackTest5(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Pawn p  = new Pawn(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, p );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = p;
+        model.blackPieceArray[9] = king2;
+        assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
+    }
+    @Test
+    void isUnderAttackTest6(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Knight K  = new Knight(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, K );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = K;
+        model.blackPieceArray[9] = king2;
+        assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
+    }
+    @Test
+    void isUnderAttackTest7(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Pawn  p = new Pawn(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 2,7, p );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = p;
+        model.blackPieceArray[9] = king2;
+        assertFalse(model.isUnderAttack ( 3,6,ChessPiece.TEAM_1 ));
+    }
 //    @Test
 //    void testClearPathHorizontal() {
 //        ChessModel model = new ChessModel();

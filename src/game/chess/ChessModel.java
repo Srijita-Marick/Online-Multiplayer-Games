@@ -850,13 +850,6 @@ public class ChessModel extends GameModel {
         //System.out.println(Arrays.toString(whitePieceArray));
         System.out.println("Loop of opponents pieces" );
         for (ChessPiece piece : opponentPieces) {
-          //  System.out.println(piece);
-            //System.out.println("false?");
-            //System.out.println(col);
-            //System.out.println(row);
-              //  System.out.println("not null");
-                //System.out.println(piece.getCol());
-                //System.out.println(piece.getRow());
 
             if (piece == NO_PIECE || piece == null) {
                 continue;
