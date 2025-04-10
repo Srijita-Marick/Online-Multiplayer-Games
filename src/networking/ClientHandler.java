@@ -127,6 +127,9 @@ public class ClientHandler implements Runnable {
                     case GetBlockedUsers m:
                         sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
                         break;
+                    case GetID m:
+                        sendMessage(new ObjectResponse(clientID));
+                        break;
                     case GetUsername m:
                         sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
                         break;

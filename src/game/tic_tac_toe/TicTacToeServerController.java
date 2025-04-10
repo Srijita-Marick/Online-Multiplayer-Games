@@ -5,8 +5,7 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
-import leaderboard.MatchInfo;
-import match_making.Game;
+import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -17,10 +16,10 @@ import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 public class TicTacToeServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
 
-    public TicTacToeServerController(int[] arrsPlayer) {
+    public TicTacToeServerController(int[] playerIDs) {
         super(new TicTacToeModel(), MAX_PLAYERS);
-        for (int j : arrsPlayer) {
-            addPlayer( j );
+        for (int ID : playerIDs) {
+            addPlayer( ID );
         }
     }
     public TicTacToeServerController() {
@@ -50,24 +49,26 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.getPlayerID() == playerID);
     }
 
-
-
     @Override
     public GameState handleInput(GameAction input) {
         if (status != GameStatus.PLAYING) {
             throw new IllegalStateException("The game is over!");
         }
         switch (input.action()) {
-            case PlacePiece action:
+            case PlacePiece action -> {
                 var player = input.playerID();
                 var row = action.row();
                 var col = action.col();
                 placePiece(player, row, col);
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid action " + input);
+            }
+            case ForfeitMatch _ -> {
+                var player = input.playerID();
+                forfeitMatch(player);
+            }
+            default -> throw new IllegalArgumentException("Invalid action " + input);
         }
         if (turnsPlayed >= 9 && status == GameStatus.PLAYING) {
+            this.timeEnd = System.currentTimeMillis();
             status = GameStatus.DRAW;
         }
         return getGameState();
@@ -75,7 +76,7 @@ public class TicTacToeServerController extends GameServerController {
 
     private void placePiece(Integer player, Integer row, Integer col) {
         if (!player.equals(players.current().getPlayerID())) {
-            throw new IllegalStateException("Current player's turn: " + players.current().getPlayerID());
+            throw new IllegalStateException("It is not your turn!");
         }
         switch(players.current().getOwnerID()) {
             case TEAM_1:
@@ -100,5 +101,13 @@ public class TicTacToeServerController extends GameServerController {
             players.next();
             this.turnsPlayed++;
         }
+    }
+
+    private void forfeitMatch(Integer player) {
+        if (player.equals(players.current().getPlayerID())) {
+            players.next();
+        }
+        this.timeEnd = System.currentTimeMillis();
+        status = GameStatus.WIN;
     }
 }
