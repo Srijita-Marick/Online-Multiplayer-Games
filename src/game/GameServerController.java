@@ -1,5 +1,7 @@
 package game;
 
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
@@ -87,6 +89,19 @@ public abstract class GameServerController {
         return players.current().getPlayerID();
     }
 
+
+    public MatchInfo getMatchInfo() {
+        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
+        if(status == GameStatus.WIN){
+            m.setWinnerID( players.current().getPlayerID() );
+            m.setTimePlayed(this.timeEnd - this.timeStart);
+            m.setNumberMoves( this.turnsPlayed );
+        }
+        else if(status == GameStatus.PLAYING){
+            throw new IllegalStateException("Game ongoing");
+        }
+        return m;
+    }
     /**
      * This method is responsible for handling input from the server.
      * @param input a record object representing the input

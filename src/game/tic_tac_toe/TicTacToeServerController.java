@@ -5,6 +5,8 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -27,7 +29,7 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public void addPlayer(int playerID) {
-        if (players.size() > MAX_PLAYERS) {
+        if (players.size() >= MAX_PLAYERS) {
             throw new IllegalStateException("No more players may join the game.");
         }
         int team;
@@ -81,14 +83,17 @@ public class TicTacToeServerController extends GameServerController {
                 /*
                 This case should not be reached.
                  */
+                this.timeEnd = System.currentTimeMillis();
                 status = GameStatus.DRAW;
                 throw new IllegalStateException("Anomalous owner ID: " + players.current().getOwnerID());
         }
         TicTacToeModel m = (TicTacToeModel) model;
         if (m.isWin(row, col)) {
+            this.timeEnd = System.currentTimeMillis();
             status = GameStatus.WIN;
         } else {
             players.next();
+            this.turnsPlayed++;
         }
     }
 }
