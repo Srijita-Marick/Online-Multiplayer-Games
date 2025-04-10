@@ -35,7 +35,7 @@ public class EmailManager {
     private static final String SMTP_USER = "seng300.w25.project@gmail.com"; // App Gmail address
     private static final String SMTP_PASSWORD = "djxxmmizwtebbmtb"; //App password
 
-    public static void sendEmail(String toEmail, String subject, String body) {
+    public static void sendEmail(String toEmail, String subject, String body) throws Exception {
         Properties properties = new Properties();
         properties.put("mail.smtp.auth", "true");
         properties.put("mail.smtp.starttls.enable", "true");
@@ -56,9 +56,9 @@ public class EmailManager {
             message.setSubject(subject);
             message.setText(body);
             Transport.send(message);
-            System.out.println("Email sent successfully to " + toEmail);
+            //System.out.println("Email sent successfully to " + toEmail);
         } catch (MessagingException e) {
-            System.err.println("Failed to send email: " + e.getMessage());
+            throw new Exception("Failed to send email: " + e.getMessage());
         }
     }
 }

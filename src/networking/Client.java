@@ -19,9 +19,10 @@ public class Client {
     private Socket socket;
     private ObjectInputStream streamReader;
     private ObjectOutputStream streamWriter;
-    private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
-    private ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
-    private ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
+    private final BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
+    private final ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
+    private final ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
+    private int myID;
 
     /**
      * Constructor a client socket
@@ -56,17 +57,50 @@ public class Client {
         }
     }
 
+    /**
+     * Add a server event listener to the server event listener list.
+     * @param listener an instance of ServerEventListener to add to the list
+     */
     public void addServerEventListener(ServerEventListener listener) {
         this.serverEventListeners.add(listener);
     }
 
     /**
-     * Add a listener to an array list of ServerEventListener
-     *
-     * @param listener an instance of ServerEventListener
+     * Remove a server event listener from the server event listener list.
+     * @param listener an instance of ServerEventListener to remove from the list
+     */
+    public void removeServerEventListener(ServerEventListener listener) {
+        this.serverEventListeners.remove(listener);
+    }
+
+    /**
+     * Clear all server event listeners from the server event listener list.
+     */
+    public void clearServerEventListener() {
+        this.serverEventListeners.clear();
+    }
+
+    /**
+     * Add a game event listener to the game event listener list.
+     * @param listener an instance of GameEventListener to add to the list
      */
     public void addGameEventListener(GameEventListener listener) {
         this.gameEventListeners.add(listener);
+    }
+
+    /**
+     * Remove a game event listener from the game event listener list.
+     * @param listener an instance of GameEventListener to remove from the list
+     */
+    public void removeGameEventListener(GameEventListener listener) {
+        this.gameEventListeners.remove(listener);
+    }
+
+    /**
+     * Clear all game event listeners from the game event listener list.
+     */
+    public void clearGameEventListener() {
+        this.gameEventListeners.clear();
     }
 
     /**
@@ -79,6 +113,7 @@ public class Client {
             if (socket.isConnected()) {
                 streamWriter.writeObject(message);
                 streamWriter.flush();
+                System.out.println("SENT MESSAGE:\nFROM " + myID + " / " + this + " TO " + socket + ":\n" + message + "\n");
             }
         }
         catch (IOException e){
@@ -99,7 +134,7 @@ public class Client {
                     try{
                         try {
                             messageFromServer = streamReader.readObject();
-                            System.out.println(this + " Received: " + messageFromServer);
+                            System.out.println("\nRECEIVED MESSAGE:\nTO " + myID + " / " + this + " FROM " + socket + ":\n" + messageFromServer + "\n");
                             analyzeMessage(messageFromServer);
                         } catch (ClassNotFoundException e) {
                             break;
@@ -210,7 +245,11 @@ public class Client {
      */
     public boolean userLogin(String username, String password){
         sendMessage(new LogIn(username, password));
-        return ((BooleanResponse) getResponse()).bool();
+        boolean success = ((BooleanResponse) getResponse()).bool();
+        if (success) {
+            myID = getID();
+        }
+        return success;
     }
 
     /**
@@ -220,6 +259,7 @@ public class Client {
     public void LogOut() {
         LogOut logOut = new LogOut();
         sendMessage(logOut);
+        myID = -1;
     }
 
     /**
@@ -286,6 +326,15 @@ public class Client {
     public ArrayList<String> getFriendRequests() {
         sendMessage(new GetFriendRequests());
         return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
+    }
+
+    public int getID() {
+        sendMessage(new GetID());
+        return (int) ((ObjectResponse) getResponse()).data();
+    }
+
+    public int getMyID() {
+        return myID;
     }
 
     /**

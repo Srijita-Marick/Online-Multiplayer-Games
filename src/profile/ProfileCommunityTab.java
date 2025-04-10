@@ -3,6 +3,7 @@ package profile;
 import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
 
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -41,6 +42,7 @@ public class ProfileCommunityTab {
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
+
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
                 Notification notification = new Notification(receiverID,senderID,profileDatabaseManager);
@@ -67,6 +69,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
+        System.out.println("That won't work");
         return false;
     }
 
@@ -135,11 +138,12 @@ public class ProfileCommunityTab {
                 if (blockedList[i] == blockedID){
                     return false;
                 } else {
-                    profileDatabaseManager.addBlockedBy(blockedID, playerID);
-                    profileDatabaseManager.addHasBlocked(playerID, blockedID);
+
                     removeFriend(playerID,blockedID);
                     declineFriendRequest(playerID,blockedID);
                     declineFriendRequest(blockedID,playerID);
+                    profileDatabaseManager.addBlockedBy(blockedID, playerID);
+                    profileDatabaseManager.addHasBlocked(playerID, blockedID);
                     return true;
                 }
             }
@@ -203,6 +207,6 @@ public class ProfileCommunityTab {
      */
 
     private boolean usersValid(int id1, int id2){
-        return (AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2) || testing;
+        return id1 !=id2 && ((AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2))  || testing);
     }
 }

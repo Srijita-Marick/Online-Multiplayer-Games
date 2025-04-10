@@ -184,8 +184,16 @@ public class PlatformServerManager extends AbstractNetworkManager {
         var player1Stats = new GameStatistics(matchInfo.getPlayer1ID(), matchInfo.getGame(), matchDb, profileDb);
         var player2Stats = new GameStatistics(matchInfo.getPlayer2ID(), matchInfo.getGame(), matchDb, profileDb);
         eloCalculator.updateScores(player1Stats, player2Stats, matchInfo);
+        int player1ID = matchInfo.getPlayer1ID();
+        int player2ID = matchInfo.getPlayer2ID();
+        // Set player stats
         matchDb.setPlayerELO(matchInfo.getPlayer1ID(), matchInfo.getGame(), player1Stats.getELO());
         matchDb.setPlayerELO(matchInfo.getPlayer2ID(), matchInfo.getGame(), player2Stats.getELO());
+        matchDb.setGamesPlayed(player1ID, matchDb.getGamesPlayed(player1ID, matchInfo.getGame()) + 1, matchInfo.getGame());
+        matchDb.setGamesPlayed(player2ID, matchDb.getGamesPlayed(player2ID, matchInfo.getGame()) + 1, matchInfo.getGame());
+        matchDb.setGameWins(matchInfo.getWinnerID(), matchDb.getGameWins(matchInfo.getWinnerID(), matchInfo.getGame()), matchInfo.getGame());
+        matchDb.setTimePlayed(player1ID, matchDb.getTimePlayed(player1ID, matchInfo.getGame()) + (int)matchInfo.getTimePlayed(), matchInfo.getGame());
+        matchDb.setTimePlayed(player2ID, matchDb.getTimePlayed(player2ID, matchInfo.getGame()) + (int)matchInfo.getTimePlayed(), matchInfo.getGame());
     }
 
     /**

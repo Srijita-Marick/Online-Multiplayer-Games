@@ -2,17 +2,21 @@ package GUI;
 
 import networking.Client;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 public class GameOverScene extends Scene{
-    private JLabel gameEndBackground;
-    private JPanel gameOverPanel;
-    private ImageIcon victoryBG;
-    private ImageIcon lossBG;
-    private JButton continueButton;
+    private JPanel gameEndBackground = new JPanel();
+    private JPanel gameOverPanel = new JPanel();
+    //private ImageIcon victoryBG;
+    //private ImageIcon lossBG;
+    private JButton continueButton = new JButton();
 
     private boolean victory;
 
@@ -38,10 +42,14 @@ public class GameOverScene extends Scene{
         setBackground(CustomColor.BLUE_2);
 
         continueButton.setName("Continue");
+        continueButton.setText("Continue");
         continueButton.setBackground(CustomColor.GREEN_2);
 
+        gameOverPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        gameOverPanel.add(continueButton);
+
         add(gameEndBackground, BorderLayout.CENTER);
-        add(continueButton, BorderLayout.SOUTH);
+        add(gameOverPanel, BorderLayout.SOUTH);
     }
 
     /**
@@ -72,7 +80,8 @@ public class GameOverScene extends Scene{
         continueButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // TODO set scene to game library
+                showScene(App.GAME_LIBRARY);
+//                getApp().
             }
         });
     }
@@ -86,12 +95,17 @@ public class GameOverScene extends Scene{
      */
     @Override
     protected void assignImages() {
+        /*
         if (victory) {
-            victoryBG = getButtonImage("src/GUI/images/VictoryBG.png", this.getWidth(), this.getHeight());
-            gameEndBackground.setIcon(victoryBG);
+            BufferedImage victoryBG = ImageIO.read(new File("src/GUI/images/VictoryBG.png"));
+            JLabel picLabel = new JLabel(new ImageIcon(victoryBG));
+            gameEndBackground.add(picLabel);
         } else {
-            lossBG = getButtonImage("src/GUI/images/LossBG.png", this.getWidth(), this.getHeight());
-            gameEndBackground.setIcon(victoryBG);
+            BufferedImage lossBG = ImageIO.read(new File("src/GUI/images/LossBG.png"));
+            JLabel picLabel = new JLabel(new ImageIcon(lossBG));
+            gameEndBackground.add(picLabel);
         }
+
+         */
     }
 }

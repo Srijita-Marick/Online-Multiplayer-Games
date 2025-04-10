@@ -252,7 +252,7 @@ public class ProfileSettingsScene extends Scene {
                     // TODO Integration set new username here
                     if (!client.updateUsername(client.getUsername(), newUsername)) {
                         // TODO better error message
-                        System.out.println("Falied to update username");
+                        System.out.println("Failed to update username");
                     }
                     changeUsernameField.setText("");
                 }

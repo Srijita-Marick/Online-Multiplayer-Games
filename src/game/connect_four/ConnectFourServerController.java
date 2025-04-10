@@ -73,6 +73,7 @@ public class ConnectFourServerController extends GameServerController {
                 if (!model.checkFull( col )) {
                     int newRow = model.dropPiece( col );
                     BlueCircle piece = new BlueCircle( newRow, col );
+                    model.placePiece(newRow, col, piece  );
                     if (checkWin( piece )) {
                         this.timeEnd = System.currentTimeMillis();
                         status = GameStatus.WIN;

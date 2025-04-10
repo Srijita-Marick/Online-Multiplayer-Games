@@ -1,9 +1,5 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.GameScene;
-import GUI.Games.TicTacToe;
 import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import match_making.Game;
@@ -16,6 +12,7 @@ import javax.swing.border.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -52,33 +49,18 @@ public class LeaderboardScene extends Scene {
     private Leaderboard leaderboard;
 
     private String selectedGame;
-    // User
-    private class User{
-        public String username;
-        public int elo;
-        public float winRate;
 
-        public User(String username, int elo, float winRate) {
-            this.username = username;
-            this.elo = elo;
-            this.winRate = winRate;
-        }
-
-    }
-
-    private ArrayList<User> users = new ArrayList<>();
-
-    private boolean isFriendsSorted = false;
+    private boolean sortedGreatestToLeast = false;
+    private boolean isFriendFiltered = false;
 
 
     public LeaderboardScene(Client client, String selectedGame) {
         super(client);
         this.selectedGame = selectedGame;
         leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
-        getUsers(leaderboard.getData());
         initializeComponents();
         setupListeners();
-        displayUsers();
+        displayUsers(leaderboard.getSortedBy(true, GameStatistics::getELO).getData());
     }
 
     @Override
@@ -105,6 +87,18 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
     }
 
+    private void startTimer() {
+        timer = new Timer();
+        TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
+        timer.schedule(task, 0, 5000);
+    }
+
+    private void cancelTimer() {
+        if (timer == null) return;
+        timer.cancel();
+        timer.purge();
+    }
+
     private JPanel createHeaderPanel() {
         // Create header panel for game title and back button
         JPanel headerPanel = new JPanel(new BorderLayout(15, 0));
@@ -118,6 +112,7 @@ public class LeaderboardScene extends Scene {
         // Create pixel art styled back button
         JButton backButton = createPixelStyledButton("← Back", BUTTON_COLOR);
         backButton.addActionListener(e -> {
+            cancelTimer();
             showScene(App.GAME_LIBRARY);
         });
 
@@ -243,14 +238,15 @@ public class LeaderboardScene extends Scene {
         sortButton.setFont(FONT);
         sortButton.setHorizontalAlignment(SwingConstants.LEFT);
         sortButton.addActionListener(e -> {
-            if (!isFriendsSorted) {
-                getUsers(leaderboard.getFilteredByFriends().getData());
+            ArrayList<GameStatistics> stats;
+            if (!isFriendFiltered) {
+                stats = leaderboard.getFilteredByFriends().getData();
             }
             else{
-                getUsers(leaderboard.getData());
+                stats = leaderboard.getData();
             }
-            isFriendsSorted = !isFriendsSorted;
-            displayUsers();
+            isFriendFiltered = !isFriendFiltered;
+            displayUsers(stats);
         });
 
         footerPanel.add(sortButton);
@@ -259,9 +255,8 @@ public class LeaderboardScene extends Scene {
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
             if (isQueued) return;
-            timer = new Timer();
-            TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-            timer.schedule(task, 0, 5000);
+            isQueued = true;
+            startTimer();
         });
 
         footerPanel.add(joinQueueButton);
@@ -269,8 +264,9 @@ public class LeaderboardScene extends Scene {
         JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
-            timer.cancel();
-            timer.purge();
+            if (!isQueued) return;
+            isQueued = false;
+            cancelTimer();
             client.leaveQueue(Game.valueOf(selectedGame));
         });
 
@@ -288,7 +284,7 @@ public class LeaderboardScene extends Scene {
                 BorderFactory.createEmptyBorder(0, 10, 0, 10)
         ));
 
-        JLabel rankLabel = new JLabel("Rank");
+        JButton rankLabel = createSimpleButton("Rank");
         rankLabel.setFont(FONT);
         rankLabel.setForeground(TEXT_COLOR);
 
@@ -307,26 +303,35 @@ public class LeaderboardScene extends Scene {
         winRateLabel.setForeground(TEXT_COLOR);
         winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
+        rankLabel.addActionListener(e -> {
+            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getRank).getData());
+            sortedGreatestToLeast = !sortedGreatestToLeast;
+        });
+
         // Add action listeners for sorting buttons
         winRateLabel.addActionListener(e -> {
             // Sort users by wins
-            ArrayList<User> sortedUsers = users;
-            sortedUsers.sort((u1, u2) -> Float.compare(u2.winRate, u1.winRate));
-            displayUsers();
+            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getWins).getData());
+            sortedGreatestToLeast = !sortedGreatestToLeast;
         });
 
         eloLabel.addActionListener(e -> {
             // Sort users by ELO
-            ArrayList<User> sortedUsers = users;
-            sortedUsers.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
-            displayUsers();
+            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getELO).getData());
+            sortedGreatestToLeast = !sortedGreatestToLeast;
         });
 
         userLabel.addActionListener(e -> {
             // Sort users by name
-            ArrayList<User> sortedUsers = users;
-            sortedUsers.sort((u1, u2) -> u1.username.compareTo(u2.username));
-            displayUsers();
+            var sorted = leaderboard.getData();
+            if (sortedGreatestToLeast) {
+                sorted.sort(Comparator.comparing(GameStatistics::getUsername).reversed());
+            }
+            else {
+                sorted.sort(Comparator.comparing(GameStatistics::getUsername));
+            }
+            displayUsers(sorted);
+            sortedGreatestToLeast = !sortedGreatestToLeast;
         });
 
 
@@ -404,30 +409,28 @@ public class LeaderboardScene extends Scene {
                 timer.purge();
                 var scene = ListOfGames.getGame(getApp(), selectedGame, client);
                 scene.updateBoard(e.getGameState().board());
-                showScene(selectedGame);
+                showScene(App.GAME_SCENE);
             }
         });
     }
 
-    private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {
-        users.clear();
-        for (GameStatistics s : stats) {
-            users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
-        }
+//    private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {
+//        users.clear();
+//        for (GameStatistics s : stats) {
+//            users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
+//        }
+//
+//        // Sort users by score (highest first)
+//        users.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
+//        return users;
+//    }
 
-        // Sort users by score (highest first)
-        users.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
-        return users;
-    }
-
-    private void displayUsers() {
+    private void displayUsers(ArrayList<GameStatistics> stats) {
         userListPanel.removeAll(); // Clear old data
 
-        int rank = 1;
-        for (User user : users) {
-            JPanel userPanel = createUserRow(user, rank);
+        for (var stat : stats) {
+            JPanel userPanel = createUserRow(stat);
             userListPanel.add(userPanel);
-            rank++;
         }
 
         userListPanel.revalidate();
@@ -435,8 +438,10 @@ public class LeaderboardScene extends Scene {
     }
 
 
-    private JPanel createUserRow(User user, int rank) {
+    private JPanel createUserRow(GameStatistics user) {
         JPanel rowPanel = new JPanel(new GridLayout(1, 3));
+
+        int rank = user.getRank();
 
         // Apply styling based on rank
         styleUserRow(rowPanel, rank);
@@ -445,18 +450,18 @@ public class LeaderboardScene extends Scene {
         JLabel rankLabel = createRankLabel(rank);
 
         // Username label with pixel art styling
-        JLabel nameLabel = new JLabel(user.username);
+        JLabel nameLabel = new JLabel(user.getUsername());
         nameLabel.setFont(FONT);
         nameLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
 
         // Score label
-        JLabel eloLabel = new JLabel(String.valueOf(user.elo));
+        JLabel eloLabel = new JLabel(String.valueOf(user.getELO()));
         eloLabel.setFont(FONT);
         eloLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
         eloLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // win rate
-        JLabel winRateLabel = new JLabel(String.format("%.2f%%", user.winRate * 100));
+        JLabel winRateLabel = new JLabel(String.format("%.2f%%", user.getWinRate() * 100));
         winRateLabel.setFont(FONT);
         winRateLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
         winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);

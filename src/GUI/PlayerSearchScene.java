@@ -19,10 +19,6 @@ public class PlayerSearchScene extends Scene {
 
     private JFrame playerSearchFrame;
 
-    private static ArrayList<String> players = new ArrayList<>(); // TODO replace with proper integration
-
-    private static int fakePeopleCount = 7;
-
     public PlayerSearchScene(JFrame frame, Client client) {
         super(client);
         playerSearchFrame = frame;
@@ -55,8 +51,7 @@ public class PlayerSearchScene extends Scene {
         playerSearchField.setBackground(CustomColor.WHITE_1);
         playerSearchField.setForeground(CustomColor.GRAY);
 
-        retrievePlayers();
-        createPlayerInfoPanels(players);
+        createPlayerInfoPanels();
 
         add(playerSearchField, BorderLayout.NORTH);
         add(playersScrollPane, BorderLayout.CENTER);
@@ -64,9 +59,8 @@ public class PlayerSearchScene extends Scene {
 
     /**
      * Creates a panel for each player.
-     * @param people list of players to create an info panel for.
      */
-    public void createPlayerInfoPanels(ArrayList<String> people) { // TODO get from client
+    public void createPlayerInfoPanels() {
         int i = 0;
 
         for (String username : client.getOnlinePLayers()) {
@@ -116,7 +110,7 @@ public class PlayerSearchScene extends Scene {
             sendFriendRequestButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    client.sendFriendRequest(usernameField.getName()); // TODO: need to make usernameField.getName() works above.
+                    client.sendFriendRequest(usernameField.getName()); // TODO database error
                 }
             });
 
@@ -132,8 +126,7 @@ public class PlayerSearchScene extends Scene {
             sendChallengeRequestButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    // TODO make a popup window appear with a selection of each game. this will only work for one game right now.
-                    //client.registerChallenge(missing game stuff, usernameField.getName()); // TODO make it so usernameField.getName() works above
+                    gameSelectChallengePopup(username);
                 }
             });
 
@@ -145,18 +138,6 @@ public class PlayerSearchScene extends Scene {
             i++;
         }
     }
-
-    /**
-     * Creates fake people for the purpose of testing.
-     */
-    public static void retrievePlayers() {
-        for (int i = 0; i < fakePeopleCount; i++) {
-            players.add("username " + i);
-        }
-    }
-
-
-
 
     /**
      * Resize components not already resized by a layout.
@@ -175,24 +156,6 @@ public class PlayerSearchScene extends Scene {
      */
     @Override
     protected void setupListeners() {
-        for (Component componentOuter : playersPanel.getComponents()) {
-            JPanel panel = (JPanel) componentOuter;
-
-            for (Component componentInner: panel.getComponents()) {
-                if (componentInner.getName() != null && componentInner.getName().equals("ChallengeButton")) {
-                    JButton button = (JButton) componentInner;
-
-
-                    button.addActionListener(new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            gameSelectChallengePopup(panel);
-                        }
-                    });
-                }
-            }
-        }
-
         playerSearchField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
@@ -214,18 +177,11 @@ public class PlayerSearchScene extends Scene {
         });
     }
 
-    private void gameSelectChallengePopup(JPanel panel) {
-        String username = null;
-
-        for (Component component : panel.getComponents()) {
-            if (component instanceof JTextField) {
-                username = component.getName();
-            }
-        }
-
+    private void gameSelectChallengePopup(String username) {
         JDialog challengePopup = new JDialog();
-        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        challengePopup.setBounds(this.getWidth(),this.getHeight(), this.getWidth(), this.getHeight());
         challengePopup.setLayout(new FlowLayout());
+        challengePopup.setResizable(false);
 
         JButton chessButton = new JButton("Chess");
         JButton connect4Button = new JButton("Connect 4");
@@ -253,17 +209,26 @@ public class PlayerSearchScene extends Scene {
             }
         });
 
-        Dimension buttonSize = new Dimension(100, 100);
+        Dimension buttonSize = new Dimension((int) (this.getWidth() * 0.30), (int) (this.getHeight() * 0.30));
         chessButton.setPreferredSize(buttonSize);
         connect4Button.setPreferredSize(buttonSize);
         ticTacToeButton.setPreferredSize(buttonSize);
+
+        chessButton.setBackground(CustomColor.GREEN_2);
+        chessButton.setForeground(CustomColor.DARK_BLUE_1);
+
+        connect4Button.setBackground(CustomColor.GREEN_2);
+        connect4Button.setForeground(CustomColor.DARK_BLUE_1);
+
+        ticTacToeButton.setBackground(CustomColor.GREEN_2);
+        ticTacToeButton.setForeground(CustomColor.DARK_BLUE_1);
 
         challengePopup.add(chessButton);
         challengePopup.add(connect4Button);
         challengePopup.add(ticTacToeButton);
 
         challengePopup.setVisible(true);
-
+        //TODO make better.
     }
 
     @Override
@@ -275,6 +240,8 @@ public class PlayerSearchScene extends Scene {
      * Displays the search results for a specific player.
      */
     private void findPlayerSearchResults() {
+        //TODO search currently doesn't work
+        /*
         String enteredText = playerSearchField.getText();
 
         playersPanel.removeAll();
@@ -283,12 +250,14 @@ public class PlayerSearchScene extends Scene {
 
         ArrayList<String> visiblePlayers = new ArrayList<>();
 
-        for (String player : players) {
+        for (String player : ) {
             if (player.toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
                 visiblePlayers.add(player);
             }
         }
 
         createPlayerInfoPanels(visiblePlayers);
+
+         */
     }
 }

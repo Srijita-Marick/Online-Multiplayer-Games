@@ -1,5 +1,6 @@
 package profile;
 
+import game.tic_tac_toe.pieces.O;
 import networking.ProfileDatabaseManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,7 +20,7 @@ class ProfileCommunityTabTest {
     Profile TideSurfer3;
     Profile DeepBlueWave4;
     Profile SeaweedBrain5;
-
+    Profile PenguinDude6;
 
     @BeforeEach
     void setUp() {
@@ -33,6 +34,7 @@ class ProfileCommunityTabTest {
                     case 3 -> "TideSurfer";
                     case 4 -> "DeepBlueWave";
                     case 5 -> "SeaweedBrain";
+                    case 6 -> "PenguinDude";
                     default -> "UnknownPlayer";
                 };
             }
@@ -53,7 +55,6 @@ class ProfileCommunityTabTest {
 
             @Override
             public int removeFriend(int playerID, int friendID) {
-                getProfileByID(playerID).removeFriend(friendID);
                 return 1;
             }
 
@@ -72,6 +73,8 @@ class ProfileCommunityTabTest {
             @Override
             public int[] getHasBlocked(int playerID) {
                 if (getProfileByID(playerID) != null) {
+                    System.out.print("test "+ playerID+": ");
+                    System.out.println(Arrays.toString(getProfileByID(playerID).getBlockedIDs()));
                     return getProfileByID(playerID).getBlockedIDs();
                 }
                 return new int[]{};
@@ -139,14 +142,12 @@ class ProfileCommunityTabTest {
             }
         };
         profileCommunityTab = new ProfileCommunityTab(db);
-
-        CoralReef1 = new Profile("CoralReef",1,new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
-        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(Arrays.asList(4,5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
+        CoralReef1 = new Profile("CoralReef",1, new ArrayList<Integer>(Arrays.asList(2,3)), new ArrayList<Integer>(), new ArrayList<Integer>(List.of(4)), new ArrayList<Integer>(), db);
+        OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
-        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(Arrays.asList(3,5)),new ArrayList<Integer>(List.of(1)), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
-        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-
-
+        DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+        PenguinDude6 = new Profile("PenguinDude",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
     }
 
     private Profile getProfileByID(int id){
@@ -156,22 +157,44 @@ class ProfileCommunityTabTest {
             case 3 -> TideSurfer3;
             case 4 -> DeepBlueWave4;
             case 5 -> SeaweedBrain5;
+            case 6 -> PenguinDude6;
             default -> null;
         };
     }
 
     @AfterEach
     void tearDown() {
+        CoralReef1 = null;
+        OceanWhisperer2 = null;
+        TideSurfer3 = null;
+        DeepBlueWave4 = null;
+        SeaweedBrain5 = null;
+        PenguinDude6 = null;
     }
 
 
+    @Test
+    void testTest(){
+        ArrayList<Profile> profiles = new ArrayList<>();
+        profiles.add(CoralReef1); profiles.add(OceanWhisperer2); profiles.add(TideSurfer3); profiles.add(DeepBlueWave4); profiles.add(SeaweedBrain5); profiles.add(PenguinDude6);
+        for (Profile profile: profiles){
+            System.out.println("--");
+            System.out.println(profile.getUsername());
+            System.out.println("Friends: "+Arrays.toString(profile.getFriendIDs()));
+            System.out.println("Requests: "+Arrays.toString(profile.getFriendRequests()));
+            System.out.println("Blocked: "+Arrays.toString(profile.getBlockedIDs()));
+            System.out.println("Blockers: "+Arrays.toString(profile.getBlockerIDs()));
+        }
+
+
+    }
     /**
      * This tests the case where a friend request is sent successfully.
      */
     @Test
     void sendFriendRequest1() {
-        assertTrue(profileCommunityTab.sendFriendRequest(4,1)); // make sure that the method returns true
-        int[] expected = new int[]{5,4};    // player 1 already has a friend request (5), but now there should be a new one from 4 as well
+        assertTrue(profileCommunityTab.sendFriendRequest(6,1)); // make sure that the method returns true
+        int[] expected = new int[]{6};    // there were no requests to begin with, so now there should just be the one from 5
         assertArrayEquals(db.getFriendsRequests(1),expected);   // make sure they're equal
     }
 
@@ -181,8 +204,8 @@ class ProfileCommunityTabTest {
     @Test
     void sendFriendRequest2() {
         assertFalse(profileCommunityTab.sendFriendRequest(2,1));    // make sure method returns false if unsuccessful
-        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
-        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
+        int[] expected = new int[]{};    // player 1 has no requests yet
+        assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be empty still
     }
     /**
      * This tests the case where a friend request is sent unsuccessfully because one of the users blocked the other
@@ -190,29 +213,181 @@ class ProfileCommunityTabTest {
     @Test
     void sendFriendRequest3() {
         assertFalse(profileCommunityTab.sendFriendRequest(4,1));    // make sure method returns false if unsuccessful
-        int[] expected = new int[]{5};    // player 1 should only have the one friend request with no additional ones now
+        int[] expected = new int[]{};    // player 1 should not have any new requests
         assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
     }
-
-
+    /**
+     * This tests the case where a friend request is sent unsuccessfully because it has already been requests
+     */
     @Test
-    void acceptFriendRequest() {
+    void sendFriendRequest4() {
+        assertFalse(profileCommunityTab.sendFriendRequest(5,2));    // make sure method returns false if unsuccessful
+        int[] expected = new int[]{5};    // player 5 has already sent a request
+        assertArrayEquals(db.getFriendsRequests(2),expected);   // the list of requests should be unchanged
     }
 
+    /**
+     * This tests the case where a friend request is unsuccessful because someone tries to friend themself
+     */
     @Test
-    void declineFriendRequest() {
+    void sendFriendRequest5() {
+        assertFalse(profileCommunityTab.sendFriendRequest(1,1)); // make sure method returns false if unsuccessful
     }
 
+
+    /**
+     * Tests that a friend request can be accepted successfully
+     * Makes sure that the method returns true, the request is dismissed, and each player is added to the other's friends
+     */
     @Test
-    void removeFriend() {
+    void acceptFriendRequest1() {
+        assertTrue(profileCommunityTab.acceptFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1,5};  // Player 2's friends
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3,2};  // Player 5's friends
+        assertArrayEquals(expected,db.getFriendList(5));
     }
 
+    /**
+     * Tests that a friend request cannot be accepted if there is not already a request existing
+     */
     @Test
-    void viewFriendsList() {
+    void acceptFriendRequest2() {
+        assertFalse(profileCommunityTab.acceptFriendRequest(5,2));
+
+        int[] expected = new int[]{1};  // Player 2's friends (no player 5)
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends (no player 2)
+        assertArrayEquals(expected,db.getFriendList(5));
     }
 
+    /**
+     * Tests a successful declination of a friend request
+     * Ensures that the method returns true, the request is dismissed, and the two players have not been added as friends
+     */
     @Test
-    void blockUser() {
+    void declineFriendRequest1() {
+        assertTrue(profileCommunityTab.declineFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1};  // Player 2's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests an unsuccessful declination of a friend request because there was no request to be declined
+     */
+    @Test
+    void declineFriendRequest2() {
+        assertFalse(profileCommunityTab.declineFriendRequest(5, 2));
+    }
+
+    /**
+     * This tests the case when the user tries to remove themselves as a friend
+     */
+    @Test
+    void removeFriend1() {
+        assertFalse(profileCommunityTab.removeFriend(1, 1));
+    }
+
+    /**
+     * This tests the case when the user tries to remove users that aren't their friends from their friends list
+     */
+    @Test
+    void removeFriend2() {
+        assertFalse(profileCommunityTab.removeFriend(1, 5));
+    }
+
+    /**
+     * This tests the case when the user tries to remove actual friends
+     */
+    @Test
+    void removeFriend3() {
+        assertTrue(profileCommunityTab.removeFriend(1, 2));
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("TideSurfer", 3);
+        assertEquals(expected, profileCommunityTab.viewFriendsList(1));
+    }
+
+    /**
+     * This tests the case when the user tries to remove a friend with an invalid id
+     */
+    @Test
+    void removeFriend4(){
+        assertFalse(profileCommunityTab.removeFriend(1,1234));
+    }
+
+    /**
+     * This tests the case when the user has several friends and wants to see their friend list
+     */
+    @Test
+    void viewFriendsList1() {
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("CoralReef", 1);
+        expected.put("DeepBlueWave", 4);
+        expected.put("SeaweedBrain",5);
+        assertEquals(expected, profileCommunityTab.viewFriendsList(3));
+    }
+
+    /**
+     * This tests the case when the user has no friends and wants to see their friend list
+     */
+    @Test
+    void viewFriendsList2() {
+        HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(6);
+        assertTrue(actual.isEmpty());
+    }
+
+    /**
+     * This tests the case when we are trying to check Friends List for an invalid user
+     */
+    @Test
+    void viewFriendsList3() {
+        HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(1234);
+        assertEquals(new HashMap<String, Integer>(), actual);
+    }
+
+    /**
+     * This tests the case when the user is trying to block themselves
+     */
+    @Test
+    void blockUser1() {
+        assertFalse(profileCommunityTab.blockUser(1,1));
+    }
+
+    /**
+     * This tests the case when the user is trying to block someone who is already blocked
+     */
+    @Test
+    void blockUser2() {
+        assertFalse(profileCommunityTab.blockUser(2, 3));
+    }
+
+    /**
+     * This tests the case when the user is trying to block a user that isn't blocked yet
+     */
+    @Test
+    void blockUser3() {
+        assertTrue(profileCommunityTab.blockUser(5, 1));
+    }
+
+    /**
+     * This tests the case when the player id is invalid
+     */
+    @Test
+    void blockUser4() {
+        assertFalse(profileCommunityTab.blockUser(1234, 2));
     }
 
     /**
@@ -240,13 +415,28 @@ class ProfileCommunityTabTest {
     }
 
     /**
+     * This tests the case when the user (the blocker) does not exist
+     */
+    @Test
+    void unBlockUser4() {
+        assertFalse(profileCommunityTab.unBlockUser(1234, 2));
+    }
+
+    /**
+     * This tests the case when the user (the one to be unblocked) does not exist
+     */
+    @Test
+    void unBlockUser5() {
+        assertFalse(profileCommunityTab.unBlockUser(2, 1234));
+    }
+    /**
      * This tests the case when the user only has 1 person on their blocked list
      */
     @Test
     void viewBlockedList1() {
-        HashMap<String, Integer> blockedList = new HashMap<>();
-        blockedList.put("TideSurfer", 3);
-        assertEquals(profileCommunityTab.viewBlockedList(2), blockedList);
+        HashMap<String, Integer> expected = new HashMap<>();
+        expected.put("TideSurfer", 3);
+        assertEquals(expected, profileCommunityTab.viewBlockedList(2));
     }
 
     /**
@@ -254,7 +444,16 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewBlockedList2(){
-        HashMap<String, Integer> blockedList = new HashMap<>();
-        assertEquals(profileCommunityTab.viewBlockedList(3), blockedList);
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(3));
+    }
+
+    /**
+     * This tests the case when an invalid user tries to check the blocked list
+     */
+    @Test
+    void viewBlockedList3(){
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(1234));
     }
 }
