@@ -185,8 +185,31 @@ class ConnectFourModelTest {
 
 
     @Test
-    void winColumn() {
+    void winColumnSuccessful() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(0, 1);
+        RedCircle r2 = new RedCircle(1, 1);
+        RedCircle r3 = new RedCircle(2, 1);
+        RedCircle r4 = new RedCircle(3, 1);
+        model.setPieceAt(0, 1, r);
+        model.setPieceAt(1, 1, r2);
+        model.setPieceAt(2, 1, r3);
+        model.setPieceAt(3, 1, r4);
+        assertTrue(model.winColumn(r), "Column win should be detected for Red.");
+    }
 
+    @Test
+    void winColumnInterrupted() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(0, 2);
+        BlueCircle b = new BlueCircle(1, 2); // Interruption with a Blue piece
+        RedCircle r2 = new RedCircle(2, 2);
+        RedCircle r3 = new RedCircle(3, 2);
+        model.setPieceAt(0, 2, r);
+        model.setPieceAt(1, 2, b);
+        model.setPieceAt(2, 2, r2);
+        model.setPieceAt(3, 2, r3);
+        assertFalse(model.winColumn(r), "Interruption in column should prevent a win.");
     }
 
     @Test
