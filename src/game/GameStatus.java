@@ -1,5 +1,7 @@
 package game;
 
-public enum GameStatus {
+import java.io.Serializable;
+
+public enum GameStatus implements Serializable {
     PLAYING, WIN, DRAW
 }

@@ -27,7 +27,7 @@ public class ProfileSettingsScene extends Scene {
     private JTextField changePasswordField = new JTextField();
 
     private JPanel extraComponentsPanel = new JPanel();
-    private JButton logoutButton = new JButton();
+    private JButton logoutAndExitButton = new JButton();
 
     public ProfileSettingsScene(Client client) {
         super(client);
@@ -134,14 +134,14 @@ public class ProfileSettingsScene extends Scene {
 
 
 
-        logoutButton.setFocusable(false);
-        logoutButton.setText("Logout");
-        logoutButton.setBackground(CustomColor.RED);
-        logoutButton.setForeground(CustomColor.WHITE_1);
+        logoutAndExitButton.setFocusable(false);
+        logoutAndExitButton.setText("Logout and Exit");
+        logoutAndExitButton.setBackground(CustomColor.RED);
+        logoutAndExitButton.setForeground(CustomColor.WHITE_1);
 
         extraComponentsPanel.setBackground(CustomColor.BLUE_2);
         extraComponentsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        extraComponentsPanel.add(logoutButton);
+        extraComponentsPanel.add(logoutAndExitButton);
 
         add(buttonPanel, BorderLayout.NORTH);
         add(changePanels, BorderLayout.CENTER);
@@ -170,6 +170,11 @@ public class ProfileSettingsScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */
@@ -177,10 +182,11 @@ public class ProfileSettingsScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
-        logoutButton.addActionListener(new ActionListener() {
+        logoutAndExitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // TODO Logout Integration
+                client.LogOut();
+                System.exit(0);
             }
         });
 
@@ -244,7 +250,10 @@ public class ProfileSettingsScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
                     String newUsername = changeUsernameField.getText();
                     // TODO Integration set new username here
-
+                    if (!client.updateUsername(client.getUsername(), newUsername)) {
+                        // TODO better error message
+                        System.out.println("Falied to update username");
+                    }
                     changeUsernameField.setText("");
                 }
             }
@@ -255,7 +264,8 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeEmailField.isFocusOwner()) {
                     String newEmail = changeEmailField.getText();
-                    // TODO Integration set new email here
+                    // TODO need TFA code sent
+                    // client.updateEmail(newEmail, );
 
                     changeEmailField.setText("");
                 }
@@ -268,6 +278,7 @@ public class ProfileSettingsScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changePasswordField.isFocusOwner()) {
                     String newPassword = changePasswordField.getText();
                     // TODO Integration set new password here
+                    // TODO Need TFA code sent
 
                     changePasswordField.setText("");
                 }

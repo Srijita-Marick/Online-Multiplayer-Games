@@ -1,15 +1,19 @@
 package networking;
 
 import game.GameServerController;
+import game.GameStatus;
 import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
+import networking.responseMessages.GameStateResponse;
 
 import java.util.ArrayList;
 
 public class Match {
     private GameServerController gameController;
     private ArrayList<ClientHandler> clients;
+    private RecordEloCallback recordEloCallback;
 
     /**
      * Match constructor
@@ -17,7 +21,7 @@ public class Match {
      * @param gameController game server controller
      * @param clients arraylist of clients
      */
-    public Match(GameServerController gameController, ArrayList<ClientHandler> clients) {
+     Match(GameServerController gameController, ArrayList<ClientHandler> clients, RecordEloCallback recordEloCallback) {
         System.out.print("New match with ");
         for (var c : clients) {
             System.out.printf(c.clientID + ", ");
@@ -28,6 +32,7 @@ public class Match {
         for (var client : clients) {
             client.setMatch(this);
         }
+        this.recordEloCallback = recordEloCallback;
     }
 
     /**
@@ -43,7 +48,16 @@ public class Match {
         try {
             var update = gameController.handleInput(action);
             for (var client : clients) {
-                client.sendMessage(update);
+                client.sendMessage(new GameStateResponse(update, client.getUsername()));
+            }
+            var matchInfo = gameController.getMatchInfo();
+            if (update.status() == GameStatus.WIN || update.status() == GameStatus.DRAW) {
+                // If the match is over, record stats and clean up
+                recordEloCallback.matchOver(update, matchInfo);
+                for (var client : clients) {
+                    client.leaveMatch();
+                }
+                clients.clear();
             }
         } catch (Exception e) {
             for (var client : clients) {
@@ -75,5 +89,9 @@ public class Match {
             ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
             client.sendMessage(chatMessageResponse);
         }
+    }
+
+    protected GameState getGameState() {
+        return gameController.getGameState();
     }
 }

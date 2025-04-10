@@ -4,6 +4,7 @@ import GUI.CustomColor;
 import GUI.RoundButton;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
+import game.tic_tac_toe.TicTacToePiece;
 import networking.Client;
 
 import javax.swing.*;
@@ -58,6 +59,11 @@ public class ConnectFour extends GameScene {
 
     @Override
     protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void updateScene() {
 
     }
 
@@ -118,12 +124,11 @@ public class ConnectFour extends GameScene {
 
     private void pieceClick(int i, int j) {
         // TODO TEMP
-        grid[i][j].setSprite(SPRITES[i%2]);
+        //grid[i][j].setSprite(SPRITES[i%2]);
         client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
-        // TODO temp icons
         String[] fileNames = {
                 "piece1", "piece2"
         };
@@ -134,32 +139,22 @@ public class ConnectFour extends GameScene {
         return sprites;
     }
 
-    protected void updateBoard(int[][] board) {
-        for (int i = 0; i < BOARD_HEIGHT; i++) {
-            for (int j = 0; j < BOARD_WIDTH; j++) {
-                if (board[i][j] >= 0) {
-                    grid[i][j].setSprite((SPRITES[board[i][j]]));
-                } else {
+    public void updateBoard(Piece[][] board) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (board[i][j] == null) {
                     grid[i][j].setSprite(null);
+                } else {
+                    switch (board[i][j].getSymbol()) {
+                        case ConnectFourPiece.HOLLOW_CIRCLE:
+                            grid[i][j].setSprite(SPRITES[0]);
+                            break;
+                        case ConnectFourPiece.SOLID_CIRCLE:
+                            grid[i][j].setSprite(SPRITES[1]);
+                            break;
+                    }
                 }
             }
         }
-    }
-
-    protected int[][] boardConvert(Piece[][] board) {
-        int[][] intBoard = new int[BOARD_HEIGHT][BOARD_WIDTH];
-        for (Piece[] i : board) {
-            for (Piece j : i) {
-                switch (j.getSymbol()) {
-                    case ConnectFourPiece.HOLLOW_CIRCLE:
-                        intBoard[j.getRow()][j.getCol()] = 0;
-                        break;
-                    case ConnectFourPiece.SOLID_CIRCLE:
-                        intBoard[j.getRow()][j.getCol()] = 1;
-                        break;
-                }
-            }
-        }
-        return intBoard;
     }
 }

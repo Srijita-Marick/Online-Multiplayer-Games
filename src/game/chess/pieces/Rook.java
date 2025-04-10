@@ -3,10 +3,11 @@ import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
 public class Rook extends ChessPiece {
+    public boolean hasMoved;
     public Rook(int x, int y, long ownerID) {
         super(x, y, (ownerID == TEAM_1) ? ROOK_SOLID : ROOK_HOLLOW, ownerID);
+        this.hasMoved = false;
     }
-    public boolean hasMoved = false;
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {

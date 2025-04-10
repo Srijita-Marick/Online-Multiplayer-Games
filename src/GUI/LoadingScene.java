@@ -23,6 +23,11 @@ public class LoadingScene extends Scene {
     }
 
     @Override
+    protected void updateScene() {
+
+    }
+
+    @Override
     protected void setupListeners() {
 
     }

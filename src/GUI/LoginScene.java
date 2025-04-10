@@ -6,6 +6,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 
 public class LoginScene extends Scene {
@@ -192,6 +194,24 @@ public class LoginScene extends Scene {
 
     @Override
     protected void setupListeners() {
+        passwordField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && passwordField.isFocusOwner()) {
+                    login();
+                }
+            }
+        });
+
+        usernameField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && usernameField.isFocusOwner()) {
+                    login();
+                }
+            }
+        });
+
         createAccountButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -203,18 +223,22 @@ public class LoginScene extends Scene {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                final String uname = usernameField.getText();
-                char[] pword = passwordField.getPassword();
-                final String password = String.valueOf(pword);
-
-                if (client.userLogin(uname, password)) {
-                    getApp().initScenes();
-                    showScene(App.GAME_LIBRARY);
-                } else {
-                    JOptionPane.showMessageDialog(null, "Login Failed", null, JOptionPane.INFORMATION_MESSAGE);
-                }
+                login();
             }
         });
+    }
+
+    private void login() {
+        final String uname = usernameField.getText();
+        char[] pword = passwordField.getPassword();
+        final String password = String.valueOf(pword);
+
+        if (client.userLogin(uname, password)) {
+            getApp().initScenes();
+            showScene(App.GAME_LIBRARY);
+        } else {
+            JOptionPane.showMessageDialog(null, "Login Failed", null, JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 
     @Override
@@ -224,6 +248,11 @@ public class LoginScene extends Scene {
 
     @Override
     protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void updateScene() {
 
     }
 }

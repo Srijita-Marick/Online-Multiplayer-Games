@@ -7,10 +7,7 @@ import java.util.ArrayList;
 import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
 import networking.requestMessages.*;
-import networking.responseMessages.BooleanResponse;
-import networking.responseMessages.ExceptionResponse;
-import networking.responseMessages.MatchFoundResponse;
-import networking.responseMessages.ObjectResponse;
+import networking.responseMessages.*;
 import profile.ProfileCommunityTab;
 import profile.ProfileSettings;
 import profile.UserAuthentication;
@@ -57,6 +54,10 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    protected String getUsername() {
+        return profileDb.getPlayerUsername(clientID);
+    }
+
     /**
      * Concurrent Socket Listener
      */
@@ -68,6 +69,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
+                    System.out.println(this + " Received: " + messageFromClient);
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
@@ -227,7 +229,11 @@ public class ClientHandler implements Runnable {
      */
     public void setMatch(Match match) {
         this.match = match;
-        sendMessage(new MatchFoundResponse());
+        sendMessage(new MatchFoundResponse(match.getGameState()));
+    }
+
+    public void leaveMatch() {
+        this.match = null;
     }
 
     /**
@@ -859,10 +865,10 @@ public class ClientHandler implements Runnable {
      * @param object request/ response objects
      */
     protected void sendMessage(Object object) {
-        System.out.println(this + " Sent: " + object);
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
+            System.out.println(this + " Sent: " + object);
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);
