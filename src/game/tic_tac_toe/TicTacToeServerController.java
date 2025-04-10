@@ -5,8 +5,7 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
-import leaderboard.MatchInfo;
-import match_making.Game;
+import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -50,24 +49,26 @@ public class TicTacToeServerController extends GameServerController {
         players.removeIf(player -> player.getPlayerID() == playerID);
     }
 
-
-
     @Override
     public GameState handleInput(GameAction input) {
         if (status != GameStatus.PLAYING) {
             throw new IllegalStateException("The game is over!");
         }
         switch (input.action()) {
-            case PlacePiece action:
+            case PlacePiece action -> {
                 var player = input.playerID();
                 var row = action.row();
                 var col = action.col();
                 placePiece(player, row, col);
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid action " + input);
+            }
+            case ForfeitMatch _ -> {
+                var player = input.playerID();
+                forfeitMatch(player);
+            }
+            default -> throw new IllegalArgumentException("Invalid action " + input);
         }
         if (turnsPlayed >= 9 && status == GameStatus.PLAYING) {
+            this.timeEnd = System.currentTimeMillis();
             status = GameStatus.DRAW;
         }
         return getGameState();
@@ -100,5 +101,13 @@ public class TicTacToeServerController extends GameServerController {
             players.next();
             this.turnsPlayed++;
         }
+    }
+
+    private void forfeitMatch(Integer player) {
+        if (player.equals(players.current().getPlayerID())) {
+            players.next();
+        }
+        this.timeEnd = System.currentTimeMillis();
+        status = GameStatus.WIN;
     }
 }
