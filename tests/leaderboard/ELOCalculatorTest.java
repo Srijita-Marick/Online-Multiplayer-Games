@@ -21,7 +21,7 @@ public class ELOCalculatorTest {
     @BeforeEach
     void setUp() {
         // initialize ELOCalculator
-        eloCalculator = new ELOCalculator(Game.Chess);
+        eloCalculator = new ELOCalculator();
 
         // initialize database managers
         MatchDatabaseManager matchDB = new MatchDatabaseManager();

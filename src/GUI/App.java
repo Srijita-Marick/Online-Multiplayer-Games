@@ -29,53 +29,43 @@ public class App extends JFrame {
     /**
      * Title for the login scene.
      */
-    public static String LOGIN = "Login";
+    public static final String LOGIN = "Login";
     /**
      * Title for the create account scene.
      */
-    public static String CREATE_ACCOUNT = "Create Account";
+    public static final String CREATE_ACCOUNT = "Create Account";
     /**
      * Title for the game library scene.
      */
-    public static String GAME_LIBRARY = "Game Library";
+    public static final String GAME_LIBRARY = "Game Library";
     /**
      * Title for the leaderboard scene.
      */
-    public static String LEADERBOARD = "Leaderboard";
+    public static final String LEADERBOARD = "Leaderboard";
     /**
      * Title for the profile home scene.
      */
-    public static String PROFILE_HOME = "Profile Home";
+    public static final String PROFILE_HOME = "Profile Home";
     /**
      * Title for the profile social scene.
      */
-    public static String PROFILE_SOCIAL = "Profile Social";
+    public static final String PROFILE_SOCIAL = "Profile Social";
     /**
      * Title for the profile settings scene.
      */
-    public static String PROFILE_SETTINGS = "Profile Settings";
+    public static final String PROFILE_SETTINGS = "Profile Settings";
     /**
      *
      */
-    public static String LOADING = "Loading";
+    public static final String LOADING = "Loading";
     /**
-     * Title for the Chess scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
+     * Title for the game over scene.
      */
-    public static String CHESS = "Chess";
+    public static final String GAME_OVER = "Game Over";
     /**
-     * Title for the Tic-Tac-Toe scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
+     * Title for the victory scene.
      */
-    public static String TIC_TAC_TOE = "Tic-Tac-Toe";
-    /**
-     * Title for the Connect Four scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
-     */
-    public static String CONNECT_FOUR = "Connect Four";
+    public static final String VICTORY = "Victory";
 
     /**
      * The layout for the top level of the application.

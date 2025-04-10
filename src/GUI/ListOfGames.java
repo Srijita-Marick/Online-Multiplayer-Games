@@ -53,18 +53,20 @@ public class ListOfGames {
         }
     }
 
-    public static void getGame(App app, String gameName, Client client) {
+    public static GameScene getGame(App app, String gameName, Client client) {
         Class<? extends GameScene> gameClass = ListOfGames.gameClassesMap.get(gameName);
         if (gameClass == null) {
-            System.err.println("Game not found: " + gameName);
-            return;
+            throw new IllegalArgumentException("Game not found: " + gameName);
         }
         try {
             GameScene gameScene = gameClass.getDeclaredConstructor(Client.class).newInstance(client);
             app.add(gameScene, gameName);
-        } catch (Exception e) {
-            System.err.println("Error creating instance of " + gameName);
-            e.printStackTrace();
+            return gameScene;
+        } catch (NoSuchMethodException e) {
+            throw new IllegalArgumentException("Game scene " + gameName + " does not exist.");
+        }
+        catch (Exception e) {
+            throw new IllegalArgumentException("Game scene " + gameName + " could not be constructed.");
         }
     }
 

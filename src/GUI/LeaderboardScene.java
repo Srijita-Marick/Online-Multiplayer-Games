@@ -48,6 +48,7 @@ public class LeaderboardScene extends Scene {
     private final Font FONT = new Font("Monospaced", Font.PLAIN, 16);
 
     private Timer timer;
+    private boolean isQueued = false;
     private Leaderboard leaderboard;
 
     private String selectedGame;
@@ -257,32 +258,12 @@ public class LeaderboardScene extends Scene {
         JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
-            timer = new Timer();
-            TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-            timer.schedule(task, 0, 5000);
-//            showScene(App.LOADING);
-//            boolean foundGame = false;
-//            while (!foundGame) {
-//                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-//                if (!foundGame) {
-//                    if (
-//                            JOptionPane.showConfirmDialog(
-//                                    this,
-//                                    "Unable to find a game. Would you like to retry?",
-//                                    "OMG! (Online Multiplayer (Board) Games!)",
-//                                    JOptionPane.YES_NO_OPTION)
-//                                    != JOptionPane.YES_OPTION
-//                    ) {
-//                        break;
-//                    }
-//                }
-//            }
-//            if (foundGame) {
-//                ListOfGames.getGame(getApp(), selectedGame, client);
-//                showScene(selectedGame);
-//            } else {
-//                launchLeaderboard(selectedGame);
-//            }
+            if (!isQueued) {
+                isQueued = true;
+                timer = new Timer();
+                TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
+                timer.schedule(task, 0, 5000);
+            }
         });
 
         footerPanel.add(joinQueueButton);
@@ -290,9 +271,12 @@ public class LeaderboardScene extends Scene {
         JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
-            timer.cancel();
-            timer.purge();
-            client.leaveQueue(Game.valueOf(selectedGame));
+            if (isQueued) {
+                isQueued = false;
+                timer.cancel();
+                timer.purge();
+                client.leaveQueue(Game.valueOf(selectedGame));
+            }
         });
 
         footerPanel.add(leaveQueueButton);
@@ -418,39 +402,13 @@ public class LeaderboardScene extends Scene {
 
     @Override
     protected void setupListeners() {
-
-//        startGameButton.addActionListener(e -> {
-//            showScene(App.LOADING);
-//            boolean foundGame = false;
-//            while (!foundGame) {
-//                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-//                if (!foundGame) {
-//                    if (
-//                            JOptionPane.showConfirmDialog(
-//                            this,
-//                            "Unable to find a game. Would you like to retry?",
-//                            "OMG! (Online Multiplayer (Board) Games!)",
-//                            JOptionPane.YES_NO_OPTION)
-//                            != JOptionPane.YES_OPTION
-//                    ) {
-//                        break;
-//                    }
-//                }
-//            }
-//            if (foundGame) {
-//                ListOfGames.getGame(getApp(), selectedGame, client);
-//                showScene(selectedGame);
-//            } else {
-//                launchLeaderboard(selectedGame);
-//            }
-//        });
-
         client.addServerEventListener(new ServerEventListener() {
             @Override
             public void matchFound(MatchFoundEvent e) {
                 timer.cancel();
                 timer.purge();
-                ListOfGames.getGame(getApp(), selectedGame, client);
+                var scene = ListOfGames.getGame(getApp(), selectedGame, client);
+                scene.updateBoard(e.getGameState().board());
                 showScene(selectedGame);
             }
         });
