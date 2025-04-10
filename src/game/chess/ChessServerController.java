@@ -5,6 +5,8 @@ import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
 import game.chess.pieces.*;
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.*;
 
 
@@ -23,6 +25,12 @@ public class ChessServerController extends GameServerController {
         super(new ChessModel(), MAX_PLAYERS);
         ChessModel chessModel = (ChessModel) this.model;
         chessModel.initializePieces();
+    }
+    public ChessServerController(int[] arrayOfPlayers ){
+        super(new ChessModel(), MAX_PLAYERS);
+        for (int arrayOfPlayer : arrayOfPlayers) {
+            addPlayer( arrayOfPlayer );
+        }
     }
     // Only for Testing!
     public ChessServerController(ChessModel chessModel) {
@@ -84,7 +92,7 @@ private int findOtherPlayerIndex(){
                 numOfMovesMade = moveList.size();
             }
             if(players.current().getWantToDraw() &&  players.get( index ).getWantToDraw()){
-
+                this.timeEnd = System.currentTimeMillis();
                 status = GameStatus.DRAW;
                 return getGameState();
             }
@@ -98,6 +106,7 @@ private int findOtherPlayerIndex(){
                     chessModel.promotePawn(pawn.getRow(), pawn.getCol(), ((PromotePawn) input.action()).promotion()); //perform pawn promotion
                     //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
                     players.next(); // Proceed to the next player after promotion
+                    this.turnsPlayed ++;
                 }
             }
             // Block all other move-related actions while a pawn is awaiting promotion
@@ -121,6 +130,7 @@ private int findOtherPlayerIndex(){
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
                                 players.next();
+                                this.turnsPlayed ++;
                             }
                             //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
@@ -129,17 +139,25 @@ private int findOtherPlayerIndex(){
                             System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }
                     }
-                    else if (input.action() instanceof ForfeitMatch) {
-                        players.next();
-                        status = GameStatus.WIN;
-                    }
                 }
                 else {
+                    this.timeEnd = System.currentTimeMillis();
                     status = GameStatus.DRAW;
                 }
             }
             else{
                 players.next();
+                timeEnd = System.currentTimeMillis();
+                status = GameStatus.WIN;
+            }
+        }
+        if (input.action() instanceof ForfeitMatch) {
+            if(input.playerID() == players.current().getPlayerID()){
+                players.next();
+                this.timeEnd = System.currentTimeMillis();
+                status = GameStatus.WIN;
+            }else{
+                this.timeEnd = System.currentTimeMillis();
                 status = GameStatus.WIN;
             }
         }
