@@ -4,6 +4,9 @@ import game.Piece;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.BlockUser;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
