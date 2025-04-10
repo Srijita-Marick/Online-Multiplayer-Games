@@ -156,8 +156,8 @@ public class MatchMaker {
     private GameServerController getGameController(int[] playerIDs, Game game) {
         GameServerController controller;
         switch (game) {
-            case Chess -> controller = new ChessServerController();
-            case ConnectFour -> controller = new ConnectFourServerController();
+            case Chess -> controller = new ChessServerController(playerIDs);
+            case ConnectFour -> controller = new ConnectFourServerController(playerIDs);
             case TicTacToe -> controller = new TicTacToeServerController(playerIDs);
             default -> {
                 return null;
