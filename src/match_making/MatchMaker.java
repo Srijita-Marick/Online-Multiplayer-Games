@@ -66,6 +66,7 @@ public class MatchMaker {
 
         //Getting all player in queue from database
         int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+        System.out.println("Match queue: " + Arrays.toString(playersIDList));
 
         //Check if the queue is 0 and returning null and adding 1 to match making attempts
         if (playersIDList.length == 1 && playersIDList[0] == player1ID) {

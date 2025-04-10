@@ -113,7 +113,7 @@ public abstract class GameModel {
         int oldRow = piece.getRow();
         int oldCol = piece.getCol();
         if (isValidCoordinate(toRow, toCol)) {
-            System.out.println("works");
+//            System.out.println("works");
             setPieceAt(toRow, toCol, piece);
             board[oldRow][oldCol] = NO_PIECE;
             return true;
@@ -208,7 +208,7 @@ public abstract class GameModel {
     }
 
     /**
-     * Calculates the amount of consecutive pieces in a line, following the '\' pattern.
+     * Calculates the amount of consecutive pieces in a line, following the '/' pattern.
      * @param row row being checked
      * @param col column being checked
      * @param piece piece type that is being checked
@@ -217,7 +217,7 @@ public abstract class GameModel {
     public int getForwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
             if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
-                return getForwardSlashLineLength(row-1, col-1, piece, true) + 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
+                return getForwardSlashLineLength(row-1, col+1, piece, true) + 1 + getForwardSlashLineLength(row+1, col-1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -238,10 +238,10 @@ public abstract class GameModel {
         try {
             if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getForwardSlashLineLength(row+1, col-1, piece, true) + 1;
+                    return getForwardSlashLineLength(row-1, col+1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getForwardSlashLineLength(row-1, col+1, piece, false);
+                    return 1 + getForwardSlashLineLength(row+1, col-1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -251,7 +251,7 @@ public abstract class GameModel {
     }
 
     /**
-     * Calculates the amount of consecutive pieces in a line, following the '/' pattern.
+     * Calculates the amount of consecutive pieces in a line, following the '\' pattern.
      * @param row row being checked
      * @param col column being checked
      * @param piece piece type that is being checked

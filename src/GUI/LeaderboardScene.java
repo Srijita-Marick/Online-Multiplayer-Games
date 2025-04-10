@@ -105,6 +105,17 @@ public class LeaderboardScene extends Scene {
         leaderboardPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
     }
 
+    private void startTimer() {
+        timer = new Timer();
+        TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
+        timer.schedule(task, 0, 5000);
+    }
+
+    private void cancelTimer() {
+        timer.cancel();
+        timer.purge();
+    }
+
     private JPanel createHeaderPanel() {
         // Create header panel for game title and back button
         JPanel headerPanel = new JPanel(new BorderLayout(15, 0));
@@ -118,6 +129,7 @@ public class LeaderboardScene extends Scene {
         // Create pixel art styled back button
         JButton backButton = createPixelStyledButton("← Back", BUTTON_COLOR);
         backButton.addActionListener(e -> {
+            cancelTimer();
             showScene(App.GAME_LIBRARY);
         });
 
@@ -258,12 +270,9 @@ public class LeaderboardScene extends Scene {
         JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
-            if (!isQueued) {
-                isQueued = true;
-                timer = new Timer();
-                TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-                timer.schedule(task, 0, 5000);
-            }
+            if (isQueued) return;
+            isQueued = true;
+            startTimer();
         });
 
         footerPanel.add(joinQueueButton);
@@ -271,12 +280,10 @@ public class LeaderboardScene extends Scene {
         JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
-            if (isQueued) {
-                isQueued = false;
-                timer.cancel();
-                timer.purge();
-                client.leaveQueue(Game.valueOf(selectedGame));
-            }
+            if (!isQueued) return;
+            isQueued = false;
+            cancelTimer();
+            client.leaveQueue(Game.valueOf(selectedGame));
         });
 
         footerPanel.add(leaveQueueButton);
