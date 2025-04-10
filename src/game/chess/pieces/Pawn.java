@@ -73,8 +73,16 @@ public class Pawn extends ChessPiece {
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
             if (targetPiece == GameModel.NO_PIECE) {
-                ChessPiece rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
-                ChessPiece leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+                ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
+                ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
+                if(game.isValidCoordinate( startRow, startCol+1 )){
+                    rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
+
+                }
+               if(game.isValidCoordinate( startRow, startCol-1 )){
+                   leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+
+               }
                 //get the square
                 boolean isLeft = false;
                 ChessPiece sidePiece;
