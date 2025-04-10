@@ -50,8 +50,25 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void login() {
+    void loginSuccess() {
+//        String salt = PasswordManager.createSalt();
+//        Profile profile = new Profile("Test123", PasswordManager.hashPassword("Testing123@", salt), salt, "HoangDuongTest121@gmail.com",1);
+        try {
+            assertTrue(UserAuthentication.login("Test123", "Testing123@"));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
+    }
+
+    @Test
+    void loginFail() throws Exception{
+        Exception thrown = assertThrows(
+                Exception.class,
+                () -> UserAuthentication.login("Test123","Wrong")
+        );
+        assertTrue(thrown.getMessage().contains("Username or Password is incorrect"),
+                "Username or Password is incorrect");
     }
     @Test
     void loginUserNotExistTest() throws Exception {
@@ -76,7 +93,7 @@ class UserAuthenticationTest {
                 Exception.class,
                 () -> UserAuthentication.login(user, password)
         );
-        assertTrue(thrown.getMessage().contains("Account temporarily locked"),
+        assertTrue(thrown.getMessage().contains("Account temporarily locked due to too many failed attempts. Please try again later."),
                 "Account should be locked after max attempts");
     }
 

@@ -40,21 +40,20 @@ public class UserAuthentication {
         if (isAccountTimedOut(username)) {
             throw new Exception ("Account temporarily locked due to too many failed attempts. Please try again later.");
         }
+        boolean validPass;
         try {
             // Verify entered password with password/salt in database
             String databaseUserPass = profileDatabaseManager.getPlayerPass(userID);
             String databaseUserSalt = profileDatabaseManager.getPlayerSalt(userID);
-            boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
-
-            if (validPass) {
-                // Reset login attempts on successful password
-                loginAttempts.remove(username);
-                return true;
-            } else {
-                updateLoginAttempts(username);
-                throw new Exception ("Username or Password is incorrect");
-            }
+            validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
         } catch (Exception e) {
+            throw new Exception ("Cannot read player information");
+        }
+        if (validPass) {
+            // Reset login attempts on successful password
+            loginAttempts.remove(username);
+            return true;
+        } else {
             updateLoginAttempts(username);
             throw new Exception ("Username or Password is incorrect");
         }
