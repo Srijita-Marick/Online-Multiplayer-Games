@@ -34,16 +34,6 @@ public class Chess extends GameScene {
     0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_Queen | 5 = W_King
     6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_Queen | 11 = B_King
      */
-    private final int[][] START_BOARD = {
-            {7, 8, 9, 10, 11, 9, 8, 7},
-            {6, 6, 6, 6, 6, 6, 6, 6},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 2, 3, 4, 5, 3, 2, 1},
-    };
 
     public Chess(Client client) {
         super(client);
@@ -74,8 +64,6 @@ public class Chess extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        //updateBoard(START_BOARD);
-        //updateBoard(flipGrid(START_BOARD));
 
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
