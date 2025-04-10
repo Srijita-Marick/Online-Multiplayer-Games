@@ -10,7 +10,7 @@ import java.util.Random;
  */
 public class ProfileSettings {
 
-    private ProfileDatabaseManager profileDatabaseManager;
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
     private String lastVerificationCode;
 
     /**

@@ -251,6 +251,7 @@ public abstract class GameScene extends Scene {
             @Override
             public void exceptionOccurred(ServerExceptionEvent e) {
                 addMessage("<" + e.getExceptionMessage() + ">\n", Color.RED);
+                JOptionPane.showMessageDialog(null, e.getExceptionMessage(), "Error Occurred", JOptionPane.INFORMATION_MESSAGE);
             }
         });
     }

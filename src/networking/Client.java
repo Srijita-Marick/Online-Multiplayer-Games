@@ -199,6 +199,7 @@ public class Client {
                 }
                 break;
             case ExceptionResponse m:
+                System.out.println("Here we got an exception");
                 event = new ServerExceptionEvent(this, m.errorMessage());
                 for (var listener : gameEventListeners) {
                     listener.exceptionOccurred((ServerExceptionEvent) event);
@@ -247,7 +248,7 @@ public class Client {
         sendMessage(new LogIn(username, password));
         boolean success = ((BooleanResponse) getResponse()).bool();
         if (success) {
-            myID = getID();
+            myID = getMyID();
         }
         return success;
     }
@@ -328,10 +329,10 @@ public class Client {
         return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
-    public int getID() {
+    /*public int getID() {
         sendMessage(new GetID());
         return (int) ((ObjectResponse) getResponse()).data();
-    }
+    }*/
 
     public int getMyID() {
         return myID;
