@@ -54,12 +54,7 @@ public class LoginScene extends Scene {
 
 //        loginPanel.setBounds(0, 0, width, height); // Set full window size
         divLoginPanel = new JPanel(new BorderLayout());
-
-
         createDivUserInfoPanel(window, divLoginPanel);
-
-
-
 
         submitButton.addActionListener(new ActionListener() {
 
