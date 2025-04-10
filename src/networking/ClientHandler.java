@@ -426,7 +426,12 @@ public class ClientHandler implements Runnable {
     private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
-        boolean result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
+        boolean result = false;
+        try {
+            result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
+        } catch (Exception e) {
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
 //        if (!result){
 //            //Handle message when reset fail
 //        }
