@@ -13,11 +13,14 @@ import java.util.ArrayList;
  * Displays UI components for selecting an avatar.
  */
 public class AvatarSelectScene extends Scene {
-    private JPanel avatarsPanel = new JPanel();
+    public final String AVATARS_ROOT = "resources/images/avatars/";
+    public final String AVATAR_EXTENSION = ".png";
+
+    private final JPanel avatarsPanel = new JPanel();
+    private final JButton avatarButton;
+    private final ArrayList<String> avatarsNames;
     private JScrollPane avatarsScrollPane = new JScrollPane();
     private JFrame avatarSelectFrame;
-    private ArrayList<String> avatarsNames;
-    private JButton avatarButton;
 
     public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames, JButton avatarButton) {
         super(client);
@@ -65,7 +68,7 @@ public class AvatarSelectScene extends Scene {
         try {
             for (Component component : avatarsPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( "avatars/" + component.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage( AVATARS_ROOT + component.getName() + AVATAR_EXTENSION, button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
@@ -110,7 +113,7 @@ public class AvatarSelectScene extends Scene {
                 public void actionPerformed(ActionEvent e) {
                     // Assign to numbers for client
                     client.updateAvatar(finalI);
-                    avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
+                    avatarButton.setIcon(getButtonImage(AVATARS_ROOT + avatarsNames.get(client.getAvatar()) + AVATAR_EXTENSION, avatarButton.getWidth(), avatarButton.getHeight()));
                 }
             });
             i++;
