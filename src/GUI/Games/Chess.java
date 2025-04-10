@@ -37,6 +37,10 @@ public class Chess extends GameScene {
         super(client);
         nimbusLookAndFeel();
 
+        // TODO fix getID
+        //System.out.println("getID: " + client.getID());
+        //System.out.println("currentPlayer" + currentPlayer);
+
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
 
@@ -91,7 +95,8 @@ public class Chess extends GameScene {
 
         int newPiece;
 
-        if (currentPlayer == ChessPiece.TEAM_1) {
+        //if (currentPlayer == client.getID()) {
+        if (true) {
             newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 1, 5), null);
 
         } else {
@@ -194,7 +199,8 @@ public class Chess extends GameScene {
     }
 
     private void movePiece(int startI, int startJ, int endI, int endJ) {
-        if (currentPlayer == ChessPiece.TEAM_1) {
+        //if (currentPlayer == client.getID()) {
+        if (true) {
             client.movePiece(startI, startJ, endI, endJ);
         } else {
             client.movePiece(flipCoordinate(startI), flipCoordinate(startJ), flipCoordinate(endI), flipCoordinate(endJ));
@@ -215,15 +221,34 @@ public class Chess extends GameScene {
             }
             resetPieceTapped();
         } else {
-            tappedXY = new int[]{i, j};
 
-            if (grid[i][j].getSprite() != null) {
+            if (grid[i][j].getSprite() != null && isOwnPiece(i, j)) {
+                tappedXY = new int[]{i, j};
                 grid[i][j].setBackground(CustomColor.BLUE_1);
                 pieceTapped = true;
             }
         }
     }
 
+    private boolean isOwnPiece(int i, int j) {
+        //if (client.getID() == currentPlayer) {
+        if (true) {
+            // White pieces from 0 -> 5
+            for (int k = 0; k <= 5; k++) {
+                if (grid[i][j].getSprite() == SPRITES[k]) {
+                    return true;
+                }
+            }
+        } else {
+            // Black pieces from 6 -> 11
+            for (int k = 6; k <= 11; k++) {
+                if (grid[i][j].getSprite() == SPRITES[k]) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     /**
      * Resets the piece currently tapped
@@ -251,7 +276,7 @@ public class Chess extends GameScene {
     }
 
     public void updateBoard(Piece[][] board) {
-        if (currentPlayer == ChessPiece.TEAM_2) board = flipGrid(board);
+        //if (currentPlayer == client.getID()) board = flipGrid(board);
 
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
