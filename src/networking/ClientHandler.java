@@ -84,7 +84,6 @@ public class ClientHandler implements Runnable {
      * @param message Incoming Request Object
      */
     private void handleRequest(Object message) {
-        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
@@ -382,7 +381,7 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password) throws Exception {
         // Calls authentication methods for login
         boolean result = UserAuthentication.login(username, password);
         if (result) {
@@ -463,7 +462,7 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    private boolean updateBio(String newBio) {
+    private boolean updateBio(String newBio) throws Exception {
         return profileSettings.editBio(clientID, newBio);
     }
 
@@ -473,7 +472,7 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    private boolean updateEmail(String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(String newEmail, String verificationCodeProvided) throws Exception {
         return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
     }
 
@@ -484,7 +483,7 @@ public class ClientHandler implements Runnable {
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword) throws Exception {
         return UserAuthentication.forgotPassword(clientID);
     }
 
@@ -493,7 +492,7 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    private boolean updateUsername(String newUserName) {
+    private boolean updateUsername(String newUserName) throws Exception {
         return profileSettings.editUsername(clientID,newUserName);
     }
 
@@ -502,7 +501,7 @@ public class ClientHandler implements Runnable {
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    private boolean updateAvatar(int newAvatar) {
+    private boolean updateAvatar(int newAvatar) throws Exception {
         return profileSettings.editAvatar(clientID, newAvatar);
     }
 

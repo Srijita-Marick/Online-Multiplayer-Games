@@ -277,20 +277,20 @@ class ProfileSettingsTest {
     @Test
     void editAvatarValid() throws Exception {
         // Valid avatar value ("3" between 1 and 5).
-        assertTrue(ps.editAvatar(1000, "3"));
+        assertTrue(ps.editAvatar(1000, 3));
     }
 
     @Test
     void editAvatarInvalidInput() throws Exception {
         // Provide a value less than 1.
-        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, "0"));
+        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, 0));
         assertEquals("Avatar value must be between 1 and 5.", exception.getMessage());
     }
 
     @Test
     void editAvatarInvalidInputOutofBound() throws Exception {
         // Provide a value greater than 5.
-        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, "6"));
+        Exception exception = assertThrows(Exception.class, () -> ps.editAvatar(1000, 6));
         assertEquals("Avatar value must be between 1 and 5.", exception.getMessage());
     }
 

@@ -238,8 +238,6 @@ public class ProfileSettings {
         }
         int avatar;
         try {
-            // Attempt to parse the avatar string to an integer.
-            avatar = Integer.parseInt(newAvatar);
             // Convert the newAvatar string to an integer.
             avatar = newAvatar;
         } catch (NumberFormatException e) {
