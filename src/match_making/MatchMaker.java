@@ -66,6 +66,7 @@ public class MatchMaker {
 
         //Getting all player in queue from database
         int[] playersIDList = queueDB.getAllPlayersInQueue(game);
+        System.out.println("Match queue: " + Arrays.toString(playersIDList));
 
         //Check if the queue is 0 and returning null and adding 1 to match making attempts
         if (playersIDList.length == 1 && playersIDList[0] == player1ID) {
@@ -156,8 +157,8 @@ public class MatchMaker {
     private GameServerController getGameController(int[] playerIDs, Game game) {
         GameServerController controller;
         switch (game) {
-            case Chess -> controller = new ChessServerController();
-            case ConnectFour -> controller = new ConnectFourServerController();
+            case Chess -> controller = new ChessServerController(playerIDs);
+            case ConnectFour -> controller = new ConnectFourServerController(playerIDs);
             case TicTacToe -> controller = new TicTacToeServerController(playerIDs);
             default -> {
                 return null;
@@ -245,6 +246,20 @@ public class MatchMaker {
         if (!containsChallenged) {
             throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
         }
+
+        // Block check
+        int[] challengerBlocked = profileDB.getHasBlocked(challengerID);
+        int[] challengedBlocked = profileDB.getHasBlocked(challengedID);
+
+        boolean blockedEitherWay =
+                Arrays.stream(challengerBlocked).anyMatch(id -> id == challengedID) ||
+                        Arrays.stream(challengedBlocked).anyMatch(id -> id == challengerID);
+
+        if (blockedEitherWay) {
+            System.out.println("Challenge blocked: one of the players has blocked the other.");
+            return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
+        }
+
         challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
     }
 

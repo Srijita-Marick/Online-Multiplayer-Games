@@ -2,6 +2,7 @@ package game;
 
 import leaderboard.MatchInfo;
 import match_making.Game;
+import game.tic_tac_toe.TicTacToePiece;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
@@ -50,7 +51,7 @@ public abstract class GameServerController {
 
 
     /**
-     * Get a copy of the game's current board state.
+     * Get a COPY of the game's current board state. Model's should not use this.
      * @return A two-dimensional array of pieces representing the game's current state.
      */
     public Piece[][] getBoard() {

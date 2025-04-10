@@ -2,10 +2,8 @@ package GUI.Games;
 
 import GUI.CustomButton;
 import GUI.CustomColor;
-import GUI.CustomColor;
 import game.Piece;
 import game.chess.ChessPiece;
-import game.tic_tac_toe.TicTacToePiece;
 import networking.Client;
 
 import javax.swing.*;
@@ -93,15 +91,14 @@ public class Chess extends GameScene {
 
         int newPiece;
 
-        // Current Player
-        if (true) {
+        if (currentPlayer == ChessPiece.TEAM_1) {
             newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 1, 5), null);
 
         } else {
             newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 7, 12), null);
         }
 
-        // Can add piece colour if needed
+        // TODO finish
         switch (newPiece) {
             case 0:
                 System.out.println("Rook");
@@ -118,10 +115,10 @@ public class Chess extends GameScene {
         }
     }
 
-    private int[][] flipGrid(int[][] board) {
-        int [][] flippedGrid = new int[BOARD_LENGTH][BOARD_LENGTH];
-        for (int i = 0; i < BOARD_LENGTH; i++) {
-            for (int j = 0; j < BOARD_LENGTH; j++) {
+    private Piece[][] flipGrid(Piece[][] board) {
+        Piece[][] flippedGrid = new Piece[BOARD_LENGTH][BOARD_LENGTH];
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[i].length; j++) {
                 flippedGrid[flipCoordinate(i)][flipCoordinate(j)] = board[i][j];
             }
         }
@@ -166,7 +163,7 @@ public class Chess extends GameScene {
                     @Override
                     public void mouseReleased(MouseEvent e) {
                         if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
-                            getApp().getClient().movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
+                            movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
                         }
                         pieceHeld = false;
                         oldImageIcon = null;
@@ -196,6 +193,14 @@ public class Chess extends GameScene {
         }
     }
 
+    private void movePiece(int startI, int startJ, int endI, int endJ) {
+        if (currentPlayer == ChessPiece.TEAM_1) {
+            client.movePiece(startI, startJ, endI, endJ);
+        } else {
+            client.movePiece(flipCoordinate(startI), flipCoordinate(startJ), flipCoordinate(endI), flipCoordinate(endJ));
+        }
+    }
+
     /**
      * moves pieces
      * selectedXY is startXY
@@ -206,9 +211,7 @@ public class Chess extends GameScene {
     private void pieceClick(int i, int j) {
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
-                client.movePiece(tappedXY[0], tappedXY[1], i, j);
-//                grid[i][j].setSprite(grid[tappedXY[0]][tappedXY[1]].getSprite());
-//                grid[tappedXY[0]][tappedXY[1]].setSprite(null);
+                movePiece(tappedXY[0], tappedXY[1], i, j);
             }
             resetPieceTapped();
         } else {
@@ -220,6 +223,7 @@ public class Chess extends GameScene {
             }
         }
     }
+
 
     /**
      * Resets the piece currently tapped
@@ -247,6 +251,8 @@ public class Chess extends GameScene {
     }
 
     public void updateBoard(Piece[][] board) {
+        if (currentPlayer == ChessPiece.TEAM_2) board = flipGrid(board);
+
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
                 if (board[i][j] == null) {

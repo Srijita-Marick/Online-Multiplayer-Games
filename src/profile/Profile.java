@@ -18,12 +18,13 @@ public class Profile {
     private ArrayList<Integer> friendIDs;
     private ArrayList<Integer> blockerIDs;
     private ArrayList<Integer> blockedIDs;
+    private ArrayList<Integer> requestorIDs;
     private int elo;
     private int gameWins;
     private int gamesPlayed;
     private int timePlayed;
     private ArrayList<Notification> notificationCentre = new ArrayList<>();
-    private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
     private static MatchDatabaseManager matchDatabaseManager = new MatchDatabaseManager();
 
 
@@ -50,6 +51,26 @@ public class Profile {
         profileDatabaseManager.setPlayerSalt(userID, salt);
         profileDatabaseManager.setEmail(userID, email);
         profileDatabaseManager.setAvatar(userID, avatar);
+    }
+
+    Profile(int userID, String username, String bio, String password, String salt, String email, int avatar){
+        this.userID = userID;
+        this.username = username;
+        this.bio = bio;
+        this.password = password;
+        this.salt = salt;
+        this.email = email;
+        this.avatar = avatar;
+    }
+
+    Profile(String username, int userID, ArrayList<Integer> friendIDs, ArrayList<Integer> requestorIDs, ArrayList<Integer> blockedIDs, ArrayList<Integer> blockerIDs, ProfileDatabaseManager profileDatabaseManager){
+        this.username = username;
+        this.userID = userID;
+        this.friendIDs = friendIDs;
+        this.requestorIDs = requestorIDs;
+        this.blockedIDs = blockedIDs;
+        this.blockerIDs = blockerIDs;
+        this.profileDatabaseManager = profileDatabaseManager;
     }
 
     /**
@@ -122,15 +143,6 @@ public class Profile {
         profileDatabaseManager.setBio(userID, bio);
     }
 
-    public ArrayList<Integer> getFriendIDs() {
-        return friendIDs;
-    }
-
-    public void addFriendByID(int friendID) {
-        friendIDs.add(friendID);
-        profileDatabaseManager.addFriend(userID, friendID);
-    }
-
 
     public String getSalt() {
         return salt;
@@ -152,32 +164,106 @@ public class Profile {
 
     public void addFriend(int friendID){
         friendIDs.add(friendID);
-        profileDatabaseManager.addFriend(userID,friendID);
     }
 
     public void removeFriend(int friendID){
-        friendIDs.remove(friendID);
-        profileDatabaseManager.removeFriend(userID,friendID);
+        for (int i = 0; i<friendIDs.size(); i++){
+            if (friendIDs.get(i)==friendID){
+                friendIDs.remove(i);
+                profileDatabaseManager.removeFriend(userID,friendID);
+            }
+        }
     }
 
     public void addBlocker(int blockerID){
         blockerIDs.add(blockerID);
-        profileDatabaseManager.addBlockedBy(userID,blockerID);
     }
 
     public void removeBlocker(int blockerID){
-        blockerIDs.remove(blockerID);
-        profileDatabaseManager.removeBlockedBy(userID,blockerID);
+        for (int i = 0; i<blockerIDs.size(); i++){
+            if (blockerIDs.get(i)==blockerID){
+                blockerIDs.remove(i);
+                profileDatabaseManager.removeBlockedBy(userID,blockerID);
+            }
+        }
     }
 
     public void addBlocked(int blockedID){
         blockedIDs.add(blockedID);
-        profileDatabaseManager.addHasBlocked(userID,blockedID);
     }
 
     public void removeBlocked(int blockedID){
-        blockedIDs.remove(blockedID);
-        profileDatabaseManager.removeHasBlocked(userID,blockedID);
+        for (int i = 0; i<blockedIDs.size(); i++){
+            if (blockedIDs.get(i)==blockedID){
+                blockedIDs.remove(i);
+//                profileDatabaseManager.removeHasBlocked(userID,blockedID);
+            }
+        }
+    }
+
+    public void addFriendRequest(int senderID){
+        requestorIDs.add(senderID);
+    }
+
+    public void removeFriendRequest(int senderID){
+        for (int i = 0; i<requestorIDs.size(); i++){
+            if (requestorIDs.get(i)==senderID){
+                requestorIDs.remove(i);
+            }
+        }
+    }
+
+    public int[] getBlockerIDs(){
+        if (blockerIDs.isEmpty()){
+            return new int[]{};
+        }
+
+        int[] result = new int[blockerIDs.size()];
+        int i=0;
+        for (int blockerID : blockerIDs){
+            result[i]=blockerID;
+            i++;
+        }
+        return result;
+    }
+
+    public  int[] getBlockedIDs(){
+        if (blockedIDs.isEmpty()){
+            return new int[]{};
+        }
+        int[] result = new int[blockedIDs.size()];
+        int i=0;
+        for (int blockedID : blockedIDs){
+            result[i]=blockedID;
+            i++;
+        }
+        return result;
+    }
+
+    public int[] getFriendIDs(){
+        if (friendIDs.isEmpty()){
+            return new int[]{};
+        }
+        int[] result = new int[friendIDs.size()];
+        int i=0;
+        for (int friendID : friendIDs){
+            result[i]=friendID;
+            i++;
+        }
+        return result;
+    }
+
+    public int[] getFriendRequests(){
+        if (requestorIDs.isEmpty()){
+            return new int[]{};
+        }
+        int[] result = new int[requestorIDs.size()];
+        int i=0;
+        for (int requestorID : requestorIDs){
+            result[i]=requestorID;
+            i++;
+        }
+        return result;
     }
 
 }

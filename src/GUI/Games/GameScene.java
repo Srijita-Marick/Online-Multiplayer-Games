@@ -43,6 +43,7 @@ public abstract class GameScene extends Scene {
     private LookAndFeel defaultLAF;
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
+    protected int currentPlayer;
 
     GameScene (Client client) {
         super(client);
@@ -227,11 +228,12 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
+                currentPlayer = e.getGameState().players().current().getOwnerID();
                 updateBoard(e.getGameState().board());
                 var status = e.getGameState().status();
                 if (status == GameStatus.WIN) {
                     var winner = e.getWinner();
-                    if (Objects.equals(winner, client.getUsername())) {
+                    if (winner.equals(client.getUsername())) {
                         getApp().add(new GameOverScene(client, true), App.VICTORY);
                         showScene(App.VICTORY);
                     }

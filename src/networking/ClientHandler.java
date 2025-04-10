@@ -69,7 +69,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
-                    System.out.println(this + " Received: " + messageFromClient);
+                    System.out.println("RECEIVED MESSAGE:\nTO " + this + " FROM " + socket + ":\n" + messageFromClient + "\n");
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
@@ -88,7 +88,6 @@ public class ClientHandler implements Runnable {
      * @param message Incoming Request Object
      */
     private void handleRequest(Object message) {
-        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
@@ -390,16 +389,23 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    private boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password){
         // Calls authentication methods for login
-        boolean result = UserAuthentication.login(username, password);
-        if (result) {
-            this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
-            manager.registerLoggedInUser(clientID, this);
-            loggedIn = true;
-            return true;
+        //TODO: Need to be able to get player ID from username and password
+        try {
+            boolean result = UserAuthentication.login(username, password);
+            if (result) {
+                clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
+                manager.registerLoggedInUser(clientID, this);
+                loggedIn = true;
+                return true;
+            }else {
+                return false;
+            }
+            //handle fail login message
+        }catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        //handle fail login message
         return false;
     }
 
@@ -430,7 +436,12 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        return UserAuthentication.verifySignup(code, username, password,email);
+        if (UserAuthentication.verify2FA(username, code)){
+            boolean result = UserAuthentication.verifySignup(code, username, password,email);
+            return result;
+        }
+        //handle fail verify code message
+        return false;
     }
 
     /**
@@ -443,15 +454,16 @@ public class ClientHandler implements Runnable {
     private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
         // TODO: Verify the user's code
         // TODO: change password here
-        if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
-            try {
-                String currentPassword = profileDb.getPlayerPass(clientID);
-                return profileSettings.changePassword(clientID, currentPassword, newPassword, retypeNewPassword);
-            } catch (Exception e) {
-                sendMessage(new ExceptionResponse(e.getMessage()));
-            }
+        boolean result = false;
+        try {
+            result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
+        } catch (Exception e) {
+            sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        return false;
+//        if (!result){
+//            //Handle message when reset fail
+//        }
+        return result;
     }
 
     /**
@@ -471,7 +483,7 @@ public class ClientHandler implements Runnable {
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    private boolean updateBio(String newBio) {
+    private boolean updateBio(String newBio) throws Exception {
         return profileSettings.editBio(clientID, newBio);
     }
 
@@ -481,18 +493,18 @@ public class ClientHandler implements Runnable {
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    private boolean updateEmail(String newEmail, String verificationCodeProvided){
+    private boolean updateEmail(String newEmail, String verificationCodeProvided) throws Exception {
         return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
     }
 
     /**
-     * Update the password user's
+     * Send verify code to user's email to process changing password
      * @param currentPassword The current password of the user
      * @param newPassword The new password the user
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
+    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword) throws Exception {
         return UserAuthentication.forgotPassword(clientID);
     }
 
@@ -501,16 +513,16 @@ public class ClientHandler implements Runnable {
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    private boolean updateUsername(String newUserName) {
+    private boolean updateUsername(String newUserName) throws Exception {
         return profileSettings.editUsername(clientID,newUserName);
     }
 
     /**
      * Updating the user's Avatar
      * @param newAvatar The new Avatar of the user
-     * @return True when avatar has been successfully changed in user profile settign
+     * @return True when avatar has been successfully changed in user profile setting
      */
-    private boolean updateAvatar(int newAvatar) {
+    private boolean updateAvatar(int newAvatar) throws Exception {
         return profileSettings.editAvatar(clientID, newAvatar);
     }
 
@@ -523,7 +535,7 @@ public class ClientHandler implements Runnable {
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
-            System.out.println(this + " Sent: " + object);
+            System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + socket + ":\n" + object + "\n");
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);
