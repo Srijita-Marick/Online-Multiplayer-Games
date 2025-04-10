@@ -123,8 +123,6 @@ public class ConnectFour extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        // TODO TEMP
-        //grid[i][j].setSprite(SPRITES[i%2]);
         client.placePiece(i, j);
     }
 

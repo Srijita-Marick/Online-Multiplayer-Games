@@ -28,5 +28,6 @@ public class RoundButton extends JButton {
 
     public void setSprite(ImageIcon sprite) {
         this.sprite = sprite;
+        repaint();
     }
 }
