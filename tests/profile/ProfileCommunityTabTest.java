@@ -55,6 +55,7 @@ class ProfileCommunityTabTest {
 
             @Override
             public int removeFriend(int playerID, int friendID) {
+                getProfileByID(playerID).removeFriend(friendID);
                 return 1;
             }
 
@@ -314,11 +315,20 @@ class ProfileCommunityTabTest {
      */
     @Test
     void removeFriend3() {
+        // make sure the method returns true when successful
         assertTrue(profileCommunityTab.removeFriend(1, 2));
+
+        // check that player 2 is removed from 1's friend list
         HashMap<String, Integer> expected = new HashMap<>();
         expected.put("TideSurfer", 3);
         assertEquals(expected, profileCommunityTab.viewFriendsList(1));
+
+        // now check that player 1 is also removed from 2's friend list
+        expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewFriendsList(2));
     }
+
+
 
     /**
      * This tests the case when the user tries to remove a friend with an invalid id

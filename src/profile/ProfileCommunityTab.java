@@ -15,7 +15,7 @@ import java.util.HashMap;
 public class ProfileCommunityTab {
 
     private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
-    private boolean testing = false;
+    private boolean testing = false; // this will only be used in testing. when true, it bypasses certain checks so we can test every scenario
 
 
     public ProfileCommunityTab(){
@@ -69,7 +69,6 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
-        System.out.println("That won't work");
         return false;
     }
 
@@ -98,9 +97,9 @@ public class ProfileCommunityTab {
 
     public boolean removeFriend(int userID, int friendID){
         if (usersValid(userID,friendID) && isOnList(profileDatabaseManager.getFriendList(userID),friendID)){
-            profileDatabaseManager.removeFriend(userID, friendID);
-            profileDatabaseManager.removeFriend(friendID,userID);
-            return true;
+            int success1 = profileDatabaseManager.removeFriend(userID, friendID);
+            int success2 = profileDatabaseManager.removeFriend(friendID,userID);
+            return (success1+success2)==2;
         }
         return false;
     }
@@ -160,9 +159,9 @@ public class ProfileCommunityTab {
 
     public boolean unBlockUser(int userID, int blockedID){
         if (usersValid(userID,blockedID) && isOnList(profileDatabaseManager.getHasBlocked(userID),blockedID)){
-            profileDatabaseManager.removeHasBlocked(userID,blockedID);
-            profileDatabaseManager.removeBlockedBy(blockedID,userID);
-            return true;
+            int hasBlockedSuccess = profileDatabaseManager.removeHasBlocked(userID,blockedID);
+            int blockedBySuccess = profileDatabaseManager.removeBlockedBy(blockedID,userID);
+            return (hasBlockedSuccess+blockedBySuccess)==2;
         }
         return false;
     }
