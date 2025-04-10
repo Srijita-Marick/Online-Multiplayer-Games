@@ -1,5 +1,16 @@
 package game.tic_tac_toe;
 
+import game.GameStatus;
+import game.Piece;
+import game.connect_four.ConnectFourModel;
+import game.connect_four.ConnectFourServerController;
+import game.connect_four.pieces.BlueCircle;
+import game.connect_four.pieces.RedCircle;
+import game.tic_tac_toe.pieces.O;
+import game.tic_tac_toe.pieces.X;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -64,11 +75,67 @@ class TicTacToeServerControllerTest {
     }
 
 
+    /**
+     * Tests that a player is removed successfully
+     */
     @Test
     void removePlayer() {
+        // add player 5
+        controller.addPlayer(5);
+        // remove player 5
+        controller.removePlayer(5);
+        // now check to make sure that player 5 is gone
+        assertEquals(controller.getPlayerIDs(), new ArrayList<>());
     }
 
     @Test
-    void handleInput() {
+    void handleInput1() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+        PlacePiece p = new PlacePiece(2,2);
+        GameAction a = new GameAction(p, 1);
+        GameState g = controller.handleInput(a);
+        assertEquals(g.status(), GameStatus.PLAYING);
+    }
+
+    /**
+     * Test that you cannot play when not your turn
+     */
+    @Test
+    void handleInput2() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+        PlacePiece p = new PlacePiece(1,1);
+        GameAction a = new GameAction(p, 2);
+
+        // make sure an exception is thrown when not your turn
+        Exception exception = assertThrows(IllegalStateException.class, () -> controller.handleInput(a));
+
+        // double check that the error message is correct
+        String expectedMessage = "It is not your turn!";
+        assertEquals(exception.getMessage(),expectedMessage);
+    }
+
+    @Test
+    void handleInputMoveDraw() {
+        /*TicTacToeModel model = new TicTacToeModel();
+        X x = new X();
+        O o = new O();
+
+        model.setPieceAt(0,0,x);
+        model.setPieceAt(0,1,x);
+        model.setPieceAt(0,2,o);
+        model.setPieceAt(1,0,x);
+        model.setPieceAt(1,1,x);
+        model.setPieceAt(1,2,o);
+        model.setPieceAt(2,0,o);
+        model.setPieceAt(2,1,o);
+        model.setPieceAt(2,2,x);
+
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        Piece[][] board = model.getBoard();
+        PlacePiece p = new PlacePiece(2,2);
+        GameAction a = new GameAction(p, 1);
+        GameState g = controller.handleInput(a);
+        assertEquals(g.status(), GameStatus.DRAW);*/
     }
 }
