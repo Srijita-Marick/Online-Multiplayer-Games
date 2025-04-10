@@ -347,6 +347,7 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewFriendsList3() {
+        profileCommunityTab = new ProfileCommunityTab();    // we don't want a testing ProfileCommunityTab
         HashMap<String, Integer> actual = profileCommunityTab.viewFriendsList(1234);
         assertEquals(new HashMap<String, Integer>(), actual);
     }
@@ -439,7 +440,17 @@ class ProfileCommunityTabTest {
      */
     @Test
     void viewBlockedList3(){
+        profileCommunityTab = new ProfileCommunityTab();    // we don't want a testing ProfileCommunityTab
         HashMap<String, Integer> expected = new HashMap<>();
         assertEquals(expected, profileCommunityTab.viewBlockedList(1234));
+    }
+
+    /**
+     * This tests the case where you try to view the blocked list of someone who doesn't have any blockees
+     */
+    @Test
+    void viewBlockedList4(){
+        HashMap<String, Integer> expected = new HashMap<>();
+        assertEquals(expected, profileCommunityTab.viewBlockedList(3));
     }
 }

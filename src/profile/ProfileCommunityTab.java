@@ -120,7 +120,7 @@ public class ProfileCommunityTab {
             }
             return friendList;
         }
-        return null;
+        return new HashMap<String,Integer>();
     }
 
     /**
@@ -174,7 +174,7 @@ public class ProfileCommunityTab {
             }
             return blockedList;
         }
-        return null;
+        return new HashMap<String,Integer>();
     }
     /**
      * Checks if a user is on a specific list of user ids
