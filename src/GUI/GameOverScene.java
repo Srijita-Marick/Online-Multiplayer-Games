@@ -12,6 +12,9 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameOverScene extends Scene{
+    private static final String VICTORY_BG;
+    private static final String WINNER_BG;
+
     private JPanel gameEndBackground = new JPanel();
     private JPanel gameOverPanel = new JPanel();
     //private ImageIcon victoryBG;
@@ -47,6 +50,14 @@ public class GameOverScene extends Scene{
 
         gameOverPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         gameOverPanel.add(continueButton);
+
+        gameEndBackground.setLayout(new GridLayout(1, 1));
+        ImageIcon background;
+        if (victory) {
+            background = new ImageIcon();
+        } else {
+            background = new ImageIcon();
+        }
 
         add(gameEndBackground, BorderLayout.CENTER);
         add(gameOverPanel, BorderLayout.SOUTH);

@@ -1,4 +1,4 @@
-![Banner](resources/OMG-banner.png)
+![Banner](resources/images/OMG-banner.png)
 
 # Objective
 OMG (Online Multiplayer board Game platform) is a multiplayer gaming platform inspired by Steam, made specifically 
