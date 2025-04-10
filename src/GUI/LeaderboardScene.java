@@ -258,10 +258,12 @@ public class LeaderboardScene extends Scene {
         JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
-            if (isQueued) return;
-            timer = new Timer();
-            TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-            timer.schedule(task, 0, 5000);
+            if (!isQueued) {
+                isQueued = true;
+                timer = new Timer();
+                TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
+                timer.schedule(task, 0, 5000);
+            }
         });
 
         footerPanel.add(joinQueueButton);
@@ -269,9 +271,12 @@ public class LeaderboardScene extends Scene {
         JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
-            timer.cancel();
-            timer.purge();
-            client.leaveQueue(Game.valueOf(selectedGame));
+            if (isQueued) {
+                isQueued = false;
+                timer.cancel();
+                timer.purge();
+                client.leaveQueue(Game.valueOf(selectedGame));
+            }
         });
 
         footerPanel.add(leaveQueueButton);
