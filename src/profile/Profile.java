@@ -164,7 +164,6 @@ public class Profile {
 
     public void addFriend(int friendID){
         friendIDs.add(friendID);
-        profileDatabaseManager.addFriend(userID,friendID);
     }
 
     public void removeFriend(int friendID){
@@ -178,7 +177,6 @@ public class Profile {
 
     public void addBlocker(int blockerID){
         blockerIDs.add(blockerID);
-        profileDatabaseManager.addBlockedBy(userID,blockerID);
     }
 
     public void removeBlocker(int blockerID){
@@ -192,14 +190,13 @@ public class Profile {
 
     public void addBlocked(int blockedID){
         blockedIDs.add(blockedID);
-        profileDatabaseManager.addHasBlocked(userID,blockedID);
     }
 
     public void removeBlocked(int blockedID){
         for (int i = 0; i<blockedIDs.size(); i++){
             if (blockedIDs.get(i)==blockedID){
                 blockedIDs.remove(i);
-                profileDatabaseManager.removeHasBlocked(userID,blockedID);
+//                profileDatabaseManager.removeHasBlocked(userID,blockedID);
             }
         }
     }

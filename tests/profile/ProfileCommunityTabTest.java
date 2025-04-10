@@ -55,7 +55,6 @@ class ProfileCommunityTabTest {
 
             @Override
             public int removeFriend(int playerID, int friendID) {
-                getProfileByID(playerID).removeFriend(friendID);
                 return 11;
             }
 
@@ -147,8 +146,8 @@ class ProfileCommunityTabTest {
         OceanWhisperer2 = new Profile("OceanWhisperer",2,new ArrayList<Integer>(List.of(1)),new ArrayList<Integer>(List.of(5)), new ArrayList<Integer>(List.of(3)),  new ArrayList<Integer>(List.of(4)),db);
         TideSurfer3 = new Profile("TideSurfer",3,new ArrayList<Integer>(Arrays.asList(1,4,5)),new ArrayList<Integer>(), new ArrayList<Integer>(),  new ArrayList<Integer>(List.of(2)),db);
         DeepBlueWave4 = new Profile("DeepBlueWave",4,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(), new ArrayList<Integer>(List.of(2)),  new ArrayList<Integer>(List.of(1)),db);
-        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,2,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
-        PenguinDude6 = new Profile("WiseGirl",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+        SeaweedBrain5 = new Profile("SeaweedBrain",5,new ArrayList<Integer>(List.of(3)),new ArrayList<Integer>(Arrays.asList(1,4)), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
+        PenguinDude6 = new Profile("PenguinDude",6,new ArrayList<Integer>(),new ArrayList<Integer>(), new ArrayList<Integer>(), new ArrayList<Integer>(),db);
     }
 
     private Profile getProfileByID(int id){
@@ -213,19 +212,85 @@ class ProfileCommunityTabTest {
      */
     @Test
     void sendFriendRequest3() {
-        // TODO fix this one lol, doesn't work yet
         assertFalse(profileCommunityTab.sendFriendRequest(4,1));    // make sure method returns false if unsuccessful
         int[] expected = new int[]{};    // player 1 should not have any new requests
         assertArrayEquals(db.getFriendsRequests(1),expected);   // the list of requests should be unchanged
     }
-
-
+    /**
+     * This tests the case where a friend request is sent unsuccessfully because it has already been requests
+     */
     @Test
-    void acceptFriendRequest() {
+    void sendFriendRequest4() {
+        assertFalse(profileCommunityTab.sendFriendRequest(5,2));    // make sure method returns false if unsuccessful
+        int[] expected = new int[]{5};    // player 5 has already sent a request
+        assertArrayEquals(db.getFriendsRequests(2),expected);   // the list of requests should be unchanged
     }
 
+    /**
+     * This tests the case where a friend request is unsuccessful because someone tries to friend themself
+     */
     @Test
-    void declineFriendRequest() {
+    void sendFriendRequest5() {
+        assertFalse(profileCommunityTab.sendFriendRequest(1,1)); // make sure method returns false if unsuccessful
+    }
+
+
+    /**
+     * Tests that a friend request can be accepted successfully
+     * Makes sure that the method returns true, the request is dismissed, and each player is added to the other's friends
+     */
+    @Test
+    void acceptFriendRequest1() {
+        assertTrue(profileCommunityTab.acceptFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1,5};  // Player 2's friends
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3,2};  // Player 5's friends
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests that a friend request cannot be accepted if there is not already a request existing
+     */
+    @Test
+    void acceptFriendRequest2() {
+        assertFalse(profileCommunityTab.acceptFriendRequest(5,2));
+
+        int[] expected = new int[]{1};  // Player 2's friends (no player 5)
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends (no player 2)
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests a successful declination of a friend request
+     * Ensures that the method returns true, the request is dismissed, and the two players have not been added as friends
+     */
+    @Test
+    void declineFriendRequest1() {
+        assertTrue(profileCommunityTab.declineFriendRequest(2,5));
+
+        int[] expected = new int[]{};   // there should now be no friend requests
+        assertArrayEquals(expected, db.getFriendsRequests(2));
+
+        expected = new int[]{1};  // Player 2's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(2));
+
+        expected = new int[]{3};  // Player 5's friends should be unchanged
+        assertArrayEquals(expected,db.getFriendList(5));
+    }
+
+    /**
+     * Tests an unsuccessful declination of a friend request because there was no request to be declined
+     */
+    @Test
+    void declineFriendRequest2() {
+        assertFalse(profileCommunityTab.declineFriendRequest(5, 2));
     }
 
     /**
