@@ -9,9 +9,19 @@ Chess, Connect 4, and Tic-Tac-Toe.
 
 # How to Run
 - Step 1: Prerequisites
-  - Java
+  - Java JDK 23.0.1
   - IntelliJ
   - javamail
+    - In intelli:
+      1. Go to "Project Structure"
+      1. Under "Project Settings"
+      1. To add the library use the "+" button
+      1. Enter `com.sun.mail.:javax.mail:1.6.2` in the text box and press "Ok"
+  - Junit
+    1. Go to "Project Structure"
+    1. Under "Project Settings"
+    1. To add the library use the "+" button
+    1. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
 - Step 2: Installation
   - Download the code
 - Step 3: Run Main.java
