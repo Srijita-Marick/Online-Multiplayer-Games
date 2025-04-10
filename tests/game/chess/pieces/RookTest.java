@@ -1,5 +1,11 @@
 package game.chess.pieces;
 
+import game.chess.ChessModel;
+import game.chess.ChessPiece;
+import game.chess.ChessServerController;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
+import networking.requestMessages.MovePiece;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -7,6 +13,92 @@ import static org.junit.jupiter.api.Assertions.*;
 class RookTest {
 
     @Test
-    void isValid() {
+    void isValidWhiteHorizontal() {
+        //Tests that the rook can move sideways (white)
+        ChessModel model = new ChessModel();
+        King wking = new King(7,4, ChessPiece.TEAM_1);
+        Rook wRook = new Rook( 5,0,ChessPiece.TEAM_1 );
+        King bking = new King(0,4,ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, wking);
+        model.setPieceAt( 0,4, bking);
+        model.setPieceAt( 6,7, wRook);
+        model.setPieceAt( 1,1, bpawn );
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[10] = wRook;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[10] = bpawn;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+        MovePiece m = new MovePiece(6,7,6,0);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controllerCopy.handleInput( action );
+        System.out.println(g.status());
+        assertEquals( 0, wRook.getCol() );
+        assertEquals( 6, wRook.getRow() );
     }
+
+    @Test
+    void isValidWhiteVertical() {
+        //Tests that the rook can move upwards
+        ChessModel model = new ChessModel();
+        King wking = new King(7,4, ChessPiece.TEAM_1);
+        Rook wRook = new Rook( 5,0,ChessPiece.TEAM_1 );
+        King bking = new King(0,4,ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, wking);
+        model.setPieceAt( 0,4, bking);
+        model.setPieceAt( 6,7, wRook);
+        model.setPieceAt( 1,1, bpawn );
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[10] = wRook;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[10] = bpawn;
+        // model.PieceArray[10] = p;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+        //ystem.out.println(wRook.isValid( 5,0,6,0,model ));
+        //model.movePiece(6,0,wRook );
+        MovePiece m = new MovePiece(6,7,0,7);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controllerCopy.handleInput( action );
+        System.out.println(g.status());
+        assertEquals( 7, wRook.getCol() );
+        assertEquals( 0, wRook.getRow() );
+    }
+
+    @Test
+    void isValidWhiteFail() {
+        ChessModel model = new ChessModel();
+        King wking = new King(7,4, ChessPiece.TEAM_1);
+        Rook wRook = new Rook( 6,6,ChessPiece.TEAM_1 );
+        King bking = new King(0,4,ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, wking);
+        model.setPieceAt( 0,4, bking);
+        model.setPieceAt( 6,6, wRook);
+        model.setPieceAt( 1,1, bpawn );
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[10] = wRook;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[10] = bpawn;
+        // model.PieceArray[10] = p;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+        System.out.println(model.movePiece(5,5,wRook ));
+        //
+       // MovePiece m = new MovePiece(6,6,5,5);
+       // GameAction action = new GameAction( m, 1 );
+       // GameState g = controllerCopy.handleInput( action );
+       // System.out.println(g.status());
+        assertEquals( 6, wRook.getCol() );
+        assertEquals( 6, wRook.getRow() );
+    }
+
 }
