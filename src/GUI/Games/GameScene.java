@@ -233,7 +233,7 @@ public abstract class GameScene extends Scene {
                 var status = e.getGameState().status();
                 if (status == GameStatus.WIN) {
                     var winner = e.getWinner();
-                    if (Objects.equals(winner, client.getUsername())) {
+                    if (winner.equals(client.getUsername())) {
                         getApp().add(new GameOverScene(client, true), App.VICTORY);
                         showScene(App.VICTORY);
                     }

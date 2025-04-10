@@ -112,6 +112,7 @@ public class LeaderboardScene extends Scene {
     }
 
     private void cancelTimer() {
+        if (timer == null) return;
         timer.cancel();
         timer.purge();
     }
