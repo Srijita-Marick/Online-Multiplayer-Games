@@ -224,9 +224,9 @@ public abstract class GameScene extends Scene {
             @Override
             public void gameStateChanged(GameStateEvent e) {
                 // TODO need an update at the start of a game
-                System.out.println("Before:" + e.getGameState());
+                //System.out.println("Before:" + e.getGameState());
                 updateBoard(e.getGameState().board());
-                System.out.println("After: " + e.getGameState());
+                //System.out.println("After: " + e.getGameState());
             }
 
             @Override
