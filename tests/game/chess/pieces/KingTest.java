@@ -187,6 +187,8 @@ class KingTest {
         GameState b = controllerCopy.handleInput( action );
         System.out.println(Arrays.deepToString(b.board()));
 
+        assertEquals( 3, wking.getCol() );
+        assertEquals( 6, wking.getRow() );
         assertEquals( 4, bking.getCol() );
         assertEquals( 1, bking.getRow() );
     }
