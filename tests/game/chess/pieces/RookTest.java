@@ -12,6 +12,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RookTest {
 
+    /*
+   Valid Movement Testing
+    */
     @Test
     void isValidWhiteHorizontalLeft() {
         //Tests that the rook can move sideways (white)
@@ -330,6 +333,7 @@ class RookTest {
         assertEquals( 6, bRook.getCol() );
         assertEquals( 6, bRook.getRow() );
     }
+
 
 
 }
