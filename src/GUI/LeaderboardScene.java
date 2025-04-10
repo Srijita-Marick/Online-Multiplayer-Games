@@ -262,29 +262,6 @@ public class LeaderboardScene extends Scene {
             timer = new Timer();
             TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
             timer.schedule(task, 0, 5000);
-//            showScene(App.LOADING);
-//            boolean foundGame = false;
-//            while (!foundGame) {
-//                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-//                if (!foundGame) {
-//                    if (
-//                            JOptionPane.showConfirmDialog(
-//                                    this,
-//                                    "Unable to find a game. Would you like to retry?",
-//                                    "OMG! (Online Multiplayer (Board) Games!)",
-//                                    JOptionPane.YES_NO_OPTION)
-//                                    != JOptionPane.YES_OPTION
-//                    ) {
-//                        break;
-//                    }
-//                }
-//            }
-//            if (foundGame) {
-//                ListOfGames.getGame(getApp(), selectedGame, client);
-//                showScene(selectedGame);
-//            } else {
-//                launchLeaderboard(selectedGame);
-//            }
         });
 
         footerPanel.add(joinQueueButton);
@@ -420,33 +397,6 @@ public class LeaderboardScene extends Scene {
 
     @Override
     protected void setupListeners() {
-
-//        startGameButton.addActionListener(e -> {
-//            showScene(App.LOADING);
-//            boolean foundGame = false;
-//            while (!foundGame) {
-//                foundGame = (client.findGame(Enum.valueOf(Game.class, selectedGame)));
-//                if (!foundGame) {
-//                    if (
-//                            JOptionPane.showConfirmDialog(
-//                            this,
-//                            "Unable to find a game. Would you like to retry?",
-//                            "OMG! (Online Multiplayer (Board) Games!)",
-//                            JOptionPane.YES_NO_OPTION)
-//                            != JOptionPane.YES_OPTION
-//                    ) {
-//                        break;
-//                    }
-//                }
-//            }
-//            if (foundGame) {
-//                ListOfGames.getGame(getApp(), selectedGame, client);
-//                showScene(selectedGame);
-//            } else {
-//                launchLeaderboard(selectedGame);
-//            }
-//        });
-
         client.addServerEventListener(new ServerEventListener() {
             @Override
             public void matchFound(MatchFoundEvent e) {

@@ -3,6 +3,7 @@ package networking;
 import game.GameServerController;
 import game.GameStatus;
 import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
 import networking.responseMessages.ChatMessageResponse;
 import networking.responseMessages.ExceptionResponse;
 import networking.responseMessages.GameStateResponse;
@@ -46,15 +47,17 @@ public class Match {
          */
         try {
             var update = gameController.handleInput(action);
-            System.out.println("From update:\n" + update);
-            GameStateResponse gsr = new GameStateResponse(update);
-            System.out.println("From gsr:\n" + gsr.gameState());
             for (var client : clients) {
-                client.sendMessage(new GameStateResponse(update));
+                client.sendMessage(new GameStateResponse(update, client.getUsername()));
             }
             var matchInfo = gameController.getMatchInfo();
             if (update.status() == GameStatus.WIN || update.status() == GameStatus.DRAW) {
+                // If the match is over, record stats and clean up
                 recordEloCallback.matchOver(update, matchInfo);
+                for (var client : clients) {
+                    client.leaveMatch();
+                }
+                clients.clear();
             }
         } catch (Exception e) {
             for (var client : clients) {
@@ -86,5 +89,9 @@ public class Match {
             ChatMessageResponse chatMessageResponse = new ChatMessageResponse(username, message);
             client.sendMessage(chatMessageResponse);
         }
+    }
+
+    protected GameState getGameState() {
+        return gameController.getGameState();
     }
 }

@@ -19,8 +19,8 @@ public class GameOverScene extends Scene{
 
     private int width = 1000;
 
-    public GameOverScene(App app) {
-        super(app.getClient());
+    public GameOverScene(Client client) {
+        super(client);
 
         victoryBG = new ImageIcon("src/GUI/images/VictoryBG.png");
         lossBG = new ImageIcon("src/GUI/images/LossBG.png");

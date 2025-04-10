@@ -158,7 +158,7 @@ public class Client {
                 }
                 break;
             case GameStateResponse m:
-                event = new GameStateEvent(this, m.gameState());
+                event = new GameStateEvent(this, m.gameState(), m.winner());
                 for (var listener : gameEventListeners) {
                     listener.gameStateChanged((GameStateEvent) event);
                 }

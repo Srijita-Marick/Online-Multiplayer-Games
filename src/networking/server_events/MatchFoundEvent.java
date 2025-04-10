@@ -14,6 +14,7 @@ public class MatchFoundEvent extends EventObject {
      */
     public MatchFoundEvent(Object source, GameState startingState) {
         super(source);
+        this.gameState = startingState;
     }
 
     public GameState getGameState() {

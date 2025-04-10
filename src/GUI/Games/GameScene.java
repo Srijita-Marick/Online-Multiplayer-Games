@@ -1,7 +1,10 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomColor;
+import GUI.GameOverScene;
 import GUI.Scene;
+import game.GameStatus;
 import game.Piece;
 import networking.Client;
 import networking.server_events.ChatMessageEvent;
@@ -18,6 +21,7 @@ import javax.swing.text.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.Objects;
 
 public abstract class GameScene extends Scene {
 
@@ -223,10 +227,23 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
-                // TODO need an update at the start of a game
-                //System.out.println("Before:" + e.getGameState());
                 updateBoard(e.getGameState().board());
-                //System.out.println("After: " + e.getGameState());
+                var status = e.getGameState().status();
+                if (status == GameStatus.WIN) {
+                    var winner = e.getWinner();
+                    if (Objects.equals(winner, client.getUsername())) {
+                        getApp().add(new GameOverScene(client), App.VICTORY);
+                        showScene(App.VICTORY);
+                    }
+                    else {
+                        getApp().add(new GameOverScene(client), App.GAME_OVER);
+                        showScene(App.GAME_OVER);
+                    }
+                }
+                else if (status == GameStatus.DRAW) {
+                    getApp().add(new GameOverScene(client), App.GAME_OVER);
+                    showScene(App.GAME_OVER);
+                }
             }
 
             @Override
