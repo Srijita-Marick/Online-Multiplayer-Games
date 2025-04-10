@@ -1,196 +1,294 @@
 package GUI;
 
+import match_making.Game;
+import networking.Client;
+
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicScrollBarUI;
+import javax.swing.border.BevelBorder;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 import java.util.ArrayList;
 
-public class PlayerSearchScene {
-    private JPanel playerSearchPanel;
-    private JPanel playersPanel;
-    private JScrollPane playersScrollPane;
-    private JTextField playerSearchArea;
+/**
+ * Displays UI components for selecting finding a player.
+ */
+public class PlayerSearchScene extends Scene {
+    private JPanel playersPanel = new JPanel();
+    private JScrollPane playersScrollPane = new JScrollPane();
+    private JTextField playerSearchField = new JTextField();
 
-    private ArrayList<JPanel> playersInfoPanels = new ArrayList<>();
+    private JFrame playerSearchFrame;
 
-    private int playerCount = 100; // Temp
+    private static ArrayList<String> players = new ArrayList<>(); // TODO replace with proper integration
 
-    // TODO make good code.
+    private static int fakePeopleCount = 7;
 
-    public PlayerSearchScene(JFrame playerSearchWindow) {
-        initializeComponents(playerSearchWindow);
-        setupListeners(playerSearchWindow);
+    public PlayerSearchScene(JFrame frame, Client client) {
+        super(client);
+        playerSearchFrame = frame;
+        playerSearchFrame.add(this);
+
+        initializeComponents();
+        setupListeners();
     }
 
-    private void initializeComponents(JFrame playerSearchWindow) {
-        playerSearchPanel = new JPanel();
-        playerSearchPanel.setBounds(0, 0, playerSearchWindow.getWidth(), playerSearchWindow.getHeight());
-        playerSearchPanel.setBackground(CustomColor.BLUE_2);
-        playerSearchPanel.setLayout(null);
+    /**
+     * Initializes the base information of components.
+     */
+    @Override
+    protected void initializeComponents() {
+        setBackground(CustomColor.BLUE_2);
+        setLayout(new BorderLayout());
 
-        //int playersPanelHeight = (int) ((((int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top)) * (0.005 + (0.13 * playerCount))); // :(
-        playersPanel = new JPanel();
         playersPanel.setBackground(CustomColor.BLUE_1);
-        playersPanel.setLayout(null);
-        //playersPanel.setPreferredSize(new Dimension(0, playersPanelHeight));
+        playersPanel.setLayout(new GridBagLayout());
 
         playersScrollPane = new JScrollPane(playersPanel);
-        playersScrollPane.setBorder(null);
+        playersScrollPane.setBackground(CustomColor.BLUE_2);
+        playersScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         playersScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        playersScrollPane.setBounds((int) (playerSearchWindow.getWidth() * 0.02), (int) (playerSearchWindow.getHeight() * 0.25), (int) (playerSearchWindow.getWidth() * 0.96), (int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top); // insets refers to title bar
-        playersScrollPane = editUIComponents(playersScrollPane);
+        playersScrollPane.setBorder(new BevelBorder(1, CustomColor.DARK_BLUE_2, CustomColor.DARK_BLUE_1));
+        editUIScrollPane(playersScrollPane);
 
-        playerSearchArea = new JTextField();
-        playerSearchArea.setBounds((int) (playerSearchWindow.getWidth() * 0.20), (int) (playerSearchWindow.getHeight() * 0.10), (int) (playerSearchWindow.getWidth() * 0.60), (int) (playerSearchWindow.getHeight() * 0.10));
-        playerSearchArea.setBackground(CustomColor.WHITE_1);
-        playerSearchArea.setFont(new Font("", Font.PLAIN, (int) (playerSearchArea.getHeight() * 0.80))); // TODO choose and set the font
-        playerSearchArea.setForeground(CustomColor.GRAY);
-        playerSearchArea.setText("search username");
+        playerSearchField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.028)));
+        playerSearchField.setText("search");
+        playerSearchField.setBackground(CustomColor.WHITE_1);
+        playerSearchField.setForeground(CustomColor.GRAY);
 
-        playerSearchPanel.add(playersScrollPane);
-        playerSearchPanel.add(playerSearchArea);
+        retrievePlayers();
+        createPlayerInfoPanels(players);
 
-        createPlayers(playerSearchWindow);
-
-        playerSearchWindow.add(playerSearchPanel);
+        add(playerSearchField, BorderLayout.NORTH);
+        add(playersScrollPane, BorderLayout.CENTER);
     }
 
-    private void createPlayers(JFrame playerSearchWindow) {
-        for (int i = 0; i < playerCount; i++) {
-            initializePlayerInfoPanel(i, "player username " + i);
+    /**
+     * Creates a panel for each player.
+     * @param people list of players to create an info panel for.
+     */
+    public void createPlayerInfoPanels(ArrayList<String> people) { // TODO get from client
+        int i = 0;
+
+        for (String username : client.getOnlinePLayers()) {
+            JPanel playerInfoPanel = new JPanel();
+            playerInfoPanel.setLayout(new GridBagLayout());
+            playerInfoPanel.setBackground(CustomColor.BLUE_1);
+            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
+
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.fill = GridBagConstraints.BOTH;
+            gbc.weighty = 0;
+
+            gbc.gridx = 0;
+            gbc.gridy = 0;
+            gbc.weightx = 0;
+
+            int buttonSize = (int) (playerSearchFrame.getWidth() * 0.10);
+
+            JButton playerAvatar = new JButton();
+            playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerInfoPanel.add(playerAvatar, gbc);
+
+            gbc.gridx = 1;
+            gbc.weightx = 1;
+
+            JTextField usernameField = new JTextField();
+            usernameField.setText(username);
+            usernameField.setName(username);
+            usernameField.setFocusable(false);
+            usernameField.setBackground(CustomColor.BLUE_2);
+            usernameField.setForeground(CustomColor.GREEN_2);
+            usernameField.setHorizontalAlignment(JTextField.CENTER);
+            usernameField.setBorder(null);
+            usernameField.setFont(new Font("", Font.PLAIN, (int) (playerSearchFrame.getHeight() * 0.07)));
+            playerInfoPanel.add(usernameField, gbc);
+
+            gbc.gridx = 2;
+            gbc.weightx = 0;
+
+            JButton sendFriendRequestButton = new JButton();
+            sendFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendFriendRequestButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
+            sendFriendRequestButton.setName("FriendRequestButton");
+            playerInfoPanel.add(sendFriendRequestButton, gbc);
+
+            sendFriendRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    client.sendFriendRequest(usernameField.getName()); // TODO: need to make usernameField.getName() works above.
+                }
+            });
+
+            gbc.gridx = 3;
+            gbc.weightx = 0;
+
+            JButton sendChallengeRequestButton = new JButton();
+            sendChallengeRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendChallengeRequestButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            sendChallengeRequestButton.setName("ChallengeButton");
+            playerInfoPanel.add(sendChallengeRequestButton, gbc);
+
+            sendChallengeRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // TODO make a popup window appear with a selection of each game. this will only work for one game right now.
+                    //client.registerChallenge(missing game stuff, usernameField.getName()); // TODO make it so usernameField.getName() works above
+                }
+            });
+
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            playersPanel.add(playerInfoPanel, gbc);
+            i++;
         }
     }
 
-    private void setupListeners(JFrame playerSearchWindow) {
-        playerSearchArea.addFocusListener(new FocusAdapter() {
+    /**
+     * Creates fake people for the purpose of testing.
+     */
+    public static void retrievePlayers() {
+        for (int i = 0; i < fakePeopleCount; i++) {
+            players.add("username " + i);
+        }
+    }
+
+
+
+
+    /**
+     * Resize components not already resized by a layout.
+     */
+    @Override
+    protected void resizeComponents() {
+    }
+
+    @Override
+    protected void updateScene() {
+
+    }
+
+    /**
+     * Adds specific listeners to components.
+     */
+    @Override
+    protected void setupListeners() {
+        for (Component componentOuter : playersPanel.getComponents()) {
+            JPanel panel = (JPanel) componentOuter;
+
+            for (Component componentInner: panel.getComponents()) {
+                if (componentInner.getName() != null && componentInner.getName().equals("ChallengeButton")) {
+                    JButton button = (JButton) componentInner;
+
+
+                    button.addActionListener(new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent e) {
+                            gameSelectChallengePopup(panel);
+                        }
+                    });
+                }
+            }
+        }
+
+        playerSearchField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
-                if (playerSearchArea.getText().equals("search username")) {
-                    playerSearchArea.setText("");
-                    playerSearchArea.setForeground(Color.BLACK);
+                if (playerSearchField.getText().equals("search")) {
+                    playerSearchField.setText("");
+                    playerSearchField.setForeground(CustomColor.GREEN_2);
                 }
             }
         });
 
-        playerSearchArea.addKeyListener(new KeyAdapter() {
+        playerSearchField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                // Check if the pressed key is the Enter key
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    findPlayerSearchResults(playerSearchWindow);
+                    findPlayerSearchResults();
                 }
             }
         });
     }
 
+    private void gameSelectChallengePopup(JPanel panel) {
+        String username = null;
 
-    private void findPlayerSearchResults(JFrame playerSearchWindow) {
-        String enteredText = playerSearchArea.getText();
-
-        ArrayList<JPanel> visibleButtons = new ArrayList<>();
-
-        for (JPanel playersPanel : playersInfoPanels) {
-            if (!playersPanel.getName().toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
-                playersPanel.setVisible(false);
-            } else {
-                visibleButtons.add(playersPanel);
+        for (Component component : panel.getComponents()) {
+            if (component instanceof JTextField) {
+                username = component.getName();
             }
         }
 
+        JDialog challengePopup = new JDialog();
+        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        challengePopup.setLayout(new FlowLayout());
 
+        JButton chessButton = new JButton("Chess");
+        JButton connect4Button = new JButton("Connect 4");
+        JButton ticTacToeButton = new JButton("Tic Tac Toe");
 
-        int playersPanelHeight = (int) ((((int) (playerSearchWindow.getHeight() * 0.75) - playerSearchWindow.getInsets().top)) * (0.005 + (0.13 * visibleButtons.size())));
-        playersPanel.setPreferredSize(new Dimension(0, playersPanelHeight));
-        displayPlayerInfoPanels(visibleButtons);
-    }
-
-    private void displayPlayerInfoPanels(ArrayList<JPanel> playersInfoPanels ) {
-        for (int i = 0; i < playersInfoPanels.size(); i++) {
-            playersInfoPanels.get(i).setLocation(0, (int) (playersScrollPane.getHeight() * 0.13) * i);
-            playersInfoPanels.get(i).setVisible(true);
-        }
-    }
-
-
-    private void initializePlayerInfoPanel(int playerCount, String username) {
-        JPanel playerInfoPanel = new JPanel();
-        playerInfoPanel.setLayout(null);
-        playerInfoPanel.setBounds(0, (int) (playersScrollPane.getHeight() * 0.13) * playerCount, playersScrollPane.getWidth(), (int) (playersScrollPane.getHeight() * 0.125));
-        playerInfoPanel.setBackground(CustomColor.GREEN_2);
-        playerInfoPanel.setName(username);
-
-        ImageIcon originalImage = new ImageIcon("src/GUI/images/FriendProfileImage.png");
-        ImageIcon resizedImage = new ImageIcon(originalImage.getImage().getScaledInstance((int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125), Image.SCALE_SMOOTH));
-
-        JButton playerPFP = new JButton(resizedImage);
-        playerPFP.setBounds(0, 0, (int) (playersScrollPane.getHeight() * 0.125), (int) (playersScrollPane.getHeight() * 0.125));
-        playerPFP.setBorder(null);
-        playerPFP.setFocusable(false);
-
-        JTextField usernameTextField = new JTextField();
-        usernameTextField.setBounds(playerPFP.getWidth(), 0, playersScrollPane.getWidth() - playerPFP.getWidth() * 3 - (int) (playersScrollPane.getWidth() * 0.02), playerPFP.getHeight());
-        usernameTextField.setBackground(CustomColor.GREEN_2);
-        usernameTextField.setForeground(Color.BLACK);
-        usernameTextField.setBorder(null);
-        usernameTextField.setFont(new Font("Comic Sans MS", Font.PLAIN, (int) (usernameTextField.getHeight() * 0.50))); // TODO choose and set the font
-        usernameTextField.setText(username);
-        usernameTextField.setHorizontalAlignment(SwingConstants.CENTER);
-        usernameTextField.setFocusable(false);
-
-        JButton challengeButton = new JButton();
-        challengeButton.setBackground(CustomColor.GREEN);
-        challengeButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth(), 0, playerPFP.getHeight(), playerPFP.getWidth());
-        challengeButton.setFocusable(false);
-
-        JButton blockButton = new JButton();
-        blockButton.setBackground(CustomColor.RED);
-        blockButton.setBounds(usernameTextField.getWidth() + playerPFP.getWidth() * 2, 0, playerPFP.getHeight(), playerPFP.getWidth());
-        blockButton.setFocusable(false);
-
-        playerInfoPanel.add(playerPFP);
-        playerInfoPanel.add(usernameTextField);
-        playerInfoPanel.add(challengeButton);
-        playerInfoPanel.add(blockButton);
-
-        playersInfoPanels.add(playerInfoPanel);
-        playersPanel.add(playerInfoPanel);
-        playerInfoPanel.setVisible(false);
-    }
-
-
-    private JScrollPane editUIComponents(JScrollPane scrollPane) {
-        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getVerticalScrollBar().setBlockIncrement(32);
-
-        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+        String finalUsername = username;
+        chessButton.addActionListener(new ActionListener() {
             @Override
-            protected void configureScrollBarColors() {
-                this.thumbColor = CustomColor.DARK_BLUE_1; // the bar that moves
-                this.trackColor = CustomColor.BLUE_1; // the track for the bar
-                this.scrollBarWidth = (int) (scrollPane.getWidth() * 0.02);
-            }
-            @Override
-            protected JButton createDecreaseButton(int orientation) {
-                // Remove the bottom button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(int orientation) {
-                // Remove the top button of scroll panel
-                return setButtonSizeZero();
-            }
-
-            private JButton setButtonSizeZero() {
-                // Set the button size to 0 so it essentially dne
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(0, 0));
-                return button;
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.Chess, finalUsername);
             }
         });
-        return scrollPane;
+
+        connect4Button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.ConnectFour, finalUsername);
+            }
+        });
+
+        ticTacToeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.TicTacToe, finalUsername);
+            }
+        });
+
+        Dimension buttonSize = new Dimension(100, 100);
+        chessButton.setPreferredSize(buttonSize);
+        connect4Button.setPreferredSize(buttonSize);
+        ticTacToeButton.setPreferredSize(buttonSize);
+
+        challengePopup.add(chessButton);
+        challengePopup.add(connect4Button);
+        challengePopup.add(ticTacToeButton);
+
+        challengePopup.setVisible(true);
+
+    }
+
+    @Override
+    protected void assignImages() {
+
+    }
+
+    /**
+     * Displays the search results for a specific player.
+     */
+    private void findPlayerSearchResults() {
+        String enteredText = playerSearchField.getText();
+
+        playersPanel.removeAll();
+        playersPanel.revalidate();
+        playersPanel.repaint();
+
+        ArrayList<String> visiblePlayers = new ArrayList<>();
+
+        for (String player : players) {
+            if (player.toLowerCase().contains(enteredText.toLowerCase().replace(" ", ""))) {
+                visiblePlayers.add(player);
+            }
+        }
+
+        createPlayerInfoPanels(visiblePlayers);
     }
 }

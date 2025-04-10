@@ -2,14 +2,13 @@ package GUI.Games;
 
 import GUI.CustomColor;
 import GUI.RoundButton;
-import GUI.Window;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
+import game.tic_tac_toe.TicTacToePiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 public class ConnectFour extends GameScene {
 
@@ -20,11 +19,13 @@ public class ConnectFour extends GameScene {
     private final int BOARD_HEIGHT = 6;
     private final int SQUARE_SIZE;
     private final ImageIcon[] SPRITES;
-    private JButton[][] grid = new JButton[BOARD_HEIGHT][BOARD_WIDTH];
+    private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFour(Window window) {
-        super(window, "connect four");
-        SQUARE_SIZE = window.getHeight()/(BOARD_HEIGHT + 1);
+    public ConnectFour(Client client) {
+        super(client);
+        nimbusLookAndFeel();
+
+        SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
         SPRITES = initSprites();
 
         connectFourPanel = new JPanel(new BorderLayout());
@@ -34,8 +35,8 @@ public class ConnectFour extends GameScene {
             @Override
             public void doLayout() {
                 int size = Math.min(getWidth(), getHeight());
-                setSize(size, size);
-                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - size) / 2);
+                setSize(size, size * 6/7);
+                setLocation((getParent().getWidth() - size) / 2, (getParent().getHeight() - (size * 6/7)) / 2);
                 super.doLayout();
             }
         };
@@ -52,16 +53,33 @@ public class ConnectFour extends GameScene {
         roundBorder.add(connectFourBoard);
         connectFourPanel.add(roundBorder, BorderLayout.CENTER);
         game.add(connectFourPanel, BorderLayout.CENTER);
+
+        defaultLookAndFeel();
+    }
+
+    @Override
+    protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void updateScene() {
+
+    }
+
+    @Override
+    protected void assignImages() {
+
     }
 
     private void initGrid() {
         for (int i = 0; i < BOARD_HEIGHT; i++) {
             for (int j = 0; j < BOARD_WIDTH; j++) {
-                // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new RoundButton();
                 int finalI = i; int finalJ = j;
-                //grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
                 // TODO show where piece would go when hovering over a spot
+                /*
                 grid[i][j].addMouseListener(new MouseListener() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
@@ -81,8 +99,8 @@ public class ConnectFour extends GameScene {
                     @Override
                     public void mouseEntered(MouseEvent e) {
                         for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getIcon() == null) {
-                                grid[k][finalJ].setIcon(SPRITES[0]);
+                            if (grid[k][finalJ].getSprite() == null) {
+                                grid[k][finalJ].setSprite(SPRITES[0]);
                                 break;
                             }
                         }
@@ -91,60 +109,52 @@ public class ConnectFour extends GameScene {
                     @Override
                     public void mouseExited(MouseEvent e) {
                         for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getIcon() == SPRITES[0]) {
-                                grid[k][finalJ].setIcon(null);
+                            if (grid[k][finalJ].getSprite() == SPRITES[0]) {
+                                grid[k][finalJ].setSprite(null);
                                 break;
                             }
                         }
                     }
                 });
+                 */
                 connectFourBoard.add(grid[i][j]);
             }
         }
     }
 
     private void pieceClick(int i, int j) {
-        grid[i][j].setIcon(SPRITES[1]);
+        // TODO TEMP
+        //grid[i][j].setSprite(SPRITES[i%2]);
+        client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
-        // TODO temp icons
         String[] fileNames = {
-                "x", "o"
+                "piece1", "piece2"
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/tic_tac_toe/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }
 
-    private void updateBoard(int[][] board) {
-        for (int i = 0; i < BOARD_HEIGHT; i++) {
-            for (int j = 0; j < BOARD_WIDTH; j++) {
-                if (board[i][j] >= 0) {
-                    grid[i][j].setIcon((SPRITES[board[i][j]]));
+    public void updateBoard(Piece[][] board) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (board[i][j] == null) {
+                    grid[i][j].setSprite(null);
                 } else {
-                    grid[i][j].setIcon(null);
+                    switch (board[i][j].getSymbol()) {
+                        case ConnectFourPiece.HOLLOW_CIRCLE:
+                            grid[i][j].setSprite(SPRITES[0]);
+                            break;
+                        case ConnectFourPiece.SOLID_CIRCLE:
+                            grid[i][j].setSprite(SPRITES[1]);
+                            break;
+                    }
                 }
             }
         }
-    }
-
-    private int[][] boardConvert(Piece[][] board) {
-        int[][] intBoard = new int[BOARD_HEIGHT][BOARD_WIDTH];
-        for (Piece[] i : board) {
-            for (Piece j : i) {
-                switch (j.getSymbol()) {
-                    case ConnectFourPiece.HOLLOW_CIRCLE:
-                        intBoard[j.getRow()][j.getCol()] = 0;
-                        break;
-                    case ConnectFourPiece.SOLID_CIRCLE:
-                        intBoard[j.getRow()][j.getCol()] = 1;
-                        break;
-                }
-            }
-        }
-        return intBoard;
     }
 }

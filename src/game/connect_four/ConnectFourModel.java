@@ -32,7 +32,7 @@ public class ConnectFourModel extends GameModel {
      * @return a boolean value, true if there was a win and false otherwise.
      */
     protected boolean winBackwardDiagonal(Piece piece) {
-        if(getHorizontalLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
+        if(getBackwardSlashLineLength(piece.getRow(), piece.getCol(), piece.getClass())==4){
             return true;
         }
         return false;
@@ -59,6 +59,7 @@ public class ConnectFourModel extends GameModel {
     // check the top row of that specific column. as long as it is null, the board is not full yet
     protected boolean checkFull( int column) {
         if(board[0][column]==null){
+            //System.out.println("k");
             return false;
         }else{
             return true;
@@ -102,7 +103,7 @@ public class ConnectFourModel extends GameModel {
      * @return String returns a string representation of the board
      */
    // @Override
-   // public String toString(){
+  // public String toString(){
    //        StringBuilder printout = new StringBuilder( "/n CONNECT4 GAME BOARD\n" );
    //        for (int i = 0; i < this.board.length; i++) {
    //            for (int j = 0; j < this.board[i].length; j++) {
@@ -111,5 +112,5 @@ public class ConnectFourModel extends GameModel {
   //            printout.append( "\n" );
   //        }
   //        return printout.toString();
-  //    }
+    // }
 }

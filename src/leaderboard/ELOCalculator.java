@@ -3,18 +3,12 @@ package leaderboard;
 import match_making.Game;
 
 public class ELOCalculator {
-    private final Game game;
-
-    public ELOCalculator(Game game) {
-        this.game = game;
-    }
-
     /**
      * K-factors are obtained for each player based on their ELO and the game.
      * @param ELO The ELO score of a player who's K-factor is to be obtained.
      * @return The K-factor of the player with the given ELO.
      */
-    private int getKFactor(int ELO) {
+    private int getKFactor(int ELO, Game game) {
         // TODO: These are just sample values, find reasonable ones
         int K;
         switch (game) {
@@ -43,8 +37,8 @@ public class ELOCalculator {
      * @param results The results of the match which should cause a change in ELO.
      */
     public void updateScores(GameStatistics player1Stats, GameStatistics player2Stats, MatchInfo results) {
-        int K1 = getKFactor(player1Stats.getELO()); // K-factor for player 1
-        int K2 = getKFactor(player2Stats.getELO()); // K-factor for player 2
+        int K1 = getKFactor(player1Stats.getELO(), results.getGame()); // K-factor for player 1
+        int K2 = getKFactor(player2Stats.getELO(), results.getGame()); // K-factor for player 2
 
         double expectedScore1 = 1 / (1 + Math.pow(10, (player2Stats.getELO() - player1Stats.getELO()) / 400.0));
         double expectedScore2 = 1 / (1 + Math.pow(10, (player1Stats.getELO() - player2Stats.getELO()) / 400.0));

@@ -1,79 +1,39 @@
 package game.chess.pieces;
-
+import game.GameModel;
 import game.chess.ChessModel;
 import game.chess.ChessPiece;
-
 public class Rook extends ChessPiece {
-    public Rook(int x, int y, char symbol, long ownerID) {
-        super(x, y, symbol, ownerID);
+    public boolean hasMoved;
+    public Rook(int x, int y, long ownerID) {
+        super(x, y, (ownerID == TEAM_1) ? ROOK_SOLID : ROOK_HOLLOW, ownerID);
+        this.hasMoved = false;
     }
-
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        return startRow == endRow || startCol == endCol;
-    }
-
-    @Override
-    public boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
+        if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
-
-        int rowStep = (endRow > startRow) ? 1 : (endRow < startRow) ? -1 : 0;
-        int colStep = (endCol > startCol) ? 1 : (endCol < startCol) ? -1 : 0;
-
-        int row = startRow + rowStep;
-        int col = startCol + colStep;
-
-        while (row != endRow || col != endCol) {
-            if (game.getPieceAt(row, col) != null) {
-                return false;
-            }
-            row += rowStep;
-            col += colStep;
+        ChessPiece piece = (ChessPiece) game.getPieceAt(startRow, startCol);
+        if (piece == GameModel.NO_PIECE || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Rook)) {
+            return false;
         }
-
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece != null && targetPiece.getOwnerID() == this.getOwnerID()) {
-            return false;
-        }
-
-        if (game.isKingUnderAttack(this.getOwnerID())) {
-            return false;
-        }
-
-        return true;
-    }
-
-    @Override
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        if (!isValid(startRow, startCol, endRow, endCol, game)) {
-            return false;
-        }
-
-        int rowStep = (endRow > startRow) ? 1 : (endRow < startRow) ? -1 : 0;
-        int colStep = (endCol > startCol) ? 1 : (endCol < startCol) ? -1 : 0;
-
-        int row = startRow + rowStep;
-        int col = startCol + colStep;
-
-        while (row != endRow || col != endCol) {
-            if (game.getPieceAt(row, col) != null) {
-                return false;
+        int deltaRow = Math.abs(endRow - startRow);
+        int deltaCol = Math.abs(endCol - startCol);
+        if (deltaRow == 0 && deltaCol == 0){
+            if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
+                if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
+                    return false;
+                }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
+                    hasMoved = true;
+                    return super.capture(startRow, startCol, endRow, endCol, game);
+                }else {
+                    hasMoved = true;
+                    return true;
+                }
             }
-            row += rowStep;
-            col += colStep;
         }
-
-        ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
-            return false;
-        }
-
-        if (game.isKingUnderAttack(this.getOwnerID())) {
-            return false;
-        }
-
-        return true;
+        return false;
     }
+
 }

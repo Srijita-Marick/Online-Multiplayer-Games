@@ -1,11 +1,13 @@
 package networking.server_events;
 
 import game.Piece;
+import networking.requestMessages.GameState;
 
 import java.util.EventObject;
 
 public class GameStateEvent extends EventObject {
-    private Piece[][] board; // An example of how we could store board state here
+    private GameState gameState; // An example of how we could store board state here
+    private String winner;
 
     /**
      * Constructs a prototypical Event.
@@ -13,12 +15,17 @@ public class GameStateEvent extends EventObject {
      * @param source the object on which the Event initially occurred
      * @throws IllegalArgumentException if source is null
      */
-    public GameStateEvent(Object source, Piece[][] board) {
+    public GameStateEvent(Object source, GameState gameState, String winner) {
         super(source);
-        this.board = board;
+        this.gameState = gameState;
+        this.winner = winner;
     }
 
-    public Piece[][] getBoard() {
-        return board;
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    public String getWinner() {
+        return winner;
     }
 }

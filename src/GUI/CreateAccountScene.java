@@ -1,5 +1,7 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -20,21 +22,19 @@ public class CreateAccountScene extends Scene {
     private JLabel loginLabel;
     private ImageIcon backgroundImage;
 
-    public CreateAccountScene(Window window) {
-        initializeComponents(window);
-        setupListeners(window);
-    }
-
-    private void initializeComponents(Window window) {
+    /**
+     * This is the constructor for the create account scene. It creates the account creation page
+     * and displays all the components.
+     */
+    public CreateAccountScene(Client client) {
+        super(client);
         backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
 
         createAccountPanel = new JPanel(new GridBagLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                int x = (window.getWidth() - backgroundImage.getIconWidth()) / 2;
-                int y = (window.getHeight() - backgroundImage.getIconHeight()) / 2;
-                g.drawImage(backgroundImage.getImage(), x, y, backgroundImage.getIconWidth(), backgroundImage.getIconHeight(), this);
+                g.drawImage(backgroundImage.getImage(), 0, 0, getParent().getWidth(), getParent().getHeight(), this);
             }
         };
         createAccountPanel.setBackground(CustomColor.DARK_BLUE_2);
@@ -104,12 +104,10 @@ public class CreateAccountScene extends Scene {
         loginLabel.setFont(font.deriveFont(attributes));
         loginLabel.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        int width = Math.min(createAccountPanel.getWidth(), window.getWidth());
-        int height = Math.min(createAccountPanel.getHeight(), window.getHeight());
-
+        int width = 1000;
+        int height = 1000;
         int divWidth = width / 2;
         int divHeight = height / 2;
-
         int centreX = width / 2;
         int centreY = height / 2;
 
@@ -164,9 +162,12 @@ public class CreateAccountScene extends Scene {
         divCreateAccountPanel.add(divUserInfoPanel);
         createAccountPanel.add(divCreateAccountPanel);
 
-        window.add(createAccountPanel);
+        this.add(createAccountPanel);
         createAccountPanel.revalidate();
         createAccountPanel.repaint();
+
+        // Setup listeners
+        setupListeners();
     }
 
     private void setupFieldPlaceholder(JTextField field, String placeholder) {
@@ -211,7 +212,8 @@ public class CreateAccountScene extends Scene {
         });
     }
 
-    private void setupListeners(Window window) {
+    @Override
+    protected void setupListeners() {
         createAccountButton.addActionListener(e -> {
             if (validateFields()) {
                 showEmailVerificationDialog();
@@ -221,8 +223,7 @@ public class CreateAccountScene extends Scene {
         loginLabel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                createAccountPanel.setVisible(false);
-                new LoginScene(window);
+                showScene(App.LOGIN);
             }
 
             @Override
@@ -267,6 +268,12 @@ public class CreateAccountScene extends Scene {
 
         if (!emailField.getText().contains("@") || !emailField.getText().contains(".")) {
             showError("Please enter a valid email address");
+            return false;
+        }
+
+        if (!client.userRegister(emailField.getText(), password, usernameField.getText(), confirmPassword)) {
+            // TODO add error
+            showError("userRegister fail");
             return false;
         }
 
@@ -317,12 +324,35 @@ public class CreateAccountScene extends Scene {
         verificationDialog.add(verificationPanel, BorderLayout.CENTER);
 
         verifyButton.addActionListener(e -> {
+            if (client.verifySignup(codeField.getText(),emailField.getText(), String.valueOf(passwordField.getPassword()), usernameField.getText(), String.valueOf(confirmPasswordField.getPassword()))) {
+                JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                showScene(App.LOGIN);
+            } else {
+                // TODO add show error
+            }
             verificationDialog.dispose();
-            JOptionPane.showMessageDialog(createAccountPanel, "Account created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-            createAccountPanel.setVisible(false);
-            new LoginScene((Window) SwingUtilities.getWindowAncestor(createAccountPanel));
         });
 
         verificationDialog.setVisible(true);
+    }
+
+    @Override
+    protected void initializeComponents() {
+        // Method implemented in constructor
+    }
+
+    @Override
+    protected void assignImages() {
+        // Not needed for this implementation
+    }
+
+    @Override
+    protected void resizeComponents() {
+        // Not needed for this implementation
+    }
+
+    @Override
+    protected void updateScene() {
+
     }
 }

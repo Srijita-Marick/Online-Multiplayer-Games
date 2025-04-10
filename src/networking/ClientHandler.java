@@ -2,17 +2,17 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.Arrays;
+import java.util.ArrayList;
 
+import leaderboard.GameStatistics;
 import leaderboard.Leaderboard;
-import match_making.Game;
 import networking.requestMessages.*;
-import networking.responseMessages.BooleanResponse;
-import networking.responseMessages.ExceptionResponse;
-import networking.responseMessages.ObjectResponse;
+import networking.responseMessages.*;
+import profile.ProfileCommunityTab;
+import profile.ProfileSettings;
+import profile.UserAuthentication;
 
-import static networking.AbstractDatabaseManager.getAllPlayerIDs;
-import static networking.AbstractDatabaseManager.getPlayerIDFromUsername;
+import static networking.AbstractDatabaseManager.*;
 
 public class ClientHandler implements Runnable {
     private Socket socket;
@@ -21,13 +21,26 @@ public class ClientHandler implements Runnable {
     private ProfileDatabaseManager profileDb;
     private MatchDatabaseManager matchDb;
     private QueueDatabaseManager queueDb;
-    private GameServerManager manager;
+    private PlatformServerManager manager;
     private Match match;
     private boolean loggedIn;
     protected int clientID;
+    private ProfileSettings profileSettings = new ProfileSettings();
+    private ProfileCommunityTab communityTab = new ProfileCommunityTab();
 
+    // TODO: Remove this when integrating actual authentication
+    static int ID = 0;
 
-    public ClientHandler(Socket socket, GameServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
+    /**
+     * ClientHandler constructor
+     *
+     * @param socket client socket
+     * @param manager platform server manager
+     * @param matchDb match database manager
+     * @param profileDb profile database manager
+     * @param queueDb queue database manager
+     */
+    public ClientHandler(Socket socket, PlatformServerManager manager, MatchDatabaseManager matchDb, ProfileDatabaseManager profileDb, QueueDatabaseManager queueDb) {
         try {
             this.socket = socket;
             this.bufferedWriter = new ObjectOutputStream(socket.getOutputStream());
@@ -41,6 +54,13 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    protected String getUsername() {
+        return profileDb.getPlayerUsername(clientID);
+    }
+
+    /**
+     * Concurrent Socket Listener
+     */
     @Override
     public void run() {
         Object messageFromClient;
@@ -49,6 +69,7 @@ public class ClientHandler implements Runnable {
             try {
                 try {
                     messageFromClient = bufferedReader.readObject();
+                    System.out.println(this + " Received: " + messageFromClient);
                     handleRequest(messageFromClient);
                 } catch (ClassNotFoundException e) {
                     sendMessage(new ExceptionResponse("Invalid request. Request type was not serializable."));
@@ -61,19 +82,72 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Handle the requests from the client side and send the response over the socket
+     *
+     * @param message Incoming Request Object
+     */
     private void handleRequest(Object message) {
+        System.out.println(this + " Received: " + message);
         try {
             if (loggedIn) {
                 switch (message) {
+                    case FriendRequest m:
+                        if (m.userToFriend() != null) {
+                            int userToFriend = getPlayerIDFromUsername(m.userToFriend());
+                            boolean success = communityTab.sendFriendRequest(clientID, userToFriend);
+                            sendMessage(new BooleanResponse(success));
+                        }
+                        else {
+                            sendMessage(new ExceptionResponse("Invalid friend request: userToFriend cannot be null."));
+                        }
+                        break;
+                    case GetFriendRequests m:
+                        var result = new ArrayList<String>();
+                        for (int ID : profileDb.getFriendsRequests(clientID)) {
+                            result.add(profileDb.getPlayerUsername(ID));
+                        }
+                        sendMessage(new ObjectResponse(result));
+                        break;
+                    case AcceptFriendRequest m:
+                        int friendID = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.acceptFriendRequest(clientID, friendID)));
+                        break;
+                    case DenyFriendRequest m:
+                        int toDecline = getPlayerIDFromUsername(m.sender());
+                        sendMessage(new BooleanResponse(communityTab.declineFriendRequest(clientID, toDecline)));
+                        break;
+                    case BlockUser m:
+                        int toBlock = getPlayerIDFromUsername(m.userToBlock());
+                        sendMessage(new BooleanResponse(communityTab.blockUser(clientID, toBlock)));
+                        break;
+                    case UnblockUser m:
+                        int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
+                        sendMessage(new BooleanResponse(communityTab.unBlockUser(clientID, toUnblock)));
+                        break;
+                    case GetBlockedUsers m:
+                        sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
+                        break;
+                    case GetUsername m:
+                        sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
+                        break;
+                    case GetBio m:
+                        sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
+                        break;
+                    case GetAvatar m:
+                        sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
+                        break;
+                    case GetGameStats m:
+                        sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
+                        break;
                     case UpdateBio m:
-                        String username = m.username();
                         String bio = m.bio();
 
-                        if (username != null) {
-                            boolean updateSuccess = updateBio(username, bio);
+                        if (bio != null) {
+                            boolean updateSuccess = updateBio(bio);
                             sendMessage(new BooleanResponse(updateSuccess));
                         } else {
-                            sendMessage(new ExceptionResponse("Invalid update request: username and bio must not be null."));
+                            sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
                         }
                         break;
 
@@ -82,29 +156,33 @@ public class ClientHandler implements Runnable {
                         String verificationCode = m.verificationCodeProvided();
 
                         if (newEmail != null && verificationCode != null) {
-                            boolean emailUpdated = updateEmail(clientID, newEmail, verificationCode);
+                            boolean emailUpdated = updateEmail(newEmail, verificationCode);
                             sendMessage(new BooleanResponse(emailUpdated));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
                         }
                         break;
 
-
-                    case UpdatePassword m:
-                        String currentPassword = m.currentPassword();
+                    case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
-                        String retypeNewPassword = m.retypeNewPassword();
+                        String retypeNewPassword = m.retypePassword();
 
-                        if (currentPassword != null && newPassword != null && retypeNewPassword != null) {
+                        if (newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
                                 sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
                             } else {
-                                boolean passwordUpdated = updatePassword(clientID, currentPassword, newPassword, retypeNewPassword);
+                                boolean passwordUpdated = verifyPasswordChange(m.code(), clientID, newPassword, retypeNewPassword);
                                 sendMessage(new BooleanResponse(passwordUpdated));
                             }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid password update request. All fields are required."));
                         }
+                        break;
+                    case UpdatePassword m:
+                        sendMessage(new BooleanResponse(updatePassword(m.currentPassword(), m.newPassword(), m.retypeNewPassword())));
+                        break;
+                    case DeleteProfile m:
+                        sendMessage(new BooleanResponse(deleteProfile(m.username(), m.currentPassword())));
                         break;
 
                     case UpdateUsername m:
@@ -112,7 +190,7 @@ public class ClientHandler implements Runnable {
                         String newUsername = m.newUsername();
 
                         if (oldUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
-                            boolean success = updateUsername(oldUsername, newUsername);
+                            boolean success = updateUsername(newUsername);
                             if (success) {
                                 sendMessage(new BooleanResponse(success));
                             } else {
@@ -124,14 +202,9 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case UpdateAvatar m:
-                        String newAvatar = m.newAvatar();
-
-                        if (newAvatar != null && !newAvatar.trim().isEmpty()) {
-                            boolean updateSuccess = updateAvatar(clientID, newAvatar);
-                            sendMessage(new BooleanResponse(updateSuccess));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid avatar update request. Make sure user ID and new avatar are provided."));
-                        }
+                        int newAvatar = m.newAvatar();
+                        boolean updateSuccess = updateAvatar(newAvatar);
+                        sendMessage(new BooleanResponse(updateSuccess));
                         break;
 
                     case RequestLeaderboard m:
@@ -151,10 +224,14 @@ public class ClientHandler implements Runnable {
                             sendMessage(new ExceptionResponse("Invalid request: Player ID or game is null."));
                         }
                         break;
+                    case LeaveQueue m:
+                        sendMessage(new BooleanResponse(manager.leaveQueue(clientID, m.game())));
+                        break;
 
                     case HostMatch m:
                         if (m.game() != null) {
                             manager.hostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Match hosted by " + clientID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid host match request. Missing game."));
@@ -164,20 +241,23 @@ public class ClientHandler implements Runnable {
                     case UnhostMatch m:
                         if (m.game() != null) {
                             manager.unhostMatch(m.game(), clientID);
+                            sendMessage(new BooleanResponse(true));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid unhost match request. Missing player ID or game."));
                         }
                         break;
 
                     case RequestHosts m:
-                        manager.getHosts(m.game());
-                        System.out.println("Hosts queried");
+                        sendMessage(new ObjectResponse(manager.getHosts(m.game())));
                         break;
-
+                    case RequestOnlinePlayers m:
+                        sendMessage(new ObjectResponse(manager.getOnlineUsers(clientID)));
+                        break;
                     case JoinMatch m:
                         int hostID = getPlayerIDFromUsername(m.hostUsername());
                         if (m.game() != null) {
                             manager.joinMatch(m.game(), clientID, hostID);
+                            sendMessage(new BooleanResponse(true));
                             System.out.println("Client " + clientID + " joined a match with " + hostID);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
@@ -202,6 +282,9 @@ public class ClientHandler implements Runnable {
 //                            sendMessage("Invalid deregister challenge request. Missing required fields.");
 //                        }
                         break;
+                    case RequestChallenges m:
+                        sendMessage(new ObjectResponse(manager.getChallenges(clientID)));
+                        break;
 
                     case AcceptChallenge m:
                         //if (challengerID3 != null && challengedID3 != null && m.game() != null) {
@@ -225,11 +308,16 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case ChatMessage m:
-                        match.sendInGameMessage(clientID, m);
+                        match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
+                        break;
+
+                    case LogOut m:
+                        manager.removeClientHandler(clientID);
+                        clientID = -1;
                         break;
 
                     default:
-                        sendMessage(new ExceptionResponse("Invalid request: "));
+                        sendMessage(new ExceptionResponse("Invalid request: " + message));
                         break;
                 }
             }
@@ -241,16 +329,18 @@ public class ClientHandler implements Runnable {
 
                         if (loginUsername != null && loginPassword != null) {
                             boolean loginSuccess = userLogin(loginUsername, loginPassword);
-                            if (loginSuccess) {
-                                loggedIn = true;
-                            }
                             sendMessage(new BooleanResponse(loginSuccess));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
                         }
+                        System.out.println("User " + m.username() + " logged in.");
                         break;
 
-                    case Register m:
+                    case Signup m:
+                        sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
+                        break;
+
+                    case VerifySignup m:
                         String email = m.email();
                         String password = m.password();
                         String username = m.user();
@@ -260,12 +350,13 @@ public class ClientHandler implements Runnable {
                             if (!password.equals(confirmPass)) {
                                 sendMessage(new ExceptionResponse("Registration failed: Passwords do not match."));
                             } else {
-                                boolean registrationSuccess = userRegister(email, password, username, confirmPass);
+                                boolean registrationSuccess = verifySignup(m.code(), email, password, username, confirmPass);
                                 sendMessage(new BooleanResponse(registrationSuccess));
                             }
                         } else {
                             sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
                         }
+                        System.out.println("User " + username + " registered.");
                         break;
                     default:
                         sendMessage(new ExceptionResponse("Not logged in, Please log in first."));
@@ -278,10 +369,19 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Add players to a match
+     *
+     * @param match match
+     */
     public void setMatch(Match match) {
         this.match = match;
+        sendMessage(new MatchFoundResponse(match.getGameState()));
     }
 
+    public void leaveMatch() {
+        this.match = null;
+    }
 
     /**
      ** Authenticates the user based on username and password.
@@ -290,109 +390,154 @@ public class ClientHandler implements Runnable {
      * @param password User entered password
      * @return true if the user is successfully authenticated and logged in, false otherwise.
      */
-    public boolean userLogin(String username, String password) {
+    private boolean userLogin(String username, String password) {
         // Calls authentication methods for login
-        // boolean result = UserAuthentication.login(username, password);
-        //TODO: Need to be able to get player ID from username and password
-        int userID = 2;
-        manager.registerLoggedInUser(userID, this);
+        boolean result = UserAuthentication.login(username, password);
+        if (result) {
+            this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
+            manager.registerLoggedInUser(clientID, this);
+            loggedIn = true;
+            return true;
+        }
+        //handle fail login message
+        return false;
+    }
 
-        return true;
+    /**
+     * Start the user registration process. Sends 2FA code to the provided email address.
+     * @return Success boolean.
+     */
+    public boolean userSignup(String email, String password, String user, String confirmPass) {
+        // Calls authentication methods for register
+        UserAuthentication userAuthentication;
+        boolean result = false;
+        try {
+            result = UserAuthentication.signup(email, password, user, confirmPass);
+        }
+        catch(Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+        return result;
     }
 
     /**
      * Registers a new user
-     * Calls the registration method to register the new user
+     * Calls the registration method to register the new user. Does not log the user in.
      * @param email The email of the new user
      * @param password User entered a password
-     * @param user User entered a username
+     * @param username User entered a username
      * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    // TODO: Done, just need merging to integrate
-    public boolean userRegister(String email, String password, String user, String confirmPass) {
-        // Calls authentication methods for register
-        // boolean result = UserAuthentication.signup(String email, String password, String user, String confirmPass)
+    private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
+        return UserAuthentication.verifySignup(code, username, password,email);
+    }
+
+    /**
+     * Updated password of the user
+     * @param clientID The current userID of the user
+     * @param newPassword The new password the user
+     * @param retypeNewPassword Retyping the new password of the user
+     * @return True when password has been successfully changed in the user profile
+     */
+    private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
+        // TODO: Verify the user's code
+        // TODO: change password here
+        if (UserAuthentication.verify2FA(profileDb.getPlayerUsername(clientID), code)){
+            try {
+                String currentPassword = profileDb.getPlayerPass(clientID);
+                return profileSettings.changePassword(clientID, currentPassword, newPassword, retypeNewPassword);
+            } catch (Exception e) {
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Delete the profile.
+     * @return Success boolean
+     */
+    // Not sure if we need username or password
+    private boolean deleteProfile(String username, String password) {
+        // TODO: Delete the profile
+        // TODO: Throw exception if the account doesn't exist
+        // TODO: Log the user out
         return true;
     }
 
     /**
      * Update the user profile bio
-     * @param username Username of the user
      * @param newBio The new changed Bio of the user
      * @return True when successfully changed the bio of the user profile, otherwise false
      */
-    // TODO: Done, just need merging to integrate
-    public boolean updateBio(String username, String newBio) {
-        // Call the profile update method for update bio
-        // boolean result = ProfileSettings.editBio(username, newBio);
-        return true;
+    private boolean updateBio(String newBio) {
+        return profileSettings.editBio(clientID, newBio);
     }
 
     /**
      * Updates the email of the user profile
-     * @param userId The current userID of the user
      * @param newEmail The new email the user
      * @param verificationCodeProvided Verification code sent to the user to authenticate
      * @return True when successfully changed the profile setting of the new email, otherwise false
      */
-    public boolean updateEmail(Integer userId, String newEmail, String verificationCodeProvided){
-        // Call the profile update method for update email
-        // boolean result = ProfileSettings.changeEmail(userId, newEmail, verificationCodeProvided);
-        return true;
+    private boolean updateEmail(String newEmail, String verificationCodeProvided){
+        return profileSettings.changeEmail(clientID,newEmail,verificationCodeProvided);
     }
 
     /**
-     * Updated password of the user
-     * @param userId The current userID of the user
+     * Update the password user's
      * @param currentPassword The current password of the user
      * @param newPassword The new password the user
      * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    public boolean updatePassword(Integer userId, String currentPassword, String newPassword, String retypeNewPassword){
-        // Call the profile update method for update password
-        // boolean result = ProfileSettings.changePassword(userId, currentPassword, newPassword, retypeNewPassword);
-        return true;
+    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword){
+        return UserAuthentication.forgotPassword(clientID);
     }
 
     /**
-     * Updates the username of the user
-     * @param userId The current userID
+     * Updates the user's username
      * @param newUserName The new UserName of the user
      * @return True when successfully changed the username of the user profile
      */
-    public boolean updateUsername(String userId, String newUserName){
-        // Call the profile update method for update username
-        // boolean result = ProfileSettings.editUsername(userId, newUsername);
-        return true;
+    private boolean updateUsername(String newUserName) {
+        return profileSettings.editUsername(clientID,newUserName);
     }
 
     /**
-     * Updating the user Avatar
-     * @param userId The current userID
+     * Updating the user's Avatar
      * @param newAvatar The new Avatar of the user
      * @return True when avatar has been successfully changed in user profile settign
      */
-    public boolean updateAvatar(Integer userId, String newAvatar){
-        // Call the profile update method for update avatar
-        // boolean result = ProfileSettings.editAvatar(userId, newAvatar);
-        return true;
+    private boolean updateAvatar(int newAvatar) {
+        return profileSettings.editAvatar(clientID, newAvatar);
     }
 
-
-    // Send response to the requester only
+    /**
+     * Sending requests and responses over the socket
+     *
+     * @param object request/ response objects
+     */
     protected void sendMessage(Object object) {
         try {
             bufferedWriter.writeObject(object);
             bufferedWriter.flush();
+            System.out.println(this + " Sent: " + object);
         } catch (IOException e) {
             e.printStackTrace();
             closeEverything(socket, bufferedReader, bufferedWriter);
         }
     }
 
-    public void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
+    /**
+     * Close the client socket
+     *
+     * @param socket client socket
+     * @param bufferedReader Object Stream Reader
+     * @param bufferedWriter Object Stream Writer
+     */
+    private void closeEverything(Socket socket, ObjectInputStream bufferedReader, ObjectOutputStream bufferedWriter) {
         manager.removeClientHandler(clientID);
         try {
             if (bufferedReader != null) {

@@ -1,22 +1,37 @@
 package match_making;
 
+import networking.ProfileDatabaseManager;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 
-public class MatchChallenge {
+public class MatchChallenge implements Serializable {
     private int challengerID;
+    private String challenger;
     private int challengedID;
+    private String challenged;
     private Game game;
-    private Date date;
+    private LocalDateTime date;
 
-    public int getChallengerID() {
+    protected int getChallengerID() {
         return challengerID;
     }
 
-    public int getChallengedID() {
+    public String getChallenger() {
+        return challenger;
+    }
+
+    protected int getChallengedID() {
         return challengedID;
     }
 
-    public Date getDate() {
+    public String getChallenged() {
+        return challenged;
+    }
+
+    public LocalDateTime getDate() {
         return date;
     }
 
@@ -24,10 +39,12 @@ public class MatchChallenge {
         return game;
     }
 
-    public MatchChallenge(int challengerID, int challengedID) {
+    public MatchChallenge(int challengerID, int challengedID, ProfileDatabaseManager profileDb) {
         this.challengerID = challengerID;
         this.challengedID = challengedID;
-        this.date = getDate();
+        this.challenger = profileDb.getPlayerUsername(challengerID);
+        this.challenged = profileDb.getPlayerUsername(challengedID);
+        this.date = LocalDateTime.now();
     }
 
     @Override
