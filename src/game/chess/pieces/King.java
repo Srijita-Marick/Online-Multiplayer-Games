@@ -10,6 +10,7 @@ public class King extends ChessPiece {
     }
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+        System.out.println("lll");
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -18,7 +19,12 @@ public class King extends ChessPiece {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        System.out.println(endCol);
+        System.out.println(startCol);
+        System.out.println(endRow);
+        System.out.println(startRow);
         if (Math.abs(endRow - startRow) == 0 && Math.abs(endCol - startCol) == 0) {
+            System.out.println("33");
             return false;
         }
         if (Math.abs(endRow - startRow) <= 1 && Math.abs(endCol - startCol) <= 1) {

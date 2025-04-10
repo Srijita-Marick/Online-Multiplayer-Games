@@ -28,16 +28,13 @@ class BishopTest {
         model.blackPieceArray[9] = bking;
         model.whitePieceArray[1] = pawn;
 
-
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
 
-
         MovePiece m = new MovePiece(7,6,4,3);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
-
 
         assertEquals( 3, bishop.getCol() );
         assertEquals( 4, bishop.getRow() );

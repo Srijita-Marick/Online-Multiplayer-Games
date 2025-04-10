@@ -113,7 +113,7 @@ public abstract class GameModel {
         int oldRow = piece.getRow();
         int oldCol = piece.getCol();
         if (isValidCoordinate(toRow, toCol)) {
-            System.out.println("works");
+//            System.out.println("works");
             setPieceAt(toRow, toCol, piece);
             board[oldRow][oldCol] = NO_PIECE;
             return true;

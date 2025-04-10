@@ -396,6 +396,33 @@ class ChessModelTest {
 
         assertEquals(true, model.isCheckmate(ChessPiece.TEAM_1));
     }
+    @Test
+    void isNotCheckmateTest() {
+        ChessModel model = new ChessModel();
+        King wking = new King(7,4, ChessPiece.TEAM_1);
+        Pawn wpawn = new Pawn(1, 4, ChessPiece.TEAM_1);
+        King bking = new King(0,4,ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(6, 3, ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, wking);
+        model.setPieceAt(1, 4, wpawn);
+        model.setPieceAt( 0,4, bking);
+        model.setPieceAt(6, 3, bpawn);
+        model.whitePieceArray[9] = wking;
+        model.whitePieceArray[1] = wpawn;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[1] = bpawn;
+
+        ChessServerController controllerCopy = new ChessServerController(model);
+        controllerCopy.addPlayer( 1 );
+        controllerCopy.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(7,4,6,3);
+        GameAction action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+
+        assertEquals( 3, wking.getCol() );
+        assertEquals( 6, wking.getRow() );
+    }
 
 
 
