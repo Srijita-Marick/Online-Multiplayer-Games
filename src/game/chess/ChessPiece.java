@@ -68,7 +68,29 @@ public abstract class ChessPiece extends Piece {
         boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
         boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
         boolean isVertical = deltaCol == 0 && deltaRow != 0;
-
+        if (game.getPieceAt(fromRow, fromCol) instanceof Pawn) {
+            Pawn pawn = (Pawn) game.getPieceAt( fromRow, fromCol );
+            if (!pawn.isFirstMove()) {
+                int direction;
+                if (pawn.getOwnerID() == TEAM_1) {
+                    direction = -1;
+                } else {
+                    direction = 1;
+                }
+                if (game.isValidCoordinate( fromRow + direction, fromCol + 1 )) {
+                    if (game.getPieceAt( fromRow + direction, fromCol + 1 ) instanceof King) {
+                        return true;
+                    }
+                }
+                if (game.isValidCoordinate( fromRow + direction, fromCol - 1 )) {
+                    if (game.getPieceAt( fromRow + direction, fromCol - 1 ) instanceof King) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
         if (!(isDiagonal || isHorizontal || isVertical)) {
             return false;
         }
