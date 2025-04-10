@@ -16,10 +16,10 @@ import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 public class TicTacToeServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
 
-    public TicTacToeServerController(int[] arrsPlayer) {
+    public TicTacToeServerController(int[] playerIDs) {
         super(new TicTacToeModel(), MAX_PLAYERS);
-        for (int j : arrsPlayer) {
-            addPlayer( j );
+        for (int ID : playerIDs) {
+            addPlayer( ID );
         }
     }
     public TicTacToeServerController() {
