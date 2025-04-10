@@ -15,12 +15,12 @@ class BishopTest {
     @Test
     void isValidRightMove() {
         ChessModel model = new ChessModel();
-        King wking = new King(0,0,ChessPiece.TEAM_1);
+        King wking = new King(7,4,ChessPiece.TEAM_1);
         Pawn pawn = new Pawn(1, 1, ChessPiece.TEAM_1);
         Bishop bishop = new Bishop(7,6, ChessPiece.TEAM_1);
-        King bking = new King(7,0,ChessPiece.TEAM_2);
-        model.setPieceAt( 0,0, wking);
-        model.setPieceAt( 7,0, bking);
+        King bking = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, wking);
+        model.setPieceAt( 0,4, bking);
         model.setPieceAt( 7,6, bishop);
         model.setPieceAt(1, 1, pawn);
         model.whitePieceArray[9] = wking;
@@ -28,16 +28,13 @@ class BishopTest {
         model.blackPieceArray[9] = bking;
         model.whitePieceArray[1] = pawn;
 
-
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
 
-
         MovePiece m = new MovePiece(7,6,4,3);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
-
 
         assertEquals( 3, bishop.getCol() );
         assertEquals( 4, bishop.getRow() );

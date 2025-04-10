@@ -5,6 +5,7 @@ import networking.requestMessages.GameState;
 import java.util.EventObject;
 
 public class MatchFoundEvent extends EventObject {
+    private GameState gameState;
     /**
      * Constructs a prototypical Event.
      *
@@ -13,5 +14,10 @@ public class MatchFoundEvent extends EventObject {
      */
     public MatchFoundEvent(Object source, GameState startingState) {
         super(source);
+        this.gameState = startingState;
+    }
+
+    public GameState getGameState() {
+        return gameState;
     }
 }
