@@ -176,7 +176,7 @@ public class ProfileHomepageScene extends Scene {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && bioTextArea.isFocusOwner()) {
-                    updateBio();
+                    updateBioLocal();
                 }
             }
         });
@@ -187,8 +187,6 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
-
-                updateBio();
             }
         });
 
@@ -198,8 +196,6 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
-
-                updateBio();
             }
         });
 
@@ -209,8 +205,6 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
-
-                updateBio();
             }
         });
 
@@ -220,8 +214,6 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
-
-                updateBio();
             }
         });
 
@@ -253,7 +245,7 @@ public class ProfileHomepageScene extends Scene {
     /**
      * Calls client method to update bio.
      */
-    private void updateBio() {
+    private void updateBioLocal() {
         client.updateBio(bioTextArea.getText());
     }
 }

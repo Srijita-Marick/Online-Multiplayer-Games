@@ -27,13 +27,13 @@ public class ProfileSettings {
             throw new Exception("Bio contains invalid character '~'.");
         }
         // Validate bio length.
-        if (newBio.length() < 10 || newBio.length() > 120) {
+        if (newBio.length() > 120) {
             throw new Exception("Bio must be between 10 and 120 characters.");
         }
         // Validate that the bio contains only alphanumeric characters.
-        if (!newBio.matches("^[a-zA-Z0-9]+$")) {
-            throw new Exception("Bio must contain only alphanumeric characters.");
-        }
+        //if (!newBio.matches("^[a-zA-Z0-9]+$")) {
+        //    throw new Exception("Bio must contain only alphanumeric characters.");
+        //}
         // Update the bio in the database.
         int result = profileDatabaseManager.setBio(userId, newBio);
         if (result == -1) {
