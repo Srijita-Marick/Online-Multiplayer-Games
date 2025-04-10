@@ -289,6 +289,11 @@ public class Client {
         return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
+    public int getID() {
+        sendMessage(new GetID());
+        return (int) ((ObjectResponse) getResponse()).data();
+    }
+
     /**
      * Get the username of the current player.
      * @return the username as a String.
