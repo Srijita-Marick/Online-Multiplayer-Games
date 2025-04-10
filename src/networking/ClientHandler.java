@@ -788,7 +788,7 @@ public class ClientHandler implements Runnable {
     private void updateAvatar(UpdateAvatar m) {
         int newAvatar = m.newAvatar();
         try{
-            sendMessage(new BooleanResponse(profileSettings.editAvatar(clientID, String.valueOf(newAvatar))));
+            sendMessage(new BooleanResponse(profileSettings.editAvatar(clientID, newAvatar)));
         } catch (Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
