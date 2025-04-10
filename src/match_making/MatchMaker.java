@@ -92,7 +92,7 @@ public class MatchMaker {
         }
 
         int opponentID = getOpponent(player1, playersIDList, ELODifference, game);
-        if (opponentID == -1) {
+        if (opponentID == -1){
             queueDB.addPlayerMatchmakingAttempt(player1ID, game);
             return null;
         }
@@ -122,16 +122,25 @@ public class MatchMaker {
      * @return The player who will serve as the opponent. Null if no suitable player found.
      */
     private int getOpponent(GameStatistics player1, int[] playersIDList, int ELODifference, Game game) {
+        int[] blockedPlayers = profileDB.getHasBlocked(player1.getAccountID());
+
         if (playersIDList.length == 1) {
             System.out.println("Empty queue");
             return -1;
         }
+
         else {
             int opponentID = playersIDList[0];
             boolean opponentFound = false;
+
+
             for (int i = 0; i < playersIDList.length && !opponentFound; i++) {
-                if(playersIDList[i] != player1.getAccountID()){
-                    int currentOpponentID = playersIDList[i];
+                int currentOpponentID = playersIDList[i];
+
+                if (Arrays.stream(blockedPlayers).anyMatch(x -> x == currentOpponentID)) {
+                    continue;
+                }
+                if(currentOpponentID != player1.getAccountID()){
                     opponentID = currentOpponentID;
                     opponentFound = Math.abs(matchDB.getPlayerELO(currentOpponentID, game) - player1.getELO()) <= ELODifference;
                 }
@@ -240,6 +249,20 @@ public class MatchMaker {
         if (!containsChallenged) {
             throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
         }
+
+        // Block check
+        int[] challengerBlocked = profileDB.getHasBlocked(challengerID);
+        int[] challengedBlocked = profileDB.getHasBlocked(challengedID);
+
+        boolean blockedEitherWay =
+                Arrays.stream(challengerBlocked).anyMatch(id -> id == challengedID) ||
+                        Arrays.stream(challengedBlocked).anyMatch(id -> id == challengerID);
+
+        if (blockedEitherWay) {
+            System.out.println("Challenge blocked: one of the players has blocked the other.");
+            return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
+        }
+
         challenges.add(new MatchChallenge(challengerID, challengedID));
     }
 
