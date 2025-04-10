@@ -53,7 +53,12 @@ public abstract class GameServerController {
         Piece[][] board = new Piece[model.board.length][model.board[0].length];
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[0].length; j++) {
-                board[i][j] = new Piece(model.board[i][j]);
+                Piece piece = model.board[i][j];
+                if (piece != null) {
+                    board[i][j] = new Piece(model.board[i][j]);
+                } else {
+                    board[i][j] = null;
+                }
             }
         }
         return board;
