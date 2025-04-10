@@ -5,6 +5,12 @@ import match_making.Game;
 import match_making.MatchChallenge;
 import match_making.MatchMaker;
 import match_making.MatchNotFoundException;
+import networking.requestMessages.HostMatch;
+import networking.requestMessages.LeaveQueue;
+import networking.requestMessages.UnhostMatch;
+import networking.responseMessages.BooleanResponse;
+import networking.responseMessages.ExceptionResponse;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -192,41 +198,49 @@ public class PlatformServerManager extends AbstractNetworkManager {
         return true;
     }
 
-    protected boolean leaveQueue(int playerID, Game game) {
+    protected boolean leaveQueue(int playerID, Game game) throws Exception {
         try {
             matchMaker.leaveQueue(playerID, game);
             System.out.println("Player " + playerID + " left the queue for " + game);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
-            return false;
+            throw new Exception(e.getMessage());
         }
     }
 
 
     /**
      * Hosts a match for a player in a specific game.
-     * @param game the game to be hosted.
+     * @param m Object
      * @param playerID the host player's ID.
      */
-    protected void hostMatch(Game game, int playerID) {
-       try{
-           matchMaker.hostMatch(playerID, game);
-        } catch (Exception e){
-           e.printStackTrace();
-       }
+    protected void hostMatch(HostMatch m,int playerID) throws Exception {
+        if (m.game() != null) {
+            try{
+                matchMaker.hostMatch(playerID, m.game());
+            } catch (Exception e){
+                throw new Exception(e.getMessage());
+            }
+        } else {
+            throw new Exception("Game cannot be null.");
+        }
+
     }
 
     /**
      * Unhosts a match for a player in a specific game.
-     * @param game the game for which the match is to be unhosted.
+     * @param m Object
      * @param playerID the player's ID.
      */
-    protected void unhostMatch(Game game, int playerID) {
-        try {
-            matchMaker.unhostMatch(playerID, game);
-        }catch (Exception e){
-            e.printStackTrace();
+    protected void unhostMatch(UnhostMatch m, int playerID) throws Exception {
+        if (m.game() != null) {
+            try {
+                matchMaker.unhostMatch(playerID, m.game());
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+        } else {
+            throw new Exception("Invalid unhost match request. Missing player ID or game.");
         }
     }
 
