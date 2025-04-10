@@ -80,10 +80,10 @@ public class ProfileCommunityTab {
      */
     public boolean declineFriendRequest(int userID, int senderID){
         if (usersValid(userID,senderID) && isOnList(profileDatabaseManager.getFriendsRequests(userID),senderID)){
-            profileDatabaseManager.removeFriendRequest(userID, senderID);
+            int success1 = profileDatabaseManager.removeFriendRequest(userID, senderID);
             Notification notification = new Notification(userID,senderID,profileDatabaseManager);
-            profileDatabaseManager.removeNotification(userID,notification.toString());
-            return true;
+            int success2 = profileDatabaseManager.removeNotification(userID,notification.toString());
+            return (success1+success2)==2;
         }
         return false;
     }
@@ -131,23 +131,16 @@ public class ProfileCommunityTab {
      */
 
     public boolean blockUser(int playerID, int blockedID){
-        if (usersValid(playerID,blockedID)) {
-            int[] blockedList = profileDatabaseManager.getHasBlocked(playerID);
-            for (int i = 0; i < blockedList.length; i++) {
-                if (blockedList[i] == blockedID){
-                    return false;
-                } else {
-
-                    removeFriend(playerID,blockedID);
-                    declineFriendRequest(playerID,blockedID);
-                    declineFriendRequest(blockedID,playerID);
-                    profileDatabaseManager.addBlockedBy(blockedID, playerID);
-                    profileDatabaseManager.addHasBlocked(playerID, blockedID);
-                    return true;
-                }
-            }
+        if (usersValid(playerID,blockedID) && !isOnList(profileDatabaseManager.getHasBlocked(playerID),blockedID)){
+            removeFriend(playerID, blockedID);
+            declineFriendRequest(playerID, blockedID);
+            declineFriendRequest(blockedID, playerID);
+            profileDatabaseManager.addBlockedBy(blockedID, playerID);
+            profileDatabaseManager.addHasBlocked(playerID, blockedID);
+            return true;
         }
         return false;
+
     }
 
     /**

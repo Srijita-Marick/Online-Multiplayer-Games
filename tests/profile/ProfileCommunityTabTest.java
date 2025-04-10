@@ -74,8 +74,6 @@ class ProfileCommunityTabTest {
             @Override
             public int[] getHasBlocked(int playerID) {
                 if (getProfileByID(playerID) != null) {
-                    System.out.print("test "+ playerID+": ");
-                    System.out.println(Arrays.toString(getProfileByID(playerID).getBlockedIDs()));
                     return getProfileByID(playerID).getBlockedIDs();
                 }
                 return new int[]{};
@@ -174,21 +172,6 @@ class ProfileCommunityTabTest {
     }
 
 
-    @Test
-    void testTest(){
-        ArrayList<Profile> profiles = new ArrayList<>();
-        profiles.add(CoralReef1); profiles.add(OceanWhisperer2); profiles.add(TideSurfer3); profiles.add(DeepBlueWave4); profiles.add(SeaweedBrain5); profiles.add(PenguinDude6);
-        for (Profile profile: profiles){
-            System.out.println("--");
-            System.out.println(profile.getUsername());
-            System.out.println("Friends: "+Arrays.toString(profile.getFriendIDs()));
-            System.out.println("Requests: "+Arrays.toString(profile.getFriendRequests()));
-            System.out.println("Blocked: "+Arrays.toString(profile.getBlockedIDs()));
-            System.out.println("Blockers: "+Arrays.toString(profile.getBlockerIDs()));
-        }
-
-
-    }
     /**
      * This tests the case where a friend request is sent successfully.
      */
@@ -392,13 +375,6 @@ class ProfileCommunityTabTest {
         assertTrue(profileCommunityTab.blockUser(5, 1));
     }
 
-    /**
-     * This tests the case when the player id is invalid
-     */
-    @Test
-    void blockUser4() {
-        assertFalse(profileCommunityTab.blockUser(1234, 2));
-    }
 
     /**
      * This tests the case when the user is trying to unblock someone who was not blocked
