@@ -51,7 +51,7 @@ public abstract class GameServerController {
 
 
     /**
-     * Get a COPY of the game's current board state. Model's should not use this.
+     * Get a DEEP COPY of the game's current board state. Model's should not use this.
      * @return A two-dimensional array of pieces representing the game's current state.
      */
     public Piece[][] getBoard() {
@@ -70,15 +70,11 @@ public abstract class GameServerController {
     }
 
     /**
-     * Get a COPY of the game's current player list state. Model's should not use this.
+     * Get a DEEP COPY of the game's current player list state. Model's should not use this.
      * @return An array list of the current player list state.
      */
     public PlayerControllerList getPlayers() {
-        PlayerControllerList pcl = new PlayerControllerList(players.getMaxPlayers());
-        for (int i = 0; i < players.getMaxPlayers(); i++) {
-            pcl.add(new PlayerController(players.get(i)));
-        }
-        return pcl;
+        return new PlayerControllerList(players);
     }
 
     /**
