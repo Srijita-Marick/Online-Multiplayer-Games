@@ -109,7 +109,6 @@ private int findOtherPlayerIndex(){
                 return getGameState();
             }
         }
-
         // Handle pawn promotion scenario
         if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
             if (input.action() instanceof PromotePawn) {
@@ -127,18 +126,20 @@ private int findOtherPlayerIndex(){
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
-            System.out.println("1");
+            System.out.println("1------------------");
+//            System.out.println(Arrays.toString(chessModel.whitePieceArray));
+//            System.out.println(Arrays.toString(chessModel.blackPieceArray));
             if(!chessModel.isCheckmate(players.current().getOwnerID())) {
-                System.out.println("2");
+                System.out.println("2------------------");
                 if(!chessModel.isStalemate()||! chessModel.isDraw()){
-                    System.out.println("3");
+                    System.out.println("3------------------");
                     if (input.action() instanceof MovePiece) {
-                        System.out.println("4");
+                        System.out.println("4------------------");
                         Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                         Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
 
                         if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
-                            System.out.println("5");
+                            System.out.println("5------------------");
                             //Only switch turns once the promotion check is done
                             if(!chessModel.isAwaitingPromotion()){
                                 players.next();
@@ -146,7 +147,7 @@ private int findOtherPlayerIndex(){
                             }
                             //update movelist either way because the move has been done
                             game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
-                            System.out.println("6");
+                            System.out.println("6------------------");
                         }else{
                             System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                         }

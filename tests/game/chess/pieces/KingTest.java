@@ -160,11 +160,11 @@ class KingTest {
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(1, 4, ChessPiece.TEAM_1);
         King bking = new King(0,4,ChessPiece.TEAM_2);
-        Pawn bpawn = new Pawn(6, 4, ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(6, 3, ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt(1, 4, wpawn);
         model.setPieceAt( 0,4, bking);
-        model.setPieceAt(6, 4, bpawn);
+        model.setPieceAt(6, 3, bpawn);
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[1] = wpawn;
         model.blackPieceArray[9] = bking;
@@ -178,8 +178,8 @@ class KingTest {
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
         System.out.println("-----------------------------------------");
-        System.out.println(Arrays.toString(model.blackPieceArray));
         System.out.println(Arrays.toString(model.whitePieceArray));
+        System.out.println(Arrays.toString(model.blackPieceArray));
         System.out.println("-----------------------------------------");
         m = new MovePiece(0,4,1,4);
         action = new GameAction( m, 2 );
