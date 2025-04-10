@@ -18,7 +18,7 @@ public class ProfileCommunityTab {
     private boolean testing = false;
 
 
-    ProfileCommunityTab(){
+    public ProfileCommunityTab(){
     }
 
 
@@ -37,18 +37,11 @@ public class ProfileCommunityTab {
      * @return whether it was successful
      */
     public boolean sendFriendRequest(int senderID, int receiverID){
-        System.out.println(senderID+" wants to be friends with "+receiverID);
         if (usersValid(senderID,receiverID)){
             boolean receiverBlocked = isOnList(profileDatabaseManager.getHasBlocked(receiverID),senderID);
             boolean senderBlocker = isOnList(profileDatabaseManager.getHasBlocked(senderID),receiverID);
             boolean alreadyRequested = isOnList(profileDatabaseManager.getFriendsRequests(receiverID),senderID);
             boolean alreadyFriends = isOnList(profileDatabaseManager.getFriendList(senderID),receiverID);
-            System.out.println(receiverBlocked);
-            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(receiverID)));
-            System.out.println(senderBlocker);
-            System.out.println(Arrays.toString(profileDatabaseManager.getHasBlocked(senderID)));
-            System.out.println(alreadyRequested);
-            System.out.println(alreadyFriends);
 
             if(!(receiverBlocked||senderBlocker||alreadyRequested||alreadyFriends)){
                 profileDatabaseManager.addRequest(receiverID,senderID);
@@ -76,6 +69,7 @@ public class ProfileCommunityTab {
             profileDatabaseManager.removeNotification(userID,notification.toString());
             return true;
         }
+        System.out.println("That won't work");
         return false;
     }
 
@@ -217,6 +211,6 @@ public class ProfileCommunityTab {
      */
 
     private boolean usersValid(int id1, int id2){
-        return (AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2) && id1 !=id2) || testing;
+        return id1 !=id2 && ((AbstractDatabaseManager.playerExists(id1) && AbstractDatabaseManager.playerExists(id2))  || testing);
     }
 }

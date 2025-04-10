@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record GetBlockedUsers() {
+import java.io.Serializable;
+
+public record GetBlockedUsers() implements Serializable {
 }

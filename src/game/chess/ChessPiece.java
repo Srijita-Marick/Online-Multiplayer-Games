@@ -25,11 +25,11 @@ public abstract class ChessPiece extends Piece {
     /**
      * The ID of the team that should start at the bottom of the board and go first.
      */
-    protected static final long TEAM_1 = 1;
+    public static final long TEAM_1 = 1;
     /**
      * The ID of the team that should start at the top of the board and go second.
      */
-    protected static final long TEAM_2 = 2;
+    public static final long TEAM_2 = 2;
 
     public ChessPiece(int x, int y, char symbol, long ownerID) {
         super(x, y, symbol, ownerID);
@@ -86,4 +86,23 @@ public abstract class ChessPiece extends Piece {
         }
         return true;
     }
+    //Hashcode and equals for comparison when updating array after a prommotion
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + getClass().hashCode(); // Distinguish different types of pieces
+        result = 31 * result + getRow();
+        result = 31 * result + getCol();
+        result = (int) (31 * result + getOwnerID());
+        return result;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ChessPiece that = (ChessPiece) obj;
+        return this.hashCode() == that.hashCode(); //check if they have the same hashcode
+    }
+
+
 }

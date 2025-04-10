@@ -1,11 +1,12 @@
 package game;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * A list for storing and iterating through player controllers.
  */
-public class PlayerControllerList extends ArrayList<PlayerController> {
+public class PlayerControllerList extends ArrayList<PlayerController> implements Serializable {
     private final int maxPlayers;
     private int currentIndex = 0;
 
@@ -33,7 +34,11 @@ public class PlayerControllerList extends ArrayList<PlayerController> {
     }
 
     public boolean isFull() {
-        return (size() > maxPlayers);
+        return (size() == maxPlayers);
+    }
+
+    public int getMaxPlayers() {
+        return maxPlayers;
     }
 
     @Override

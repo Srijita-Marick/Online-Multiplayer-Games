@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record UnblockUser(String userToUnblock) {
+import java.io.Serializable;
+
+public record UnblockUser(String userToUnblock) implements Serializable {
 }

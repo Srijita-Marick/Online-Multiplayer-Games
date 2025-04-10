@@ -53,6 +53,16 @@ public class Profile {
         profileDatabaseManager.setAvatar(userID, avatar);
     }
 
+    Profile(int userID, String username, String bio, String password, String salt, String email, int avatar){
+        this.userID = userID;
+        this.username = username;
+        this.bio = bio;
+        this.password = password;
+        this.salt = salt;
+        this.email = email;
+        this.avatar = avatar;
+    }
+
     Profile(String username, int userID, ArrayList<Integer> friendIDs, ArrayList<Integer> requestorIDs, ArrayList<Integer> blockedIDs, ArrayList<Integer> blockerIDs, ProfileDatabaseManager profileDatabaseManager){
         this.username = username;
         this.userID = userID;
@@ -154,7 +164,6 @@ public class Profile {
 
     public void addFriend(int friendID){
         friendIDs.add(friendID);
-        profileDatabaseManager.addFriend(userID,friendID);
     }
 
     public void removeFriend(int friendID){
@@ -168,7 +177,6 @@ public class Profile {
 
     public void addBlocker(int blockerID){
         blockerIDs.add(blockerID);
-        profileDatabaseManager.addBlockedBy(userID,blockerID);
     }
 
     public void removeBlocker(int blockerID){
@@ -182,14 +190,13 @@ public class Profile {
 
     public void addBlocked(int blockedID){
         blockedIDs.add(blockedID);
-        profileDatabaseManager.addHasBlocked(userID,blockedID);
     }
 
     public void removeBlocked(int blockedID){
         for (int i = 0; i<blockedIDs.size(); i++){
             if (blockedIDs.get(i)==blockedID){
                 blockedIDs.remove(i);
-                profileDatabaseManager.removeHasBlocked(userID,blockedID);
+//                profileDatabaseManager.removeHasBlocked(userID,blockedID);
             }
         }
     }

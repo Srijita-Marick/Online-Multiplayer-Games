@@ -5,6 +5,8 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 import networking.requestMessages.PlacePiece;
@@ -15,6 +17,12 @@ import static game.tic_tac_toe.TicTacToeModel.TEAM_2;
 public class TicTacToeServerController extends GameServerController {
     public static final int MAX_PLAYERS = 2;
 
+    public TicTacToeServerController(int[] arrsPlayer) {
+        super(new TicTacToeModel(), MAX_PLAYERS);
+        for (int j : arrsPlayer) {
+            addPlayer( j );
+        }
+    }
     public TicTacToeServerController() {
         super(new TicTacToeModel(), MAX_PLAYERS);
     }
@@ -46,17 +54,22 @@ public class TicTacToeServerController extends GameServerController {
 
     @Override
     public GameState handleInput(GameAction input) {
-            switch (input.action()) {
-                case PlacePiece action:
-                    var player = input.playerID();
-                    var row = action.row();
-                    var col = action.col();
-                    placePiece(player, row, col);
-                    players.next();
-                    break;
-                default:
-                    throw new IllegalArgumentException("Invalid action " + input);
-            }
+        if (status != GameStatus.PLAYING) {
+            throw new IllegalStateException("The game is over!");
+        }
+        switch (input.action()) {
+            case PlacePiece action:
+                var player = input.playerID();
+                var row = action.row();
+                var col = action.col();
+                placePiece(player, row, col);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid action " + input);
+        }
+        if (turnsPlayed >= 9 && status == GameStatus.PLAYING) {
+            status = GameStatus.DRAW;
+        }
         return getGameState();
     }
 
@@ -75,14 +88,18 @@ public class TicTacToeServerController extends GameServerController {
                 /*
                 This case should not be reached.
                  */
+                this.timeEnd = System.currentTimeMillis();
                 status = GameStatus.DRAW;
                 throw new IllegalStateException("Anomalous owner ID: " + players.current().getOwnerID());
         }
         TicTacToeModel m = (TicTacToeModel) model;
         if (m.isWin(row, col)) {
+            this.timeEnd = System.currentTimeMillis();
             status = GameStatus.WIN;
         } else {
             players.next();
+            this.turnsPlayed++;
         }
+        turnsPlayed++;
     }
 }

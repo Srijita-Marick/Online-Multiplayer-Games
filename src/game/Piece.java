@@ -1,9 +1,12 @@
 package game;
 
+import javax.sql.rowset.serial.SerialException;
+import java.io.Serializable;
+
 /**
  * An abstract class for board game pieces.
  */
-public abstract class Piece {
+public class Piece implements Serializable {
     /**
      * The current row position of the piece.
      * <p></p>
@@ -30,6 +33,13 @@ public abstract class Piece {
         this.col = col;
         this.symbol = symbol;
         this.ownerID = ownerID;
+    }
+
+    public Piece(Piece piece) {
+        this.row = piece.row;
+        this.col = piece.col;
+        this.symbol = piece.symbol;
+        this.ownerID = piece.ownerID;
     }
 
     public int getRow() {

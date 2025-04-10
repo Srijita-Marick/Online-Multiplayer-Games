@@ -1,9 +1,13 @@
 package game;
 
+import leaderboard.MatchInfo;
+import match_making.Game;
+import game.tic_tac_toe.TicTacToePiece;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * A class for storing methods which interpret player input and updates the game data model accordingly.
@@ -21,6 +25,7 @@ public abstract class GameServerController {
      * When the game being run by this game server controller started.
      */
     protected final long timeStart;
+    protected long timeEnd;
     /**
      * Enum representing the current status of the game.
      */
@@ -41,15 +46,39 @@ public abstract class GameServerController {
         this.turnsPlayed = 0;
         this.timeStart = System.currentTimeMillis();
         this.status = GameStatus.PLAYING;
+        this.timeEnd = 0;
+    }
+
+
+    /**
+     * Get a COPY of the game's current board state. Model's should not use this.
+     * @return A two-dimensional array of pieces representing the game's current state.
+     */
+    public Piece[][] getBoard() {
+        Piece[][] board = new Piece[model.board.length][model.board[0].length];
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
+                Piece piece = model.board[i][j];
+                if (piece != null) {
+                    board[i][j] = new Piece(model.board[i][j]);
+                } else {
+                    board[i][j] = null;
+                }
+            }
+        }
+        return board;
     }
 
     /**
-     * Get a copy of the game's current board state.
-     * @return A two-dimensional array of pieces representing the game's current state.
+     * Get a COPY of the game's current player list state. Model's should not use this.
+     * @return An array list of the current player list state.
      */
-    @Deprecated
-    public Piece[][] getBoard() {
-        return model.getBoard();
+    public PlayerControllerList getPlayers() {
+        PlayerControllerList pcl = new PlayerControllerList(players.getMaxPlayers());
+        for (int i = 0; i < players.getMaxPlayers(); i++) {
+            pcl.add(new PlayerController(players.get(i)));
+        }
+        return pcl;
     }
 
     /**
@@ -57,7 +86,9 @@ public abstract class GameServerController {
      * @return A record object of the game's current state.
      */
     public GameState getGameState() {
-        return new GameState(model.getBoard(), players, status);
+        Piece[][] board = getBoard();
+        PlayerControllerList pcl = getPlayers();
+        return new GameState(board, pcl, status);
     }
 
     /**
@@ -84,6 +115,19 @@ public abstract class GameServerController {
         return players.current().getPlayerID();
     }
 
+
+    public MatchInfo getMatchInfo() {
+        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
+        if(status == GameStatus.WIN){
+            m.setWinnerID( players.current().getPlayerID() );
+            m.setTimePlayed(this.timeEnd - this.timeStart);
+            m.setNumberMoves( this.turnsPlayed );
+        }
+        else if(status == GameStatus.PLAYING){
+            throw new IllegalStateException("Game ongoing");
+        }
+        return m;
+    }
     /**
      * This method is responsible for handling input from the server.
      * @param input a record object representing the input

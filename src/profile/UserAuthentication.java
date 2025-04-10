@@ -15,10 +15,10 @@ public class UserAuthentication {
 
     private static final int MAX_LOGIN_ATTEMPTS = 5;
     private static final int TIMEOUT_MINUTES = 15;
-    private static final HashMap<String, Integer> loginAttempts = new HashMap<>();
-    private static final HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
-    private static final HashMap<String, String> verificationCodes = new HashMap<>();
-    private static final ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private static HashMap<String, Integer> loginAttempts = new HashMap<>();
+    private static HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
+    private static HashMap<String, String> verificationCodes = new HashMap<>();
+    private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
 
     /*
      * Method facilitates the login process with error checking
@@ -122,8 +122,9 @@ public class UserAuthentication {
         }
 
         // Send welcome email with verification
-        String verificationCode = generateVerificationCode();
-        sendVerificationEmail(email, verificationCode);
+        String code = generateVerificationCode();
+        sendVerificationEmail(email, code);
+        verificationCodes.put(user, code);
         return true;
     }
 

@@ -1,11 +1,16 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
@@ -31,7 +36,11 @@ public class ProfileHomepageScene extends Scene {
 
     private JFrame avatarSelectWindow;
 
-    public ProfileHomepageScene() {
+    private ArrayList<String> avatarsNames = new ArrayList<>();
+
+    public ProfileHomepageScene(Client client) {
+        super(client);
+        initAvatars();
         initializeComponents();
         setupListeners();
     }
@@ -57,7 +66,8 @@ public class ProfileHomepageScene extends Scene {
 
         avatarButton = createButton("AvatarSelect", buttonSize, buttonSize);
 
-        usernameField.setText("Username");
+        //usernameField.setText("Username");
+        usernameField.setText(client.getUsername());
         usernameField.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.033)));
         usernameField.setFocusable(false);
         usernameField.setBorder(null);
@@ -75,8 +85,8 @@ public class ProfileHomepageScene extends Scene {
         bioTextField.setBackground(CustomColor.BLUE_2);
 
         bioTextArea.setFont(new Font("", Font.PLAIN, (int) (this.getHeight() * 0.02)));
-        bioTextArea.setText("My Bio...");
-        bioTextArea.setForeground(CustomColor.GREEN_2);
+        bioTextArea.setText(client.getBio());
+        bioTextArea.setForeground(CustomColor.DARK_BLUE_1);
         bioTextArea.setBackground(CustomColor.WHITE_1);
 
         profileBioPanel.setLayout(new BorderLayout());
@@ -125,16 +135,32 @@ public class ProfileHomepageScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
+    private void initAvatars() {
+        avatarsNames.add("GreenSnorkelAvatar");
+        avatarsNames.add("BlueSnorkelAvatar");
+        avatarsNames.add("FishAvatarTest");
+        avatarsNames.add("AaaaaCat");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+        avatarsNames.add("StarfishAvatarTest");
+    }
+
     /**
      * Assigns images to components.
      */
     @Override
-    protected void assignImages() {
+    public void assignImages() {
         try {
             addMenuButtonImages();
-
-            avatarButton.setIcon(getButtonImage("avatars/GreenSnorkelAvatar.png", avatarButton.getWidth(), avatarButton.getHeight()));
-
+            avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -148,12 +174,23 @@ public class ProfileHomepageScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
+        bioTextArea.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER && bioTextArea.isFocusOwner()) {
+                    updateBio();
+                }
+            }
+        });
+
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -163,6 +200,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -172,6 +211,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -181,6 +222,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateBio();
             }
         });
 
@@ -191,7 +234,7 @@ public class ProfileHomepageScene extends Scene {
                     avatarSelectWindow.dispose();
                 }
                 setupAvatarSelectWindow();
-                new AvatarSelectScene(avatarSelectWindow);
+                new AvatarSelectScene(avatarSelectWindow, client, avatarsNames, avatarButton);
             }
         });
     }
@@ -207,5 +250,13 @@ public class ProfileHomepageScene extends Scene {
         avatarSelectWindow.setResizable(false);
         avatarSelectWindow.setVisible(true);
         avatarSelectWindow.requestFocusInWindow();
+    }
+
+    /**
+     * Calls client method to update bio.
+     */
+    private void updateBio() {
+        // TODO Integration update bio of player a player on server.
+        client.updateBio(bioTextArea.getText());
     }
 }

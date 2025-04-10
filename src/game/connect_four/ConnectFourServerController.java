@@ -4,8 +4,11 @@ import game.GameServerController;
 import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
+import game.chess.ChessModel;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
+import leaderboard.MatchInfo;
+import match_making.Game;
 import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
@@ -20,6 +23,16 @@ public class ConnectFourServerController extends GameServerController {
     public ConnectFourServerController() {
         super(new ConnectFourModel(), 2);
     }
+    public ConnectFourServerController(int[] arrayOfPlayers) {
+        super(new ConnectFourModel(), 2);
+        for (int arrayOfPlayer : arrayOfPlayers) {
+            addPlayer( arrayOfPlayer );
+        }
+    }
+    public ConnectFourServerController(ConnectFourModel connect4Model) {
+        super(connect4Model, 2);
+    }
+
     // Maybe rethink this implementation
     //TODO NETWORKING these are what we would like to pass back to ClientServer
     //TODO Piece[][] board, long playerID, int gameOver)
@@ -32,35 +45,45 @@ public class ConnectFourServerController extends GameServerController {
         ConnectFourModel model = (ConnectFourModel) this.model;
         //Logic for placing a red piece
         if(players.current().getOwnerID() == TEAM_1){
-            if(!model.checkFull(col)) {
-                //Create a new piece if the column isn't full
-                int newRow = model.dropPiece(col);
-                RedCircle piece = new RedCircle( newRow, col );
-                model.placePiece(newRow, col, piece  );
-                if( checkWin(piece)){
-                    status = GameStatus.WIN;
+            if(!model.draw()) {
+                if(!model.checkFull(col)) {
+                    //Create a new piece if the column isn't full
+                    int newRow = model.dropPiece(col);
+                    RedCircle piece = new RedCircle( newRow, col );
+                    model.placePiece(newRow, col, piece  );
+                    if( checkWin(piece)){
+                        this.timeEnd = System.currentTimeMillis();
+                        status = GameStatus.WIN;
+                    }
+                    else{
+                        this.turnsPlayed ++;
+                        players.next();
+                    }
                 }
-                else if (model.draw()) {
-                    status = GameStatus.DRAW;
-                }
-                else{
-                    players.next();
-                }
+            }
+            else{
+                status = GameStatus.DRAW;
+                this.timeEnd = System.currentTimeMillis();
             }
 
         }
         //Logic for placing a blue piece
         else{
-            if(!model.checkFull(col)) {
-                int newRow = model.dropPiece(col);
-                BlueCircle piece = new BlueCircle(newRow,col);
-                if( checkWin(piece)){
-                   status = GameStatus.WIN;
-                } else if (model.draw()) {
-                    status = GameStatus.DRAW;
-                } else{
-                    players.next();
+            if(!model.draw()) {
+                if (!model.checkFull( col )) {
+                    int newRow = model.dropPiece( col );
+                    BlueCircle piece = new BlueCircle( newRow, col );
+                    if (checkWin( piece )) {
+                        this.timeEnd = System.currentTimeMillis();
+                        status = GameStatus.WIN;
+                    } else {
+                        this.turnsPlayed ++;
+                        players.next();
+                    }
                 }
+            }else{
+                status = GameStatus.DRAW;
+                this.timeEnd = System.currentTimeMillis();
             }
         }
     }
@@ -88,9 +111,10 @@ public class ConnectFourServerController extends GameServerController {
 
     @Override
     public void addPlayer(int playerID) {
-        if (players.size() > 2) {
+        if (players.size() == 2) {
             throw new IllegalStateException("No more players may join the game.");
         }
+        System.out.println(players.size());
         int team;
         if (players.size() % 2 == 0) {
             team = TEAM_1;
@@ -115,14 +139,23 @@ public class ConnectFourServerController extends GameServerController {
         }
     }
 
-
     @Override
     public GameState handleInput(GameAction input) {
         if (input.action() instanceof PlacePiece) {
-            placePiece(((PlacePiece) input.action()).col() );
+            if(input.playerID() == players.current().getPlayerID()){
+                placePiece(((PlacePiece) input.action()).col() );
+            }else{
+                System.out.println("Not player turn game.");
+            }
         } else if (input.action() instanceof ForfeitMatch) {
-            players.next();
-            status = GameStatus.WIN;
+            if(input.playerID() == players.current().getPlayerID()){
+                players.next();
+                this.timeEnd = System.currentTimeMillis();
+                status = GameStatus.WIN;
+            }else{
+                this.timeEnd = System.currentTimeMillis();
+                status = GameStatus.WIN;
+            }
         }
         return getGameState();
     }

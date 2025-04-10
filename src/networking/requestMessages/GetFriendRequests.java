@@ -1,4 +1,6 @@
 package networking.requestMessages;
 
-public record GetFriendRequests() {
+import java.io.Serializable;
+
+public record GetFriendRequests() implements Serializable {
 }

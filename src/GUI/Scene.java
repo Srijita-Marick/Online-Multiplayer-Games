@@ -1,7 +1,8 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -18,7 +19,9 @@ public abstract class Scene extends JPanel {
     public JButton socialButton = new JButton();
     public JButton settingsButton = new JButton();
 
-    public Scene() {
+    protected final Client client;
+
+    public Scene(Client client) {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -28,6 +31,7 @@ public abstract class Scene extends JPanel {
             }
         });
         setLayout(new GridLayout(1, 1));
+        this.client = client;
     }
 
     /**
@@ -88,6 +92,7 @@ public abstract class Scene extends JPanel {
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                updateScene();
                 showScene(App.GAME_LIBRARY);
             }
         });
@@ -95,6 +100,7 @@ public abstract class Scene extends JPanel {
         homepageButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                updateScene();
                 showScene(App.PROFILE_HOME);
             }
         });
@@ -102,6 +108,7 @@ public abstract class Scene extends JPanel {
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                updateScene();
                 showScene(App.PROFILE_SOCIAL);
             }
         });
@@ -109,7 +116,9 @@ public abstract class Scene extends JPanel {
         settingsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                updateScene();
                 showScene(App.PROFILE_SETTINGS);
+
             }
         });
     }
@@ -199,6 +208,15 @@ public abstract class Scene extends JPanel {
     }
 
     /**
+     * Call this method to launch a leaderBoard.
+     * @param game the game to launch
+     */
+    protected void launchLeaderboard(String game) {
+        getApp().add(new LeaderboardScene(client, game), "L"+game);
+        showScene("L"+game);
+    }
+
+    /**
      * Method for initializing the components of a scene.
      * <p>
      *
@@ -214,6 +232,11 @@ public abstract class Scene extends JPanel {
      * </p>
      */
     protected abstract void resizeComponents();
+
+    /**
+     * used to update the scene
+     */
+    protected abstract void updateScene(); // TODO Bug where it only updates the scene when you click off the scene
 
     /**
      * Method for initializing the listeners for a scene.
