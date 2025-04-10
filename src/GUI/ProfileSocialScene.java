@@ -190,6 +190,18 @@ public class ProfileSocialScene extends Scene {
             declineChallengeButton.setName("DeclineChallengeButton");
             playerInfoPanel.add(declineChallengeButton, gbc);
 
+            declineChallengeButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (playerSearchWindow != null) {
+                        playerSearchWindow.dispose();
+                    }
+
+                    // TODO Decline challenge method missing in client.
+
+                }
+            });
+
             gbc.gridx = 3;
             gbc.weightx = 0;
 

@@ -92,32 +92,33 @@ public abstract class Scene extends JPanel {
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                showScene(App.GAME_LIBRARY);
                 updateScene();
+                showScene(App.GAME_LIBRARY);
             }
         });
 
         homepageButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_HOME);
                 updateScene();
+                showScene(App.PROFILE_HOME);
             }
         });
 
         socialButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SOCIAL);
                 updateScene();
+                showScene(App.PROFILE_SOCIAL);
             }
         });
 
         settingsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                showScene(App.PROFILE_SETTINGS);
                 updateScene();
+                showScene(App.PROFILE_SETTINGS);
+
             }
         });
     }
@@ -235,7 +236,7 @@ public abstract class Scene extends JPanel {
     /**
      * used to update the scene
      */
-    protected abstract void updateScene();
+    protected abstract void updateScene(); // TODO Bug where it only updates the scene when you click off the scene
 
     /**
      * Method for initializing the listeners for a scene.
