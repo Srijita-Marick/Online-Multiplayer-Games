@@ -22,6 +22,7 @@ public class Client {
     private final BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
     private final ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
     private final ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
+    private int myID;
 
     /**
      * Constructor a client socket
@@ -112,7 +113,7 @@ public class Client {
             if (socket.isConnected()) {
                 streamWriter.writeObject(message);
                 streamWriter.flush();
-                System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + socket + ":\n" + message + "\n");
+                System.out.println("SENT MESSAGE:\nFROM " + myID + " / " + this + " TO " + socket + ":\n" + message + "\n");
             }
         }
         catch (IOException e){
@@ -133,7 +134,7 @@ public class Client {
                     try{
                         try {
                             messageFromServer = streamReader.readObject();
-                            System.out.println("\nRECEIVED MESSAGE:\nTO " + this + " FROM " + socket + ":\n" + messageFromServer + "\n");
+                            System.out.println("\nRECEIVED MESSAGE:\nTO " + myID + " / " + this + " FROM " + socket + ":\n" + messageFromServer + "\n");
                             analyzeMessage(messageFromServer);
                         } catch (ClassNotFoundException e) {
                             break;
@@ -244,7 +245,11 @@ public class Client {
      */
     public boolean userLogin(String username, String password){
         sendMessage(new LogIn(username, password));
-        return ((BooleanResponse) getResponse()).bool();
+        boolean success = ((BooleanResponse) getResponse()).bool();
+        if (success) {
+            myID = getID();
+        }
+        return success;
     }
 
     /**
@@ -254,6 +259,7 @@ public class Client {
     public void LogOut() {
         LogOut logOut = new LogOut();
         sendMessage(logOut);
+        myID = -1;
     }
 
     /**
@@ -325,6 +331,10 @@ public class Client {
     public int getID() {
         sendMessage(new GetID());
         return (int) ((ObjectResponse) getResponse()).data();
+    }
+
+    public int getMyID() {
+        return myID;
     }
 
     /**

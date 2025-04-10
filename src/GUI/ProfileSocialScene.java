@@ -479,7 +479,7 @@ public class ProfileSocialScene extends Scene {
     private void setupPlayerSearchWindow() {
         playerSearchWindow = new JFrame();
         playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        playerSearchWindow.setBounds((int) (this.getParent().getWidth() * 0.25), (int) (this.getParent().getHeight() * 0.25), (int) (this.getParent().getWidth() * 0.5), (int) (this.getParent().getHeight() * 0.5));
+        playerSearchWindow.setBounds((int) (screenSize.getWidth() * 0.25), (int) (screenSize.getHeight() * 0.25), (int) (screenSize.getWidth() * 0.50), (int) (screenSize.getHeight() * 0.50));
         playerSearchWindow.setTitle("Player Search");
         playerSearchWindow.setResizable(false);
         playerSearchWindow.setVisible(true);

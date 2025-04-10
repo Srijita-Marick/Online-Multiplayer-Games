@@ -179,8 +179,9 @@ public class PlayerSearchScene extends Scene {
 
     private void gameSelectChallengePopup(String username) {
         JDialog challengePopup = new JDialog();
-        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        challengePopup.setBounds(this.getWidth(),this.getHeight(), this.getWidth(), this.getHeight());
         challengePopup.setLayout(new FlowLayout());
+        challengePopup.setResizable(false);
 
         JButton chessButton = new JButton("Chess");
         JButton connect4Button = new JButton("Connect 4");
@@ -208,10 +209,19 @@ public class PlayerSearchScene extends Scene {
             }
         });
 
-        Dimension buttonSize = new Dimension(100, 100);
+        Dimension buttonSize = new Dimension((int) (this.getWidth() * 0.30), (int) (this.getHeight() * 0.30));
         chessButton.setPreferredSize(buttonSize);
         connect4Button.setPreferredSize(buttonSize);
         ticTacToeButton.setPreferredSize(buttonSize);
+
+        chessButton.setBackground(CustomColor.GREEN_2);
+        chessButton.setForeground(CustomColor.DARK_BLUE_1);
+
+        connect4Button.setBackground(CustomColor.GREEN_2);
+        connect4Button.setForeground(CustomColor.DARK_BLUE_1);
+
+        ticTacToeButton.setBackground(CustomColor.GREEN_2);
+        ticTacToeButton.setForeground(CustomColor.DARK_BLUE_1);
 
         challengePopup.add(chessButton);
         challengePopup.add(connect4Button);

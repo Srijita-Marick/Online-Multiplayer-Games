@@ -11,7 +11,7 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
 public abstract class Scene extends JPanel {
-//    public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
     public JPanel buttonPanel = new JPanel();
     public JButton libraryButton = new JButton();
