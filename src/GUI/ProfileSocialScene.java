@@ -40,14 +40,10 @@ public class ProfileSocialScene extends Scene {
     private JScrollPane friendsRequestsNotificationsScrollPane = new JScrollPane();
     private JTextField friendsRequestsNotificationsField = new JTextField();
 
-
-    private JPanel innerNotificationsPanel = new JPanel();
     private JPanel scrollBoxsPanel = new JPanel();
-
 
     private JFrame playerSearchWindow;
 
-    private ArrayList<String> players = new ArrayList<>(); // Temp
     private ArrayList<String> friends = new ArrayList<>(); // Temp
 
     public ProfileSocialScene(Client client) {
@@ -386,41 +382,6 @@ public class ProfileSocialScene extends Scene {
     protected void setupListeners() {
         setupMenuButtonListeners();
 
-        /*
-        for (Component componentOuter : challengeNotificationsEntriesPanel.getComponents()) {
-            JPanel panel = (JPanel) componentOuter;
-            String username = "";
-            MatchChallenge challenge = null;
-
-            for (Component component : panel.getComponents()) {
-                if (component instanceof JTextField) {
-                    username = component.getName();
-                }
-            }
-
-            for (MatchChallenge userChallenge : client.getChallenges()) {
-                if (userChallenge.getChallenger().equals(username)) {
-                    challenge = userChallenge;
-                }
-            }
-
-
-                for (Component componentInner: panel.getComponents()) {
-                if (componentInner.getName() != null && componentInner.getName().equals("AcceptChallengeButton")) {
-                    JButton button = (JButton) componentInner;
-                    MatchChallenge finalChallenge = challenge;
-                    button.addActionListener(new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            client.acceptChallenge(finalChallenge);
-                        }
-                    });
-                }
-            }
-        }
-
-         */
-
         libraryButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -491,65 +452,6 @@ public class ProfileSocialScene extends Scene {
 
     }
 
-    /*
-    private void gameSelectChallengePopup() {
-        JDialog challengePopup = new JDialog();
-        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
-        challengePopup.setLayout(new FlowLayout());
-
-        JButton chessButton = new JButton("Chess");
-        JButton connect4Button = new JButton("Connect 4");
-        JButton ticTacToeButton = new JButton("Tic Tac Toe");
-
-
-        chessButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-                }
-
-                client.registerChallenge(, String challengedUsername);
-            }
-        });
-
-        connect4Button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-
-                    //clientregisterChallenge(Game game, String challengedUsername);
-                }
-            }
-        });
-
-        ticTacToeButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (playerSearchWindow != null) {
-                    playerSearchWindow.dispose();
-
-                    //clientregisterChallenge(Game game, String challengedUsername);
-                }
-            }
-        });
-
-        Dimension buttonSize = new Dimension(100, 100);
-        chessButton.setPreferredSize(buttonSize);
-        connect4Button.setPreferredSize(buttonSize);
-        ticTacToeButton.setPreferredSize(buttonSize);
-
-        challengePopup.add(chessButton);
-        challengePopup.add(connect4Button);
-        challengePopup.add(ticTacToeButton);
-
-        challengePopup.setVisible(true);
-
-    }
-
-     */
-
     /**
      * find and display friends according to a players search results.
      */
@@ -577,7 +479,7 @@ public class ProfileSocialScene extends Scene {
     private void setupPlayerSearchWindow() {
         playerSearchWindow = new JFrame();
         playerSearchWindow.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        playerSearchWindow.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        playerSearchWindow.setBounds((int) (this.getParent().getWidth() * 0.25), (int) (this.getParent().getHeight() * 0.25), (int) (this.getParent().getWidth() * 0.5), (int) (this.getParent().getHeight() * 0.5));
         playerSearchWindow.setTitle("Player Search");
         playerSearchWindow.setResizable(false);
         playerSearchWindow.setVisible(true);

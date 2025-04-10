@@ -54,19 +54,19 @@ public class TicTacToeServerController extends GameServerController {
         if (status != GameStatus.PLAYING) {
             throw new IllegalStateException("The game is over!");
         }
-        switch (input.action()) {
-            case PlacePiece action -> {
-                var player = input.playerID();
-                var row = action.row();
-                var col = action.col();
-                placePiece(player, row, col);
-            }
-            case ForfeitMatch _ -> {
-                var player = input.playerID();
-                forfeitMatch(player);
-            }
-            default -> throw new IllegalArgumentException("Invalid action " + input);
-        }
+//        switch (input.action()) {
+//            case PlacePiece action -> {
+//                var player = input.playerID();
+//                var row = action.row();
+//                var col = action.col();
+//                placePiece(player, row, col);
+//            }
+//            case ForfeitMatch _ -> {
+//                var player = input.playerID();
+//                forfeitMatch(player);
+//            }
+//            default -> throw new IllegalArgumentException("Invalid action " + input);
+//        }
         if (turnsPlayed >= 9 && status == GameStatus.PLAYING) {
             this.timeEnd = System.currentTimeMillis();
             status = GameStatus.DRAW;
