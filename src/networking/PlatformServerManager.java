@@ -201,13 +201,11 @@ public class PlatformServerManager extends AbstractNetworkManager {
     protected boolean leaveQueue(int playerID, Game game) throws Exception {
         try {
             matchMaker.leaveQueue(playerID, game);
-            System.out.println("Player " + playerID + " left the queue for " + game);
             return true;
         } catch (Exception e) {
             throw new Exception(e.getMessage());
         }
     }
-
 
     /**
      * Hosts a match for a player in a specific game.

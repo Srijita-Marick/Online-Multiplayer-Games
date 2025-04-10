@@ -2,7 +2,6 @@ package networking;
 
 import java.io.*;
 import java.net.Socket;
-import java.rmi.server.ExportException;
 import java.util.ArrayList;
 
 import leaderboard.GameStatistics;
@@ -82,7 +81,7 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Handle the requests from the client side and send the response over the socket
+     * Handle the requests from the client side and call the corresponding helper method to process the request
      *
      * @param message Incoming Request Object
      */
@@ -151,17 +150,13 @@ public class ClientHandler implements Runnable {
                         findGame(m);
                         break;
                     case LeaveQueue m:
-                        try {
-                            sendMessage(new BooleanResponse(manager.leaveQueue(clientID, m.game())));
-                        }catch (Exception e){
-                            sendMessage(new ExceptionResponse(e.getMessage()));
-                        }
+                        leaveQueue(m);
                         break;
                     case HostMatch m:
-                        manager.hostMatch(m, clientID);
+                        hostMatch(m);
                         break;
                     case UnhostMatch m:
-                        manager.unhostMatch(m, clientID);
+                        unhostMatch(m);
                         break;
                     case RequestHosts m:
                         requestHosts(m);
@@ -170,65 +165,35 @@ public class ClientHandler implements Runnable {
                         requestOnlinePlayers(m);
                         break;
                     case JoinMatch m:
-                        int hostID = getPlayerIDFromUsername(m.hostUsername());
-                        if (m.game() != null) {
-                            manager.joinMatch(m.game(), clientID, hostID);
-                            sendMessage(new BooleanResponse(true));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
-                        }
+                        joinMatch(m);
                         break;
                     case RegisterChallenge m:
-                        String challengedUsername = m.challengedUsername();
-                        int challenged = getPlayerIDFromUsername(challengedUsername);
-                        if (challenged != -1 && m.game() != null) {
-                            manager.registerChallenge(m.game(), clientID, challenged);
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
-                        }
+                        registerChallenge(m);
                         break;
                     case UnregisterChallenge m:
-                        // if (challengerID2 != null && challengedID2 != null && m.game() != null) {
-                        manager.deregisterChallenge(m.challenge());
-                        sendMessage(new BooleanResponse(true));
-//                        } else {
-//                            sendMessage("Invalid deregister challenge request. Missing required fields.");
-//                        }
+                        unregisterChallenge(m);
                         break;
                     case RequestChallenges m:
                         requestChallenges(m);
                         break;
-
                     case AcceptChallenge m:
-                        //if (challengerID3 != null && challengedID3 != null && m.game() != null) {
-                        boolean accepted = manager.acceptChallenge(m.challenge());
-                        sendMessage(new BooleanResponse(accepted));
-//                        } else {
-//                            sendMessage("Invalid accept challenge request. Missing required fields.");
-//                        }
+                        acceptChallenge(m);
                         break;
-
                     case MovePiece m:
-                        match.doAction(new GameAction(m, clientID));
+                        movePiece(m);
                         break;
-
                     case PlacePiece m:
-                        match.doAction(new GameAction(m, clientID));
+                        placePiece(m);
                         break;
-
                     case ForfeitMatch m:
-                        match.forfeitMatch(clientID);
+                        forfeitMatch(m);
                         break;
-
                     case ChatMessage m:
-                        match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
+                        chatMessage(m);
                         break;
-
                     case LogOut m:
-                        manager.removeClientHandler(clientID);
-                        clientID = -1;
+                        logOut(m);
                         break;
-
                     default:
                         sendMessage(new ExceptionResponse("Invalid request: " + message));
                         break;
@@ -237,54 +202,19 @@ public class ClientHandler implements Runnable {
             else {
                 switch (message) {
                     case LogIn m:
-                        String loginUsername = m.username();
-                        String loginPassword = m.password();
-                        if (loginUsername != null && loginPassword != null) {
-                            boolean loginSuccess = userLogin(loginUsername, loginPassword);
-                            if (loginSuccess) {
-                                sendMessage(new BooleanResponse(true));
-                            }
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
-                        }
-                        System.out.println("User " + m.username() + " logged in.");
+                        userLogin(m);
                         break;
-
-                    // TODO: Every other cases should catch the exception properly like this and return an exception
                     case Signup m:
-                        try{
-                            sendMessage(new BooleanResponse(userSignup(m.email(), m.password(), m.user(), m.confirmPass())));
-                        }
-                        catch(Exception e){
-                            sendMessage(new ExceptionResponse(e.getMessage()));
-                        }
+                        userSignup(m);
                         break;
-
                     case VerifySignup m:
-                        String email = m.email();
-                        String password = m.password();
-                        String username = m.user();
-                        String confirmPass = m.confirmPass();
-
-                        if (email != null && password != null && username != null && confirmPass != null) {
-                            try{
-                                boolean registrationSuccess = verifySignup(m.code(), email, password, username, confirmPass);
-                                sendMessage(new BooleanResponse(registrationSuccess));
-                            }
-                            catch(Exception e){
-                                sendMessage(new ExceptionResponse(e.getMessage()));
-                            }
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
-                        }
-                        System.out.println("User " + username + " registered.");
+                        verifySignup(m);
                         break;
                     default:
                         sendMessage(new ExceptionResponse("Not logged in, Please log in first."));
                         break;
                 }
             }
-
         } catch (Exception e) {
            sendMessage(new ExceptionResponse("Failed to handle client request: " + e.getMessage()));
         }
@@ -300,6 +230,11 @@ public class ClientHandler implements Runnable {
         sendMessage(new MatchFoundResponse());
     }
 
+    /**
+     * Requesting to become a friend
+     *
+     * @param m FriendRequest Record Object
+     */
     private void friendRequest(FriendRequest m){
         if (m.userToFriend() != null) {
             int userToFriend = getPlayerIDFromUsername(m.userToFriend());
@@ -311,6 +246,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get friend request list
+     *
+     * @param m getFriendRequest Record Object
+     */
     private void getFriendRequest(GetFriendRequests m){
         var result = new ArrayList<String>();
         for (int ID : profileDb.getFriendsRequests(clientID)) {
@@ -319,6 +259,11 @@ public class ClientHandler implements Runnable {
         sendMessage(new ObjectResponse(result));
     }
 
+    /**
+     * Accept friend request in game
+     *
+     * @param m AcceptFriendRequest Record Object
+     */
     private void acceptFriendRequest(AcceptFriendRequest m){
         if (m.sender() != null) {
             int friendID = getPlayerIDFromUsername(m.sender());
@@ -334,6 +279,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Deny Friend Request
+     *
+     * @param m DenyFriendRequest Record Object
+     */
     private void denyFriendRequest(DenyFriendRequest m){
         if (m.sender() != null) {
             int toDecline = getPlayerIDFromUsername(m.sender());
@@ -349,6 +299,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * To block a user
+     *
+     * @param m BlockUser Record Object
+     */
     private void blockUser(BlockUser m){
         if (m.userToBlock() != null) {
             int toBlock = getPlayerIDFromUsername(m.userToBlock());
@@ -364,6 +319,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * To unblock a user
+     *
+     * @param m UnblockUser Record Object
+     */
     private void unblockUser(UnblockUser m){
         if (m.userToUnblock() != null) {
             int toUnblock = getPlayerIDFromUsername(m.userToUnblock());
@@ -379,6 +339,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get a list of blocked users
+     *
+     * @param m GetBlockedUsers Record Object
+     */
     private void getBlockedUsers(GetBlockedUsers m){
         try{
             sendMessage(new ObjectResponse(communityTab.viewBlockedList(clientID)));
@@ -388,6 +353,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get the player username
+     *
+     * @param m GetUsername Record Object
+     */
     private void getPlayerUsername(GetUsername m){
         try{
             sendMessage(new ObjectResponse(profileDb.getPlayerUsername(clientID)));
@@ -397,6 +367,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get the bio of a player
+     *
+     * @param m GetBio Record Object
+     */
     private void getBio(GetBio m){
         try{
             sendMessage(new ObjectResponse(profileDb.getBio(clientID)));
@@ -406,6 +381,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get the avatar of the player
+     *
+     * @param m GetAvatar Record Object
+     */
     private void getAvatar(GetAvatar m){
         try{
             sendMessage(new ObjectResponse(profileDb.getAvatar(clientID)));
@@ -415,6 +395,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Get the game statistics
+     *
+     * @param m GetGameStats Record Object
+     */
     private void getGameStat(GetGameStats m){
         try{
             sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
@@ -425,63 +410,269 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     ** Authenticates the user based on username and password.
-     * This method calls the authentication methods from UserAuthentication class
-     * @param username User entered name
-     * @param password User entered password
-     * @return true if the user is successfully authenticated and logged in, false otherwise.
+     * Leave the queue
+     *
+     * @param m LeaveQueue Record Object
      */
-    private boolean userLogin(String username, String password) throws Exception {
-        try{
-            boolean result = UserAuthentication.login(username, password);
-            if (result) {
-                this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(username);
-                manager.registerLoggedInUser(clientID, this);
-                loggedIn = true;
-                return true;
-            }
-        }
-        catch(Exception e){
+    private void leaveQueue(LeaveQueue m){
+        try {
+            sendMessage(new BooleanResponse(manager.leaveQueue(clientID, m.game())));
+        }catch (Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
-        return false;
+    }
+
+    /**
+     * Join a match
+     *
+     * @param m JoinMatch Record Object
+     */
+    private void joinMatch(JoinMatch m){
+        int hostID = getPlayerIDFromUsername(m.hostUsername());
+        if (m.game() != null) {
+            try{
+                manager.joinMatch(m.game(), clientID, hostID);
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        } else {
+            sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Register a challenge match
+     *
+     * @param m RegisterChallenge Record object
+     */
+    private void registerChallenge(RegisterChallenge m){
+        String challengedUsername = m.challengedUsername();
+        int challenged = getPlayerIDFromUsername(challengedUsername);
+        if (challenged != -1 && m.game() != null) {
+            try{
+                manager.registerChallenge(m.game(), clientID, challenged);
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        } else {
+            sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Unregister a challenge
+     *
+     * @param m UnregisterChallenge Record Object
+     */
+    private void unregisterChallenge(UnregisterChallenge m){
+        if (m.challenge() != null) {
+            try{
+                manager.deregisterChallenge(m.challenge());
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid deregister challenge request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Accept a challenge match
+     *
+     * @param m AcceptChallenge Record Object
+     */
+    private void acceptChallenge(AcceptChallenge m){
+        if (m.challenge() != null) {
+            try{
+                manager.acceptChallenge(m.challenge());
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        } else {
+            sendMessage(new ExceptionResponse("Invalid accept challenge request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Host a match
+     *
+     * @param m HostMatch Record Object
+     */
+    private void hostMatch(HostMatch m){
+        if (m.game() != null) {
+            try {
+                manager.hostMatch(m, clientID);
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid host match request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Unhost a match
+     *
+     * @param m UnhostMatch Record Object
+     */
+    private void unhostMatch(UnhostMatch m){
+        if (m.game() != null) {
+            try {
+                manager.unhostMatch(m, clientID);
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid host match request. Missing required fields."));
+        }
+    }
+
+    /**
+     * Move a piece
+     *
+     * @param m MovePiece Record Object
+     */
+    private void movePiece(MovePiece m){
+        try{
+            match.doAction(new GameAction(m, clientID));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    /**
+     * Place a piece in tic-tac-toe
+     *
+     * @param m PlacePiece Record
+     */
+    private void placePiece(PlacePiece m){
+        try{
+            match.doAction(new GameAction(m, clientID));
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    /**
+     * Forfeit a match
+     *
+     * @param m ForfeitMatch Record Object
+     */
+    private void forfeitMatch(ForfeitMatch m){
+        try{
+            match.forfeitMatch(clientID);
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    /**
+     * Send a chat message
+     *
+     * @param m ChatMessage Record Object
+     */
+    private void chatMessage(ChatMessage m){
+        try{
+            match.sendInGameMessage(profileDb.getPlayerUsername(clientID), m.message());
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    /**
+     * Log out of the account
+     *
+     * @param m LogOut Record Object
+     */
+    private void logOut(LogOut m){
+        try{
+            manager.removeClientHandler(clientID);
+            clientID = -1;
+        }
+        catch (Exception e){
+            sendMessage(new ExceptionResponse(e.getMessage()));
+        }
+    }
+
+    /**
+     ** Authenticates the user based on username and password.
+     * This method calls the authentication methods from UserAuthentication class
+     *
+     * @param m LogIn Record Object
+     */
+    private void userLogin(LogIn m){
+        if (m.username() != null && m.password() != null) {
+            try{
+                boolean result = UserAuthentication.login(m.username(), m.password());
+                if (result) {
+                    this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(m.username());
+                    manager.registerLoggedInUser(clientID, this);
+                    loggedIn = true;
+                    sendMessage(new BooleanResponse(true));
+                }
+            }
+            catch (Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        }
+        else {
+            sendMessage(new ExceptionResponse("Invalid login request. Username or password cannot be null."));
+        }
     }
 
     /**
      * Start the user registration process. Sends 2FA code to the provided email address.
-     * @return Success boolean.
+     *
+     * @param m Signup Record Object
      */
-    public boolean userSignup(String email, String password, String user, String confirmPass) {
-        try {
-            return UserAuthentication.signup(email, password, user, confirmPass);
+    public void userSignup(Signup m) {
+        if (m.user()!=null || m.confirmPass()!=null || m.password()!=null || m.email()!=null) {
+            try {
+                sendMessage(new BooleanResponse(UserAuthentication.signup(m.email(), m.password(), m.user(), m.confirmPass())));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
         }
-        catch(Exception e){
-            sendMessage(new ExceptionResponse(e.getMessage()));
+        else {
+            sendMessage(new ExceptionResponse("Invalid signup request. Username or password cannot be null."));
         }
-        return false;
     }
 
     /**
      * Registers a new user
      * Calls the registration method to register the new user. Does not log the user in.
-     * @param email The email of the new user
-     * @param password User entered a password
-     * @param username User entered a username
-     * @param confirmPass User enters password to confirm
-     * @return True is signup was successful, otherwise false
+     * @param m VerifySignUp Record Object
      */
-    private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        try {
-            return UserAuthentication.verifySignup(code, username, password, email);
-        } catch (Exception e){
-            sendMessage(new ExceptionResponse(e.getMessage()));
-            return false;
+    private void verifySignup(VerifySignup m) {
+        if (m.email() != null && m.password() != null && m.user() != null && m.confirmPass() != null) {
+            try{
+                sendMessage(new BooleanResponse(UserAuthentication.verifySignup(m.code(),  m.user(), m.password(), m.email())));
+            }
+            catch(Exception e){
+                sendMessage(new ExceptionResponse(e.getMessage()));
+            }
+        } else {
+            sendMessage(new ExceptionResponse("Invalid registration request. All fields must be provided."));
         }
     }
 
     /**
      * Updated password of the user
-     * @param m Object
+     * @param m VerifyPasswordChange Record Object
      */
     private void verifyPasswordChange(VerifyPasswordChange m) {
         String newPassword = m.newPassword();
@@ -496,19 +687,18 @@ public class ClientHandler implements Runnable {
         } else {
             sendMessage(new ExceptionResponse("Invalid password update request. All fields are required."));
         }
-        // TODO: Verify the user's code
-        // TODO: change password here
     }
 
     /**
      * Delete the profile.
-     * @param m Object
+     * @param m DeleteProfile Record Object
      */
     // Not sure if we need username or password
     private void deleteProfile(DeleteProfile m) {
         int userID = getPlayerIDFromUsername(m.username());
         try {
             sendMessage(new BooleanResponse(profileSettings.deleteProfile(userID, m.currentPassword())));
+            logOut(new LogOut());
         }
         catch (Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
@@ -520,7 +710,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Update the user profile bio
-     * @param m Object
+     * @param m UpdateBio Record Object
      */
     private void updateBio(UpdateBio m) {
         if (m.bio() != null) {
@@ -537,7 +727,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Updates the email of the user profile
-     * @param m Object
+     * @param m UpdateEmail Record Object
      */
     private void updateEmail(UpdateEmail m){
         String newEmail = m.newEmail();
@@ -555,9 +745,10 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Update the password user's
-     * @param m Object
+     * Update the user password
+     * @param m UpdatePassword Record Object
      */
+    // TODO: Is it supposed to call forgotPassword?
     private void updatePassword(UpdatePassword m){
         try{
             sendMessage(new BooleanResponse(UserAuthentication.forgotPassword(clientID)));
@@ -568,12 +759,11 @@ public class ClientHandler implements Runnable {
 
     /**
      * Updates the user's username
-     * @param m Object
+     * @param m UpdateUsername Record Object
      */
     private void updateUsername(UpdateUsername m) {
         String oldUsername = m.oldUsername();
         String newUsername = m.newUsername();
-
         if (oldUsername != null && newUsername != null && !newUsername.trim().isEmpty()) {
             try{
                 sendMessage(new BooleanResponse(profileSettings.editUsername(clientID,newUsername)));
@@ -587,7 +777,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Updating the user's Avatar
-     * @param m Object
+     * @param m UpdateAvatar Record Object
      */
     private void updateAvatar(UpdateAvatar m) {
         int newAvatar = m.newAvatar();
@@ -600,7 +790,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Requesting leaderboard
-     * @param m Object
+     * @param m RequestLeaderBoard Record object
      */
     private void requestLeaderboard(RequestLeaderboard m){
         if (m.game() != null) {
@@ -613,7 +803,7 @@ public class ClientHandler implements Runnable {
 
     /**
      * Finding the games
-     * @param m Object
+     * @param m FindGame Record Object
      */
     private void findGame(FindGame m){
         if (m.game() != null) {
@@ -624,6 +814,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Request the hosts
+     *
+     * @param m RequestHosts Record Object
+     */
     private void requestHosts(RequestHosts m){
         try {
             sendMessage(new ObjectResponse(manager.getHosts(m.game())));
@@ -632,6 +827,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Request Online Active Players
+     *
+     * @param m RequestOnlinePlayers Record Object
+     */
     private void requestOnlinePlayers(RequestOnlinePlayers m){
         try{
             sendMessage(new ObjectResponse(manager.getOnlineUsers(clientID)));
@@ -640,6 +840,11 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * Request challenges
+     *
+     * @param m RequestChallenges Record Object
+     */
     private void requestChallenges(RequestChallenges m){
         try{
         sendMessage(new ObjectResponse(manager.getChallenges(clientID)));
@@ -647,6 +852,7 @@ public class ClientHandler implements Runnable {
             sendMessage(new ExceptionResponse(e.getMessage()));
         }
     }
+
     /**
      * Sending requests and responses over the socket
      *
