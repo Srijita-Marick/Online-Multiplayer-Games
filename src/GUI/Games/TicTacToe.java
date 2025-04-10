@@ -98,7 +98,7 @@ public class TicTacToe extends GameScene {
         return sprites;
     }
 
-    protected void updateBoard(Piece[][] board) {
+    public void updateBoard(Piece[][] board) {
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {
                 if (board[i][j] == null) {

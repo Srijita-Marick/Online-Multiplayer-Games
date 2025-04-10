@@ -54,6 +54,10 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    protected String getUsername() {
+        return profileDb.getPlayerUsername(clientID);
+    }
+
     /**
      * Concurrent Socket Listener
      */
@@ -372,6 +376,10 @@ public class ClientHandler implements Runnable {
     public void setMatch(Match match) {
         this.match = match;
         sendMessage(new MatchFoundResponse(match.getGameState()));
+    }
+
+    public void leaveMatch() {
+        this.match = null;
     }
 
     /**

@@ -102,7 +102,7 @@ public class MatchMaker {
         queueDB.setPlayerMatchmakingAttempts(player1ID, game, 0);
         queueDB.setPlayerMatchmakingAttempts(opponentID, game, 0);
 
-        return getGameController(player1ID, opponentID, game);
+        return getGameController(new int[]{player1ID, opponentID}, game);
     }
 
     /**
@@ -153,18 +153,16 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
+    private GameServerController getGameController(int[] playerIDs, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
             case ConnectFour -> controller = new ConnectFourServerController();
-            case TicTacToe -> controller = new TicTacToeServerController();
+            case TicTacToe -> controller = new TicTacToeServerController(playerIDs);
             default -> {
                 return null;
             }
         }
-        controller.addPlayer(player1ID);
-        controller.addPlayer(player2ID);
         return controller;
     }
 
@@ -223,7 +221,7 @@ public class MatchMaker {
 
         }
 
-        GameServerController controller = getGameController(hostID, playerID, game);
+        GameServerController controller = getGameController(new int[]{hostID, playerID}, game);
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
@@ -290,7 +288,7 @@ public class MatchMaker {
             throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), "");
         //TODO: Generate match IDs properly instead of just giving this an empty string
 
-        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
+        GameServerController controller = getGameController(new int[]{challenge.getChallengerID(), challenge.getChallengedID()}, challenge.getGame());
         if (controller == null) {
             return null;
         }
