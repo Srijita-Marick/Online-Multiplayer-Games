@@ -236,7 +236,7 @@ public abstract class GameScene extends Scene {
         });
     }
 
-    abstract void updateBoard(Piece[][] board);
+    public abstract void updateBoard(Piece[][] board);
 
     /**
      * Adds a message to the chat section

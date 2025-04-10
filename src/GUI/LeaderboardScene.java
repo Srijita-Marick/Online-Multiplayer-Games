@@ -48,6 +48,7 @@ public class LeaderboardScene extends Scene {
     private final Font FONT = new Font("Monospaced", Font.PLAIN, 16);
 
     private Timer timer;
+    private boolean isQueued = false;
     private Leaderboard leaderboard;
 
     private String selectedGame;
@@ -257,6 +258,7 @@ public class LeaderboardScene extends Scene {
         JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
+            if (isQueued) return;
             timer = new Timer();
             TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
             timer.schedule(task, 0, 5000);
@@ -450,7 +452,8 @@ public class LeaderboardScene extends Scene {
             public void matchFound(MatchFoundEvent e) {
                 timer.cancel();
                 timer.purge();
-                ListOfGames.getGame(getApp(), selectedGame, client);
+                var scene = ListOfGames.getGame(getApp(), selectedGame, client);
+                scene.updateBoard(e.getGameState().board());
                 showScene(selectedGame);
             }
         });
