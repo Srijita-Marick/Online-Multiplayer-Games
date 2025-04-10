@@ -7,6 +7,7 @@ import game.PlayerController;
 import game.chess.pieces.*;
 import leaderboard.MatchInfo;
 import match_making.Game;
+import game.GameModel;
 import networking.requestMessages.*;
 
 
@@ -121,34 +122,55 @@ private int findOtherPlayerIndex(){
 //            System.out.println(Arrays.toString(chessModel.blackPieceArray));
            // if(!chessModel.isCheckmate(players.current().getOwnerID())) {
   //              System.out.println("2------------------");
-               if(!chessModel.isStalemate()||! chessModel.isDraw()){
-                   // System.out.println("3------------------");
-                    if (input.action() instanceof MovePiece) {
-                     //   System.out.println("4------------------");
-                        Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
-                        Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
-
-                        if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
-                       //     System.out.println("5------------------");
-                            //Only switch turns once the promotion check is done
-                            if(!chessModel.isAwaitingPromotion()){
-                                players.next();
-                                this.turnsPlayed ++;
-                            }
-                            //update movelist either way because the move has been done
-                            game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
-                          //  System.out.println("6------------------");
-                        }else{
-                            System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
-                        }
-                    }
-               // }
-                //else {
-                  //  this.timeEnd = System.currentTimeMillis();
-                  //  status = GameStatus.DRAW;
-               // }
+               //if(!chessModel.isStalemate()||! chessModel.isDraw()){
+            ChessPiece[] myPiece;
+            if(players.current().getOwnerID() == TEAM_1){
+                myPiece = chessModel.whitePieceArray;
+                //white
             }
-            else{
+            else {
+                myPiece = chessModel.blackPieceArray;
+            }
+            boolean hasKing = false;
+            for (int i = 0; i < 16; i++){
+                if (myPiece[i] instanceof King){
+                    hasKing = true;
+                }
+            }
+            if (hasKing){
+                // System.out.println("3------------------");
+                if (input.action() instanceof MovePiece) {
+                    //   System.out.println("4------------------");
+                    Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
+                    Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+
+                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                        //     System.out.println("5------------------");
+                        //Only switch turns once the promotion check is done
+                        if(!chessModel.isAwaitingPromotion()){
+                            players.next();
+                            this.turnsPlayed ++;
+                        }
+                        //update movelist either way because the move has been done
+                        game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        //  System.out.println("6------------------");
+                    }else{
+                        System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
+                    }
+//                    }
+                    // }
+                    //else {
+                    //  this.timeEnd = System.currentTimeMillis();
+                    //  status = GameStatus.DRAW;
+                    // }
+
+                }
+//                else{
+//                    players.next();
+//                    timeEnd = System.currentTimeMillis();
+//                    status = GameStatus.WIN;
+//                }
+            }else {
                 players.next();
                 timeEnd = System.currentTimeMillis();
                 status = GameStatus.WIN;
