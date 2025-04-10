@@ -204,7 +204,6 @@ class PawnTest {
         assertEquals( 1, bpawn.getCol() );
         assertEquals( 2, bpawn.getRow() );
     }
-
     @Test
     void isValidWhitePawnNotStart() {
         ChessModel model = new ChessModel();
