@@ -3,6 +3,9 @@ package game.tic_tac_toe;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class TicTacToeServerControllerTest {
@@ -14,10 +17,24 @@ class TicTacToeServerControllerTest {
     }
 
     /**
-     * Tests what happens when you try to add too many players
+     * Tests to ensure the correct IDs are added when adding players
      */
     @Test
     void addPlayer1() {
+        // start by adding two players
+        controller.addPlayer(55);
+        controller.addPlayer(66);
+
+        // make sure both players are in the list
+        assertEquals(controller.getPlayerIDs(),new ArrayList<Integer>(Arrays.asList(55,66)));
+
+    }
+
+    /**
+     * Tests what happens when you try to add too many players
+     */
+    @Test
+    void addPlayer2() {
         // start by adding two players so that we are at max capacity
         controller = new TicTacToeServerController(new int[]{1,2});
 
@@ -27,14 +44,13 @@ class TicTacToeServerControllerTest {
         // double check that the error message is correct
         String expectedMessage = "No more players may join the game.";
         assertEquals(exception.getMessage(),expectedMessage);
-        controller.getPlayerIDs();
     }
 
     /**
      * Tests what happens when the same player tries to join twice
      */
     @Test
-    void addPlayer2() {
+    void addPlayer3() {
         // start by adding player with userID 1
         controller.addPlayer(1);
 
