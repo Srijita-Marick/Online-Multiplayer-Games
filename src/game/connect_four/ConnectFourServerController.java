@@ -124,6 +124,7 @@ public class ConnectFourServerController extends GameServerController {
         }
         PlayerController player = new PlayerController(playerID, team);
         if (this.getPlayerIDs().contains(playerID)) {
+            System.out.println("Same guy twice?");
             throw new IllegalStateException("Player already joined.");
         }
         players.add(player);
