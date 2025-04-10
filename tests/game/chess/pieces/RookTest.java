@@ -338,7 +338,7 @@ class RookTest {
       Valid Attack Movement Testing
        */
     @Test
-    void isValidAttackWhiteHorizontalLeft() {//TODO
+    void isValidAttackWhiteHorizontalLeft() {
         //Tests that the rook can move sideways (white)
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
@@ -367,7 +367,8 @@ class RookTest {
         System.out.println(g.status());
         assertEquals( 0, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
-        assertNull( bpawn2);
+
+        assertNotEquals( g.board()[6][0], bpawn2.getSymbol() );
     }
     @Test
     void isValidAttackWhiteHorizontalRight() {
@@ -377,15 +378,17 @@ class RookTest {
         Rook wRook = new Rook( 6,0,ChessPiece.TEAM_1 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        Pawn bpawn2 = new Pawn(6,0,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,0, wRook);
         model.setPieceAt( 1,1, bpawn );
+        model.setPieceAt( 6,7, bpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wRook;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bpawn;
-
+        model.blackPieceArray[11] = bpawn2;
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
@@ -394,6 +397,7 @@ class RookTest {
         GameState g = controllerCopy.handleInput( action );
         assertEquals( 7, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
+        assertNotEquals( g.board()[6][7], bpawn2.getSymbol() );
     }
     @Test
     void isValidAttackWhiteVerticalUp() {
@@ -403,6 +407,7 @@ class RookTest {
         Rook wRook = new Rook( 5,0,ChessPiece.TEAM_1 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        Pawn bpawn2 = new Pawn(0,7,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,7, wRook);
@@ -411,6 +416,7 @@ class RookTest {
         model.whitePieceArray[10] = wRook;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bpawn;
+        model.blackPieceArray[11] = bpawn2;
         // model.PieceArray[10] = p;
 
         ChessServerController controllerCopy = new ChessServerController(model);
@@ -424,6 +430,7 @@ class RookTest {
         System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 0, wRook.getRow() );
+        assertNotEquals( g.board()[6][7], bpawn2.getSymbol() );
     }
     @Test
     void isValidAttackWhiteVerticalDown() {
@@ -433,14 +440,17 @@ class RookTest {
         Rook wRook = new Rook( 6,7,ChessPiece.TEAM_1 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        Pawn bpawn2 = new Pawn(5,7,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,7, wRook);
         model.setPieceAt( 1,1, bpawn );
+        model.setPieceAt( 5,7, bpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wRook;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bpawn;
+        model.blackPieceArray[11] = bpawn2;
         // model.PieceArray[10] = p;
 
         ChessServerController controllerCopy = new ChessServerController(model);
@@ -454,6 +464,7 @@ class RookTest {
         System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 5, wRook.getRow() );
+        assertNotEquals( g.board()[5][7], bpawn2.getSymbol() );
     }
     @Test
     void isValidAttackWhiteFail() {
@@ -463,14 +474,17 @@ class RookTest {
         Rook wRook = new Rook( 6,6,ChessPiece.TEAM_1 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        Pawn bpawn2 = new Pawn(5,5,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,6, wRook);
         model.setPieceAt( 1,1, bpawn );
+        model.setPieceAt( 5,5, bpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wRook;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bpawn;
+        model.blackPieceArray[11] = bpawn2;
         // model.PieceArray[10] = p;
 
         ChessServerController controllerCopy = new ChessServerController(model);
@@ -484,14 +498,15 @@ class RookTest {
         System.out.println(g.status());
         assertEquals( 6, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
+        assertNotEquals( g.board()[6][7], bpawn2.getSymbol() );
     }
-
     @Test
     void isValidAttackBlackHorizontalLeft() {
         //Tests that the rook can move sideways (white)
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(2,2,ChessPiece.TEAM_1);
+        Pawn wpawn2 = new Pawn(6,0,ChessPiece.TEAM_1);
 
         Rook bRook = new Rook( 6,7,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
@@ -500,8 +515,12 @@ class RookTest {
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,7, bRook);
         model.setPieceAt( 2,2, wpawn );
+        model.setPieceAt( 6,0 , wpawn2 );
+
+
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wpawn;
+        model.whitePieceArray[11] = wpawn;
 
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
@@ -521,6 +540,7 @@ class RookTest {
         //System.out.println(g.status());
         assertEquals( 0, bRook.getCol() );
         assertEquals( 6, bRook.getRow() );
+        assertNotEquals( g.board()[6][0], wpawn2.getSymbol() );
     }
     @Test
     void isValidAttackBlackHorizontalRight() {
@@ -528,6 +548,7 @@ class RookTest {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(2,2,ChessPiece.TEAM_1);
+        Pawn wpawn2 = new Pawn(6,7,ChessPiece.TEAM_1);
 
         Rook bRook = new Rook( 6,0,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
@@ -536,8 +557,10 @@ class RookTest {
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,0, bRook);
         model.setPieceAt( 2,2, wpawn );
+        model.setPieceAt( 6,7, wpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wpawn;
+        model.whitePieceArray[11] = wpawn2;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
 
@@ -554,6 +577,7 @@ class RookTest {
         g = controllerCopy.handleInput( action );
         assertEquals( 7, bRook.getCol() );
         assertEquals( 6, bRook.getRow() );
+        assertNotEquals( g.board()[6][7], wpawn2.getSymbol() );
     }
     @Test
     void isValidAttackBlackVerticalUp() {
@@ -561,6 +585,7 @@ class RookTest {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(2,2,ChessPiece.TEAM_1);
+        Pawn wpawn2 = new Pawn(0,7,ChessPiece.TEAM_1);
 
         Rook bRook = new Rook( 6,7,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
@@ -569,11 +594,13 @@ class RookTest {
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,7, bRook);
         model.setPieceAt( 2,2, wpawn );
+        model.setPieceAt( 0,7, wpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wpawn;
+        model.whitePieceArray[11] = wpawn2;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
-        // model.PieceArray[10] = p;
+
 
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
@@ -589,6 +616,7 @@ class RookTest {
         g = controllerCopy.handleInput( action );
         assertEquals( 7, bRook.getCol() );
         assertEquals( 0, bRook.getRow() );
+        assertNotEquals( g.board()[0][7], wpawn2.getSymbol() );
     }
     @Test
     void isValidAttackBlackVerticalDown() {
@@ -597,6 +625,7 @@ class RookTest {
 
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(2,2,ChessPiece.TEAM_1);
+        Pawn wpawn2 = new Pawn(5,7,ChessPiece.TEAM_1);
 
         Rook bRook = new Rook( 6,7,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
@@ -604,8 +633,10 @@ class RookTest {
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,7, bRook);
         model.setPieceAt( 2,2, wpawn );
+        model.setPieceAt( 5,7, wpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wpawn;
+        model.whitePieceArray[11] = wpawn2;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
         // model.PieceArray[10] = p;
@@ -613,7 +644,7 @@ class RookTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        //ystem.out.println(wRook.isValid( 5,0,6,0,model ));
+        //System.out.println(wRook.isValid( 5,0,6,0,model ));
         //model.movePiece(6,0,wRook );
         MovePiece m = new MovePiece(2,2,1,2);
         GameAction action = new GameAction( m, 1 );
@@ -624,6 +655,7 @@ class RookTest {
         g = controllerCopy.handleInput( action );
         assertEquals( 7, bRook.getCol() );
         assertEquals( 5, bRook.getRow() );
+        assertNotEquals( g.board()[5][7], wpawn2.getSymbol() );
     }
     @Test
     void isValidAttackBlackFail() {
@@ -631,6 +663,7 @@ class RookTest {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
         Pawn wpawn = new Pawn(2,2,ChessPiece.TEAM_1);
+        Pawn wpawn2 = new Pawn(5,5,ChessPiece.TEAM_1);
 
         Rook bRook = new Rook( 6,6,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
@@ -639,8 +672,10 @@ class RookTest {
         model.setPieceAt( 0,4, bking);
         model.setPieceAt( 6,6, bRook);
         model.setPieceAt( 2,2, wpawn );
+        model.setPieceAt( 5,5, wpawn2 );
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[10] = wpawn;
+        model.whitePieceArray[11] = wpawn2;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
         // model.PieceArray[10] = p;
@@ -658,6 +693,7 @@ class RookTest {
         controllerCopy.handleInput( action );
         assertEquals( 6, bRook.getCol() );
         assertEquals( 6, bRook.getRow() );
+        assertNotEquals( g.board()[5][5], wpawn2.getSymbol() );
     }
 
 }
