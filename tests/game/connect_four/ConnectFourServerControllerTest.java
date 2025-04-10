@@ -27,6 +27,23 @@ class ConnectFourServerControllerTest {
             controller.addPlayer( 2 );
             controller.addPlayer( 3 );}  );
     }
+    /**
+     * Tests what happens when the same player tries to join twice
+     */
+    @Test
+    void addPlayer2() {
+        // start by adding player with userID 1
+        controller = new ConnectFourServerController(new int[]{1});
+
+        // when we try to add another player with userID 1 (aka the same player) then we want an exception
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () ->controller.addPlayer(1) );
+
+        // double check that the error message is correct
+        String expectedMessage = "Player already joined.";
+        assertEquals(exception.getMessage(),expectedMessage);
+
+    }
+
 
     @Test
     void removePlayer() {

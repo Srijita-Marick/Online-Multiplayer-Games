@@ -123,7 +123,7 @@ public class ConnectFourServerController extends GameServerController {
             team = TEAM_2;
         }
         PlayerController player = new PlayerController(playerID, team);
-        if (players.contains(player)) {
+        if (this.getPlayerIDs().contains(playerID)) {
             throw new IllegalStateException("Player already joined.");
         }
         players.add(player);
