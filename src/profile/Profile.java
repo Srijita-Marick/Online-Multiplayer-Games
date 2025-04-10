@@ -53,6 +53,16 @@ public class Profile {
         profileDatabaseManager.setAvatar(userID, avatar);
     }
 
+    Profile(int userID, String username, String bio, String password, String salt, String email, int avatar){
+        this.userID = userID;
+        this.username = username;
+        this.bio = bio;
+        this.password = password;
+        this.salt = salt;
+        this.email = email;
+        this.avatar = avatar;
+    }
+
     Profile(String username, int userID, ArrayList<Integer> friendIDs, ArrayList<Integer> requestorIDs, ArrayList<Integer> blockedIDs, ArrayList<Integer> blockerIDs, ProfileDatabaseManager profileDatabaseManager){
         this.username = username;
         this.userID = userID;
