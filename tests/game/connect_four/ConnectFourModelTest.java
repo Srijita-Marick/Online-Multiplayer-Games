@@ -4,6 +4,9 @@ import game.Piece;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.BlockUser;
+import networking.requestMessages.GameAction;
+import networking.requestMessages.GameState;
+import networking.requestMessages.PlacePiece;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -143,13 +146,73 @@ class ConnectFourModelTest {
     }
 
     @Test
-    void winforwardDiagonal() {
-
+    void winforwardDiagonalSucess() { ///bottom left to top right
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle( 5,1 );
+        RedCircle r2 = new RedCircle( 4,2 );
+        RedCircle r3 = new RedCircle( 3,3);
+        RedCircle r4 = new RedCircle( 2,4);
+        model.setPieceAt( 5,1,r );
+        model.setPieceAt( 4,2,r2 );
+        model.setPieceAt( 3,3,r3 );
+        model.setPieceAt( 2,4,r4 );
+        assertTrue(model.winforwardDiagonal(new RedCircle(5, 1)), "Diagonal win should be detected.");
+    }
+    @Test
+    void winForwardDiagonalAtEdge() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r1 = new RedCircle(3, 0);
+        RedCircle r2 = new RedCircle(2, 1);
+        RedCircle r3 = new RedCircle(1, 2);
+        RedCircle r4 = new RedCircle(0, 3);
+        model.setPieceAt(3, 0, r1);  // Start at the middle left corner of the visible board
+        model.setPieceAt(2, 1, r2);
+        model.setPieceAt(1, 2, r3);
+        model.setPieceAt(0, 3, r4);
+        assertTrue(model.winforwardDiagonal(r1), "Diagonal win at the board edge should be detected.");
     }
 
     @Test
-    void winColumn() {
+    void winForwardDiagonalIncomplete() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(5, 1);
+        BlueCircle b = new BlueCircle(4, 2);
+        RedCircle r2 = new RedCircle(3, 3);
+        RedCircle r3 = new RedCircle(2, 4);
+        model.setPieceAt(5, 1, r);
+        model.setPieceAt(4, 2, b);  // Intentional break in pattern with a blue piece
+        model.setPieceAt(3, 3, r2);
+        model.setPieceAt(2, 4, r3);
+        assertFalse(model.winforwardDiagonal(r), "Incomplete diagonal should not trigger a win.");
+    }
 
+
+    @Test
+    void winColumnSuccessful() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(0, 1);
+        RedCircle r2 = new RedCircle(1, 1);
+        RedCircle r3 = new RedCircle(2, 1);
+        RedCircle r4 = new RedCircle(3, 1);
+        model.setPieceAt(0, 1, r);
+        model.setPieceAt(1, 1, r2);
+        model.setPieceAt(2, 1, r3);
+        model.setPieceAt(3, 1, r4);
+        assertTrue(model.winColumn(r), "Column win should be detected for Red.");
+    }
+
+    @Test
+    void winColumnInterrupted() {
+        ConnectFourModel model = new ConnectFourModel();
+        RedCircle r = new RedCircle(0, 2);
+        BlueCircle b = new BlueCircle(1, 2); // Interruption with a Blue piece
+        RedCircle r2 = new RedCircle(2, 2);
+        RedCircle r3 = new RedCircle(3, 2);
+        model.setPieceAt(0, 2, r);
+        model.setPieceAt(1, 2, b);
+        model.setPieceAt(2, 2, r2);
+        model.setPieceAt(3, 2, r3);
+        assertFalse(model.winColumn(r), "Interruption in column should prevent a win.");
     }
 
     @Test
