@@ -52,9 +52,9 @@ class UserAuthenticationTest {
     @Test
     void loginSuccess() {
 //        String salt = PasswordManager.createSalt();
-//        Profile profile = new Profile("Test123", PasswordManager.hashPassword("Testing123@", salt), salt, "HoangDuongTest121@gmail.com",1);
+//        Profile profile = new Profile(user, PasswordManager.hashPassword(password, salt), salt, email,1);
         try {
-            assertTrue(UserAuthentication.login("Test123", "Testing123@"));
+            assertTrue(UserAuthentication.login(user, password));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
