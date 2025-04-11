@@ -32,7 +32,6 @@ public class Queen extends ChessPiece {
         }
         if ((deltaCol== 0 && deltaRow != 0) || (deltaCol!= 0 && deltaRow == 0) || (deltaCol == deltaRow)){
             if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
-                System.out.println("row col"+piece.getRow()+","+piece.getCol()+","+endRow+","+endCol);
                 if ((targetPiece != GameModel.NO_PIECE || targetPiece != null) && targetPiece.getOwnerID() == this.getOwnerID()) {
                     return false;
                 }else if ((targetPiece != GameModel.NO_PIECE || targetPiece != null) && targetPiece.getOwnerID() != this.getOwnerID()){

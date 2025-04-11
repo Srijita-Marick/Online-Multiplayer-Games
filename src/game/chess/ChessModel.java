@@ -366,9 +366,6 @@ public class ChessModel extends GameModel {
             ownerId = this.getPromotingPawn().getOwnerID();
         }
 
-
-
-
         Pawn pawn= new Pawn(atRow,atCol,ownerId);
         if(pawn.isPromotionRow(atRow)){
             pawn.promote(this, atRow, atCol, promotion);//handle promotion
