@@ -10,5 +10,5 @@ import java.io.Serializable;
  *
  * @param gameState the current state of the board
  */
-public record GameStateResponse(GameState gameState, String winner) implements Serializable {
+public record GameStateResponse(GameState gameState) implements Serializable {
 }
