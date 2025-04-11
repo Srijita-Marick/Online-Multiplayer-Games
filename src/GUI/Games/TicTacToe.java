@@ -1,5 +1,6 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
@@ -20,8 +21,8 @@ public class TicTacToe extends GameScene {
     private final ImageIcon[] SPRITES;
     private CustomButton[][] grid = new CustomButton[BOARD_LENGTH][BOARD_LENGTH];
 
-    public TicTacToe(Client client) {
-        super(client);
+    public TicTacToe(App app) {
+        super(app);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
@@ -93,7 +94,7 @@ public class TicTacToe extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/tic_tac_toe/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/images/game_pieces/tic_tac_toe/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }

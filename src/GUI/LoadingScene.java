@@ -7,8 +7,8 @@ import java.awt.*;
 
 @Deprecated
 public class LoadingScene extends Scene {
-    public LoadingScene(Client client) {
-        super(client);
+    public LoadingScene(App app) {
+        super(app);
     }
 
     @Override

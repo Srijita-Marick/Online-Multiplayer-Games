@@ -29,8 +29,8 @@ public class ProfileSettingsScene extends Scene {
     private final JPanel extraComponentsPanel = new JPanel();
     private final JButton logoutAndExitButton = new JButton();
 
-    public ProfileSettingsScene(Client client) {
-        super(client);
+    public ProfileSettingsScene(App app) {
+        super(app);
         initializeComponents();
         setupListeners();
     }

@@ -29,8 +29,8 @@ public class GameLibraryScene extends Scene {
     /**
      * Base constructor
      */
-    public GameLibraryScene(Client client) {
-        super(client);
+    public GameLibraryScene(App app) {
+        super(app);
         initializeComponents();
         setupListeners();
     }

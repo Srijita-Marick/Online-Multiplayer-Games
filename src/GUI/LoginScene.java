@@ -33,7 +33,7 @@ public class LoginScene extends Scene {
      * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
      */
     public LoginScene(App app) {
-        super(app.getClient());
+        super(app);
         backgroundImage = new ImageIcon(BACKGROUND_IMG);       //setting the background image
 
         //Custom JPanel for Background Image

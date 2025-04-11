@@ -18,6 +18,7 @@ import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 public class ProfileSocialScene extends Scene {
     public static final String IMG_EXTENSION = ".png";
     public static final String IMG_NAME_PROFILE = "ui_icons/ProfileButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_PROFILE_SEARCH = "ui_icons/ProfileSearchPlayerButton" + IMG_EXTENSION;
     public static final String IMG_NAME_ACCEPT = "ui_icons/AcceptButton" + IMG_EXTENSION;
     public static final String IMG_NAME_DECLINE = "ui_icons/DeclineButton" + IMG_EXTENSION;
 
@@ -51,8 +52,8 @@ public class ProfileSocialScene extends Scene {
 
     private final ArrayList<String> friends = new ArrayList<>(); // Temp
 
-    public ProfileSocialScene(Client client) {
-        super(client);
+    public ProfileSocialScene(App app) {
+        super(app);
         initializeComponents();
         setupListeners();
     }
@@ -360,7 +361,7 @@ public class ProfileSocialScene extends Scene {
         try {
             addMenuButtonImages();
 
-            searchPlayersButton.setIcon(getButtonImage(searchPlayersButton.getName() + IMG_EXTENSION, searchPlayersButton.getWidth(), searchPlayersButton.getHeight()));
+            searchPlayersButton.setIcon(getButtonImage(IMG_NAME_PROFILE_SEARCH, searchPlayersButton.getWidth(), searchPlayersButton.getHeight()));
 
         } catch (Exception e) {
             System.out.println(e);
@@ -432,7 +433,7 @@ public class ProfileSocialScene extends Scene {
                     playerSearchWindow.dispose();
                 }
                 setupPlayerSearchWindow();
-                new PlayerSearchScene(playerSearchWindow, client);
+                new PlayerSearchScene(playerSearchWindow, app);
             }
         });
 
