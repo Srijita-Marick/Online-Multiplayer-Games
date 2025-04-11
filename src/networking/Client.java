@@ -686,6 +686,10 @@ public class Client {
         sendMessage(new PlacePiece(row, col));
     }
 
+    public void promotePawn(PromotePawn.Promotion promotion) {
+        sendMessage(new PromotePawn(promotion));
+    }
+
     /**
      * Running main on the client directly will run a command line version of the client.
      * <p>

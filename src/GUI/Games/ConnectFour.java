@@ -3,6 +3,7 @@ package GUI.Games;
 import GUI.App;
 import GUI.CustomColor;
 import GUI.RoundButton;
+import game.GameStatus;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
 

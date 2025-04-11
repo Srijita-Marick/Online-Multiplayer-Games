@@ -183,6 +183,9 @@ public class ClientHandler implements Runnable {
                     case PlacePiece m:
                         placePiece(m);
                         break;
+                    case PromotePawn m:
+                        match.doAction(new GameAction(m, clientID));
+                        break;
                     case ForfeitMatch m:
                         forfeitMatch(m);
                         break;
