@@ -3,8 +3,10 @@ package GUI.Games;
 import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
+import game.GameStatus;
 import game.Piece;
 import game.tic_tac_toe.TicTacToePiece;
+import match_making.Game;
 import networking.Client;
 
 import javax.swing.*;

@@ -2,6 +2,7 @@ package game.connect_four;
 
 import game.GameStatus;
 import game.Piece;
+import game.chess.pieces.Pawn;
 import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import networking.requestMessages.ForfeitMatch;
@@ -259,16 +260,15 @@ class ConnectFourServerControllerTest {
         GameState state1 = controller.handleInput(action1);
 
         // Check the piece is placed at the bottom of the column
-        Piece expectedPiece = state1.board()[5][3];
-        assertTrue(expectedPiece instanceof RedCircle, "Red piece should be at the bottom of column 3");
+        assertEquals(ConnectFourPiece.SOLID_CIRCLE, state1.board()[5][3].getSymbol());
 
         //player 2 placing a piece in column 3
         GameAction action2 = new GameAction(new PlacePiece(0, 3), 2);
         GameState state2 = controller.handleInput(action2);
 
         // Check the piece is placed on top of the first piece in the same column
-        Piece secondPiece = state2.board()[4][3]; // Assuming the next available spot from bottom
-        assertTrue(secondPiece instanceof BlueCircle, "Blue piece should be above the red piece in column 3");
+        // Assuming the next available spot from bottom
+        assertEquals(ConnectFourPiece.HOLLOW_CIRCLE, state2.board()[4][3].getSymbol());
         assertEquals(GameStatus.PLAYING, state2.status(), "Game should still be in progress");
     }
 

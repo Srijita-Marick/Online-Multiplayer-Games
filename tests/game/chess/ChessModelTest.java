@@ -375,7 +375,6 @@ class ChessModelTest {
         model.setPieceAt( 7,4, king );
         model.setPieceAt( 2,7, p );
         model.setPieceAt( 0,4, king2 );
-        System.out.println(model.getBoard());
         model.whitePieceArray[9] = king;
         model.blackPieceArray[10] = p;
         model.blackPieceArray[9] = king2;
@@ -699,7 +698,6 @@ class ChessModelTest {
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
         //assertFalse(model.isUnderAttack( bqeeun.getRow(),bqeeun.getCol(), 1));
-        System.out.println( Arrays.deepToString( model.getBoard() ) );
         assertFalse(model.amIInCheckmate(ChessPiece.TEAM_1, model));
     }
     @Test
@@ -742,8 +740,6 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        //controllerCopy.getGameState().players().next();
-//        System.out.println(controllerCopy.getGameState().players().current().getPlayerID());
         assertTrue( model.amIInCheckmate( ChessPiece.TEAM_2, model ) );
     }
     @Test

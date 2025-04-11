@@ -113,23 +113,34 @@ public class ConnectFourServerController extends GameServerController {
         return false;
     }
 
+    /**
+     * Adds a new player to the game
+     * @param playerID the ID of the player to add to the game
+     */
     @Override
     public void addPlayer(int playerID) {
+        // make sure that the game isn't full already
         if (players.size() == 2) {
             throw new IllegalStateException("No more players may join the game.");
         }
-        System.out.println(players.size());
+        // the number representing whatever team they're on
         int team;
+
+        // assigns a team. The first player is 1, the second is 2
         if (players.size() % 2 == 0) {
             team = TEAM_1;
         } else {
             team = TEAM_2;
         }
+
         PlayerController player = new PlayerController(playerID, team);
+
+        // double check that the players are two different people
         if (this.getPlayerIDs().contains(playerID)) {
-            System.out.println("Same guy twice?");
             throw new IllegalStateException("Player already joined.");
         }
+
+        // if all of the above was successful, then add the player to list of players
         players.add(player);
 
     }
@@ -149,8 +160,6 @@ public class ConnectFourServerController extends GameServerController {
         if (input.action() instanceof PlacePiece) {
             if(input.playerID() == players.current().getPlayerID()){
                 placePiece(((PlacePiece) input.action()).col() );
-            }else{
-                System.out.println("Not player turn game.");
             }
         } else if (input.action() instanceof ForfeitMatch) {
             if(input.playerID() == players.current().getPlayerID()){

@@ -114,7 +114,6 @@ class ChessServerControllerTest {
         MovePiece w = new MovePiece(6, 4, 5, 4);
         GameAction wAction = new GameAction(w, 1);
         GameState gW = controller.handleInput(wAction);
-        System.out.println(gW.board()[5][4]);
         assertTrue(gW.board()[5][4].getSymbol() == Pawn.PAWN_SOLID);
 
         // Black moves pawn from (1,4) to (2,4)
@@ -186,8 +185,6 @@ class ChessServerControllerTest {
         MovePiece move = new MovePiece(7, 6, 5, 7);
         GameAction Action = new GameAction(move, 1);
         GameState g = controller.handleInput(Action);
-//        System.out.println(gW.board()[5][4]);
-//        assertTrue(gW.board()[5][4] instanceof ChessPiece);
 
         // Black moves pawn from (1,4) to (2,4)
         move = new MovePiece(1, 1, 2, 1);
@@ -210,8 +207,6 @@ class ChessServerControllerTest {
         Action = new GameAction(move, 2);
         g = controller.handleInput(Action);
 
-        System.out.println(Arrays.deepToString(g.board()));
-        System.out.println(g.board()[4][1]);
         assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
 
         move = new MovePiece(3, 7, 2, 5);
@@ -224,7 +219,6 @@ class ChessServerControllerTest {
 
         assertTrue(g.board()[2][5].getSymbol() == Knight.KNIGHT_SOLID);
 
-        System.out.println(Arrays.deepToString(g.board()));
         assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
         assertNull(g.board()[5][1]);
         assertTrue(g.players().current().getOwnerID() == ChessPiece.TEAM_2);
