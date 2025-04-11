@@ -45,8 +45,8 @@ public abstract class GameScene extends Scene {
     private final String FONT = "";
     private int player1;
 
-    GameScene (Client client) {
-        super(client);
+    GameScene (App app) {
+        super(app);
         player1 = -1;
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
@@ -232,18 +232,18 @@ public abstract class GameScene extends Scene {
                 updateBoard(e.getGameState().board());
                 var status = e.getGameState().status();
                 if (status == GameStatus.WIN) {
-                    var winner = e.getWinner();
-//                    if (winner.equals(client.getUsername())) {
-//                        getApp().add(new GameOverScene(client, true), App.VICTORY);
-//                        showScene(App.VICTORY);
-//                    }
-//                    else {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    var winner = e.getGameState().players().current().getPlayerID();
+                    if (winner == client.getMyID()) {
+                        getApp().add(new GameOverScene(app, true), App.VICTORY);
+                        showScene(App.VICTORY);
+                    }
+                    else {
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
-//                    }
+                    }
                 }
                 else if (status == GameStatus.DRAW) {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
                 }
             }

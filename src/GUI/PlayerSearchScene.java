@@ -22,8 +22,8 @@ public class PlayerSearchScene extends Scene {
 
     private JFrame playerSearchFrame;
 
-    public PlayerSearchScene(JFrame frame, Client client) {
-        super(client);
+    public PlayerSearchScene(JFrame frame, App app) {
+        super(app);
         playerSearchFrame = frame;
         playerSearchFrame.add(this);
 

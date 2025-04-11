@@ -1,11 +1,10 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomColor;
 import GUI.RoundButton;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
-import game.tic_tac_toe.TicTacToePiece;
-import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
@@ -23,8 +22,8 @@ public class ConnectFour extends GameScene {
     private final ImageIcon[] SPRITES;
     private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFour(Client client) {
-        super(client);
+    public ConnectFour(App app) {
+        super(app);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
@@ -142,7 +141,7 @@ public class ConnectFour extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/images/game_pieces/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }

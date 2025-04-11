@@ -29,8 +29,9 @@ public abstract class Scene extends JPanel {
     public JButton settingsButton = new JButton();
 
     protected final Client client;
+    protected final App app;
 
-    public Scene(Client client) {
+    public Scene(App app) {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -40,7 +41,8 @@ public abstract class Scene extends JPanel {
             }
         });
         setLayout(new GridLayout(1, 1));
-        this.client = client;
+        this.app = app;
+        this.client = app.getClient();
     }
 
     /**
@@ -194,7 +196,7 @@ public abstract class Scene extends JPanel {
      * @return a reference to the top level of the application.
      */
     protected App getApp() {
-        return (App) getTopLevelAncestor();
+        return app;
     }
 
     /**
@@ -221,7 +223,7 @@ public abstract class Scene extends JPanel {
      * @param game the game to launch
      */
     protected void launchLeaderboard(String game) {
-        getApp().add(new LeaderboardScene(client, game), "L"+game);
+        getApp().add(new LeaderboardScene(app, game), "L"+game);
         showScene("L"+game);
     }
 
@@ -247,7 +249,7 @@ public abstract class Scene extends JPanel {
         client.addServerEventListener(new ServerEventListener() {
             @Override
             public void matchFound(MatchFoundEvent e) {
-                var scene = ListOfGames.getGame(getApp(), e.getGame().name(), client);
+                var scene = ListOfGames.getGame(getApp(), e.getGame().name());
                 scene.initBoard(e.getGameState().board(), e.getGameState().players().current().getPlayerID());
                 showScene(App.GAME_SCENE);
             }

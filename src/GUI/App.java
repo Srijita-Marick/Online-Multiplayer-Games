@@ -130,7 +130,7 @@ public class App extends JFrame {
         new ListOfGames();
         initAppDefaults();
         add(new LoginScene(this), LOGIN);
-        add(new CreateAccountScene(CLIENT), CREATE_ACCOUNT);
+        add(new CreateAccountScene(this), CREATE_ACCOUNT);
         showScene(GAME_LIBRARY);
         setVisible(true);
     }
@@ -176,9 +176,9 @@ public class App extends JFrame {
      * Initialize the scenes for the application.
      */
     public void initScenes() {
-        add(new GameLibraryScene(CLIENT), GAME_LIBRARY);
-        add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
-        add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
-        add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
+        add(new GameLibraryScene(this), GAME_LIBRARY);
+        add(new ProfileHomepageScene(this), PROFILE_HOME);
+        add(new ProfileSocialScene(this), PROFILE_SOCIAL);
+        add(new ProfileSettingsScene(this), PROFILE_SETTINGS);
     }
 }
