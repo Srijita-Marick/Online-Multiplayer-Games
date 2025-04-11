@@ -353,7 +353,7 @@ public class ClientHandler implements Runnable {
                             if (!password.equals(confirmPass)) {
                                 sendMessage(new ExceptionResponse("Registration failed: Passwords do not match."));
                             } else {
-                                boolean registrationSuccess = verifySignup(m.code(), email, password, username, confirmPass);
+                                boolean registrationSuccess = verifySignup(m.code(), email, password, username);
                                 sendMessage(new BooleanResponse(registrationSuccess));
                             }
                         } else {
@@ -436,16 +436,10 @@ public class ClientHandler implements Runnable {
      * @param email The email of the new user
      * @param password User entered a password
      * @param username User entered a username
-     * @param confirmPass User enters password to confirm
      * @return True is signup was successful, otherwise false
      */
-    private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        if (UserAuthentication.verify2FA(username, code)){
-            boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            return result;
-        }
-        //handle fail verify code message
-        return false;
+    private boolean verifySignup(String code, String email, String password, String username) {
+        return UserAuthentication.verifySignup(code, username, password,email);
     }
 
     /**
