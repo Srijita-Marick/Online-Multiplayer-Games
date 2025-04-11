@@ -9,8 +9,7 @@ public class King extends ChessPiece {
         this.hasMoved = false;
     }
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
-        System.out.println("lll");
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -28,7 +27,6 @@ public class King extends ChessPiece {
         System.out.println(endRow);
         System.out.println(startRow);
         if (Math.abs(endRow - startRow) == 0 && Math.abs(endCol - startCol) == 0) {
-            System.out.println("33");
             return false;
         }
         if (Math.abs(endRow - startRow) <= 1 && Math.abs(endCol - startCol) <= 1) {
@@ -36,10 +34,8 @@ public class King extends ChessPiece {
                 return false;
             } else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
                 hasMoved = true;
-                return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
+                return super.capture(startRow, startCol, endRow, endCol, game, checkmate, testTake);
             } else {
-//                System.out.println(targetPiece);
-//                System.out.println("for y");
                 hasMoved = true;
                 return true;
             }

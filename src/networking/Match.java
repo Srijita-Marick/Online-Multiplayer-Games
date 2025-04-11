@@ -45,17 +45,14 @@ public class Match {
      * @param action action of the player
      */
     protected void doAction(GameAction action) {
-        // TODO: Get the update message by trying to make a move with the game controller
-        /*
-        DONE!!! ... I think
-         */
         try {
             var update = gameController.handleInput(action);
             for (var client : clients) {
-                client.sendMessage(new GameStateResponse(update, client.getUsername()));
+                client.sendMessage(new GameStateResponse(update));
             }
-            var matchInfo = gameController.getMatchInfo();
+
             if (update.status() == GameStatus.WIN || update.status() == GameStatus.DRAW) {
+                var matchInfo = gameController.getMatchInfo();
                 // If the match is over, record stats and clean up
                 recordEloCallback.matchOver(update, matchInfo);
                 for (var client : clients) {

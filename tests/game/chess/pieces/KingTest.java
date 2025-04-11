@@ -214,8 +214,8 @@ class KingTest {
         model.blackPieceArray[1] = bpawn;
 
 
-        assertTrue(bking.capture( 0,4,1,4,model, false ));
-        assertTrue(bking.isValid( 0,4,1,4,model ));
+        assertTrue(bking.capture( 0,4,1,4,model, false, false));
+        assertTrue(bking.isValid( 0,4,1,4,model,  false));
 
         assertTrue(model.movePiece( 1,4,bking ));
         System.out.println("/////////////////// Array of White ///////////////////");

@@ -9,7 +9,7 @@ public class Rook extends ChessPiece {
         this.hasMoved = false;
     }
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -24,7 +24,6 @@ public class Rook extends ChessPiece {
         }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
-        System.out.println(startRow + "," + startCol + "," + endRow + "," + endCol);
         if ((deltaCol== 0 && deltaRow != 0) || (deltaCol!= 0 && deltaRow == 0)){
             //if ((deltaCol== 0 && deltaRow == 0) ){
             if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
@@ -32,7 +31,7 @@ public class Rook extends ChessPiece {
                     return false;
                 }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
                     hasMoved = true;
-                    return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
+                    return super.capture(startRow, startCol, endRow, endCol, game, checkmate, testTake);
                 }else {
                     hasMoved = true;
                     return true;

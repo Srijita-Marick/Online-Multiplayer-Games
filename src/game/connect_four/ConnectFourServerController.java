@@ -25,6 +25,9 @@ public class ConnectFourServerController extends GameServerController {
     }
     public ConnectFourServerController(int[] arrayOfPlayers) {
         super(new ConnectFourModel(), 2);
+
+        gameType = Game.ConnectFour;
+
         for (int arrayOfPlayer : arrayOfPlayers) {
             addPlayer( arrayOfPlayer );
         }

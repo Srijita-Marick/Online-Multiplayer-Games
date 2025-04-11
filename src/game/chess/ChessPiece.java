@@ -4,6 +4,8 @@ import game.GameModel;
 import game.Piece;
 import game.chess.pieces.*;
 
+import java.util.Arrays;
+
 public abstract class ChessPiece extends Piece {
     /*
     Example of declaring static characters for piece symbols (to be used in piece constructor).
@@ -35,21 +37,32 @@ public abstract class ChessPiece extends Piece {
         super(x, y, symbol, ownerID);
     }
 
-    public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
+    public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake);
 
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean checkmate) {
-
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean checkmate, boolean testTake) {
+//        System.out.println("we in cap");
+//        System.out.println(Arrays.toString(game.whitePieceArray));
+//        System.out.println(Arrays.toString(game.blackPieceArray));
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (checkmate) {
             if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
+//                System.out.println("11");
+//                System.out.println(Arrays.toString(game.whitePieceArray));
+//                System.out.println(Arrays.toString(game.blackPieceArray));
                 return false;
             }
         }else{
             if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
+//                System.out.println("22");
+//                System.out.println(Arrays.toString(game.whitePieceArray));
+//                System.out.println(Arrays.toString(game.blackPieceArray));
                 return false;
             }
         }
+//        System.out.println("half way check");
+//        System.out.println(Arrays.toString(game.whitePieceArray));
+//        System.out.println(Arrays.toString(game.blackPieceArray));
         ChessPiece[] opponentPieces;
         if (TEAM_1 == targetPiece.getOwnerID()) {
             opponentPieces =  game.whitePieceArray;
@@ -59,10 +72,15 @@ public abstract class ChessPiece extends Piece {
         for (int i = 0; i < opponentPieces.length; i++) {
             if (opponentPieces[i] == targetPiece) {
                 if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
-                    opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                    if (! testTake){
+                        opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
+                    }
                 }
             }
         }
+//        System.out.println("333");
+//        System.out.println(Arrays.toString(game.whitePieceArray));
+//        System.out.println(Arrays.toString(game.blackPieceArray));
         return true;
     }
     public boolean isClearPathInPiece(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {

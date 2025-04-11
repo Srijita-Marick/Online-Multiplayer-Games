@@ -28,7 +28,7 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -47,10 +47,9 @@ public class Pawn extends ChessPiece {
         int deltaCol = endCol - startCol;
 
         if (deltaCol != 0) {
-            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
+            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate, testTake);
         } else {
             if(game.getPieceAt((piece.getRow()+getRankAdvancingDirection()), startCol)== GameModel.NO_PIECE){
-                System.out.println("Sriji");
                 int rankAdvancingDirection = getRankAdvancingDirection();
                 int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
 
@@ -70,14 +69,13 @@ public class Pawn extends ChessPiece {
         }
     }
 
-    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate) {
+    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate, boolean testTake) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
-            System.out.println("pawnvalid"+rankAdvancingDisplacement);
             if (targetPiece == GameModel.NO_PIECE || targetPiece ==null) {
                 ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
                 ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
@@ -100,7 +98,6 @@ public class Pawn extends ChessPiece {
 
                 }
                 else{
-                    System.out.println("????????????????????????????f");
                     return false;
                 }
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
@@ -126,14 +123,11 @@ public class Pawn extends ChessPiece {
 
                             return false;
                         }
-                    //}else {
-                     //   return false;
-                   // }
                 }
             }
             else{
                 if(targetPiece.getOwnerID() != this.getOwnerID()) {
-                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate );
+                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate, testTake);
                 }
             }
         }
@@ -166,7 +160,7 @@ public class Pawn extends ChessPiece {
             ChessPiece promotionPiece = choosePromotionPiece(promotion);
             model.setPieceAt(row,col, promotionPiece); //replace the piece
         }catch (Exception e){
-            System.out.println("could not update piece"+e.getMessage());
+            System.out.println("Could not update piece"+e.getMessage());
         }
 
     }

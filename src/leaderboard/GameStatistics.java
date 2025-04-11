@@ -112,4 +112,8 @@ public class GameStatistics implements Serializable {
     public String getUsername() {
         return username;
     }
+
+    public String toString() {
+        return username + ", " + rank + ", " + wins + ", " + elo + ", " + gamesPlayed + ", " + timePlayed + ", " + winRate;
+    }
 }

@@ -13,6 +13,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
+/**
+ * Used for methods common to some or all scenes.
+ */
 public abstract class Scene extends JPanel {
     public static final String IMAGES_PATH = "resources/images/";
     public static final String UI_ICON_SETTINGS = "ui_icons/SettingButton.png";
@@ -222,13 +225,15 @@ public abstract class Scene extends JPanel {
 //        getApp().
 //    }
 
+    private static int COUNT = 0;
+
     /**
      * Call this method to launch a leaderBoard.
      * @param game the game to launch
      */
     protected void launchLeaderboard(String game) {
-        getApp().add(new LeaderboardScene(app, game), "L"+game);
-        showScene("L"+game);
+        getApp().add(new LeaderboardScene(app, game), "L"+game+COUNT);
+        showScene("L"+game+COUNT);
     }
 
     /**

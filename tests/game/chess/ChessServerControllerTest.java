@@ -1,7 +1,9 @@
 package game.chess;
 
 import game.GameStatus;
+import game.Piece;
 import game.chess.pieces.King;
+import game.chess.pieces.Knight;
 import game.chess.pieces.Pawn;
 import game.chess.pieces.Queen;
 import game.tic_tac_toe.pieces.O;
@@ -13,12 +15,12 @@ import  networking.requestMessages.*;
 import networking.requestMessages.OfferDraw;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessServerControllerTest {
-
     @Test
     void testOfferDrawDeclined() {
         // Test a declined draw
@@ -87,7 +89,7 @@ class ChessServerControllerTest {
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
-        PromotePawn promoteToQueen = new PromotePawn(7, 0, PromotePawn.Promotion.Queen);
+        PromotePawn promoteToQueen = new PromotePawn(PromotePawn.Promotion.Queen);
         GameAction promotionAction = new GameAction(promoteToQueen, 1);
         GameState stateAfterPromotion = controller.handleInput(promotionAction);
 
@@ -113,14 +115,120 @@ class ChessServerControllerTest {
         GameAction wAction = new GameAction(w, 1);
         GameState gW = controller.handleInput(wAction);
         System.out.println(gW.board()[5][4]);
-        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+        assertTrue(gW.board()[5][4].getSymbol() == Pawn.PAWN_SOLID);
 
         // Black moves pawn from (1,4) to (2,4)
         MovePiece b = new MovePiece(1, 4, 2, 4);
         GameAction bAction = new GameAction(b, 2);
         GameState gB = controller.handleInput(bAction);
 
-        assertTrue(gB.board()[2][4] instanceof ChessPiece);
+        assertTrue(gB.board()[2][4].getSymbol() == Pawn.PAWN_HOLLOW);
+    }
+    @Test
+    void whiteKnightIsNotBlackKnight() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves knight from (7,6) to (5,5)
+        MovePiece move = new MovePiece(7, 6, 5, 5);
+        GameAction Action = new GameAction(move, 1);
+        GameState g = controller.handleInput(Action);
+
+        // Black moves pawn from (1,4) to (2,4)
+        move = new MovePiece(1, 4, 2, 4);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        // White moves pawn from (6,6) to (5,6)
+        move = new MovePiece(6, 6, 5, 6);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        assertEquals(g.status(), GameStatus.PLAYING);
+
+    }
+
+    @Test
+    void blackKnightIsNotWhiteKnight() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves pawn from (6,4) to (5,4)
+        MovePiece move = new MovePiece(6, 4, 5, 4);
+        GameAction Action = new GameAction(move, 1);
+        GameState g = controller.handleInput(Action);
+
+        // Black moves knight from (0,6) to (2,5)
+        move = new MovePiece(0, 6, 2, 5);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        // White moves another pawn from (6,6) to (5,6)
+        move = new MovePiece(6, 6, 5, 6);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        assertEquals(g.status(), GameStatus.PLAYING);
+
+    }
+    @Test
+    void kingInCheck() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves pawn from (6,4) to (5,4)
+        MovePiece move = new MovePiece(7, 6, 5, 7);
+        GameAction Action = new GameAction(move, 1);
+        GameState g = controller.handleInput(Action);
+//        System.out.println(gW.board()[5][4]);
+//        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+
+        // Black moves pawn from (1,4) to (2,4)
+        move = new MovePiece(1, 1, 2, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(5, 7, 4, 5);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(2, 1, 3, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(4, 5, 3, 7);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(3, 1, 4, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        System.out.println(Arrays.deepToString(g.board()));
+        System.out.println(g.board()[4][1]);
+        assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
+
+        move = new MovePiece(3, 7, 2, 5);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(4, 1, 5, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        assertTrue(g.board()[2][5].getSymbol() == Knight.KNIGHT_SOLID);
+
+        System.out.println(Arrays.deepToString(g.board()));
+        assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
+        assertNull(g.board()[5][1]);
+        assertTrue(g.players().current().getOwnerID() == ChessPiece.TEAM_2);
+
     }
     @Test
     void testEndGame(){
@@ -147,4 +255,13 @@ class ChessServerControllerTest {
         assertEquals(2, g.players().current().getPlayerID());
 
     }
+
+    @Test
+    void addPlayerTest(){
+        ChessServerController controller = new ChessServerController();
+        controller.addPlayer(55);
+        controller.addPlayer(66);
+        assertEquals(controller.getPlayerIDs(),new ArrayList<Integer>(Arrays.asList(55,66)));
+    }
+
 }
