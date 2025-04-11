@@ -19,7 +19,7 @@ import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
  */
 
 public class ProfileHomepageScene extends Scene {
-    public static final String AVATARS_PATH = "resources/images/avatars/";
+    public static final String AVATARS_PATH = "avatars/";
     public static final String AVATAR_EXTENSION = ".png";
 
     private final JPanel statsPanel = new JPanel();

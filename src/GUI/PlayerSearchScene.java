@@ -12,9 +12,9 @@ import java.awt.event.*;
  * Displays UI components for selecting finding a player.
  */
 public class PlayerSearchScene extends Scene {
-    public static final String IMG_NAME_PROFILE = "ProfileButton.png";
-    public static final String IMG_NAME_FRIEND = "ProfileSearchPlayerButton.png";
-    public static final String IMG_NAME_CHALLENGE = "ChallengePlayerButton.png";
+    public static final String IMG_NAME_PROFILE = "ui_icons/ProfileButton.png";
+    public static final String IMG_NAME_FRIEND = "ui_icons/ProfileSearchPlayerButton.png";
+    public static final String IMG_NAME_CHALLENGE = "ui_icons/ChallengePlayerButton.png";
 
     private final JPanel playersPanel = new JPanel();
     private final JTextField playerSearchField = new JTextField();

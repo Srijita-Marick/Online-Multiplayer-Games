@@ -17,9 +17,9 @@ import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
  */
 public class ProfileSocialScene extends Scene {
     public static final String IMG_EXTENSION = ".png";
-    public static final String IMG_NAME_PROFILE = "ProfileButton" + IMG_EXTENSION;
-    public static final String IMG_NAME_ACCEPT = "AcceptButton" + IMG_EXTENSION;
-    public static final String IMG_NAME_DECLINE = "DeclineButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_PROFILE = "ui_icons/ProfileButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_ACCEPT = "ui_icons/AcceptButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_DECLINE = "ui_icons/DeclineButton" + IMG_EXTENSION;
 
     private final JPanel topPanel = new JPanel();
 

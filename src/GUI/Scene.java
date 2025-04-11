@@ -11,11 +11,11 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
 public abstract class Scene extends JPanel {
-    public static final String UI_ICON_ROOT = "resources/images/ui_icons/";
-    public static final String UI_ICON_SETTINGS = "SettingButton.png";
-    public static final String UI_ICON_SOCIAL = "SocialButton.png";
-    public static final String UI_ICON_PROFILE = "ProfileButton.png";
-    public static final String UI_ICON_GAME_LIBRARY = "GameLibraryButton.png";
+    public static final String IMAGES_PATH = "resources/images/";
+    public static final String UI_ICON_SETTINGS = "ui_icons/SettingButton.png";
+    public static final String UI_ICON_SOCIAL = "ui_icons/SocialButton.png";
+    public static final String UI_ICON_PROFILE = "ui_icons/ProfileButton.png";
+    public static final String UI_ICON_GAME_LIBRARY = "ui_icons/GameLibraryButton.png";
 
     public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -147,7 +147,7 @@ public abstract class Scene extends JPanel {
      * @return the resized image.
      */
     public ImageIcon getButtonImage(String fileName, int width, int height) {
-        ImageIcon original = new ImageIcon(UI_ICON_ROOT + fileName);
+        ImageIcon original = new ImageIcon(IMAGES_PATH + fileName);
         ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
         return resized;
     }

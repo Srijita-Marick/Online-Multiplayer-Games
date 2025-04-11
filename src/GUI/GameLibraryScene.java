@@ -15,7 +15,7 @@ import java.util.ArrayList;
  * The player can also go to their profile page from here.
  */
 public class GameLibraryScene extends Scene {
-    public static final String GAME_ICONS_ROOT = "resources/game_icons/";
+    public static final String GAME_ICONS_PATH = "game_icons/";
     public static final String GAME_ICON_EXTENSION = ".png";
 
     private final JPanel searchPanel = new JPanel();
@@ -119,7 +119,7 @@ public class GameLibraryScene extends Scene {
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage(GAME_ICONS_ROOT + button.getName() + GAME_ICON_EXTENSION, button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage(GAME_ICONS_PATH + button.getName() + GAME_ICON_EXTENSION, button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
 
