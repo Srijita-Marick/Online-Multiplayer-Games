@@ -910,8 +910,8 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        assertFalse(model.isUnderAttack( bqeeun.getRow(),bqeeun.getCol(), 1));
-        //assertFalse(model.amIInCheckmate(1, model));
+        //assertFalse(model.isUnderAttack( bqeeun.getRow(),bqeeun.getCol(), 1));
+        assertFalse(model.amIInCheckmate(1, model));
     }
     @Test
     void whiteCheckmateTestcase2(){
