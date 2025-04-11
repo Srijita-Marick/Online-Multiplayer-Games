@@ -1,6 +1,8 @@
 package GUI;
 
 import networking.Client;
+import profile.UserAuthentication;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -332,14 +334,12 @@ public class LoginScene extends Scene {
         submitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                String code = codeField.getText();
                 if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
-
-
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
                 forgotPasswordPanel.revalidate();
                 forgotPasswordPanel.repaint();
-
 
             }
         });
@@ -390,9 +390,19 @@ public class LoginScene extends Scene {
         newPasswordSubmitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                String username = usernameFieldPopup.getText();
+                char[] newPassword = newPasswordField.getPassword();
+                String newPasswordString = String.valueOf(newPassword);
+                char[] confirmNewPassword = confirmNewPasswordField.getPassword();
+                String confirmNewPassswordSring = String.valueOf(confirmNewPassword);
                 if(!checkIfPasswordFieldEmpty(newPasswordField, forgotPasswordPopup)) return;
                 if(!checkIfPasswordFieldEmpty(confirmNewPasswordField, forgotPasswordPopup)) return;
-                forgotPasswordPopup.dispose();
+                try {
+                    UserAuthentication.resetPassword(username, codeField.getText(), newPasswordString,confirmNewPassswordSring);
+                    forgotPasswordPopup.dispose();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null, "Password reset error. Try again", null, JOptionPane.INFORMATION_MESSAGE);
+                }
             }
         });
 
