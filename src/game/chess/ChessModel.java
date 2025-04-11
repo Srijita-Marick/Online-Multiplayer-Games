@@ -539,8 +539,8 @@ public class ChessModel extends GameModel {
             for (int i = -1; i < 1; i++){//add to row
                 for (int j = -1; j < 1; j++){//add to col
                     if ((i != 0) && (j != 0)){//skipping over where is king is already
-                        if (((myKingRow + i) > -1) && ((myKingRow < 8)) ){//if the new row, col is on the board
-                            if (! isUnderAttack(myKingRow + i, myKingCol + i, myTeamNum)) {//if new row, col is not underattack
+                        if (isValidCoordinate(myKingRow + i, myKingCol + j)){//if the new row, col is on the board
+                            if (! isUnderAttack(myKingRow + i, myKingCol + j, myTeamNum)) {//if new row, col is not underattack
                                 System.out.println("check isunderattack works");
                                 return false;
                             }
