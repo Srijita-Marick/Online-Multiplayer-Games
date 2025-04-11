@@ -507,6 +507,7 @@ public class ChessModel extends GameModel {
         return false;
     }
     public boolean amIInCheckmate(long ownerID, ChessModel game){
+        System.out.println( Arrays.deepToString( getBoard() ) );
         ChessPiece[] opponentPieces;
         ChessPiece[] myTeam;
         int myTeamNum;
