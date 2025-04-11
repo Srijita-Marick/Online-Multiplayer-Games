@@ -24,6 +24,34 @@ The networking package encompasses all classes that create and communicate with 
 - Location: `src/networking/QueueDatabaseManager.java` <br>
 - Description: Methods for the reading and writing of all current queue information from/to the database.
 
+### AbstractNetworkManager
+- **Filename**: `AbstractNetworkManager.java`  
+- **Location**: `src/networking/AbstractNetworkManager.java` <br> 
+- **Description**: Abstract class defining foundational methods for managing connections and disconnections in the server lifecycle.
+
+### GameServerManager
+- **Filename**: `GameServerManager.java`  
+- **Location**: `src/networking/GameServerManager.java`  <br>
+- **Description**: The main server controller. Accepts new client connections, spawns new `ClientHandler` threads for communication, and maintains the state of active players and games.
+
+### ClientHandler
+- **Filename**: `ClientHandler.java`  
+- **Location**: `src/networking/ClientHandler.java`  <br>
+- **Description**: Handles communication between the server and each client. Processes incoming messages (login, registration, matchmaking, chat, etc.), delegates appropriate actions to database managers or matchmaking logic, and sends responses.
+
+### Client
+- **Filename**: `Client.java`  
+- **Location**: `src/networking/Client.java`  <br>
+- **Description**: Acts as the client-side communication class responsible for sending and receiving serialized messages to/from the server. Used primarily in the GUI layer to connect with the back-end.
+
+## How Communication Works
+
+- All messages are sent over sockets using Java’s `ObjectInputStream` and `ObjectOutputStream`.
+- The client sends serialized message objects (e.g., `LogIn`, `Register`, `FindGame`) to the server.
+- The `ClientHandler` on the server receives these messages and routes them using a `switch` statement based on the object type.
+- Database managers are used to persist profile and match data.
+- Game matchmaking and move handling is done through controllers and helper classes from the `match_making` package.
+
 ## References
 
 | Package Name                 | Purpose                                   |
