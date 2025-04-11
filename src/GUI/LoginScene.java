@@ -114,7 +114,7 @@ public class LoginScene extends Scene {
 
                 forgotPasswordPopup = new JFrame();
                 forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
+                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.45), (int) (getHeight() * 0.35));
                 forgotPasswordPopup.setTitle("Password Recovery");
                 forgotPasswordPopup.setResizable(false);
                 forgotPasswordPopup.setVisible(true);
