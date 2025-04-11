@@ -41,8 +41,8 @@ public class ProfileHomepageScene extends Scene {
 
     private final ArrayList<String> avatarsNames = new ArrayList<>();
 
-    public ProfileHomepageScene(Client client) {
-        super(client);
+    public ProfileHomepageScene(App app) {
+        super(app);
         initAvatars();
         initializeComponents();
         setupListeners();
@@ -228,7 +228,7 @@ public class ProfileHomepageScene extends Scene {
                     avatarSelectWindow.dispose();
                 }
                 setupAvatarSelectWindow();
-                new AvatarSelectScene(avatarSelectWindow, client, avatarsNames, avatarButton);
+                new AvatarSelectScene(avatarSelectWindow, app, avatarsNames, avatarButton);
             }
         });
     }

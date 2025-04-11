@@ -45,8 +45,8 @@ public abstract class GameScene extends Scene {
     private final String FONT = "";
     private int player1;
 
-    GameScene (Client client) {
-        super(client);
+    GameScene (App app) {
+        super(app);
         player1 = -1;
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
@@ -238,12 +238,12 @@ public abstract class GameScene extends Scene {
 //                        showScene(App.VICTORY);
 //                    }
 //                    else {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
 //                    }
                 }
                 else if (status == GameStatus.DRAW) {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
                 }
             }

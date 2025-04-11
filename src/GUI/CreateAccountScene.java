@@ -28,8 +28,8 @@ public class CreateAccountScene extends Scene {
      * This is the constructor for the create account scene. It creates the account creation page
      * and displays all the components.
      */
-    public CreateAccountScene(Client client) {
-        super(client);
+    public CreateAccountScene(App app) {
+        super(app);
         backgroundImage = new ImageIcon(BACKGROUND_IMG);
 
         createAccountPanel = new JPanel(new GridBagLayout()) {

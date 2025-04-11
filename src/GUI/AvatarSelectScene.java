@@ -22,8 +22,8 @@ public class AvatarSelectScene extends Scene {
     private JScrollPane avatarsScrollPane = new JScrollPane();
     private JFrame avatarSelectFrame;
 
-    public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames, JButton avatarButton) {
-        super(client);
+    public AvatarSelectScene(JFrame frame, App app, ArrayList<String> avatarsNames, JButton avatarButton) {
+        super(app);
 
         this.avatarButton = avatarButton;
         this.avatarsNames = avatarsNames;

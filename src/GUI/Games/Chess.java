@@ -1,5 +1,6 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
@@ -33,8 +34,8 @@ public class Chess extends GameScene {
     6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_Queen | 11 = B_King
      */
 
-    public Chess(Client client) {
-        super(client);
+    public Chess(App app) {
+        super(app);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);

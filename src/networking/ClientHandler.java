@@ -271,7 +271,7 @@ public class ClientHandler implements Runnable {
                         int challenged = getPlayerIDFromUsername(challengedUsername);
                         if (challenged != -1 && m.game() != null) {
                             manager.registerChallenge(m.game(), clientID, challenged);
-                            sendMessage(true);
+                            sendMessage(new BooleanResponse(true));
                         } else {
                             sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
                         }

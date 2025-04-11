@@ -69,8 +69,8 @@ public class LeaderboardScene extends Scene {
     private boolean isFriendsSorted = false;
 
 
-    public LeaderboardScene(Client client, String selectedGame) {
-        super(client);
+    public LeaderboardScene(App app, String selectedGame) {
+        super(app);
         this.selectedGame = selectedGame;
         leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
         getUsers(leaderboard.getData());
@@ -413,7 +413,7 @@ public class LeaderboardScene extends Scene {
             public void matchFound(MatchFoundEvent e) {
                 timer.cancel();
                 timer.purge();
-                var scene = ListOfGames.getGame(getApp(), selectedGame, client);
+                var scene = ListOfGames.getGame(getApp(), selectedGame);
                 scene.updateBoard(e.getGameState().board());
                 showScene(selectedGame);
             }

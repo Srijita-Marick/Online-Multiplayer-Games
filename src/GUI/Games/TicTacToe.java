@@ -1,5 +1,6 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
@@ -20,8 +21,8 @@ public class TicTacToe extends GameScene {
     private final ImageIcon[] SPRITES;
     private CustomButton[][] grid = new CustomButton[BOARD_LENGTH][BOARD_LENGTH];
 
-    public TicTacToe(Client client) {
-        super(client);
+    public TicTacToe(App app) {
+        super(app);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);

@@ -52,8 +52,8 @@ public class ProfileSocialScene extends Scene {
 
     private final ArrayList<String> friends = new ArrayList<>(); // Temp
 
-    public ProfileSocialScene(Client client) {
-        super(client);
+    public ProfileSocialScene(App app) {
+        super(app);
         initializeComponents();
         setupListeners();
     }
@@ -433,7 +433,7 @@ public class ProfileSocialScene extends Scene {
                     playerSearchWindow.dispose();
                 }
                 setupPlayerSearchWindow();
-                new PlayerSearchScene(playerSearchWindow, client);
+                new PlayerSearchScene(playerSearchWindow, app);
             }
         });
 
