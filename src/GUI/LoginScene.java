@@ -334,12 +334,19 @@ public class LoginScene extends Scene {
         submitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String code = codeField.getText();
                 if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
-                forgotPasswordPanel.revalidate();
-                forgotPasswordPanel.repaint();
+                String code = codeField.getText();
+                int userID = client.getMyID();
+
+                try {
+                    UserAuthentication.forgotPassword(userID);
+                    forgotPasswordPanel.revalidate();
+                    forgotPasswordPanel.repaint();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null, "Code unable to send because user does not exist", null, JOptionPane.INFORMATION_MESSAGE);
+                }
 
             }
         });
