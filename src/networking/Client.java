@@ -620,11 +620,9 @@ public class Client {
      *
      * @param game The game in which to register the challenge
      * @param challengedUsername The username of the player to challenge
-     * @return boolean value whether the request is successful or not
      */
-    public boolean registerChallenge(Game game, String challengedUsername) {
+    public void registerChallenge(Game game, String challengedUsername) {
         sendMessage(new RegisterChallenge(challengedUsername, game));
-        return getBooleanResponse().bool();
     }
 
     /**
@@ -650,11 +648,9 @@ public class Client {
      * Accept the selected challenge.
      *
      * @param challenge The challenge being accepted
-     * @return boolean value whether the request is successful or not
      */
-    public boolean acceptChallenge(MatchChallenge challenge) {
+    public void acceptChallenge(MatchChallenge challenge) {
         sendMessage(new AcceptChallenge(challenge));
-        return getBooleanResponse().bool();
     }
 
     /**
