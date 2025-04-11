@@ -29,6 +29,7 @@ public class ChessModel extends GameModel {
     public ChessModel() {
         super(new ChessPiece[ROWS][COLUMNS]);
     }
+
     protected void initializePieces() {
         int count = 0;
         for (int col = 0; col < COLUMNS; col++) {
@@ -103,7 +104,7 @@ public class ChessModel extends GameModel {
     // TODO Maybe this should be a boolean since what if a move fails?
     @Override
     public boolean movePiece(int toRow, int toCol, Piece piece) {
-        //System.out.println("in movepiece");
+        System.out.println("in movepiece==============================");
         //System.out.println(Arrays.deepToString(board));
         ChessPiece targetPiece = (ChessPiece) getPieceAt(toRow, toCol);
        // System.out.println(targetPiece);
@@ -222,27 +223,39 @@ public class ChessModel extends GameModel {
         }
         else if (piece instanceof Knight) {
             Knight knight = (Knight) piece;
+            System.out.println("KNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHTKNIGHT");
             if (knight.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+                    System.out.println("here???????");
                     return true;
                 }
             }
         }
         else if (piece instanceof Pawn) {
+            System.out.println("Pawnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn");
             Pawn pawn = (Pawn) piece;
             if (pawn.isValid(startRow, startCol, toRow, toCol, this)) {
                 //do the pawn move firstly so that promotion check can be executed
                 boolean didMove = super.movePiece(toRow, toCol, piece);
-               // return didMove; //true if move was successful, false otherwise
-                if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)&& pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
+                System.out.println("testing test");
+                System.out.println(didMove);
+                boolean test = checkToUndoMove(startRow, startCol, piece, targetPiece);
+                System.out.println(test);
+                System.out.println("yyyyyyyyyyyyyyyyyyy");
+                // return didMove; //true if move was successful, false otherwise
+                if (didMove && test&& pawn.isPromotionRow(toRow)){ //including check for promotion now that the pawn has moved. If it is in the promotion row, then set the flag for awaiting promotion
+                    System.out.println("hhhhhhhhhhd");
                     pawn.setAwaitingPromotion(true);  //set flag to true
                     return true; // Move successful, awaiting promotion
                 }
                 // else if case to keep logic as it was just in case it is not in a promotion row
-                else if (didMove && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+                else if (didMove && test){
+                    System.out.println("hhhhhhhhhhd");
                     return true;   //literally same as it was before i included the pawn check :(
+                }else {
+                    return false;
                 }
-            }return false; //not a valid move if we get to this point
+            }
         }
         else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
@@ -255,8 +268,10 @@ public class ChessModel extends GameModel {
         }
         else if (piece instanceof Rook) {
             Rook rook = (Rook) piece;
+
             if (rook.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
+
                     return true;
                 }
             }
@@ -265,11 +280,20 @@ public class ChessModel extends GameModel {
         return false;
     }
     private boolean checkToUndoMove(int startRow, int startCol, Piece piece, Piece target){
-//
+        System.out.println("king is under attack checking");
+        System.out.println(target);
+        System.out.println(piece.getOwnerID());
+        System.out.println(Arrays.deepToString(board));
+        System.out.println(isKingUnderAttack(piece.getOwnerID(), this));
         if (isKingUnderAttack(piece.getOwnerID(), this)) {
+            System.out.println("king is under attack ture");
             super.movePiece(startRow, startCol ,piece);
             ChessPiece[] opponentPieces;
-            if (target != NO_PIECE){
+            if (target != NO_PIECE || target != null){
+                System.out.println("************");
+                System.out.println(piece);
+                System.out.println("PAWN SHOULD NOT GET HERE");
+                System.out.println("************");
                 if (TEAM_1 == target.getOwnerID()) {
                     opponentPieces =  blackPieceArray;
                 }else {
@@ -287,9 +311,10 @@ public class ChessModel extends GameModel {
                 return false;
             }
             else {
-                return true;
+                return false;
             }
-        }else {
+        }
+        else {
             return true;
         }
     }
@@ -318,6 +343,8 @@ public class ChessModel extends GameModel {
                 if (opponentPieces[i] != null || opponentPieces[i] != NO_PIECE){
                     opponentPieceRow = opponentPieces[i].getRow();
                     opponentPieceCol = opponentPieces[i].getCol();
+                    System.out.println("444444444444424244224424242422424424");
+                    System.out.println(opponentPieces[i]);
                     if(opponentPieces[i] instanceof Bishop){
                         if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
                             return true;
@@ -949,7 +976,7 @@ public class ChessModel extends GameModel {
 //            System.out.println("==============================");
 //            System.out.println(row);
 //            System.out.println(col);
-//            System.out.println(getPiamiieceAt(row, col));
+//            System.out.println(getPiamieceAt(row, col));
             if (isCP(piece.getRow(), piece.getCol(), row, col, this)) {
                 System.out.println("There is a clear path from piece: " + piece +"to: row: "+ row+ "col: " + col);
                // System.out.println(piece);
