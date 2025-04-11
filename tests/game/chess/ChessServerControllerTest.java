@@ -123,6 +123,74 @@ class ChessServerControllerTest {
         assertTrue(gB.board()[2][4] instanceof ChessPiece);
     }
     @Test
+    void whiteKnightIsNotBlackKinght() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves pawn from (6,4) to (5,4)
+        MovePiece move = new MovePiece(7, 6, 5, 5);
+        GameAction Action = new GameAction(move, 1);
+        GameState g = controller.handleInput(Action);
+
+        // Black moves pawn from (1,4) to (2,4)
+        move = new MovePiece(1, 4, 2, 4);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(6, 6, 5, 6);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        assertEquals(g.status(), GameStatus.PLAYING);
+
+    }
+    @Test
+    void kingInCheck() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves pawn from (6,4) to (5,4)
+        MovePiece move = new MovePiece(7, 6, 5, 5);
+        GameAction Action = new GameAction(move, 1);
+        GameState g = controller.handleInput(Action);
+//        System.out.println(gW.board()[5][4]);
+//        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+
+        // Black moves pawn from (1,4) to (2,4)
+        move = new MovePiece(1, 1, 2, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(5, 7, 4, 5);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(2, 1, 3, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(4, 5, 3, 7);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(3, 1, 4, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
+
+        move = new MovePiece(3, 7, 2, 5);
+        Action = new GameAction(move, 1);
+        g = controller.handleInput(Action);
+
+
+        assertTrue(g.board()[5][0] instanceof Pawn);
+        assertTrue(g.board()[5][0] instanceof ChessPiece);
+
+    }
+    @Test
     void testEndGame(){
         ChessModel model = new ChessModel();
         ChessServerController controller = new ChessServerController(model);
@@ -147,4 +215,5 @@ class ChessServerControllerTest {
         assertEquals(2, g.players().current().getPlayerID());
 
     }
+
 }
