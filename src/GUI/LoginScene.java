@@ -112,7 +112,7 @@ public class LoginScene extends Scene {
 
                 forgotPasswordPopup = new JFrame();
                 forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                forgotPasswordPopup.setBounds((int) (getWidth() * 0.25), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
+                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
                 forgotPasswordPopup.setTitle("Password Recovery");
                 forgotPasswordPopup.setResizable(false);
                 forgotPasswordPopup.setVisible(true);
@@ -187,7 +187,11 @@ public class LoginScene extends Scene {
         this.add(loginPanel);
         setupListeners();
     }
-
+    /**
+     * Function to create how the text field and the text being input would look like when input is being entered
+     * @param placeholder
+     * @return the text field to be displayed
+     */
     private JTextField createRetroTextField(String placeholder) {
         JTextField field = new JTextField(placeholder) {
             @Override
@@ -224,6 +228,11 @@ public class LoginScene extends Scene {
         return field;
     }
 
+    /**
+     * Function to create how the password field and the text being input would look like when input is being entered
+     * @param placeholder
+     * @return the password field to be displayed
+     */
     private JPasswordField createRetroPasswordField(String placeholder) {
         JPasswordField field = new JPasswordField(placeholder) {
             @Override
@@ -265,6 +274,11 @@ public class LoginScene extends Scene {
         return field;
     }
 
+    /**
+     * Function  to set up the popup screen that appears when forgot password hyperlink is clicked
+     * @param forgotPasswordPopup
+     * @return the panel to be added to the popup window
+     */
     private JPanel setForgotPasswordPopup(JFrame forgotPasswordPopup){
         //Setting up label that contains the text to be displayed at the top of the popup
         JLabel Info = new JLabel("Enter your username to get reset code sent to your associated email");
@@ -319,14 +333,14 @@ public class LoginScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
-                //TODO: add code to send the reset code to the email associated with the username
+
 
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
                 forgotPasswordPanel.revalidate();
                 forgotPasswordPanel.repaint();
 
-                //TODO: add code to validate the email input by the user
+
             }
         });
 
@@ -369,7 +383,7 @@ public class LoginScene extends Scene {
                 forgotPasswordPanel.add(newPasswordSubmitBox);
                 forgotPasswordPanel.revalidate();
                 forgotPasswordPanel.repaint();
-                //TODO: add code to store the new password and then user is sent back to login page to re-login
+
             }
         });
 
@@ -386,6 +400,14 @@ public class LoginScene extends Scene {
         return forgotPasswordPanel;
     }
 
+    /**
+     * function to check and display error message if the text field is empty as this is invalid input
+     * @param field
+     * @param placeholder
+     * @param message
+     * @param parent
+     * @return
+     */
     private boolean checkIfTextFieldEmpty(JTextField field, String placeholder, String message, Component parent){
         String text = field.getText();
         if (text.isEmpty() || text.equals(placeholder)) {
@@ -394,6 +416,13 @@ public class LoginScene extends Scene {
         }
         return true;
     }
+
+    /**
+     * function to check and display error message if the password field is empty as this is invalid input
+     * @param field
+     * @param parent
+     * @return
+     */
     private boolean checkIfPasswordFieldEmpty(JPasswordField field, Component parent){
         char[] password = field.getPassword();
         if(password.length ==0 || String.valueOf(password).equals("Password") || String.valueOf(password).equals("Confirm New Password")) {
@@ -478,7 +507,11 @@ public class LoginScene extends Scene {
         return field;
     }
 
-
+    /**
+     * function to set up the field with a placeholder stating what should be input to the field
+     * @param field
+     * @param placeholder
+     */
     private void setupFieldPlaceholder(JTextField field, String placeholder) {
         field.addFocusListener(new FocusAdapter() {
             @Override
@@ -499,6 +532,11 @@ public class LoginScene extends Scene {
         });
     }
 
+    /**
+     * function to set up the field with a placeholder stating that a password should be input
+     * @param field
+     * @param placeholder
+     */
     private void setupPasswordFieldPlaceholder(JPasswordField field, String placeholder) {
         field.addFocusListener(new FocusAdapter() {
             @Override
@@ -526,6 +564,9 @@ public class LoginScene extends Scene {
         // Already initialized in constructor
     }
 
+    /**
+     * function setting up various listeners for fields and buttons in our project
+     */
     @Override
     protected void setupListeners() {
         passwordField.addKeyListener(new KeyAdapter() {
@@ -551,6 +592,9 @@ public class LoginScene extends Scene {
         submitButton.addActionListener(e -> login());
     }
 
+    /**
+     * function that checks the validity of the username and password entered with what we have in the database
+     */
     private void login() {
         final String uname = usernameField.getText();
         char[] pword = passwordField.getPassword();
