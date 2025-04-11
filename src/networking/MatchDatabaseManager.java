@@ -190,7 +190,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
             case Game.TicTacToe: index_of_value = 12; break;
         }
         String filename = "src/networking/database/player_game_stats.csv";
-        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(timePlayed),index_of_value);
+        return writeValueToDatabaseFileForPlayerID(filename,playerID,TOTAL_VALUES_PLAYER_GAME_STATS,String.valueOf(convertMilToSeconds(timePlayed)),index_of_value);
     }
     /**
      * the method for adding additional time to the player's games
@@ -200,12 +200,17 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
      * @return: -1 for unsuccessful process and 1 for successful
      */
     public int addTimePlayed(int playerID, Game game, int newTimePlayed){
-        int timePlayed = getTimePlayed(playerID, game);
+        int timePlayed = getTimePlayed(playerID, game) * 1000;
         if (timePlayed >= 0){
             timePlayed += newTimePlayed;
             return setTimePlayed(playerID, timePlayed, game);
         }
         return -1;
+    }
+
+    private int convertMilToSeconds(int mil){
+        int thousand = 1000;
+        return mil / thousand;
     }
 
 
@@ -464,7 +469,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
     public int setMatchTime(String matchID, int matchTime){
         if (matchID.length() == MATCH_ID_LENGTH && matchTime >= 0) {
             String filename = "src/networking/database/match_history.csv";
-            writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(matchTime),7);
+            writeValueToDatabaseFileForMatchID(filename,matchID,TOTAL_VALUES_MATCH_HISTORY,String.valueOf(convertMilToSeconds(matchTime)),7);
         }
         return -1; // FAILURE
     }
@@ -489,7 +494,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~%d~%d~%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves,matchTime));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~%d~%d~%d",matchID,gameString,player1ID,player2ID,outcome,winningPlayerID,totalMoves,convertMilToSeconds(matchTime)));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
             addGamePlayed(player1ID,game);
@@ -522,7 +527,7 @@ public class MatchDatabaseManager extends AbstractDatabaseManager {
                 case ConnectFour: gameString = "ConnectFour"; break;
                 case TicTacToe: gameString = "TicTacToe"; break;
             }
-            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~-1~%d~%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves,matchTime));
+            addLineToFile("src/networking/database/match_history.csv", String.format("%s~%s~%d~%d~%s~-1~%d~%d",matchID,gameString,player1ID,player2ID,outcome,totalMoves,convertMilToSeconds(matchTime)));
             addMatchToPlayerMatchHistory(player1ID,matchID,game);
             addMatchToPlayerMatchHistory(player2ID,matchID,game);
             addGamePlayed(player1ID,game);

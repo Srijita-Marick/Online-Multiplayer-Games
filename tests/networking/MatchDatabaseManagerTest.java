@@ -157,9 +157,9 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetTimePlayed() {
-        manager.setTimePlayed(testPlayerId1,12, Game.Chess);
-        manager.setTimePlayed(testPlayerId1,5, Game.ConnectFour);
-        manager.setTimePlayed(testPlayerId1,15, Game.TicTacToe);
+        manager.setTimePlayed(testPlayerId1,12000, Game.Chess);
+        manager.setTimePlayed(testPlayerId1,5000, Game.ConnectFour);
+        manager.setTimePlayed(testPlayerId1,15000, Game.TicTacToe);
 
         assertEquals(12,manager.getTimePlayed(testPlayerId1,Game.Chess));
         assertEquals(5,manager.getTimePlayed(testPlayerId1,Game.ConnectFour));
@@ -185,13 +185,13 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void addTimePlayedTest(){
-        manager.setTimePlayed(testPlayerId1,12, Game.Chess);
-        manager.setTimePlayed(testPlayerId1,5, Game.ConnectFour);
-        manager.setTimePlayed(testPlayerId1,15, Game.TicTacToe);
+        manager.setTimePlayed(testPlayerId1,12000, Game.Chess);
+        manager.setTimePlayed(testPlayerId1,5000, Game.ConnectFour);
+        manager.setTimePlayed(testPlayerId1,15000, Game.TicTacToe);
 
-        manager.addTimePlayed(testPlayerId1,Game.Chess,1);
-        manager.addTimePlayed(testPlayerId1,Game.ConnectFour,1);
-        manager.addTimePlayed(testPlayerId1,Game.TicTacToe,1);
+        manager.addTimePlayed(testPlayerId1,Game.Chess,1000);
+        manager.addTimePlayed(testPlayerId1,Game.ConnectFour,1000);
+        manager.addTimePlayed(testPlayerId1,Game.TicTacToe,1000);
 
         assertEquals(13,manager.getTimePlayed(testPlayerId1,Game.Chess));
         assertEquals(6,manager.getTimePlayed(testPlayerId1,Game.ConnectFour));
@@ -235,7 +235,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void matchCompleteTest() {
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150000);
         assertEquals(Game.Chess, manager.getMatchGameType(testMatchID1));
         assertEquals(testPlayerId1, manager.getPlayersOfMatch(testMatchID1)[0]);
         assertEquals(testPlayerId2, manager.getPlayersOfMatch(testMatchID1)[1]);
@@ -247,7 +247,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void matchCompleteTestDraw(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150000);
         assertEquals(Game.Chess, manager.getMatchGameType(testMatchID1));
         assertEquals(testPlayerId1, manager.getPlayersOfMatch(testMatchID1)[0]);
         assertEquals(testPlayerId2, manager.getPlayersOfMatch(testMatchID1)[1]);
@@ -259,7 +259,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetMatchType(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Draw",100,150000);
         manager.setMatchGameType(testMatchID1, Game.ConnectFour);
         assertEquals(Game.ConnectFour, manager.getMatchGameType(testMatchID1));
         manager.setMatchGameType(testMatchID1, Game.Chess);
@@ -276,7 +276,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetPlayersOfMatch(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150000);
         manager.setPlayersOfMatch(testMatchID1, testPlayerId1, testPlayerId2);
 
         assertEquals(testPlayerId1, manager.getPlayersOfMatch(testMatchID1)[0]);
@@ -291,9 +291,9 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetOutcomeOfMatch(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150000);
         manager.setOutcomeOfMatch(testMatchID1, "Winner");
-        manager.matchComplete(testMatchID2,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150);
+        manager.matchComplete(testMatchID2,Game.Chess,testPlayerId2,testPlayerId1,"undefined",100,150000);
         manager.setOutcomeOfMatch(testMatchID2, "Draw");
 
         assertEquals("Winner", manager.getOutcomeOfMatch(testMatchID1));
@@ -307,7 +307,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetWinner(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId1,testPlayerId2,"Winner",testPlayerId1,100,150000);
         manager.setWinningPlayerOfMatch(testMatchID1, testPlayerId2);
 
         assertEquals(testPlayerId2, manager.getWinningPlayerOfMatch(testMatchID1));
@@ -320,7 +320,7 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetTotalMoves(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150000);
         manager.setTotalMovesOfMatch(testMatchID1, 4);
 
         assertEquals(4, manager.getTotalMovesOfMatch(testMatchID1));
@@ -333,15 +333,15 @@ public class MatchDatabaseManagerTest {
 
     @Test
     public void getAndSetMatchTime(){
-        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150);
-        manager.setMatchTime(testMatchID1, 20);
+        manager.matchComplete(testMatchID1,Game.Chess,testPlayerId2,testPlayerId1,"Draw",100,150000);
+        manager.setMatchTime(testMatchID1, 20000);
 
         assertEquals(20, manager.getMatchTime(testMatchID1));
     }
 
     @Test
     public void setTimeWithNoMatch() {
-        assertEquals(-1,manager.setMatchTime(testMatchID1, 20));
+        assertEquals(-1,manager.setMatchTime(testMatchID1, 20000));
     }
 
 
