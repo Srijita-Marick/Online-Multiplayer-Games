@@ -150,22 +150,18 @@ public class ProfileHomepageScene extends Scene {
         gbc.weighty = 1;
 
         Leaderboard leaderboard;
-        ArrayList<GameStatistics> stats;
 
         leaderboard = client.requestLeaderboard(Game.valueOf("Chess"));
-        stats = leaderboard.getData();
         gbc.gridy = 0;
-        statsEntriesPanel.add(getDisplayInfo(stats, "Chess:"), gbc);
+        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Chess:"), gbc);
 
         leaderboard = client.requestLeaderboard(Game.valueOf("TicTacToe"));
-        stats = leaderboard.getData();
         gbc.gridy = 1;
-        statsEntriesPanel.add(getDisplayInfo(stats, "Tic Tac Toe:"), gbc);
+        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Tic Tac Toe:"), gbc);
 
         leaderboard = client.requestLeaderboard(Game.valueOf("ConnectFour"));
-        stats = leaderboard.getData();
         gbc.gridy = 2;
-        statsEntriesPanel.add(getDisplayInfo(stats, "Connect Four:"), gbc);
+        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Connect Four:"), gbc);
     }
 
     /**
