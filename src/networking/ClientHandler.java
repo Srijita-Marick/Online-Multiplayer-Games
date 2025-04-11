@@ -415,10 +415,10 @@ public class ClientHandler implements Runnable {
      */
     public boolean userSignup(String email, String password, String user, String confirmPass) {
         // Calls authentication methods for register
-        UserAuthentication userAuthentication;
+        UserAuthentication userAuthentication = new UserAuthentication();
         boolean result = false;
         try {
-            result = UserAuthentication.signup(email, password, user, confirmPass);
+            result = userAuthentication.signup(email, password, user, confirmPass);
         }
         catch(Exception e){
             sendMessage(new ExceptionResponse(e.getMessage()));
