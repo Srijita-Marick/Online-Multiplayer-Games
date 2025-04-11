@@ -19,6 +19,7 @@ public class Client {
     private ObjectInputStream streamReader;
     private ObjectOutputStream streamWriter;
     private final BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
+    private final BlockingQueue<BooleanResponse> boolResponseQueue = new LinkedBlockingQueue<>();
     private final ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
     private final ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
     private int myID;
@@ -220,6 +221,9 @@ public class Client {
                     listener.exceptionOccurred((ServerExceptionEvent) event);
                 }
                 break;
+            case BooleanResponse m:
+                boolResponseQueue.add(m);
+                break;
             default:
                 responseQueue.add(message);
                 break;
@@ -240,16 +244,26 @@ public class Client {
         return response;
     }
 
+    private BooleanResponse getBooleanResponse() {
+        BooleanResponse response;
+        try {
+            response = boolResponseQueue.take();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return response;
+    }
+
     // THE FOLLOWING FUNCTIONS ARE TO BE CALLED BY GUI
 
     public boolean verifySignup(String code, String email, String password, String user, String confirmPass) {
         sendMessage(new VerifySignup(code, email, password, user, confirmPass));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     public boolean verifyPasswordChange(String code, String username,String newPassword, String retypePassword) {
         sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword, retypePassword));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -261,9 +275,9 @@ public class Client {
      */
     public boolean userLogin(String username, String password){
         sendMessage(new LogIn(username, password));
-        boolean success = ((BooleanResponse) getResponse()).bool();
+        boolean success = getBooleanResponse().bool();
         if (success) {
-            myID = getID();
+            myID = getMyID();
         }
         return success;
     }
@@ -286,7 +300,7 @@ public class Client {
      */
     public boolean userRegister(String email, String password, String user, String confirmPass){
         sendMessage(new Signup(email, password, user, confirmPass));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -300,7 +314,7 @@ public class Client {
      */
     public boolean completeSignup(String code, String email, String password, String user, String confirmPass) {
         sendMessage(new VerifySignup(code, email, password, user, confirmPass));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -312,7 +326,7 @@ public class Client {
      */
     public boolean deleteProfile(String username, String password){
         sendMessage(new DeleteProfile(username, password));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -322,7 +336,7 @@ public class Client {
      */
     public boolean sendFriendRequest(String userToFriend) {
         sendMessage(new FriendRequest(userToFriend));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -332,7 +346,7 @@ public class Client {
      */
     public boolean acceptFriendRequest(String sender) {
         sendMessage(new AcceptFriendRequest(sender));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -396,7 +410,7 @@ public class Client {
      */
     public boolean blockUser(String toBlock) {
         sendMessage(new BlockUser(toBlock));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -406,7 +420,7 @@ public class Client {
      */
     public boolean unblockUser(String toUnblock) {
         sendMessage(new UnblockUser(toUnblock));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -426,7 +440,7 @@ public class Client {
      */
     public boolean updateBio(String newBio) {
         sendMessage(new UpdateBio(newBio));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -438,7 +452,7 @@ public class Client {
      */
     public boolean updateUsername(String oldUsername, String newUsername) {
         sendMessage(new UpdateUsername(oldUsername, newUsername));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -447,7 +461,7 @@ public class Client {
      */
     public boolean UpdatePassword(String currentPassword, String newPassword, String retypeNewPassword) {
         sendMessage(new UpdatePassword(currentPassword, newPassword, retypeNewPassword));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -461,7 +475,7 @@ public class Client {
      */
     public boolean CompleteUpdatePassword(String code, String username,String currentPassword, String newPassword, String retypeNewPassword){
         sendMessage(new VerifyPasswordChange(code, username,newPassword, retypeNewPassword));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -473,7 +487,7 @@ public class Client {
      */
     public boolean updateEmail(String newEmail, String verificationCodeProvided){
         sendMessage(new UpdateEmail(newEmail, verificationCodeProvided));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -484,7 +498,7 @@ public class Client {
      */
     public boolean updateAvatar(int newAvatar){
         sendMessage(new UpdateAvatar(newAvatar));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -495,12 +509,12 @@ public class Client {
      */
     public boolean findGame(Game game){
         sendMessage(new FindGame(game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     public boolean leaveQueue(Game game) {
         sendMessage(new LeaveQueue(game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -510,7 +524,7 @@ public class Client {
      */
     public boolean hostMatch(Game game){
         sendMessage(new HostMatch(game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -520,7 +534,7 @@ public class Client {
      */
     public boolean unhostMatch(Game game){
         sendMessage(new UnhostMatch(game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -541,7 +555,7 @@ public class Client {
      */
     public boolean joinMatch(String hostUsername, Game game){
         sendMessage(new JoinMatch(hostUsername, game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -581,7 +595,7 @@ public class Client {
      */
     public boolean registerChallenge(Game game, String challengedUsername) {
         sendMessage(new RegisterChallenge(challengedUsername, game));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -592,7 +606,7 @@ public class Client {
      */
     public boolean unregisterChallenge(MatchChallenge challenge) {
         sendMessage(new UnregisterChallenge(challenge));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -611,7 +625,7 @@ public class Client {
      */
     public boolean acceptChallenge(MatchChallenge challenge) {
         sendMessage(new AcceptChallenge(challenge));
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
@@ -621,7 +635,7 @@ public class Client {
      */
     public boolean forfeitMatch(){
         sendMessage(new ForfeitMatch());
-        return ((BooleanResponse) getResponse()).bool();
+        return getBooleanResponse().bool();
     }
 
     /**
