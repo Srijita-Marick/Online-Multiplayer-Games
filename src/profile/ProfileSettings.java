@@ -41,7 +41,7 @@ public class ProfileSettings {
         if (newBio.length() > 120) {
             throw new Exception("Bio must be less than 120 characters.");
         }
-        if (!newBio.matches("^[a-zA-Z0-9]+$")) {
+        if (!newBio.matches("^[a-zA-Z0-9\\s]*$")) {
             throw new Exception("Bio must contain only alphanumeric characters.");
         }
         int result = profileDatabaseManager.setBio(userId, newBio);

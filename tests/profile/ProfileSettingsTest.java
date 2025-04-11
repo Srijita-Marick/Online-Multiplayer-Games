@@ -233,6 +233,11 @@ class ProfileSettingsTest {
     }
 
     @Test
+    void editBioValidEmpty() throws Exception{
+        assertTrue(ps.editBio(1,""));
+    }
+
+    @Test
     void editBioInvalidInput() throws Exception {
         String invalidBio = "Bad~BioString";
         Exception exception = assertThrows(Exception.class, () -> ps.editBio(1, invalidBio));
