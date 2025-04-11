@@ -260,7 +260,7 @@ class ConnectFourServerControllerTest {
         GameState state1 = controller.handleInput(action1);
 
         // Check the piece is placed at the bottom of the column
-        assertTrue(state1.board()[5][3].getSymbol() == ConnectFourPiece.SOLID_CIRCLE);
+        assertEquals(ConnectFourPiece.SOLID_CIRCLE, state1.board()[5][3].getSymbol());
 
         //player 2 placing a piece in column 3
         GameAction action2 = new GameAction(new PlacePiece(0, 3), 2);
@@ -268,7 +268,7 @@ class ConnectFourServerControllerTest {
 
         // Check the piece is placed on top of the first piece in the same column
         // Assuming the next available spot from bottom
-        assertTrue(state2.board()[4][3].getSymbol() == ConnectFourPiece.HOLLOW_CIRCLE);
+        assertEquals(ConnectFourPiece.HOLLOW_CIRCLE, state2.board()[4][3].getSymbol());
         assertEquals(GameStatus.PLAYING, state2.status(), "Game should still be in progress");
     }
 
