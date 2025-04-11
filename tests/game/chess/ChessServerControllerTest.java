@@ -1,6 +1,7 @@
 package game.chess;
 
 import game.GameStatus;
+import game.Piece;
 import game.chess.pieces.King;
 import game.chess.pieces.Pawn;
 import game.chess.pieces.Queen;
@@ -113,14 +114,14 @@ class ChessServerControllerTest {
         GameAction wAction = new GameAction(w, 1);
         GameState gW = controller.handleInput(wAction);
         System.out.println(gW.board()[5][4]);
-        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+        assertTrue(gW.board()[5][4] instanceof Piece);
 
         // Black moves pawn from (1,4) to (2,4)
         MovePiece b = new MovePiece(1, 4, 2, 4);
         GameAction bAction = new GameAction(b, 2);
         GameState gB = controller.handleInput(bAction);
 
-        assertTrue(gB.board()[2][4] instanceof ChessPiece);
+        assertTrue(gB.board()[2][4] instanceof Piece);
     }
     @Test
     void whiteKnightIsNotBlackKnight() {
