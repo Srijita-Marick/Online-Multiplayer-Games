@@ -19,7 +19,6 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessServerControllerTest {
-
     @Test
     void testOfferDrawDeclined() {
         // Test a declined draw
@@ -88,7 +87,7 @@ class ChessServerControllerTest {
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
-        PromotePawn promoteToQueen = new PromotePawn(7, 0, PromotePawn.Promotion.Queen);
+        PromotePawn promoteToQueen = new PromotePawn(PromotePawn.Promotion.Queen);
         GameAction promotionAction = new GameAction(promoteToQueen, 1);
         GameState stateAfterPromotion = controller.handleInput(promotionAction);
 
