@@ -84,7 +84,7 @@ public class UserAuthentication {
      *
      * @return true if signup was successful, false otherwise
      */
-    public boolean signup(String email, String password, String user, String confirmPass) throws Exception {
+    public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
         // Check if any args contains '~'; cannot be stored in database
         char invalidChar = '~';
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
@@ -122,7 +122,7 @@ public class UserAuthentication {
 
         // Send welcome email with verification
         String code = generateVerificationCode();
-        this.sendVerificationEmail(email, code);
+        sendVerificationEmail(email, code);
         verificationCodes.put(user, code);
         return true;
     }
@@ -189,7 +189,7 @@ public class UserAuthentication {
      *
      * @return true if password was successfully reset, false otherwise
      */
-    public static boolean resetPassword(String username, String resetCode, String newPassword) throws Exception {
+    public static boolean resetPassword(String username, String resetCode, String newPassword, String retypePassword) throws Exception {
         int userID = AbstractDatabaseManager.getPlayerIDFromUsername(username);
         // Check to see user and code exists
         // Check to see code in database matches user entered one
@@ -208,6 +208,10 @@ public class UserAuthentication {
                     - Include 1 number (0-9)
                     - Include 1 special character (!@#$%^&*...)
                     """);
+        }
+        // Checks to see if both passwords entered by user matches
+        if (!newPassword.equals(retypePassword)) {
+            throw new Exception("Passwords do not match!\n");
         }
 
         String newSalt = PasswordManager.createSalt();
@@ -266,7 +270,7 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    public void sendVerificationEmail(String email, String code) throws Exception{
+    private static void sendVerificationEmail(String email, String code) throws Exception{
         try {
             EmailManager.sendEmail(email, "Verification Code",
                     "Please use the following code to verify your login: " + code);
@@ -280,7 +284,7 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    public static void sendResetPasswordEmail(String email, String code) throws Exception{
+    private static void sendResetPasswordEmail(String email, String code) throws Exception{
         try {
             EmailManager.sendEmail(email, "Password Reset Code",
                     "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
@@ -288,4 +292,5 @@ public class UserAuthentication {
             throw new Exception("Unable to send email" + e.getMessage());
         }
     }
+
 }

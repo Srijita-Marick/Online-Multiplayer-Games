@@ -171,12 +171,13 @@ public class ClientHandler implements Runnable {
                     case VerifyPasswordChange m:
                         String newPassword = m.newPassword();
                         String retypeNewPassword = m.retypePassword();
+                        String username = m.username();
 
                         if (newPassword != null && retypeNewPassword != null) {
                             if (!newPassword.equals(retypeNewPassword)) {
                                 sendMessage(new ExceptionResponse("Password update failed: New passwords do not match."));
                             } else {
-                                boolean passwordUpdated = verifyPasswordChange(m.code(), clientID, newPassword, retypeNewPassword);
+                                boolean passwordUpdated = verifyPasswordChange(m.code(), username, newPassword, retypeNewPassword);
                                 sendMessage(new BooleanResponse(passwordUpdated));
                             }
                         } else {
@@ -184,7 +185,7 @@ public class ClientHandler implements Runnable {
                         }
                         break;
                     case UpdatePassword m:
-                        sendMessage(new BooleanResponse(updatePassword(m.currentPassword(), m.newPassword(), m.retypeNewPassword())));
+                        sendMessage(new BooleanResponse(updatePassword(m.username())));
                         break;
                     case DeleteProfile m:
                         sendMessage(new BooleanResponse(deleteProfile(m.username(), m.currentPassword())));
@@ -423,18 +424,11 @@ public class ClientHandler implements Runnable {
      * Start the user registration process. Sends 2FA code to the provided email address.
      * @return Success boolean.
      */
-    public boolean userSignup(String email, String password, String user, String confirmPass) {
+    public boolean userSignup(String email, String password, String user, String confirmPass) throws Exception {
         // Calls authentication methods for register
-        UserAuthentication userAuthentication = new UserAuthentication();
-        boolean result = false;
-        try {
-            result = userAuthentication.signup(email, password, user, confirmPass);
-        }
-        catch(Exception e){
-            sendMessage(new ExceptionResponse(e.getMessage()));
-        }
-        return result;
+        return UserAuthentication.signup(email, password, user, confirmPass);
     }
+
 
     /**
      * Registers a new user
@@ -446,35 +440,22 @@ public class ClientHandler implements Runnable {
      * @return True is signup was successful, otherwise false
      */
     private boolean verifySignup(String code, String email, String password, String username, String confirmPass) {
-        if (UserAuthentication.verify2FA(username, code)){
-            boolean result = UserAuthentication.verifySignup(code, username, password,email);
-            return result;
-        }
-        //handle fail verify code message
-        return false;
+        return UserAuthentication.verifySignup(code, username, password,email);
     }
 
     /**
      * Updated password of the user
-     * @param clientID The current userID of the user
+     * @param code verify code send to user's email
+     * @param username The current username of the user
      * @param newPassword The new password the user
-     * @param retypeNewPassword Retyping the new password of the user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean verifyPasswordChange(String code, int clientID, String newPassword, String retypeNewPassword) {
+    private boolean verifyPasswordChange(String code, String username, String newPassword, String retypePassword) throws Exception {
         // TODO: Verify the user's code
         // TODO: change password here
-        boolean result = false;
-        try {
-            result = UserAuthentication.resetPassword(profileDb.getPlayerUsername(clientID), code, newPassword);
-        } catch (Exception e) {
-            sendMessage(new ExceptionResponse(e.getMessage()));
-        }
-//        if (!result){
-//            //Handle message when reset fail
-//        }
-        return result;
+        return UserAuthentication.resetPassword(username, code, newPassword, retypePassword);
     }
+
 
     /**
      * Delete the profile.
@@ -509,14 +490,13 @@ public class ClientHandler implements Runnable {
 
     /**
      * Send verify code to user's email to process changing password
-     * @param currentPassword The current password of the user
-     * @param newPassword The new password the user
-     * @param retypeNewPassword Retyping the new password of the user
+     * @param username Enter by user
      * @return True when password has been successfully changed in the user profile
      */
-    private boolean updatePassword(String currentPassword, String newPassword, String retypeNewPassword) throws Exception {
-        return UserAuthentication.forgotPassword(clientID);
+    private boolean updatePassword(String username) throws Exception {
+        return UserAuthentication.forgotPassword(ProfileDatabaseManager.getPlayerIDFromUsername(username));
     }
+
 
     /**
      * Updates the user's username

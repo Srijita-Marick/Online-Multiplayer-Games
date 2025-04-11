@@ -19,7 +19,6 @@ class UserAuthenticationTest {
 
     // Mock for the sendVerificationCode method
     public static class MockUserAuthentication extends UserAuthentication {
-        @Override
         public void sendVerificationEmail(String email, String code) throws Exception {
             // Mock implementation: Do nothing
         }
@@ -299,7 +298,7 @@ class UserAuthenticationTest {
         codes.put(user, resetCode);
 
         // Would need mocking for database operations
-        assertTrue(UserAuthentication.resetPassword(user, resetCode, "NewP4ssword!"),
+        assertTrue(UserAuthentication.resetPassword(user, resetCode, "NewP4ssword!", "NewP4ssword!"),
                 "Reset password should throw without proper mocking");
     }
 
@@ -308,7 +307,7 @@ class UserAuthenticationTest {
         String wrongCode = "wrong";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.resetPassword(user, wrongCode, "NewP4ssword!")
+                () -> UserAuthentication.resetPassword(user, wrongCode, "NewP4ssword!", "NewP4ssword!")
         );
         assertTrue(thrown.getMessage().contains("Invalid reset code"),
                 "Reset password fails with incorrect code");
@@ -324,7 +323,7 @@ class UserAuthenticationTest {
 
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.resetPassword(user, resetCode, "weak")
+                () -> UserAuthentication.resetPassword(user, resetCode, "weak", "weak")
         );
         assertTrue(thrown.getMessage().contains("Password strength weak"),
                 "Reset password fails with weak password");
