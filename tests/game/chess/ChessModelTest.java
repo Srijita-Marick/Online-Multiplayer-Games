@@ -806,8 +806,8 @@ class ChessModelTest {
         model.setPieceAt( 7,7, wking);
         model.setPieceAt(1, 5, wrook);
         model.setPieceAt( 0,0, bking);
-        model.setPieceAt( 6,7, bqeeun);
-        model.setPieceAt( 6,6, bqeeun2);
+        model.setPieceAt( 1,7, bqeeun);
+        model.setPieceAt( 0,6, bqeeun2);
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[1] = wrook;
         model.blackPieceArray[9] = bking;
