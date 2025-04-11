@@ -28,20 +28,13 @@ public class PlatformServerManager extends AbstractNetworkManager {
     /**
      * Port which the server is hosted on.
      */
-    public static final int SERVER_PORT = 49985;
+    public static final int SERVER_PORT_DEFAULT = 49985;
     /**
      * IP to use if the server is being hosted on your own machine.
      * <br>
      * This can also be "localhost", it means the same thing as "127.0.0.1".
      */
     public static final String SERVER_IP_LOCAL = "127.0.0.1";
-    /**
-     * IP to use if the server is being hosted on another machine.
-     * <br>
-     * This would change depending on who is hosting. If we wanted to keep it unchanging,
-     * someone would need to set up their computer to have a static IP.
-     */
-    public static final String SERVER_IP = SERVER_IP_LOCAL;
 
     /** Map of logged in client handlers keyed by player ID. */
     private final Map<Integer, ClientHandler> loggedInClients = new HashMap<>();
@@ -59,12 +52,12 @@ public class PlatformServerManager extends AbstractNetworkManager {
 
     /**
      * Construct a server manager running on a particular network port.
-     * @param port network port to host the server on
+     * @param serverPort network port to host the server on
      * @throws IOException if an I/O error occurs when opening the server socket.
      */
-    public PlatformServerManager(int port) throws IOException {  // Constructor
+    public PlatformServerManager(int serverPort) throws IOException {  // Constructor
         super();
-        this.serverSocket = new ServerSocket(SERVER_PORT);
+        this.serverSocket = new ServerSocket(SERVER_PORT_DEFAULT);
     }
 
     /**
@@ -72,7 +65,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
      * @throws IOException if an I/O error occurs when opening the server socket.
      */
     public PlatformServerManager() throws IOException {
-        this(SERVER_PORT);
+        this(SERVER_PORT_DEFAULT);
     }
 
     /**
@@ -83,16 +76,16 @@ public class PlatformServerManager extends AbstractNetworkManager {
     public static void main(String[] args) throws IOException {
         PlatformServerManager server;
         if (args.length == 0) {
-            server = new PlatformServerManager(SERVER_PORT);
+            server = new PlatformServerManager(SERVER_PORT_DEFAULT);
         } else if (args.length == 1) {
             server = new PlatformServerManager(Integer.parseInt(args[0]));
         } else {
             throw new IllegalArgumentException(
-                    "Invalid arguments...\n Expected: <port> \n Actual: " + Arrays.toString(args));
+                "Invalid arguments:\n" + Arrays.toString(args) + "\n" +
+                    "usage: <this executable> [options]\n" +
+                    "options:\n\t[no arguments] (server will be hosted on port " + SERVER_PORT_DEFAULT + " by default)\n" +
+                    "\t<port>\n");
         }
-        /*
-        TODO: Database manipulations here are only for testing purposes, remove later
-         */
         server.startServer();
         System.out.println("Server started");
     }

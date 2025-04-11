@@ -6,8 +6,9 @@ import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
-import java.util.Objects;
+
+import static networking.PlatformServerManager.SERVER_IP_LOCAL;
+import static networking.PlatformServerManager.SERVER_PORT_DEFAULT;
 
 /**
  * Top level of the application: OMG!
@@ -87,7 +88,7 @@ public class App extends JFrame {
     private Game currentGame = null;
     private GameScene currentGameScene = null;
 
-    public App() {
+    public App(String serverIP, int serverPort) {
         super(TITLE);
         /*
         Connecting to server.
@@ -100,7 +101,7 @@ public class App extends JFrame {
         CLIENT = null;
         while (CLIENT == null) {
             try {
-                CLIENT = new Client();
+                CLIENT = new Client(serverIP, serverPort);
             } catch (Exception e) {
                 /*
                 This if statement is quite unreadable.
@@ -133,6 +134,14 @@ public class App extends JFrame {
         add(new CreateAccountScene(this), CREATE_ACCOUNT);
         showScene(GAME_LIBRARY);
         setVisible(true);
+    }
+
+    public App(String serverIP) {
+        this(serverIP, SERVER_PORT_DEFAULT);
+    }
+
+    public App() {
+        this(SERVER_IP_LOCAL, SERVER_PORT_DEFAULT);
     }
 
     /**
