@@ -102,6 +102,27 @@ class ChessServerControllerTest {
                 "State should change after a valid move from player 2 post-promotion");
     }
     @Test
+    void testMovesCorrectlyWithController() {
+        ChessServerController controller = new ChessServerController();
+
+        controller.addPlayer(1);
+        controller.addPlayer(2);
+
+        // White moves pawn from (6,4) to (5,4)
+        MovePiece w = new MovePiece(6, 4, 5, 4);
+        GameAction wAction = new GameAction(w, 1);
+        GameState gW = controller.handleInput(wAction);
+        System.out.println(gW.board()[5][4]);
+        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+
+        // Black moves pawn from (1,4) to (2,4)
+        MovePiece b = new MovePiece(1, 4, 2, 4);
+        GameAction bAction = new GameAction(b, 2);
+        GameState gB = controller.handleInput(bAction);
+
+        assertTrue(gB.board()[2][4] instanceof ChessPiece);
+    }
+    @Test
     void testEndGame(){
         ChessModel model = new ChessModel();
         ChessServerController controller = new ChessServerController(model);

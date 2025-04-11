@@ -49,7 +49,8 @@ public class Pawn extends ChessPiece {
         if (deltaCol != 0) {
             return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
         } else {
-            if(game.getPieceAt((piece.getRow()+1), startCol)== GameModel.NO_PIECE){
+            if(game.getPieceAt((piece.getRow()+getRankAdvancingDirection()), startCol)== GameModel.NO_PIECE){
+                System.out.println("Sriji");
                 int rankAdvancingDirection = getRankAdvancingDirection();
                 int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
 
