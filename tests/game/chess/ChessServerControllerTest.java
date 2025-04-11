@@ -13,6 +13,7 @@ import  networking.requestMessages.*;
 import networking.requestMessages.OfferDraw;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -249,6 +250,14 @@ class ChessServerControllerTest {
         assertEquals(GameStatus.WIN, g.status(),"board" + Arrays.deepToString( g.board() ));
         assertEquals(2, g.players().current().getPlayerID());
 
+    }
+
+    @Test
+    void addPlayerTest(){
+        ChessServerController controller = new ChessServerController();
+        controller.addPlayer(55);
+        controller.addPlayer(66);
+        assertEquals(controller.getPlayerIDs(),new ArrayList<Integer>(Arrays.asList(55,66)));
     }
 
 }
