@@ -614,7 +614,9 @@ public class ClientHandler implements Runnable {
 
     /**
      ** Authenticates the user based on username and password.
-     * This method calls the authentication methods from UserAuthentication class
+     * This method calls the authentication methods from UserAuthentication class.
+     *
+     * Sends client ID to client to confirm success.
      *
      * @param m LogIn Record Object
      */
@@ -626,7 +628,7 @@ public class ClientHandler implements Runnable {
                     this.clientID = ProfileDatabaseManager.getPlayerIDFromUsername(m.username());
                     manager.registerLoggedInUser(clientID, this);
                     loggedIn = true;
-                    sendMessage(new BooleanResponse(true));
+                    sendMessage(new ObjectResponse(clientID));
                 }
             }
             catch (Exception e){

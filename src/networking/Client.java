@@ -299,11 +299,11 @@ public class Client {
      */
     public boolean userLogin(String username, String password){
         sendMessage(new LogIn(username, password));
-        boolean success = getBooleanResponse().bool();
-        if (success) {
-            myID = getMyID();
+        Integer clientID = (Integer) ((ObjectResponse) getResponse()).data();
+        if (clientID != -1) {
+            myID = clientID;
         }
-        return success;
+        return true;
     }
 
     /**
