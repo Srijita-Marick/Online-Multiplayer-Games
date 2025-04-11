@@ -746,7 +746,6 @@ class ChessModelTest {
 //        System.out.println(controllerCopy.getGameState().players().current().getPlayerID());
         assertTrue( model.amIInCheckmate( ChessPiece.TEAM_2, model ) );
     }
-
     @Test
     void whiteCheckmateTestcase3(){
         ChessModel model = new ChessModel();

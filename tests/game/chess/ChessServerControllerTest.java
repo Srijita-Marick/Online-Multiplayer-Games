@@ -181,7 +181,7 @@ class ChessServerControllerTest {
         controller.addPlayer(2);
 
         // White moves pawn from (6,4) to (5,4)
-        MovePiece move = new MovePiece(7, 6, 5, 5);
+        MovePiece move = new MovePiece(7, 6, 5, 7);
         GameAction Action = new GameAction(move, 1);
         GameState g = controller.handleInput(Action);
 //        System.out.println(gW.board()[5][4]);
@@ -208,13 +208,21 @@ class ChessServerControllerTest {
         Action = new GameAction(move, 2);
         g = controller.handleInput(Action);
 
+        System.out.println(Arrays.deepToString(g.board()));
+        System.out.println(g.board()[4][1]);
+        assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
+
         move = new MovePiece(3, 7, 2, 5);
         Action = new GameAction(move, 1);
         g = controller.handleInput(Action);
 
+        move = new MovePiece(4, 1, 5, 1);
+        Action = new GameAction(move, 2);
+        g = controller.handleInput(Action);
 
-        assertTrue(g.board()[5][0] instanceof Pawn);
-        assertTrue(g.board()[5][0] instanceof ChessPiece);
+
+        assertTrue(g.players().current().getOwnerID() == ChessPiece.TEAM_2);
+        assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
 
     }
     @Test

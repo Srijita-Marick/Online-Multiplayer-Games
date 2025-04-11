@@ -30,7 +30,7 @@ public class ChessServerController extends GameServerController {
     public ChessServerController(int[] arrayOfPlayers){
         super(new ChessModel(), MAX_PLAYERS);
 
-        gameType = Game.Chess;
+//        gameType = Game.Chess;
 
         for (int arrayOfPlayer : arrayOfPlayers) {
             addPlayer( arrayOfPlayer );
@@ -120,38 +120,46 @@ private int findOtherPlayerIndex(){
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
+            System.out.println("1------------------");
 //
             if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
 
-               //if(!chessModel.isStalemate()||! chessModel.isDraw()){
-//            ChessPiece[] myPiece;
-//            if(players.current().getOwnerID() == TEAM_1){
-//                myPiece = chessModel.whitePieceArray;
-//                //white
-//            }
-//            else {
-//                myPiece = chessModel.blackPieceArray;
-//            }
-//            boolean hasKing = false;
-//            for (int i = 0; i < 16; i++){
-//                if (myPiece[i] instanceof King){
-//                    hasKing = true;
-//                }
-//            }
-//            if (hasKing){//check if a piece can take the king
+                System.out.println("2------------------");
+
 
                 if (input.action() instanceof MovePiece) {
+                     System.out.println("4------------------");
                     Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                     Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
+                    System.out.println(piece);
+                    System.out.println("1+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
 
+                    System.out.println(piece);
+                    //System.out.println(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece ));
+                    System.out.println("11+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+                    System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                     if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                        System.out.println("PLEASEEEEE");
+                        System.out.println(piece);
+                        System.out.println(players.current().getPlayerID());
+                        System.out.println("2+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+                        //     System.out.println("5------------------");
                         //Only switch turns once the promotion check is done
+
+                        System.out.println(chessModel.isAwaitingPromotion());
+                        System.out.println("lllllllllllllllllllllll");
                         if(!chessModel.isAwaitingPromotion()){
+                            System.out.println("=====================================GGGGGGGGGGGGGGGGGG");
                             players.next();
                             this.turnsPlayed ++;
                         }
                         //update movelist either way because the move has been done
                         game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
+                        //  System.out.println("6------------------");
+                    }else{
+                        System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
+
+                        return getGameState();
                     }
 //                    }
                     // }
