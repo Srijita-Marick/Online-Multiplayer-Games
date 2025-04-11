@@ -24,7 +24,6 @@ public class Rook extends ChessPiece {
         }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
-        System.out.println(startRow + "," + startCol + "," + endRow + "," + endCol);
         if ((deltaCol== 0 && deltaRow != 0) || (deltaCol!= 0 && deltaRow == 0)){
             //if ((deltaCol== 0 && deltaRow == 0) ){
             if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
