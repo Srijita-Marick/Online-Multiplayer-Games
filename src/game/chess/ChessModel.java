@@ -963,6 +963,7 @@ public class ChessModel extends GameModel {
                 }
                 return false;
             }
+            else{}
             System.out.println("err pawn was first move");
             return false;
         }

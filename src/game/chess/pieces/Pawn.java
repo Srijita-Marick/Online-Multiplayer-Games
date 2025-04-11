@@ -73,7 +73,7 @@ public class Pawn extends ChessPiece {
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
             System.out.println("pawnvalid"+rankAdvancingDisplacement);
-            if (targetPiece == GameModel.NO_PIECE) {
+            if (targetPiece == GameModel.NO_PIECE || targetPiece ==null) {
                 ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
                 ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
                 if(game.isValidCoordinate( startRow, startCol+1 )){
@@ -95,15 +95,16 @@ public class Pawn extends ChessPiece {
 
                 }
                 else{
+                    System.out.println("????????????????????????????f");
                     return false;
                 }
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
                     ArrayList<String> moveList = GameModel.getMoveList();
-                    if (moveList.size() > 3){
-                        String mostRecentMove = moveList.get(moveList.size());
+                   // if (moveList.size() > 3){
+                        String mostRecentMove = moveList.getLast();
                         if (mostRecentMove.indexOf("P") == 0 && mostRecentMove.indexOf("o") == 3){
                             ChessPiece[] opponentPieces;
-                            if (TEAM_1 == targetPiece.getOwnerID()) {
+                            if (TEAM_1 == sidePiece.getOwnerID()) {
                                 opponentPieces =  game.whitePieceArray;
                             }else {
                                 opponentPieces = game.blackPieceArray;
@@ -120,9 +121,9 @@ public class Pawn extends ChessPiece {
 
                             return false;
                         }
-                    }else {
-                        return false;
-                    }
+                    //}else {
+                     //   return false;
+                   // }
                 }
             }
             else{

@@ -368,12 +368,14 @@ class ChessModelTest {
     void isUnderAttackTest7(){
         //To see what we are working with, check square the rook attacks
         ChessModel model = new ChessModel();
+
         King king = new King(7,4,ChessPiece.TEAM_1);
         Pawn  p = new Pawn(0,7,ChessPiece.TEAM_2);
         King king2 = new King(0,4,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, king );
         model.setPieceAt( 2,7, p );
         model.setPieceAt( 0,4, king2 );
+        System.out.println(model.getBoard());
         model.whitePieceArray[9] = king;
         model.blackPieceArray[10] = p;
         model.blackPieceArray[9] = king2;
