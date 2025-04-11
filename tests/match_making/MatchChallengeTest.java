@@ -17,7 +17,7 @@ public class MatchChallengeTest {
 
     @BeforeEach
     void setUp() {
-        challenge = new MatchChallenge(challengerID, challengedID, new ProfileDatabaseManager());
+//        challenge = new MatchChallenge(challengerID, challengedID, new ProfileDatabaseManager());
     }
 
     @Test

@@ -50,7 +50,6 @@ public class Pawn extends ChessPiece {
             return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
         } else {
             if(game.getPieceAt((piece.getRow()+getRankAdvancingDirection()), startCol)== GameModel.NO_PIECE){
-                System.out.println("Sriji");
                 int rankAdvancingDirection = getRankAdvancingDirection();
                 int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
 
@@ -77,7 +76,6 @@ public class Pawn extends ChessPiece {
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
-            System.out.println("pawnvalid"+rankAdvancingDisplacement);
             if (targetPiece == GameModel.NO_PIECE || targetPiece ==null) {
                 ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
                 ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
@@ -100,7 +98,6 @@ public class Pawn extends ChessPiece {
 
                 }
                 else{
-                    System.out.println("????????????????????????????f");
                     return false;
                 }
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
@@ -126,9 +123,6 @@ public class Pawn extends ChessPiece {
 
                             return false;
                         }
-                    //}else {
-                     //   return false;
-                   // }
                 }
             }
             else{
@@ -166,7 +160,7 @@ public class Pawn extends ChessPiece {
             ChessPiece promotionPiece = choosePromotionPiece(promotion);
             model.setPieceAt(row,col, promotionPiece); //replace the piece
         }catch (Exception e){
-            System.out.println("could not update piece"+e.getMessage());
+            System.out.println("Could not update piece"+e.getMessage());
         }
 
     }
