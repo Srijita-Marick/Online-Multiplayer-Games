@@ -3,25 +3,24 @@
 # Objective
 OMG (Online Multiplayer board Game platform) is a multiplayer gaming platform inspired by Steam, made specifically 
 for classic board games. Designed to bring users together through competitive games and community interactions, 
-OMG allows users to create profiles, join matches, challenge friends, track their game history, and climb the 
-leaderboard. The platform features an ocean-themed design with stylized game pieces, and currently supports 
-Chess, Connect 4, and Tic-Tac-Toe. 
+OMG allows users to create profiles, challenge friends, track their game statistics, and climb the leaderboard. 
+The platform features an ocean-themed design and currently supports Chess, Connect 4, and Tic-Tac-Toe. 
 
 # How to Run
 - Step 1: Prerequisites
   - Java JDK 23.0.1
   - IntelliJ
   - javamail
-    - In intelli:
+    - In IntelliJ:
       1. Go to "Project Structure"
-      1. Under "Project Settings"
-      1. To add the library use the "+" button
-      1. Enter `com.sun.mail.:javax.mail:1.6.2` in the text box and press "Ok"
+      2. Under "Project Settings"
+      3. To add the library use the "+" button
+      4. Enter `com.sun.mail.:javax.mail:1.6.2` in the text box and press "Ok"
   - Junit
     1. Go to "Project Structure"
-    1. Under "Project Settings"
-    1. To add the library use the "+" button
-    1. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
+    2. Under "Project Settings"
+    3. To add the library use the "+" button
+    4. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
 - Step 2: Installation
   - Download the code
 - Step 3: Run Main.java
