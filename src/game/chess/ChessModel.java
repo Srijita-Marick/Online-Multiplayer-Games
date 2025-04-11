@@ -410,8 +410,20 @@ public class ChessModel extends GameModel {
         return false;
     }
     //implement a  promotePawn that will handle promotion
-    public void promotePawn(int atRow, int atCol, PromotePawn.Promotion promotion) {
-        Pawn pawn = (Pawn) getPieceAt(atRow, atCol);
+    public void promotePawn(PromotePawn.Promotion promotion) {
+        int atRow= -1;
+        int atCol= -1;
+        long ownerId = -1;
+        if (this.getPromotingPawn()!=null){
+            atRow= this.getPromotingPawn().getRow();
+            atCol= this.getPromotingPawn().getCol();
+            ownerId = this.getPromotingPawn().getOwnerID();
+        }
+
+
+
+
+        Pawn pawn= new Pawn(atRow,atCol,ownerId);
         if(pawn.isPromotionRow(atRow)){
             pawn.promote(this, atRow, atCol, promotion);//handle promotion
             // I should update the team array with a new piece at the place of the pawn
@@ -421,13 +433,22 @@ public class ChessModel extends GameModel {
             ChessPiece[] teamPieces = pawn.getOwnerID()==TEAM_1 ? whitePieceArray : blackPieceArray;
             //find the pawn's index and replace it
             for (int i = 0; i < teamPieces.length; i++) {//loop through array
-                if (teamPieces[i]==pawn){ //check for this pawn
+                if (teamPieces[i].equals(pawn)){ //check for this pawn
                     //TODO test is that pawn is the right pawn and not just the first pawn in the team array list, due to compare
                     teamPieces[i] = promotedPiece; //replace the pawn with the new piece
                     break;  //stop once pawn has been found and replaced
                 }
             }
         }
+    }
+    public Pawn getPromotingPawn(){
+        for (Piece[] row : board) {//loop through board and check for pawns with the awaiting promotion flag true
+            for (Piece piece : row) {
+                if (piece instanceof Pawn && ((Pawn) piece).isAwaitingPromotion()) {
+                    return (Pawn) piece;
+                }
+            }
+        }return null;
     }
     // check If any pawn is awaiting on a promotion at all
     public boolean isAwaitingPromotion() {

@@ -1,6 +1,7 @@
 package game.chess;
 
 import game.GameStatus;
+import game.Piece;
 import game.chess.pieces.King;
 import game.chess.pieces.Knight;
 import game.chess.pieces.Pawn;
@@ -14,12 +15,12 @@ import  networking.requestMessages.*;
 import networking.requestMessages.OfferDraw;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessServerControllerTest {
-
     @Test
     void testOfferDrawDeclined() {
         // Test a declined draw
@@ -88,7 +89,7 @@ class ChessServerControllerTest {
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
-        PromotePawn promoteToQueen = new PromotePawn(7, 0, PromotePawn.Promotion.Queen);
+        PromotePawn promoteToQueen = new PromotePawn(PromotePawn.Promotion.Queen);
         GameAction promotionAction = new GameAction(promoteToQueen, 1);
         GameState stateAfterPromotion = controller.handleInput(promotionAction);
 
@@ -253,6 +254,14 @@ class ChessServerControllerTest {
         assertEquals(GameStatus.WIN, g.status(),"board" + Arrays.deepToString( g.board() ));
         assertEquals(2, g.players().current().getPlayerID());
 
+    }
+
+    @Test
+    void addPlayerTest(){
+        ChessServerController controller = new ChessServerController();
+        controller.addPlayer(55);
+        controller.addPlayer(66);
+        assertEquals(controller.getPlayerIDs(),new ArrayList<Integer>(Arrays.asList(55,66)));
     }
 
 }

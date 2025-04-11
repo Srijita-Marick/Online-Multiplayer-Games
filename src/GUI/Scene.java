@@ -13,6 +13,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
+/**
+ * Used for methods common to some or all scenes.
+ */
 public abstract class Scene extends JPanel {
     public static final String IMAGES_PATH = "resources/images/";
     public static final String UI_ICON_SETTINGS = "ui_icons/SettingButton.png";

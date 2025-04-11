@@ -1,6 +1,8 @@
 package GUI;
 
 import networking.Client;
+import profile.UserAuthentication;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -112,7 +114,7 @@ public class LoginScene extends Scene {
 
                 forgotPasswordPopup = new JFrame();
                 forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
+                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.45), (int) (getHeight() * 0.35));
                 forgotPasswordPopup.setTitle("Password Recovery");
                 forgotPasswordPopup.setResizable(false);
                 forgotPasswordPopup.setVisible(true);
@@ -333,13 +335,18 @@ public class LoginScene extends Scene {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
-
-
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
-                forgotPasswordPanel.revalidate();
-                forgotPasswordPanel.repaint();
+                String code = codeField.getText();
+                int userID = client.getMyID();
 
+                try {
+                    UserAuthentication.forgotPassword(userID);
+                    forgotPasswordPanel.revalidate();
+                    forgotPasswordPanel.repaint();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null, "Code unable to send because user does not exist", null, JOptionPane.INFORMATION_MESSAGE);
+                }
 
             }
         });
@@ -390,9 +397,19 @@ public class LoginScene extends Scene {
         newPasswordSubmitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                String username = usernameFieldPopup.getText();
+                char[] newPassword = newPasswordField.getPassword();
+                String newPasswordString = String.valueOf(newPassword);
+                char[] confirmNewPassword = confirmNewPasswordField.getPassword();
+                String confirmNewPassswordSring = String.valueOf(confirmNewPassword);
                 if(!checkIfPasswordFieldEmpty(newPasswordField, forgotPasswordPopup)) return;
                 if(!checkIfPasswordFieldEmpty(confirmNewPasswordField, forgotPasswordPopup)) return;
-                forgotPasswordPopup.dispose();
+                try {
+                    UserAuthentication.resetPassword(username, codeField.getText(), newPasswordString,confirmNewPassswordSring);
+                    forgotPasswordPopup.dispose();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null, "Password reset error. Try again", null, JOptionPane.INFORMATION_MESSAGE);
+                }
             }
         });
 

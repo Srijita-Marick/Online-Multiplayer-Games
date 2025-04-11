@@ -106,9 +106,9 @@ private int findOtherPlayerIndex(){
         // Handle pawn promotion scenario
         if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
             if (input.action() instanceof PromotePawn) {
-                Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
+                Pawn pawn = (Pawn) chessModel.getPieceAt(chessModel.getPromotingPawn().getRow(), (chessModel.getPromotingPawn().getCol())); //get the pawn
                 if(pawn != NO_PIECE && pawn.isAwaitingPromotion()){
-                    chessModel.promotePawn(pawn.getRow(), pawn.getCol(), ((PromotePawn) input.action()).promotion()); //perform pawn promotion
+                    chessModel.promotePawn(((PromotePawn) input.action()).promotion()); //perform pawn promotion
                     //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
                     players.next(); // Proceed to the next player after promotion
                     this.turnsPlayed ++;
