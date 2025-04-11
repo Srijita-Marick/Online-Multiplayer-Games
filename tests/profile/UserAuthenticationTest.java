@@ -14,7 +14,16 @@ import java.util.Random;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UserAuthenticationTest {
-    String email, user, password, confirmPass;
+    String email, user, password, confirmPass, salt;
+    UserAuthentication userAuthentication = new UserAuthentication();
+
+    // Mock for the sendVerificationCode method
+    public static class MockUserAuthentication extends UserAuthentication {
+        @Override
+        public void sendVerificationEmail(String email, String code) throws Exception {
+            // Mock implementation: Do nothing
+        }
+    }
 
     @BeforeEach
     void setUp() {
@@ -22,16 +31,26 @@ class UserAuthenticationTest {
         user = "user23";
         password = "GoodP4ssword!";
         confirmPass = "GoodP4ssword!";
+        salt = PasswordManager.createSalt();
         // Reset static fields before each test
         resetStaticFields();
+        if (!AbstractDatabaseManager.playerExists(AbstractDatabaseManager.getPlayerIDFromUsername(user))) {
+            Profile newProfile = new Profile(user, PasswordManager.hashPassword(password, salt), salt, email, 2);
+        }
     }
 
     @AfterEach
     void tearDown() {
+        if (AbstractDatabaseManager.playerExists(AbstractDatabaseManager.getPlayerIDFromUsername(user))) {
+            int id = AbstractDatabaseManager.getPlayerIDFromUsername(user);
+            AbstractDatabaseManager.removePlayerProfile(id);
+        }
+
         email = null;
         user = null;
         password = null;
         confirmPass = null;
+        salt = null;
     }
     private void resetStaticFields() {
         try {
@@ -52,15 +71,25 @@ class UserAuthenticationTest {
     }
 
     @Test
-    void loginSuccess() {
-        String salt = PasswordManager.createSalt();
-        new Profile(user, PasswordManager.hashPassword(password, salt), salt, email,1);
-        try {
-            assertTrue(UserAuthentication.login(user, password));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+    void loginSuccess() throws Exception {
+        String letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        StringBuilder sb = new StringBuilder();
+        Random random = new Random();
+
+        for (int i = 0; i < 6; i++) {
+            sb.append(letters.charAt(random.nextInt(letters.length())));
         }
-        int id = AbstractDatabaseManager.getPlayerIDFromUsername(user);
+        String newUser = sb.toString();
+        String newEmail = newUser + "@outlook.ca";
+
+        String salt = PasswordManager.createSalt();
+        Profile profile = new Profile(newUser, PasswordManager.hashPassword(password, salt), salt, newEmail,1);
+        try {
+            assertTrue(UserAuthentication.login(newUser, password));
+        } catch (Exception e) {
+            throw new Exception(e);
+        }
+        int id = AbstractDatabaseManager.getPlayerIDFromUsername(newUser);
         AbstractDatabaseManager.removePlayerProfile(id);
     }
 
@@ -68,7 +97,7 @@ class UserAuthenticationTest {
     void loginFail() {
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.login("JoeSwanson","Wrong")
+                () -> UserAuthentication.login("PeterGriffin","Wrong")
         );
         assertTrue(thrown.getMessage().contains("Username or Password is incorrect"),
                 "Username or Password is incorrect");
@@ -124,7 +153,7 @@ class UserAuthenticationTest {
         String badUser = "user~";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(email, password, badUser, confirmPass)
+                () -> userAuthentication.signup(email, password, badUser, confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Invalid character in use: '~'"), "Database cannot store '~'");
     }
@@ -134,7 +163,7 @@ class UserAuthenticationTest {
         String badPass = "Pa4ssword!~";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(email, badPass, user, badPass)
+                () -> userAuthentication.signup(email, badPass, user, badPass)
         );
         assertTrue(thrown.getMessage().contains("Invalid character in use: '~'"), "Database cannot store '~'");
     }
@@ -144,7 +173,7 @@ class UserAuthenticationTest {
         String badEmail = "email~bad@outlook.ca";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(badEmail, password, user, confirmPass)
+                () -> userAuthentication.signup(badEmail, password, user, confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Invalid character in use: '~'"), "Database cannot store '~'");
     }
@@ -154,7 +183,7 @@ class UserAuthenticationTest {
         String invalidEmail = "@gmail.com";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(invalidEmail, password, user, confirmPass)
+                () -> userAuthentication.signup(invalidEmail, password, user, confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Invalid email address"), "Invalid email entered");
     }
@@ -164,7 +193,7 @@ class UserAuthenticationTest {
         String weakPass = "pa2s";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(email, weakPass, user, confirmPass)
+                () -> userAuthentication.signup(email, weakPass, user, confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Password strength weak"), "Password does not meet security requirements");
     }
@@ -173,7 +202,7 @@ class UserAuthenticationTest {
     void signupDifferentPasswordsTest() {
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup(email, password, user, "differentPass1.")
+                () -> userAuthentication.signup(email, password, user, "differentPass1.")
         );
         assertTrue(thrown.getMessage().contains("Passwords do not match!"), "Passwords entered are different");
     }
@@ -184,7 +213,7 @@ class UserAuthenticationTest {
         String takenUser = "BrianGriffin";
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup("email@email.com", password, takenUser, confirmPass)
+                () -> userAuthentication.signup("email@email.com", password, takenUser, confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Username or email already exists!"), "Username is taken");
     }
@@ -194,7 +223,7 @@ class UserAuthenticationTest {
     void signupEmailExistsTest() {
         Exception thrown = assertThrows(
                 Exception.class,
-                () -> UserAuthentication.signup("cheesedanishboy@gmail.com", password, "different_user", confirmPass)
+                () -> userAuthentication.signup("cheesedanishboy@gmail.com", password, "different_user", confirmPass)
         );
         assertTrue(thrown.getMessage().contains("Username or email already exists!"), "Email is taken");
     }
@@ -210,10 +239,14 @@ class UserAuthenticationTest {
         }
         String newUser = sb.toString();
         String newEmail = newUser + "@outlook.ca";
-        assertTrue(UserAuthentication.signup(newEmail, password, newUser, confirmPass), "Signup is successful");
 
-        int newid = AbstractDatabaseManager.getPlayerIDFromUsername(newUser);
-        AbstractDatabaseManager.removePlayerProfile(newid);
+        Field verificationCodesField = UserAuthentication.class.getDeclaredField("verificationCodes");
+        verificationCodesField.setAccessible(true);
+        HashMap<String, String> codes = (HashMap<String, String>) verificationCodesField.get(null);
+        String code = "123456";
+        codes.put(user, code);
+        UserAuthentication mock = new MockUserAuthentication();
+        assertTrue(mock.signup(newEmail, password, newUser, confirmPass), "Signup is successful");
     }
 
     @Test

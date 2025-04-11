@@ -84,7 +84,7 @@ public class UserAuthentication {
      *
      * @return true if signup was successful, false otherwise
      */
-    public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
+    public boolean signup(String email, String password, String user, String confirmPass) throws Exception {
         // Check if any args contains '~'; cannot be stored in database
         char invalidChar = '~';
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
@@ -122,7 +122,7 @@ public class UserAuthentication {
 
         // Send welcome email with verification
         String code = generateVerificationCode();
-        sendVerificationEmail(email, code);
+        this.sendVerificationEmail(email, code);
         verificationCodes.put(user, code);
         return true;
     }
@@ -266,7 +266,7 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    private static void sendVerificationEmail(String email, String code) throws Exception{
+    public void sendVerificationEmail(String email, String code) throws Exception{
         try {
             EmailManager.sendEmail(email, "Verification Code",
                     "Please use the following code to verify your login: " + code);
@@ -280,7 +280,7 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    private static void sendResetPasswordEmail(String email, String code) throws Exception{
+    public static void sendResetPasswordEmail(String email, String code) throws Exception{
         try {
             EmailManager.sendEmail(email, "Password Reset Code",
                     "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
