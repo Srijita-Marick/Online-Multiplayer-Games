@@ -16,7 +16,7 @@ public class App extends JFrame {
     /**
      * Default icon for the app.
      */
-    public static ImageIcon APP_ICON = new ImageIcon("src/GUI/images/avatars/BlueSnorkelAvatar.png");
+    public static ImageIcon APP_ICON = new ImageIcon("resources/images/OMG-logo.png");
     /**
      * Default title for the app.
      */
