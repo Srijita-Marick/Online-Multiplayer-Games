@@ -16,35 +16,40 @@ import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
  * Displays UI components for a players social page.
  */
 public class ProfileSocialScene extends Scene {
-    private JPanel topPanel = new JPanel();
+    public static final String IMG_EXTENSION = ".png";
+    public static final String IMG_NAME_PROFILE = "ui_icons/ProfileButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_ACCEPT = "ui_icons/AcceptButton" + IMG_EXTENSION;
+    public static final String IMG_NAME_DECLINE = "ui_icons/DeclineButton" + IMG_EXTENSION;
 
-    private JPanel searchPlayersPanel = new JPanel();
+    private final JPanel topPanel = new JPanel();
+
+    private final JPanel searchPlayersPanel = new JPanel();
     private JButton searchPlayersButton = new JButton();
 
-    private JPanel friendsPanel = new JPanel();
-    private JTextField friendsField = new JTextField();
-    private JPanel friendsEntriesPanel = new JPanel();
+    private final JPanel friendsPanel = new JPanel();
+    private final JTextField friendsField = new JTextField();
+    private final JPanel friendsEntriesPanel = new JPanel();
     private JScrollPane friendsScrollPane = new JScrollPane();
-    private JPanel innerFriendsPanel = new JPanel();
-    private JTextField friendSearchField = new JTextField();
+    private final JPanel innerFriendsPanel = new JPanel();
+    private final JTextField friendSearchField = new JTextField();
 
-    private JPanel notificationsPanel = new JPanel();
+    private final JPanel notificationsPanel = new JPanel();
 
-    private JPanel challengeNotificationsPanel = new JPanel();
-    private JPanel challengeNotificationsEntriesPanel = new JPanel();
+    private final JPanel challengeNotificationsPanel = new JPanel();
+    private final JPanel challengeNotificationsEntriesPanel = new JPanel();
     private JScrollPane challengeNotificationsScrollPane = new JScrollPane();
-    private JTextField challengeNotificationsField = new JTextField();
+    private final JTextField challengeNotificationsField = new JTextField();
 
-    private JPanel friendsRequestsNotificationsPanel = new JPanel();
-    private JPanel friendsRequestsNotificationsEntriesPanel = new JPanel();
+    private final JPanel friendsRequestsNotificationsPanel = new JPanel();
+    private final JPanel friendsRequestsNotificationsEntriesPanel = new JPanel();
     private JScrollPane friendsRequestsNotificationsScrollPane = new JScrollPane();
-    private JTextField friendsRequestsNotificationsField = new JTextField();
+    private final JTextField friendsRequestsNotificationsField = new JTextField();
 
-    private JPanel scrollBoxsPanel = new JPanel();
+    private final JPanel scrollBoxsPanel = new JPanel();
 
     private JFrame playerSearchWindow;
 
-    private ArrayList<String> friends = new ArrayList<>(); // Temp
+    private final ArrayList<String> friends = new ArrayList<>(); // Temp
 
     public ProfileSocialScene(Client client) {
         super(client);
@@ -193,7 +198,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
+            playerAvatar.setIcon(getButtonImage(IMG_NAME_PROFILE, buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
             playerInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
@@ -214,7 +219,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton declineChallengeButton = new JButton();
             declineChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            declineChallengeButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
+            declineChallengeButton.setIcon(getButtonImage(IMG_NAME_DECLINE, buttonSize, buttonSize));
             declineChallengeButton.setName("DeclineChallengeButton");
             playerInfoPanel.add(declineChallengeButton, gbc);
 
@@ -235,7 +240,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton acceptChallengeButton = new JButton();
             acceptChallengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            acceptChallengeButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
+            acceptChallengeButton.setIcon(getButtonImage(IMG_NAME_ACCEPT, buttonSize, buttonSize));
             acceptChallengeButton.setName("AcceptChallengeButton");
             playerInfoPanel.add(acceptChallengeButton, gbc);
             acceptChallengeButton.addActionListener(new ActionListener() {
@@ -281,7 +286,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
+            playerAvatar.setIcon(getButtonImage(IMG_NAME_PROFILE, buttonSize, buttonSize)); // TODO Integration replace ProfileButton.png with getAvatar
             playerInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
@@ -302,7 +307,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton declineFriendRequestButton = new JButton();
             declineFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            declineFriendRequestButton.setIcon(getButtonImage("DeclineButton.png", buttonSize, buttonSize));
+            declineFriendRequestButton.setIcon(getButtonImage(IMG_NAME_DECLINE, buttonSize, buttonSize));
             declineFriendRequestButton.setName("DeclineFriendRequestButton");
             playerInfoPanel.add(declineFriendRequestButton, gbc);
 
@@ -323,7 +328,7 @@ public class ProfileSocialScene extends Scene {
 
             JButton acceptFriendRequestButton = new JButton();
             acceptFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            acceptFriendRequestButton.setIcon(getButtonImage("AcceptButton.png", buttonSize, buttonSize));
+            acceptFriendRequestButton.setIcon(getButtonImage(IMG_NAME_ACCEPT, buttonSize, buttonSize));
             acceptFriendRequestButton.setName("AcceptFriendRequestButton");
             playerInfoPanel.add(acceptFriendRequestButton, gbc);
             acceptFriendRequestButton.addActionListener(new ActionListener() {
@@ -355,7 +360,7 @@ public class ProfileSocialScene extends Scene {
         try {
             addMenuButtonImages();
 
-            searchPlayersButton.setIcon(getButtonImage(searchPlayersButton.getName() + ".png", searchPlayersButton.getWidth(), searchPlayersButton.getHeight()));
+            searchPlayersButton.setIcon(getButtonImage(searchPlayersButton.getName() + IMG_EXTENSION, searchPlayersButton.getWidth(), searchPlayersButton.getHeight()));
 
         } catch (Exception e) {
             System.out.println(e);
@@ -380,6 +385,7 @@ public class ProfileSocialScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         libraryButton.addActionListener(new ActionListener() {

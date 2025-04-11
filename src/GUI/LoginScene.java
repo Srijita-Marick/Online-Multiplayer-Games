@@ -11,6 +11,7 @@ import java.awt.event.KeyEvent;
 
 
 public class LoginScene extends Scene {
+    public static final String BACKGROUND_IMG = "resources/images/backgrounds/LoginBG.png";
 
     private JPanel loginPanel;  //Jpanel for the background image layer
     private JPanel divLoginPanel;       //JPanel for the login square on the login scene
@@ -33,7 +34,7 @@ public class LoginScene extends Scene {
      */
     public LoginScene(App app) {
         super(app.getClient());
-        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");       //setting the background image
+        backgroundImage = new ImageIcon(BACKGROUND_IMG);       //setting the background image
 
         //Custom JPanel for Background Image
         loginPanel = new JPanel(new GridBagLayout()) {

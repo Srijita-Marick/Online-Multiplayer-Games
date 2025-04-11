@@ -181,7 +181,7 @@ public class Client {
         EventObject event;
         switch (message){
             case MatchFoundResponse m:
-                event = new MatchFoundEvent(this, m.GameState());
+                event = new MatchFoundEvent(this, m.GameState(), m.game());
                 for (var listener : serverEventListeners) {
                     listener.matchFound((MatchFoundEvent) event);
                 }

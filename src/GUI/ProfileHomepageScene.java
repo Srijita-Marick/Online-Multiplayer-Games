@@ -22,24 +22,27 @@ import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
  */
 
 public class ProfileHomepageScene extends Scene {
-    private JPanel statsPanel = new JPanel();
-    private JTextField statsField = new JTextField();
-    private JPanel statsEntriesPanel = new JPanel();
+    public static final String AVATARS_PATH = "avatars/";
+    public static final String AVATAR_EXTENSION = ".png";
+
+    private final JPanel statsPanel = new JPanel();
+    private final JTextField statsField = new JTextField();
+    private final JPanel statsEntriesPanel = new JPanel();
     private JScrollPane statsScrollPane = new JScrollPane();
 
-    private JPanel personalizedPanel = new JPanel();
+    private final JPanel personalizedPanel = new JPanel();
 
-    private JPanel titlePanel = new JPanel();
+    private final JPanel titlePanel = new JPanel();
     private JButton avatarButton = new JButton();
-    private JTextField usernameField = new JTextField();
+    private final JTextField usernameField = new JTextField();
 
-    private JPanel profileBioPanel = new JPanel();
-    private JTextField bioTextField = new JTextField();
-    private JTextArea bioTextArea = new JTextArea();
+    private final JPanel profileBioPanel = new JPanel();
+    private final JTextField bioTextField = new JTextField();
+    private final JTextArea bioTextArea = new JTextArea();
 
     private JFrame avatarSelectWindow;
 
-    private ArrayList<String> avatarsNames = new ArrayList<>();
+    private final ArrayList<String> avatarsNames = new ArrayList<>();
 
     public ProfileHomepageScene(Client client) {
         super(client);
@@ -255,7 +258,7 @@ public class ProfileHomepageScene extends Scene {
     public void assignImages() {
         try {
             addMenuButtonImages();
-            avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
+            avatarButton.setIcon(getButtonImage(AVATARS_PATH + avatarsNames.get(client.getAvatar()) + AVATAR_EXTENSION, avatarButton.getWidth(), avatarButton.getHeight()));
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -267,6 +270,7 @@ public class ProfileHomepageScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         bioTextArea.addKeyListener(new KeyAdapter() {
