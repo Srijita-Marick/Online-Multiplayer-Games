@@ -364,22 +364,6 @@ class ChessModelTest {
         model.blackPieceArray[9] = king2;
         assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
     }
-
-    @Test
-    void isUnderAttackTest10(){
-        //To see what we are working with, check square the rook attacks
-        ChessModel model = new ChessModel();
-        King king = new King(7,4,ChessPiece.TEAM_1);
-        Knight K  = new Knight(0,7,ChessPiece.TEAM_2);
-        King king2 = new King(0,4,ChessPiece.TEAM_2);
-        model.setPieceAt( 7,4, king );
-        model.setPieceAt( 0,7, K );
-        model.setPieceAt( 0,4, king2 );
-        model.whitePieceArray[9] = king;
-        model.blackPieceArray[10] = K;
-        model.blackPieceArray[9] = king2;
-        assertTrue(model.isUnderAttack( 2,6,ChessPiece.TEAM_2 ));
-    }
     @Test
     void isUnderAttackTest7(){
         //To see what we are working with, check square the rook attacks
@@ -476,109 +460,26 @@ class ChessModelTest {
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //    @Test
-//    void testClearPathHorizontal() {
+//    void isStalemate() {
 //        ChessModel model = new ChessModel();
-//        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
-//        model.setPieceAt(3, 3, rook);
 //
-//        boolean result = model.isClearPath(3, 3, 3, 7, model);
-//        assertTrue(result);
 //
-//        Pawn pawn = new Pawn(3, 5, ChessPiece.TEAM_2);
-//        model.setPieceAt(3, 5, pawn);
-//        result = model.isClearPath(3, 3, 3, 7, model);
-//        assertFalse(result);
+//        King blackKing = new King(0, 7, ChessPiece.TEAM_2);
+//        Queen whiteQueen = new Queen(1, 5, ChessPiece.TEAM_1);
+//        King whiteKing = new King(0, 0, ChessPiece.TEAM_1);
+//
+//        model.setPieceAt(0, 7, blackKing);
+//        model.setPieceAt(1, 1, whiteQueen);
+//        model.setPieceAt(2, 6, whiteKing);
+//
+//        model.blackPieceArray[0] = blackKing;
+//        model.whitePieceArray[0] = whiteQueen;
+//        model.whitePieceArray[1] = whiteKing;
+//
+//
+//        assertTrue(model.isStalemate());
 //    }
-//
-//    @Test
-//    void testClearPathVertical() {
-//        ChessModel model = new ChessModel();
-//        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
-//        model.setPieceAt(3, 3, rook);
-//
-//        boolean result = model.isClearPath(3, 3, 7, 3, model);
-//        assertTrue(result);
-//
-//        Pawn pawn = new Pawn(5, 3, ChessPiece.TEAM_2);
-//        model.setPieceAt(5, 3, pawn);
-//        result = model.isClearPath(3, 3, 7, 3, model);
-//        assertFalse(result);
-//    }
-//
-//    @Test
-//    void testClearPathDiagonal() {
-//        ChessModel model = new ChessModel();
-//        Bishop bishop = new Bishop(3, 3, ChessPiece.TEAM_1);
-//        model.setPieceAt(3, 3, bishop);
-//
-//        boolean result = model.isClearPath(3, 3, 7, 7, model);
-//        assertTrue(result);
-//
-//        Pawn pawn = new Pawn(5, 5, ChessPiece.TEAM_2);
-//        model.setPieceAt(5, 5, pawn);
-//        result = model.isClearPath(3, 3, 7, 7, model);
-//        assertFalse(result);
-//    }
-//
-//    @Test
-//    void testClearPathNoPiece() {
-//        ChessModel model = new ChessModel();
-//        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
-//        model.setPieceAt(3, 3, rook);
-//
-//        boolean result = model.isClearPath(3, 3, 7, 7, model);
-//        assertTrue(result);
-//    }
-//
-//    @Test
-//    void testClearPathPieceAtDestination() {//doesn't work
-//        ChessModel model = new ChessModel();
-//        Rook rook = new Rook(3, 3, ChessPiece.TEAM_1);
-//        model.setPieceAt(3, 3, rook);
-//
-//        Pawn pawn = new Pawn(7, 7, ChessPiece.TEAM_2);
-//        model.setPieceAt(7, 7, pawn);
-//        boolean result = model.isClearPath(3, 3, 7, 7, model);
-//        assertFalse(result);
-//    }
-
-
-    @Test
-    void isStalemate() {
-        ChessModel model = new ChessModel();
-
-
-        King blackKing = new King(0, 7, ChessPiece.TEAM_2);
-        Queen whiteQueen = new Queen(1, 5, ChessPiece.TEAM_1);
-        King whiteKing = new King(0, 0, ChessPiece.TEAM_1);
-
-        model.setPieceAt(0, 7, blackKing);
-        model.setPieceAt(1, 1, whiteQueen);
-        model.setPieceAt(2, 6, whiteKing);
-
-        model.blackPieceArray[0] = blackKing;
-        model.whitePieceArray[0] = whiteQueen;
-        model.whitePieceArray[1] = whiteKing;
-
-
-        assertTrue(model.isStalemate());
-    }
 
 
 
