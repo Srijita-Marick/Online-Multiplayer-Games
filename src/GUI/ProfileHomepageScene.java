@@ -1,5 +1,8 @@
 package GUI;
 
+import leaderboard.GameStatistics;
+import leaderboard.Leaderboard;
+import match_making.Game;
 import networking.Client;
 
 import javax.swing.*;
@@ -111,7 +114,7 @@ public class ProfileHomepageScene extends Scene {
         statsField.setBackground(CustomColor.BLUE_2);
 
         statsEntriesPanel.setBackground(CustomColor.BLUE_1);
-        statsEntriesPanel.setLayout(new GridLayout(0, 3, (int) (this.getWidth() * 0.01), (int) (this.getWidth() * 0.01)));
+        statsEntriesPanel.setLayout(new GridBagLayout());
         statsEntriesPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.02), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.02), 0));
 
         statsScrollPane = new JScrollPane(statsEntriesPanel);
@@ -127,7 +130,123 @@ public class ProfileHomepageScene extends Scene {
         add(buttonPanel, BorderLayout.NORTH);
         add(personalizedPanel, BorderLayout.WEST);
         add(statsPanel, BorderLayout.CENTER);
+
+        addStatsEntries();
     }
+
+    /**
+     * Creates panels for each game.
+     */
+    private void addStatsEntries() {
+        statsEntriesPanel.removeAll();
+        statsEntriesPanel.revalidate();
+        statsEntriesPanel.repaint();
+
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.gridx = 0;
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+
+        Leaderboard leaderboard;
+        ArrayList<GameStatistics> stats;
+
+        leaderboard = client.requestLeaderboard(Game.valueOf("Chess"));
+        stats = leaderboard.getData();
+        gbc.gridy = 0;
+        statsEntriesPanel.add(getDisplayInfo(stats, "Chess:"), gbc);
+
+        leaderboard = client.requestLeaderboard(Game.valueOf("TicTacToe"));
+        stats = leaderboard.getData();
+        gbc.gridy = 1;
+        statsEntriesPanel.add(getDisplayInfo(stats, "Tic Tac Toe:"), gbc);
+
+        leaderboard = client.requestLeaderboard(Game.valueOf("ConnectFour"));
+        stats = leaderboard.getData();
+        gbc.gridy = 2;
+        statsEntriesPanel.add(getDisplayInfo(stats, "Connect Four:"), gbc);
+    }
+
+    /**
+     * Creates the inner panel for a game.
+     *
+     * @param stats array of stats
+     * @param gameName name of the game
+     * @return the panel to be added to stats
+     */
+    private JPanel getDisplayInfo(ArrayList<GameStatistics> stats, String gameName) {
+        JPanel statsPanelIndividual = new JPanel();
+        statsPanelIndividual.setLayout(new GridBagLayout());
+        statsPanelIndividual.setBackground(CustomColor.BLUE_1);
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+
+        int wins = 0;
+        int gamesPlayed = 0;
+        int timePlayed = 0;
+        int elo = 0;
+        float winRate = 0;
+
+        for (var stat : stats) {
+            if (stat.getUsername().equals(client.getUsername())) {
+                wins = stat.getWins();
+                gamesPlayed = stat.getGamesPlayed();
+                timePlayed = stat.getTimePlayed();
+                elo = stat.getELO();
+                winRate = stat.getWinRate();
+            }
+        }
+
+        JTextField gameTitle = new JTextField(gameName);
+        gameTitle.setBackground(CustomColor.GREEN_2);
+        gameTitle.setForeground(CustomColor.WHITE_1);
+        gameTitle.setFocusable(false);
+
+        JTextField winsField = new JTextField("Wins: " + wins);
+        winsField.setBackground(CustomColor.WHITE_1);
+        winsField.setForeground(CustomColor.GREEN_1);
+        winsField.setFocusable(false);
+
+        JTextField gamesPlayedField = new JTextField("Games Played: " + gamesPlayed);
+        gamesPlayedField.setBackground(CustomColor.WHITE_1);
+        gamesPlayedField.setForeground(CustomColor.GREEN_1);
+        gamesPlayedField.setFocusable(false);
+
+        JTextField timePlayedField = new JTextField("Time Played: " + timePlayed);
+        timePlayedField.setBackground(CustomColor.WHITE_1);
+        timePlayedField.setForeground(CustomColor.GREEN_1);
+        timePlayedField.setFocusable(false);
+
+        JTextField eloField = new JTextField("Elo: " + elo);
+        eloField.setBackground(CustomColor.WHITE_1);
+        eloField.setForeground(CustomColor.GREEN_1);
+        eloField.setFocusable(false);
+
+        JTextField winRateField = new JTextField("Win Rate: " + winRate);
+        winRateField.setBackground(CustomColor.WHITE_1);
+        winRateField.setForeground(CustomColor.GREEN_1);
+        winRateField.setFocusable(false);
+
+        gbc.gridy = 0;
+        statsPanelIndividual.add(gameTitle, gbc);
+        gbc.gridy = 1;
+        statsPanelIndividual.add(winsField, gbc);
+        gbc.gridy = 2;
+        statsPanelIndividual.add(gamesPlayedField, gbc);
+        gbc.gridy = 3;
+        statsPanelIndividual.add(timePlayedField, gbc);
+        gbc.gridy = 4;
+        statsPanelIndividual.add(eloField, gbc);
+        gbc.gridy = 5;
+        statsPanelIndividual.add(winRateField, gbc);
+
+        return statsPanelIndividual;
+    }
+
 
     /**
      * Resize components not already resized by a layout.
@@ -139,7 +258,7 @@ public class ProfileHomepageScene extends Scene {
 
     @Override
     protected void updateScene() {
-
+        addStatsEntries();
     }
 
     private void initAvatars() {
@@ -182,6 +301,8 @@ public class ProfileHomepageScene extends Scene {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && bioTextArea.isFocusOwner()) {
                     updateBioLocal();
                 }
+
+                updateScene();
             }
         });
 
@@ -191,6 +312,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateScene();
             }
         });
 
@@ -200,6 +323,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateScene();
             }
         });
 
@@ -209,6 +334,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateScene();
             }
         });
 
@@ -218,6 +345,8 @@ public class ProfileHomepageScene extends Scene {
                 if (avatarSelectWindow != null) {
                     avatarSelectWindow.dispose();
                 }
+
+                updateScene();
             }
         });
 
