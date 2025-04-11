@@ -177,20 +177,13 @@ class KingTest {
         MovePiece m = new MovePiece(7,4,6,3);
         GameAction action = new GameAction( m, 1 );
         controllerCopy.handleInput( action );
-        System.out.println("-----------------------------------------");
-        System.out.println(Arrays.toString(model.whitePieceArray));
-        System.out.println(Arrays.toString(model.blackPieceArray));
-        System.out.println("-----------------------------------------");
         m = new MovePiece(0,4,1,4);
         action = new GameAction( m, 2 );
 //        controllerCopy.handleInput( action );
         GameState b = controllerCopy.handleInput( action );
-        System.out.println(Arrays.deepToString(b.board()));
 
         assertEquals( 4, bking.getCol() );
         assertEquals( 1, bking.getRow() );
-        //assertEquals( 4, bking.getCol() );
-       // assertEquals( 1, bking.getRow() );
     }
     //Testing the above test without controller
     @Test
@@ -218,10 +211,6 @@ class KingTest {
         assertTrue(bking.isValid( 0,4,1,4,model,  false));
 
         assertTrue(model.movePiece( 1,4,bking ));
-        System.out.println("/////////////////// Array of White ///////////////////");
-        System.out.println( Arrays.toString( model.whitePieceArray ) );
-        System.out.println("/////////////////////// Board ///////////////////////");
-        System.out.println( Arrays.deepToString( model.getBoard() ) );
     }
     @Test
     void movingPieceTwoTimes() {

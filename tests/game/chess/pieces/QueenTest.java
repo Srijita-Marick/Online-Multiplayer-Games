@@ -36,7 +36,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,0,7,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, wqueen.getCol());
         assertEquals( 7, wqueen.getRow());
@@ -67,7 +66,6 @@ class QueenTest {
         m = new MovePiece(5,0,7,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, bqueen.getCol());
         assertEquals( 7, bqueen.getRow());
@@ -96,7 +94,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,0,0,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, wqueen.getCol());
         assertEquals( 0, wqueen.getRow());
@@ -127,7 +124,6 @@ class QueenTest {
         m = new MovePiece(5,0,0,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, bqueen.getCol());
         assertEquals( 0, bqueen.getRow());
@@ -155,7 +151,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,5,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, wqueen.getCol());
         assertEquals( 5, wqueen.getRow());
@@ -186,7 +181,6 @@ class QueenTest {
         m = new MovePiece(5,3,5,0);
         action = new GameAction( m, 1 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, bqueen.getCol());
         assertEquals( 5, bqueen.getRow());
@@ -215,7 +209,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,5,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 7, wqueen.getCol());
         assertEquals( 5, wqueen.getRow());
@@ -247,7 +240,6 @@ class QueenTest {
         m = new MovePiece(5,0,5,7);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 5, bqueen.getRow());
         assertEquals( 7, bqueen.getCol());
@@ -276,7 +268,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,1,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 7, wqueen.getCol());
         assertEquals( 1, wqueen.getRow());
@@ -307,7 +298,6 @@ class QueenTest {
         m = new MovePiece(4,3,0,7);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 7, bqueen.getCol());
         assertEquals( 0, bqueen.getRow());
@@ -336,7 +326,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,7,5);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 5, wqueen.getCol());
         assertEquals( 7, wqueen.getRow());
@@ -367,7 +356,6 @@ class QueenTest {
         m = new MovePiece(5,3,7,5);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 5, bqueen.getCol());
         assertEquals( 7, bqueen.getRow());
@@ -396,7 +384,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,7,1);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 1, wqueen.getCol());
         assertEquals( 7, wqueen.getRow());
@@ -427,7 +414,6 @@ class QueenTest {
         m = new MovePiece(4,3,7,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
         assertEquals( 0, bqueen.getCol());
         assertEquals( 7, bqueen.getRow());
     }
@@ -455,7 +441,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,3,2,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, wqueen.getCol());
         assertEquals( 2, wqueen.getRow());
@@ -486,7 +471,6 @@ class QueenTest {
         m = new MovePiece(4,3,1,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 0, bqueen.getCol());
         assertEquals( 1, bqueen.getRow());
@@ -514,7 +498,6 @@ class QueenTest {
         MovePiece m = new MovePiece(5,1,1,1);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 1, wqueen.getCol());
         assertEquals( 1, wqueen.getRow());
@@ -545,7 +528,6 @@ class QueenTest {
         m = new MovePiece(5,1,1,1);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
 
         assertEquals( 1, bqueen.getCol());
         assertEquals( 1, bqueen.getRow());
