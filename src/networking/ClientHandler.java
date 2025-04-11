@@ -140,25 +140,31 @@ public class ClientHandler implements Runnable {
                         sendMessage(new GameStatistics(clientID, m.game(), matchDb, profileDb));
                         break;
                     case UpdateBio m:
-                        String bio = m.bio();
-
-                        if (bio != null) {
-                            boolean updateSuccess = updateBio(bio);
-                            sendMessage(new BooleanResponse(updateSuccess));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
+                        try {
+                            String bio = m.bio();
+                            if (bio != null) {
+                                boolean updateSuccess = updateBio(bio);
+                                sendMessage(new BooleanResponse(updateSuccess));
+                            } else {
+                                sendMessage(new ExceptionResponse("Invalid update request: bio must not be null."));
+                            }
+                        } catch (Exception e) {
+                            sendMessage(new ExceptionResponse("Failed to update bio: " + e.getMessage()));
                         }
                         break;
 
                     case UpdateEmail m:
-                        String newEmail = m.newEmail();
-                        String verificationCode = m.verificationCodeProvided();
-
-                        if (newEmail != null && verificationCode != null) {
-                            boolean emailUpdated = updateEmail(newEmail, verificationCode);
-                            sendMessage(new BooleanResponse(emailUpdated));
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid update email request. All fields (user ID, new email, and verification code) are required."));
+                        try {
+                            String newEmail = m.newEmail();
+                            String verificationCode = m.verificationCodeProvided();
+                            if (newEmail != null && verificationCode != null) {
+                                boolean emailUpdated = updateEmail(newEmail, verificationCode);
+                                sendMessage(new BooleanResponse(emailUpdated));
+                            } else {
+                                sendMessage(new ExceptionResponse("Invalid update email request. All fields are required."));
+                            }
+                        } catch (Exception e) {
+                            sendMessage(new ExceptionResponse("Failed to update email: " + e.getMessage()));
                         }
                         break;
 
@@ -253,13 +259,16 @@ public class ClientHandler implements Runnable {
                         sendMessage(new ObjectResponse(manager.getOnlineUsers(clientID)));
                         break;
                     case JoinMatch m:
-                        int hostID = getPlayerIDFromUsername(m.hostUsername());
-                        if (m.game() != null) {
-                            manager.joinMatch(m.game(), clientID, hostID);
-                            sendMessage(new BooleanResponse(true));
-                            System.out.println("Client " + clientID + " joined a match with " + hostID);
-                        } else {
-                            sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
+                        try {
+                            int hostID = getPlayerIDFromUsername(m.hostUsername());
+                            if (m.game() != null) {
+                                manager.joinMatch(m.game(), clientID, hostID);
+                                sendMessage(new BooleanResponse(true));
+                            } else {
+                                sendMessage(new ExceptionResponse("Invalid join match request. Missing required fields."));
+                            }
+                        } catch (Exception e) {
+                            sendMessage(new ExceptionResponse("Failed to join match: " + e.getMessage()));
                         }
                         break;
 
@@ -286,13 +295,14 @@ public class ClientHandler implements Runnable {
                         break;
 
                     case AcceptChallenge m:
-                        //if (challengerID3 != null && challengedID3 != null && m.game() != null) {
-                        boolean accepted = manager.acceptChallenge(m.challenge());
-                        sendMessage(new BooleanResponse(accepted));
-//                        } else {
-//                            sendMessage("Invalid accept challenge request. Missing required fields.");
-//                        }
+                        try {
+                            boolean accepted = manager.acceptChallenge(m.challenge());
+                            sendMessage(new BooleanResponse(accepted));
+                        } catch (Exception e) {
+                            sendMessage(new ExceptionResponse("Failed to accept challenge: " + e.getMessage()));
+                        }
                         break;
+
 
                     case MovePiece m:
                         match.doAction(new GameAction(m, clientID));
