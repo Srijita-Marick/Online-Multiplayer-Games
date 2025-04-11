@@ -28,6 +28,10 @@ public class GameStatistics implements Serializable {
      * @param game Identifier of a game.
      */
     public GameStatistics(Integer accountID, Game game, MatchDatabaseManager matchDB, ProfileDatabaseManager profileDB) {
+        if (accountID == null) throw new IllegalArgumentException("accountID cannot be null");
+        if (game == null) throw new IllegalArgumentException("game cannot be null");
+        if (matchDB == null) throw new IllegalArgumentException("matchDB cannot be null");
+        if (profileDB == null) throw new IllegalArgumentException("profileDB cannot be null");
         if (!playerExists(accountID))
             throw new InvalidPlayerIDException("Player ID " + accountID + " does not exist in the database");
         this.accountID = accountID;

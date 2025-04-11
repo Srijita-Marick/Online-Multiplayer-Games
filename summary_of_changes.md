@@ -118,3 +118,7 @@ as suggested by the reviewing team. Users have the option to be sent an email co
 which they enter in order to authenticate and gain access to their account/profile. Certain features such as
 "Remember this Device" and a backup method were not implemented due to time constraints, but the core functionality
 of the feature is present. 
+
+`EmailManager.java`
+
+`UserAuthentication.java`

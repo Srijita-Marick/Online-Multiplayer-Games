@@ -2,6 +2,7 @@ package match_making;
 
 import networking.*;
 import org.junit.jupiter.api.*;
+import profile.Profile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,24 +12,141 @@ import static org.junit.jupiter.api.Assertions.*;
 class MatchMakerTest {
     private MatchDatabaseManager matchDb;
     private QueueDatabaseManager queueDb;
-    private ProfileDatabaseManager profileDb;
+    private ProfileDatabaseManager db;
     private MatchMaker matchMaker;
     private int validID1, validID2, validID3, validID4;
     private int invalidID;
 
+    Profile CoralReef1;
+    Profile OceanWhisperer2;
+    Profile TideSurfer3;
+    Profile DeepBlueWave4;
     @BeforeEach
     void setUp() {
         //Basic constructor
         matchDb = new MatchDatabaseManager();
         queueDb = new QueueDatabaseManager();
-        profileDb = new ProfileDatabaseManager();
-        matchMaker = new MatchMaker(matchDb, queueDb, profileDb);
+        db = new ProfileDatabaseManager() {
+            @Override
+            public String getPlayerUsername(int playerID){
+                return switch (playerID) {
+                    case 1 -> "CoralReef";
+                    case 2 -> "OceanWhisperer";
+                    case 3 -> "TideSurfer";
+                    case 4 -> "DeepBlueWave";
+                    default -> "UnknownPlayer";
+                };
+            }
+
+            @Override
+            public int[] getFriendList(int playerID) {
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getFriendIDs();
+                }
+                return new int[]{};
+            }
+
+            @Override
+            public int addFriend(int playerID, int friendID) {
+                getProfileByID(playerID).addFriend(friendID);
+                return 1;
+            }
+
+            @Override
+            public int removeFriend(int playerID, int friendID) {
+                getProfileByID(playerID).removeFriend(friendID);
+                return 1;
+            }
+
+            @Override
+            public int getAvatar(int playerID) {
+                return switch (playerID) {
+                    case 1 -> 1;
+                    case 2 -> 2;
+                    case 3 -> 3;
+                    case 4 -> 4;
+                    case 5 -> 5;
+                    default -> -1;
+                };
+            }
+
+            @Override
+            public int[] getHasBlocked(int playerID) {
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getBlockedIDs();
+                }
+                return new int[]{};
+            }
+            @Override
+            public int[] getBlockedBy(int playerID){
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getBlockerIDs();
+                }
+                return new int[]{};
+            }
+
+            @Override
+            public int addHasBlocked(int playerID, int blockedID) {
+                getProfileByID(playerID).addBlocked(blockedID);
+                return 1;
+            }
+
+            @Override
+            public int removeHasBlocked(int playerID, int blockedID) {
+                getProfileByID(playerID).removeBlocked(blockedID);
+                return 1;
+            }
+
+            @Override
+            public int addBlockedBy(int playerID, int blockerID){
+                getProfileByID(playerID).addBlocker(blockerID);
+                return 1;
+            }
+
+            @Override
+            public int removeBlockedBy(int playerID, int blockerID){
+                getProfileByID(playerID).removeBlocker(blockerID);
+                return 1;
+            }
+
+            @Override
+            public int[] getFriendsRequests(int playerID){
+                if (getProfileByID(playerID) != null) {
+                    return getProfileByID(playerID).getFriendRequests();
+                }
+                return new int[]{};
+            }
+
+            @Override
+            public int addRequest(int playerID1, int playerID2) {
+                getProfileByID(playerID1).addFriendRequest(playerID2);
+                return 1;
+            }
+
+            @Override
+            public int removeFriendRequest(int playerID1, int playerID2){
+                getProfileByID(playerID1).removeFriendRequest(playerID2);
+                return 1;
+            }
+
+            @Override
+            public int addNotification(int playerID, String notification){
+                return 1;
+            }
+
+            @Override
+            public int removeNotification(int playerID, String notification){
+                return 1;
+            }
+        };
+
+        matchMaker = new MatchMaker(matchDb, queueDb, db);
 
         //Setting test ID for test
-        validID1 = 88644260;
-        validID2 = 60045632;
-        validID3 = 65107056;
-        validID4 = 18992066;
+        validID1 = 1;
+        validID2 = 2;
+        validID3 = 3;
+        validID4 = 4;
 
         //Setting invalid ID for test
         invalidID = 55723383;
@@ -43,10 +161,10 @@ class MatchMakerTest {
         AbstractDatabaseManager.createNewProfile(validID4);
 
         // Set necessary user info
-        profileDb.setPlayerUsername(validID1, "1");
-        profileDb.setPlayerUsername(validID2, "2");
-        profileDb.setPlayerUsername(validID3, "3");
-        profileDb.setPlayerUsername(validID4, "4");
+        db.setPlayerUsername(validID1, "1");
+        db.setPlayerUsername(validID2, "2");
+        db.setPlayerUsername(validID3, "3");
+        db.setPlayerUsername(validID4, "4");
 
         //Set ELO for test in database
         matchDb.setPlayerELO(validID1, Game.Chess, 351);
@@ -81,7 +199,15 @@ class MatchMakerTest {
         queueDb.addPlayerToQueue(validID4,Game.TicTacToe);
         queueDb.addPlayerToQueue(validID4,Game.ConnectFour);
     }
-
+    private Profile getProfileByID(int id){
+        return switch (id){
+            case 1 -> CoralReef1;
+            case 2 -> OceanWhisperer2;
+            case 3 -> TideSurfer3;
+            case 4 -> DeepBlueWave4;
+            default -> null;
+        };
+    }
     @AfterEach
     void setDown() {
         AbstractDatabaseManager.restoreDatabaseBackupAndOverrideCurrent();
@@ -143,7 +269,7 @@ class MatchMakerTest {
     @Test
     void hostMatchTest_AddingAPlayerToHost(){
         List<String> testList = new ArrayList<>();
-        testList.add("1");
+        testList.add("CoralReef");
         matchMaker.hostMatch(validID1,Game.Chess);
 
         assertEquals(testList, matchMaker.getHosts(Game.Chess));
@@ -162,5 +288,4 @@ class MatchMakerTest {
            matchMaker.unhostMatch(validID1,Game.Chess);
         });
     }
-
 }
