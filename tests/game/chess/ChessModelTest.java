@@ -364,6 +364,22 @@ class ChessModelTest {
         model.blackPieceArray[9] = king2;
         assertFalse(model.isUnderAttack( 0,7,ChessPiece.TEAM_1 ));
     }
+
+    @Test
+    void isUnderAttackTest10(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Knight K  = new Knight(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, K );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = K;
+        model.blackPieceArray[9] = king2;
+        assertTrue(model.isUnderAttack( 2,6,ChessPiece.TEAM_1 ));
+    }
     @Test
     void isUnderAttackTest7(){
         //To see what we are working with, check square the rook attacks
@@ -378,6 +394,36 @@ class ChessModelTest {
         model.blackPieceArray[10] = p;
         model.blackPieceArray[9] = king2;
         assertFalse(model.isUnderAttack ( 3,6,ChessPiece.TEAM_1 ));
+    }
+    @Test
+    void isUnderAttackTest8(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Pawn  p = new Pawn(6,3,ChessPiece.TEAM_2);
+        King king2 = new King(0,0,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 6,3, p );
+        model.setPieceAt( 0,0, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = p;
+        model.blackPieceArray[9] = king2;
+        assertTrue(model.isUnderAttack ( 7,2,ChessPiece.TEAM_1 ));
+    }
+    @Test
+    void isUnderAttackTest9(){
+        //To see what we are working with, check square the rook attacks
+        ChessModel model = new ChessModel();
+        King king = new King(3,0,ChessPiece.TEAM_1);
+        Pawn  p = new Pawn(1,0,ChessPiece.TEAM_2);
+        King king2 = new King(0,0,ChessPiece.TEAM_2);
+        model.setPieceAt( 3,0, king );
+        model.setPieceAt( 1,0, p );
+        model.setPieceAt( 0,0, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = p;
+        model.blackPieceArray[9] = king2;
+        assertTrue(model.isUnderAttack ( 2,1,ChessPiece.TEAM_1 ));
     }
     @Test
     void isUATQueenMovementDown(){
