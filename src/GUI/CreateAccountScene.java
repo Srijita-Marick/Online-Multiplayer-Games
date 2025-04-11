@@ -26,8 +26,8 @@ public class CreateAccountScene extends Scene {
     private final JLabel loginLabel;
     private final ImageIcon backgroundImage;
 
-    public CreateAccountScene(Client client) {
-        super(client);
+    public CreateAccountScene(App app) {
+        super(app);
         backgroundImage = new ImageIcon(BACKGROUND_IMG);
 
         // Main panel with background image
