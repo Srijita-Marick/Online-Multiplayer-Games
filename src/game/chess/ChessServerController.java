@@ -118,8 +118,7 @@ private int findOtherPlayerIndex(){
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
             System.out.println("1------------------");
-//            System.out.println(Arrays.toString(chessModel.whitePieceArray));
-//            System.out.println(Arrays.toString(chessModel.blackPieceArray));
+//
             if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
 
                 System.out.println("2------------------");
@@ -139,9 +138,9 @@ private int findOtherPlayerIndex(){
 //                }
 //            }
 //            if (hasKing){//check if a piece can take the king
-                // System.out.println("3------------------");
+
                 if (input.action() instanceof MovePiece) {
-                    //   System.out.println("4------------------");
+                     System.out.println("4------------------");
                     Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                     Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
 
