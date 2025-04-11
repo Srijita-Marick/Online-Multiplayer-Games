@@ -3,7 +3,7 @@
 # Objective
 OMG (Online Multiplayer board Game platform) is a multiplayer gaming platform inspired by Steam, made specifically 
 for classic board games. Designed to bring users together through competitive games and community interactions, 
-OMG allows users to create profiles, challenge friends, track their game statistics, and climb the leaderboard. 
+OMG allows users to create profiles, join matches, track their game statistics, and climb the leaderboard. 
 The platform features an ocean-themed design and currently supports Chess, Connect 4, and Tic-Tac-Toe. 
 
 # How to Run
@@ -34,12 +34,22 @@ The platform features an ocean-themed design and currently supports Chess, Conne
   - Now that you have an account on the platform, you can return to the login page and enter your account.
 - Step 7: Navigation
   - Games:
+    - Leaderboard for each game (Chess, Connect4, Tic-tac-toe)
+    - Join Queue
+    - Leave Queue
   - Profile:
+    - Edit Avatar
+    - Edit Bio
+    - Game Statistics
   - Community:
+    - Friends
+    - Challenge Notifications
+    - Friend Notifications
   - Settings:
-    - Change Name
-    - Change Email
-    - Change Password
+    - Edit Username
+    - Edit Email
+    - Edit Password
+    - Logout and Exit
 
 # Project Structure
     seng300-project             # GitLab repository (for project)
