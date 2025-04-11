@@ -121,10 +121,20 @@ private int findOtherPlayerIndex(){
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
             System.out.println("1------------------");
-//
+
+
+
+            System.out.println(Arrays.deepToString(model.getBoard()));
+            System.out.println(Arrays.toString(((ChessModel) model).whitePieceArray));
+            System.out.println(Arrays.toString(((ChessModel) model).blackPieceArray));
+
+
+            System.out.println("\n\n\n\n");
             if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
 
                 System.out.println("2------------------");
+                System.out.println(Arrays.toString(((ChessModel) model).whitePieceArray));
+                System.out.println(Arrays.toString(((ChessModel) model).blackPieceArray));
 
 
                 if (input.action() instanceof MovePiece) {
@@ -137,8 +147,9 @@ private int findOtherPlayerIndex(){
                     System.out.println(piece);
                     //System.out.println(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece ));
                     System.out.println("11+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
-                    System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
-                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                    System.out.println("Player " + players.current().getPlayerID() + " is  move ");
+                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece ))
+                    {
                         System.out.println("PLEASEEEEE");
                         System.out.println(piece);
                         System.out.println(players.current().getPlayerID());
@@ -157,7 +168,7 @@ private int findOtherPlayerIndex(){
                         game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
                         //  System.out.println("6------------------");
                     }else{
-                        System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
+                        System.out.println("Player " + players.current().getPlayerID() + " tried to move  and didnt");
 
                         return getGameState();
                     }
@@ -176,6 +187,7 @@ private int findOtherPlayerIndex(){
 //                    status = GameStatus.WIN;
 //                }
             }else {
+                System.out.println("yes your in mate");
                 players.next();
                 timeEnd = System.currentTimeMillis();
                 status = GameStatus.WIN;

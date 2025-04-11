@@ -7,7 +7,7 @@ public class Bishop extends ChessPiece {
         super(x, y, (ownerID == TEAM_1) ? BISHOP_SOLID : BISHOP_HOLLOW, ownerID);
     }
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -32,7 +32,7 @@ public class Bishop extends ChessPiece {
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
             }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
-                return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
+                return super.capture(startRow, startCol, endRow, endCol, game, checkmate, testTake);
             }else{
                 return true;
             }
