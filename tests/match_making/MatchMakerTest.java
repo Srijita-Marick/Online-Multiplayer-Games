@@ -234,12 +234,41 @@ class MatchMakerTest {
         assertNull(matchMaker.findMatch(validID1,Game.ConnectFour));
     }
 
+
     @Test
     void findMatchTest_NoSuitableOpponent_ExpectNullReturns(){
+        queueDb = new QueueDatabaseManager(){
+            @Override
+            public int addPlayerToQueue(int playerID,Game game){
+                return 1;
+            }
+
+            @Override
+            public int[] getAllPlayersInQueue(Game game){
+                return switch (game){
+                    case Chess,TicTacToe,ConnectFour -> new int[]{validID1,validID2,validID3,validID4};
+                };
+            }
+
+            @Override
+            public int getPlayerMatchmakingAttempts(int playerID, Game game) {
+                return 0;
+            }
+
+            @Override
+            public void removePlayerFromQueue(int playerID, Game game){}
+
+            @Override
+            public int setPlayerMatchmakingAttempts(int playerID,Game game,int attempts){return 0;}
+
+        };
+        matchMaker = new MatchMaker(this.matchDb,queueDb,this.db);
+
         assertNull(matchMaker.findMatch(validID1,Game.Chess));
         assertNull(matchMaker.findMatch(validID1,Game.TicTacToe));
         assertNull(matchMaker.findMatch(validID1,Game.ConnectFour));
     }
+
 
     @Test
     void findMatchTest_SuitableOpponentAvailable_ExpectNotNullReturns(){
@@ -252,6 +281,7 @@ class MatchMakerTest {
         assertNotNull(matchMaker.findMatch(validID1,Game.TicTacToe));
         //assertNotNull(MATCHMAKER.findMatch(VALIDID1,Game.ConnectFour));
     }
+
 
     @Test
     void hostMatchTest_AddingAnUnknownPlayerToHost_ExpectsInvalidPlayerIDException(){
@@ -268,7 +298,7 @@ class MatchMakerTest {
 
     @Test
     void hostMatchTest_AddingAPlayerToHost(){
-        List<String> testList = new ArrayList<>();
+        ArrayList<String> testList = new ArrayList<>();
         testList.add("CoralReef");
         matchMaker.hostMatch(validID1,Game.Chess);
 
@@ -278,14 +308,29 @@ class MatchMakerTest {
     @Test
     void unhostMatchTest_RemovingAnUnknownPlayerToHost_ExpectsInvalidPlayerIDException(){
         assertThrows(InvalidPlayerIDException.class, () -> {
-           matchMaker.unhostMatch(invalidID,Game.Chess);
+            matchMaker.unhostMatch(invalidID,Game.Chess);
         });
     }
 
     @Test
     void unhostMatchTest_RemovingAPlayerNotInHost_ExpectsUnknownMatchException(){
         assertThrows(UnknownMatchException.class, () -> {
-           matchMaker.unhostMatch(validID1,Game.Chess);
+            matchMaker.unhostMatch(validID1,Game.Chess);
         });
     }
+
+    @Test
+    void joinMatchTest_NoMatchExist_ExpectsMatchNotFoundException(){
+        assertThrows(MatchNotFoundException.class, () ->{
+            matchMaker.joinMatch(validID1,validID2,Game.Chess);
+        });
+    }
+
+    @Test
+    void joinMatchTest_MatchExist_ExpectsNotNull(){
+        matchMaker.hostMatch(validID2,Game.Chess);
+        assertNotNull(matchMaker.joinMatch(validID1,validID2,Game.Chess));
+    }
+
+
 }
