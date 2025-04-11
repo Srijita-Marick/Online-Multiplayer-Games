@@ -285,12 +285,12 @@ class QueenTest {
     void validBlackQueenDiagonalRightUpMove() {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
-        Queen bqueen = new Queen( 5,3,ChessPiece.TEAM_2 );
+        Queen bqueen = new Queen( 4,3,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
-        model.setPieceAt( 5,3, bqueen);
+        model.setPieceAt( 4,3, bqueen);
         model.setPieceAt( 1,1, bpawn );
         model.whitePieceArray[9] = wking;
         model.blackPieceArray[11] = bqueen;
@@ -304,13 +304,13 @@ class QueenTest {
         MovePiece m = new MovePiece(7,4,7,5);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        m = new MovePiece(5,3,1,7);
+        m = new MovePiece(4,3,0,7);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
 //        System.out.println(g.status());
 
         assertEquals( 7, bqueen.getCol());
-        assertEquals( 1, bqueen.getRow());
+        assertEquals( 0, bqueen.getRow());
     }
     @Test
     void validWhiteQueenDiagonalRightDownMove() {
@@ -405,12 +405,12 @@ class QueenTest {
     void validBlackQueenDiagonalLeftDownMove() {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
-        Queen bqueen = new Queen( 5,3,ChessPiece.TEAM_2 );
+        Queen bqueen = new Queen( 4,3,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
-        model.setPieceAt( 5,3, bqueen);
+        model.setPieceAt( 4,3, bqueen);
         model.setPieceAt( 1,1, bpawn );
         model.whitePieceArray[9] = wking;
         model.blackPieceArray[11] = bqueen;
@@ -424,12 +424,11 @@ class QueenTest {
         MovePiece m = new MovePiece(7,4,7,5);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        m = new MovePiece(5,3,7,1);
+        m = new MovePiece(4,3,7,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
 //        System.out.println(g.status());
-
-        assertEquals( 1, bqueen.getCol());
+        assertEquals( 0, bqueen.getCol());
         assertEquals( 7, bqueen.getRow());
     }
     @Test
@@ -465,12 +464,12 @@ class QueenTest {
     void validBlackQueenDiagonalLeftUpMove() {
         ChessModel model = new ChessModel();
         King wking = new King(7,4, ChessPiece.TEAM_1);
-        Queen bqueen = new Queen( 5,3,ChessPiece.TEAM_2 );
+        Queen bqueen = new Queen( 4,3,ChessPiece.TEAM_2 );
         King bking = new King(0,4,ChessPiece.TEAM_2);
         Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
         model.setPieceAt( 7,4, wking);
         model.setPieceAt( 0,4, bking);
-        model.setPieceAt( 5,3, bqueen);
+        model.setPieceAt( 4,3, bqueen);
         model.setPieceAt( 1,1, bpawn );
         model.whitePieceArray[9] = wking;
         model.blackPieceArray[11] = bqueen;
@@ -484,13 +483,13 @@ class QueenTest {
         MovePiece m = new MovePiece(7,4,7,5);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        m = new MovePiece(5,3,2,0);
+        m = new MovePiece(4,3,1,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
 //        System.out.println(g.status());
 
         assertEquals( 0, bqueen.getCol());
-        assertEquals( 2, bqueen.getRow());
+        assertEquals( 1, bqueen.getRow());
     }
     @Test
     void validWhiteQueenTakesMove() {

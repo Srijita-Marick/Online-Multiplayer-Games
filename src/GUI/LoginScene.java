@@ -114,7 +114,7 @@ public class LoginScene extends Scene {
 
                 forgotPasswordPopup = new JFrame();
                 forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
+                forgotPasswordPopup.setBounds((int) (getWidth() * 0.35), (int) (getHeight() * 0.25), (int) (getWidth() * 0.45), (int) (getHeight() * 0.35));
                 forgotPasswordPopup.setTitle("Password Recovery");
                 forgotPasswordPopup.setResizable(false);
                 forgotPasswordPopup.setVisible(true);
@@ -334,12 +334,19 @@ public class LoginScene extends Scene {
         submitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String code = codeField.getText();
                 if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
                 forgotPasswordPanel.add(codeFieldBox);
                 forgotPasswordPanel.add(codeSubmitButtonBox);
-                forgotPasswordPanel.revalidate();
-                forgotPasswordPanel.repaint();
+                String code = codeField.getText();
+                int userID = client.getMyID();
+
+                try {
+                    UserAuthentication.forgotPassword(userID);
+                    forgotPasswordPanel.revalidate();
+                    forgotPasswordPanel.repaint();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(null, "Code unable to send because user does not exist", null, JOptionPane.INFORMATION_MESSAGE);
+                }
 
             }
         });

@@ -106,9 +106,9 @@ private int findOtherPlayerIndex(){
         // Handle pawn promotion scenario
         if (chessModel.isAwaitingPromotion()) { // check if this model is awaiting a pawn promotion
             if (input.action() instanceof PromotePawn) {
-                Pawn pawn = (Pawn) chessModel.getPieceAt(((PromotePawn) input.action()).row(), ((PromotePawn) input.action()).col()); //get the pawn
+                Pawn pawn = (Pawn) chessModel.getPieceAt(chessModel.getPromotingPawn().getRow(), (chessModel.getPromotingPawn().getCol())); //get the pawn
                 if(pawn != NO_PIECE && pawn.isAwaitingPromotion()){
-                    chessModel.promotePawn(pawn.getRow(), pawn.getCol(), ((PromotePawn) input.action()).promotion()); //perform pawn promotion
+                    chessModel.promotePawn(((PromotePawn) input.action()).promotion()); //perform pawn promotion
                     //if promotion was correctly done, the pawn is no longer in the list and hence the isAwaitingPromotion is reset to false automatically once it scans through the arrays in model again
                     players.next(); // Proceed to the next player after promotion
                     this.turnsPlayed ++;
@@ -121,10 +121,20 @@ private int findOtherPlayerIndex(){
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
             System.out.println("1------------------");
-//
+
+
+
+            System.out.println(Arrays.deepToString(model.getBoard()));
+            System.out.println(Arrays.toString(((ChessModel) model).whitePieceArray));
+            System.out.println(Arrays.toString(((ChessModel) model).blackPieceArray));
+
+
+            System.out.println("\n\n\n\n");
             if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
 
                 System.out.println("2------------------");
+                System.out.println(Arrays.toString(((ChessModel) model).whitePieceArray));
+                System.out.println(Arrays.toString(((ChessModel) model).blackPieceArray));
 
 
                 if (input.action() instanceof MovePiece) {
@@ -137,8 +147,9 @@ private int findOtherPlayerIndex(){
                     System.out.println(piece);
                     //System.out.println(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece ));
                     System.out.println("11+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
-                    System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
-                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
+                    System.out.println("Player " + players.current().getPlayerID() + " is  move ");
+                    if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece ))
+                    {
                         System.out.println("PLEASEEEEE");
                         System.out.println(piece);
                         System.out.println(players.current().getPlayerID());
@@ -157,7 +168,7 @@ private int findOtherPlayerIndex(){
                         game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
                         //  System.out.println("6------------------");
                     }else{
-                        System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
+                        System.out.println("Player " + players.current().getPlayerID() + " tried to move  and didnt");
 
                         return getGameState();
                     }
@@ -176,6 +187,7 @@ private int findOtherPlayerIndex(){
 //                    status = GameStatus.WIN;
 //                }
             }else {
+                System.out.println("yes your in mate");
                 players.next();
                 timeEnd = System.currentTimeMillis();
                 status = GameStatus.WIN;

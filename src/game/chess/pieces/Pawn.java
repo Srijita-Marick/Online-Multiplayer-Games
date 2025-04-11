@@ -28,7 +28,7 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -47,7 +47,7 @@ public class Pawn extends ChessPiece {
         int deltaCol = endCol - startCol;
 
         if (deltaCol != 0) {
-            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
+            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate, testTake);
         } else {
             if(game.getPieceAt((piece.getRow()+getRankAdvancingDirection()), startCol)== GameModel.NO_PIECE){
                 int rankAdvancingDirection = getRankAdvancingDirection();
@@ -69,7 +69,7 @@ public class Pawn extends ChessPiece {
         }
     }
 
-    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate) {
+    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate, boolean testTake) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
@@ -127,7 +127,7 @@ public class Pawn extends ChessPiece {
             }
             else{
                 if(targetPiece.getOwnerID() != this.getOwnerID()) {
-                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate );
+                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate, testTake);
                 }
             }
         }

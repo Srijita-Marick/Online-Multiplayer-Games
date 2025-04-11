@@ -628,7 +628,7 @@ class ChessModelTest {
         }
         assertTrue(pawnInArray, "Original pawn should be in the array at first");
 
-        chessModel.promotePawn(7,0, PromotePawn.Promotion.Queen);//promote to queen
+        chessModel.promotePawn(PromotePawn.Promotion.Queen);//promote to queen
 
         // Check if the pawn has been replaced by a Queen
         ChessPiece promotedPiece = (ChessPiece) chessModel.getPieceAt(7, 0);
@@ -676,7 +676,7 @@ class ChessModelTest {
         assertTrue(foundPawn, "Original pawn should still be in the array");
 
         // Attempt to promote incorrectly
-        chessModel.promotePawn(6, 0, PromotePawn.Promotion.Queen);
+        chessModel.promotePawn(PromotePawn.Promotion.Queen);
         assertFalse(chessModel.getPieceAt(6, 0) instanceof Queen, "Pawn should not be promoted since the move was invalid");
     }
     @Test

@@ -1,7 +1,9 @@
 package game.chess;
 
 import game.GameStatus;
+import game.Piece;
 import game.chess.pieces.King;
+import game.chess.pieces.Knight;
 import game.chess.pieces.Pawn;
 import game.chess.pieces.Queen;
 import game.tic_tac_toe.pieces.O;
@@ -19,7 +21,6 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChessServerControllerTest {
-
     @Test
     void testOfferDrawDeclined() {
         // Test a declined draw
@@ -88,7 +89,7 @@ class ChessServerControllerTest {
                 "State should be unchanged when another player moves during pending promotion");
 
         // Now, player 1 finally promotes the pawn
-        PromotePawn promoteToQueen = new PromotePawn(7, 0, PromotePawn.Promotion.Queen);
+        PromotePawn promoteToQueen = new PromotePawn(PromotePawn.Promotion.Queen);
         GameAction promotionAction = new GameAction(promoteToQueen, 1);
         GameState stateAfterPromotion = controller.handleInput(promotionAction);
 
@@ -114,14 +115,14 @@ class ChessServerControllerTest {
         GameAction wAction = new GameAction(w, 1);
         GameState gW = controller.handleInput(wAction);
         System.out.println(gW.board()[5][4]);
-        assertTrue(gW.board()[5][4] instanceof ChessPiece);
+        assertTrue(gW.board()[5][4].getSymbol() == Pawn.PAWN_SOLID);
 
         // Black moves pawn from (1,4) to (2,4)
         MovePiece b = new MovePiece(1, 4, 2, 4);
         GameAction bAction = new GameAction(b, 2);
         GameState gB = controller.handleInput(bAction);
 
-        assertTrue(gB.board()[2][4] instanceof ChessPiece);
+        assertTrue(gB.board()[2][4].getSymbol() == Pawn.PAWN_HOLLOW);
     }
     @Test
     void whiteKnightIsNotBlackKnight() {
@@ -221,9 +222,12 @@ class ChessServerControllerTest {
         Action = new GameAction(move, 2);
         g = controller.handleInput(Action);
 
+        assertTrue(g.board()[2][5].getSymbol() == Knight.KNIGHT_SOLID);
 
-        assertTrue(g.players().current().getOwnerID() == ChessPiece.TEAM_2);
+        System.out.println(Arrays.deepToString(g.board()));
         assertTrue(g.board()[4][1].getSymbol() == Pawn.PAWN_HOLLOW);
+        assertNull(g.board()[5][1]);
+        assertTrue(g.players().current().getOwnerID() == ChessPiece.TEAM_2);
 
     }
     @Test
