@@ -5,6 +5,7 @@ import game.GameStatus;
 import game.PlayerController;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
+import match_making.Game;
 import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
@@ -18,6 +19,9 @@ public class TicTacToeServerController extends GameServerController {
 
     public TicTacToeServerController(int[] playerIDs) {
         super(new TicTacToeModel(), MAX_PLAYERS);
+
+        gameType = Game.TicTacToe;
+
         for (int ID : playerIDs) {
             addPlayer( ID );
         }

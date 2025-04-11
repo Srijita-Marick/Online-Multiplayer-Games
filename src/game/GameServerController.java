@@ -111,9 +111,10 @@ public abstract class GameServerController {
         return players.current().getPlayerID();
     }
 
+    protected Game gameType;
 
     public MatchInfo getMatchInfo() {
-        MatchInfo m = new MatchInfo( players.get(0).getPlayerID(), players.get( 1 ).getPlayerID(), Game.ConnectFour );
+        MatchInfo m = new MatchInfo(players.get(0).getPlayerID(), players.get(1).getPlayerID(), gameType);
         if(status == GameStatus.WIN){
             m.setWinnerID( players.current().getPlayerID() );
             m.setTimePlayed(this.timeEnd - this.timeStart);

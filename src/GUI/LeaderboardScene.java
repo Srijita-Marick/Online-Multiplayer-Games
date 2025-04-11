@@ -59,7 +59,7 @@ public class LeaderboardScene extends Scene {
     public LeaderboardScene(App app, String selectedGame) {
         super(app);
         this.selectedGame = selectedGame;
-        leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
+        this.leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
         initializeComponents();
         setupListeners();
         displayUsers(leaderboard.getSortedBy(true, GameStatistics::getELO).getData());
@@ -92,7 +92,7 @@ public class LeaderboardScene extends Scene {
     private void startTimer() {
         timer = new Timer();
         TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-        timer.schedule(task, 0, 5000);
+        timer.schedule(task, 0, 2000);
     }
 
     private void cancelTimer() {
@@ -289,6 +289,7 @@ public class LeaderboardScene extends Scene {
         JButton rankLabel = createSimpleButton("Rank");
         rankLabel.setFont(FONT);
         rankLabel.setForeground(TEXT_COLOR);
+        rankLabel.setHorizontalAlignment(SwingConstants.LEFT);
 
         JButton userLabel = createSimpleButton("Username");
         userLabel.setFont(FONT);
@@ -407,8 +408,7 @@ public class LeaderboardScene extends Scene {
         client.addServerEventListener(new ServerEventListener() {
             @Override
             public void matchFound(MatchFoundEvent e) {
-                timer.cancel();
-                timer.purge();
+                cancelTimer();
                 var scene = ListOfGames.getGame(getApp(), selectedGame);
                 scene.updateBoard(e.getGameState().board());
                 showScene(selectedGame);

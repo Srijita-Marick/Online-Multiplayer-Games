@@ -189,5 +189,7 @@ public class App extends JFrame {
         add(new ProfileHomepageScene(this), PROFILE_HOME);
         add(new ProfileSocialScene(this), PROFILE_SOCIAL);
         add(new ProfileSettingsScene(this), PROFILE_SETTINGS);
+        add(new GameOverScene(this, true), VICTORY);
+        add(new GameOverScene(this, false), GAME_OVER);
     }
 }

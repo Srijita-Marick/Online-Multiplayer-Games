@@ -83,4 +83,11 @@ public class Leaderboard implements Serializable {
         return playerStats;
     }
 
+    public String toString() {
+        StringBuilder out = new StringBuilder();
+        for (var stat : playerStats) {
+            out.append(stat.toString()).append("\n");
+        }
+        return out.toString();
+    }
 }

@@ -29,7 +29,6 @@ public class ChessModel extends GameModel {
     public ChessModel() {
         super(new ChessPiece[ROWS][COLUMNS]);
     }
-
     protected void initializePieces() {
         int count = 0;
         for (int col = 0; col < COLUMNS; col++) {
@@ -389,9 +388,7 @@ public class ChessModel extends GameModel {
                     }
                 }
             }
-            System.out.println("the loop never found something attacking king");
         }else {
-            System.out.println("no king, function: iskingunderattack");
             return false;
         }
         return false;

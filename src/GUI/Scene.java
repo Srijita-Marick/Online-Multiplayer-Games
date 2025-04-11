@@ -222,13 +222,15 @@ public abstract class Scene extends JPanel {
 //        getApp().
 //    }
 
+    private static int COUNT = 0;
+
     /**
      * Call this method to launch a leaderBoard.
      * @param game the game to launch
      */
     protected void launchLeaderboard(String game) {
-        getApp().add(new LeaderboardScene(app, game), "L"+game);
-        showScene("L"+game);
+        getApp().add(new LeaderboardScene(app, game), "L"+game+COUNT);
+        showScene("L"+game+COUNT);
     }
 
     /**
