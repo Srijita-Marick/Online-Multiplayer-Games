@@ -250,7 +250,7 @@ public class LeaderboardScene extends Scene {
         footerPanel.setBackground(PANEL_COLOR);
 
         // sort if friend
-        JButton sortButton = createPixelStyledButton("Sort by Friends", POSITIVE_BUTTON_COLOR);
+        JButton sortButton = createPixelStyledButton("Sort by Friends", SECONDARY_ACCENT);
         sortButton.setFont(FONT);
         sortButton.setHorizontalAlignment(SwingConstants.LEFT);
         sortButton.addActionListener(e -> {
@@ -266,7 +266,7 @@ public class LeaderboardScene extends Scene {
 
         footerPanel.add(sortButton);
 
-        JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
+        JButton joinQueueButton = createPixelStyledButton("Join Queue", SECONDARY_ACCENT);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
             if (isQueued) return;
@@ -276,7 +276,7 @@ public class LeaderboardScene extends Scene {
 
         footerPanel.add(joinQueueButton);
 
-        JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
+        JButton leaveQueueButton = createPixelStyledButton("Leave Queue", SECONDARY_ACCENT);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
             if (!isQueued) return;
