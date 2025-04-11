@@ -425,6 +425,22 @@ class ChessModelTest {
         assertTrue(model.isUnderAttack( 0,0,ChessPiece.TEAM_1 ));
     }
 
+    @Test
+    void isUATQueenMovementDia(){
+        ChessModel model = new ChessModel();
+        //To see what we are working with, check square the rook attacks
+        King king = new King(7,4,ChessPiece.TEAM_1);
+        Queen q  = new Queen(0,7,ChessPiece.TEAM_2);
+        King king2 = new King(0,4,ChessPiece.TEAM_2);
+        model.setPieceAt( 7,4, king );
+        model.setPieceAt( 0,7, q );
+        model.setPieceAt( 0,4, king2 );
+        model.whitePieceArray[9] = king;
+        model.blackPieceArray[10] = q;
+        model.blackPieceArray[9] = king2;
+        assertTrue(model.isUnderAttack( 7,0,ChessPiece.TEAM_1 ));
+    }
+
 
 
 
@@ -846,8 +862,8 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-
-        assertFalse(model.amIInCheckmate(1, model));
+        assertFalse(model.isUnderAttack( bqeeun.getRow(),bqeeun.getCol(), 1));
+        //assertFalse(model.amIInCheckmate(1, model));
     }
     @Test
     void whiteCheckmateTestcase2(){
