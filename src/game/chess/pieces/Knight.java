@@ -16,6 +16,10 @@ public class Knight extends ChessPiece {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        boolean checkmate = false;
+        if (targetPiece != GameModel.NO_PIECE || targetPiece != null || targetPiece instanceof King) {
+            checkmate = true;
+        }
         boolean validSpace = false;
         if (Math.abs(endCol - startCol) == 2){
             if (Math.abs(endRow - startRow) == 1){
@@ -31,7 +35,7 @@ public class Knight extends ChessPiece {
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
             }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
-                return super.capture(startRow, startCol, endRow, endCol, game);
+                return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
             }else{
                 return true;
             }

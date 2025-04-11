@@ -266,7 +266,7 @@ public class ProfileHomepageScene extends Scene {
         avatarsNames.add("TurtleAvatar");
         avatarsNames.add("StarfishAvatar");
         avatarsNames.add("WeirdFishAvatar");
-        avatarsNames.add("AaaaaCat");
+        avatarsNames.add("CatFish");
     }
 
     /**

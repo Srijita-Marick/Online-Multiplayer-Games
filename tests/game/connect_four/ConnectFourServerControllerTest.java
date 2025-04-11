@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,9 +28,35 @@ class ConnectFourServerControllerTest {
             controller.addPlayer( 2 );
             controller.addPlayer( 3 );}  );
     }
+    /**
+     * Tests what happens when the same player tries to join twice
+     */
+    @Test
+    void addPlayer2() {
+        // start by adding player with userID 1
+        controller = new ConnectFourServerController(new int[]{1});
 
+        // when we try to add another player with userID 1 (aka the same player) then we want an exception
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () ->controller.addPlayer(1) );
+
+        // double check that the error message is correct
+        String expectedMessage = "Player already joined.";
+        assertEquals(exception.getMessage(),expectedMessage);
+
+    }
+
+
+    /**
+     * Tests that a player is removed successfully
+     */
     @Test
     void removePlayer() {
+        // add player 5
+        controller = new ConnectFourServerController(new int[]{5});
+        // remove player 5
+        controller.removePlayer(5);
+        // now check to make sure that player 5 is gone
+        assertEquals(controller.getPlayerIDs(), new ArrayList<>());
     }
 
     @Test

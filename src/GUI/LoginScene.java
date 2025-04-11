@@ -1,196 +1,529 @@
 package GUI;
 
 import networking.Client;
-
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
+import java.awt.font.TextAttribute;
+import java.util.HashMap;
+import java.util.Map;
 
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 public class LoginScene extends Scene {
     public static final String BACKGROUND_IMG = "resources/images/backgrounds/LoginBG.png";
+    private static final Color DARK_BLUE = new Color(0, 51, 102);
+    private static final Font MONOSPACE_FONT = new Font("Monospaced", Font.PLAIN, 14);
+    private static final Font MONOSPACE_BOLD = new Font("Monospaced", Font.BOLD, 36);
+    private static final Font MONOSPACE_TITLE = new Font("Monospaced", Font.BOLD, 36);
 
-    private JPanel loginPanel;  //Jpanel for the background image layer
-    private JPanel divLoginPanel;       //JPanel for the login square on the login scene
-    private JPanel divUserInfoPanel;    //JPanel for the Username label and field and password label and field
-    private JLabel loginTitle;      // the title of the login scene
-    private JButton createAccountButton;        //Button to create an account
-    private JButton submitButton;       //Button to submit the login information
-    private JPasswordField passwordField;       //Password field for the password
-    private JTextField usernameField;       //Username field for the username
-    private JLabel labelToCreateAccount;        //the create account text
-    private int width = 1000;
-    private int height = 1000;
-    private JLabel usernameLabel;       // label for username
-    private JLabel passwordLabel;       //label for password
-    private ImageIcon backgroundImage;         //Background image for the login scene
+    private final JPanel loginPanel;
+    private final JPanel divLoginPanel;
+    private final JLabel loginTitle;
+    private final JTextField usernameField;
+    private final JPasswordField passwordField;
+    private final JButton submitButton;
+    private final JLabel createAccountLabel;
+    private final JButton createAccountButton;
+    private final ImageIcon backgroundImage;
+    private final JLabel forgotPassword;
+    private JFrame forgotPasswordPopup;
 
 
-    /**
-     * This is the constructor for the login scene. It creates the login page and displays all the components of the login page.
-     */
     public LoginScene(App app) {
         super(app);
-        backgroundImage = new ImageIcon(BACKGROUND_IMG);       //setting the background image
+        backgroundImage = new ImageIcon(BACKGROUND_IMG);
 
-        //Custom JPanel for Background Image
+        // Main panel with background image
         loginPanel = new JPanel(new GridBagLayout()) {
-            //Override the paintComponent method of the JPanel in order to draw the background image of our program
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                g.drawImage(backgroundImage.getImage(), 0, 0, getParent().getWidth(), getParent().getHeight(), this); //placing the image at the position (x,y) and setting the height and width of the image
+                g.drawImage(backgroundImage.getImage(), 0, 0, getWidth(), getHeight(), this);
             }
         };
-        loginPanel.setBackground(CustomColor.DARK_BLUE_2);
+        loginPanel.setBackground(new Color(0, 0, 0, 0));
 
-//        loginPanel.setBounds(0, 0, width, height); // Set full window size
-        divLoginPanel = new JPanel(new BorderLayout());
-        divLoginPanel.setLayout(new BoxLayout( divLoginPanel,BoxLayout.PAGE_AXIS));
+        // Rounded translucent panel
+        divLoginPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(new Color(255, 255, 255, 180)); // Less transparent than CreateAccountScene
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 40, 40);
+                g2.setColor(DARK_BLUE);
+                g2.setStroke(new BasicStroke(3));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 40, 40);
+                g2.dispose();
+            }
+        };
+        divLoginPanel.setLayout(new BoxLayout(divLoginPanel, BoxLayout.PAGE_AXIS));
+        divLoginPanel.setOpaque(false);
+        divLoginPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
-
-        divUserInfoPanel = new JPanel();
-
+        // Title
         loginTitle = new JLabel("LOGIN");
-        loginTitle.setFont(new Font("Arial", Font.BOLD, 50));
-        loginTitle.setForeground(CustomColor.WHITE_2);
+        loginTitle.setFont(MONOSPACE_TITLE);
+        loginTitle.setForeground(DARK_BLUE);
         loginTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        usernameLabel = new JLabel("Username");
-        usernameLabel.setFont(new Font("Serif", Font.PLAIN,25));
-        usernameLabel.setForeground(CustomColor.WHITE_2);
-        usernameLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
+        // Form fields
+        usernameField = createRetroTextField("Username");
+        passwordField = createRetroPasswordField("Password");
+
+        // Submit Button
+        submitButton = new JButton("Login") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(DARK_BLUE);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+                FontMetrics fm = g2.getFontMetrics();
+                int x = (getWidth() - fm.stringWidth(getText())) / 2;
+                int y = ((getHeight() - fm.getHeight()) / 2) + fm.getAscent();
+                g2.drawString(getText(), x, y);
+                g2.dispose();
+            }
+            @Override
+            public Dimension getPreferredSize() {
+                return new Dimension(200, 40);
+            }
+        };
+        submitButton.setContentAreaFilled(false);
+        submitButton.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        submitButton.setFocusPainted(false);
+        submitButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        submitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        forgotPassword = new JLabel("<html><a href=''>Forgot Password?</a></html>");
+        forgotPassword.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        forgotPassword.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        forgotPassword.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (forgotPasswordPopup != null) {
+                    forgotPasswordPopup.dispose();
+                }
+
+                forgotPasswordPopup = new JFrame();
+                forgotPasswordPopup.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+                forgotPasswordPopup.setBounds((int) (getWidth() * 0.25), (int) (getHeight() * 0.25), (int) (getWidth() * 0.35), (int) (getHeight() * 0.35));
+                forgotPasswordPopup.setTitle("Password Recovery");
+                forgotPasswordPopup.setResizable(false);
+                forgotPasswordPopup.setVisible(true);
+
+                JPanel forgotPasswordPanel = setForgotPasswordPopup(forgotPasswordPopup);
+                forgotPasswordPopup.add(forgotPasswordPanel);
+                forgotPasswordPopup.requestFocusInWindow();
+
+            }
+        });
 
 
-        usernameField = new JTextField();
-        usernameField.setPreferredSize(new Dimension(300, 30));
-        usernameField.setMaximumSize(new Dimension(300, 30));
-        usernameField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3)); // 3px black border
+        // Create Account link and button
+        createAccountLabel = new JLabel("Don't have an account?");
+        createAccountLabel.setFont(MONOSPACE_FONT);
+        createAccountLabel.setForeground(DARK_BLUE);
+        createAccountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        createAccountButton = new JButton("Create Account") {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(DARK_BLUE);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+                FontMetrics fm = g2.getFontMetrics();
+                int x = (getWidth() - fm.stringWidth(getText())) / 2;
+                int y = ((getHeight() - fm.getHeight()) / 2) + fm.getAscent();
+                g2.drawString(getText(), x, y);
+                g2.dispose();
+            }
+            @Override
+            public Dimension getPreferredSize() {
+                return new Dimension(200, 40);
+            }
+        };
+        createAccountButton.setContentAreaFilled(false);
+        createAccountButton.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        createAccountButton.setFocusPainted(false);
+        createAccountButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        createAccountButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        // Layout components
+        Box verticalBox = Box.createVerticalBox();
+        verticalBox.add(Box.createVerticalStrut(20));
+        verticalBox.add(loginTitle);
+        verticalBox.add(Box.createVerticalStrut(30));
+        verticalBox.add(usernameField);
+        verticalBox.add(Box.createVerticalStrut(15));
+        verticalBox.add(passwordField);
+        verticalBox.add(Box.createVerticalStrut(30));
+        verticalBox.add(submitButton);
+        verticalBox.add(Box.createVerticalStrut(15));
+        verticalBox.add(forgotPassword);
+        verticalBox.add(Box.createVerticalStrut(15));
+        verticalBox.add(createAccountLabel);
+        verticalBox.add(Box.createVerticalStrut(5));
+        verticalBox.add(createAccountButton);
 
-        passwordLabel = new JLabel("Password");
-        passwordLabel.setFont(new Font("Serif", Font.PLAIN,25));
-        passwordLabel.setForeground(CustomColor.WHITE_2);
-        passwordLabel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
+        divLoginPanel.add(verticalBox);
 
-        passwordField = new JPasswordField();
-        passwordField.setPreferredSize(new Dimension(300, 30));
-        passwordField.setMaximumSize(new Dimension(300, 30));
-        passwordField.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        // Position the panel below OMG heading (200px from top)
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weighty = 1;
+        gbc.insets = new Insets(200, 0, 0, 0); // 200px top margin
+        loginPanel.add(divLoginPanel, gbc);
 
-        labelToCreateAccount = new JLabel("If you don't have an account, click here to create one!");
-        labelToCreateAccount.setFont(new Font("Arial", Font.PLAIN, 15));
-        labelToCreateAccount.setForeground(CustomColor.WHITE_2);
+        this.add(loginPanel);
+        setupListeners();
+    }
 
+    private JTextField createRetroTextField(String placeholder) {
+        JTextField field = new JTextField(placeholder) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                if (!getText().isEmpty() && !getText().equals(placeholder)) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(255, 255, 255, 200));
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
+                    g2.setColor(Color.BLACK);
+                    g2.setFont(getFont());
+                    FontMetrics fm = g2.getFontMetrics();
+                    Insets insets = getInsets();
+                    int x = insets.left;
+                    int y = ((getHeight() - fm.getHeight()) / 2) + fm.getAscent();
+                    g2.drawString(getText(), x, y);
+                    g2.dispose();
+                } else {
+                    super.paintComponent(g);
+                }
+            }
+        };
+        field.setPreferredSize(new Dimension(300, 40));
+        field.setMaximumSize(new Dimension(300, 40));
+        field.setOpaque(false);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(DARK_BLUE, 2),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        field.setForeground(Color.BLACK);
+        field.setFont(MONOSPACE_FONT);
+        field.setAlignmentX(Component.CENTER_ALIGNMENT);
+        setupFieldPlaceholder(field, placeholder);
+        return field;
+    }
 
-        createAccountButton = new JButton("Create Account");
-        createAccountButton.setPreferredSize(new Dimension(100, 30));
-        createAccountButton.setMaximumSize(new Dimension(100, 30));
-        createAccountButton.setBackground(CustomColor.BLUE_1);
-        createAccountButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+    private JPasswordField createRetroPasswordField(String placeholder) {
+        JPasswordField field = new JPasswordField(placeholder) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                if (getPassword().length > 0 && !String.valueOf(getPassword()).equals(placeholder)) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                    g2.setColor(new Color(255, 255, 255, 200));
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
+                    g2.setColor(Color.BLACK);
+                    g2.setFont(getFont());
+                    FontMetrics fm = g2.getFontMetrics();
+                    Insets insets = getInsets();
+                    int x = insets.left;
+                    int y = ((getHeight() - fm.getHeight()) / 2) + fm.getAscent();
+                    if (getEchoChar() == 0) {
+                        g2.drawString(String.valueOf(getPassword()), x, y);
+                    } else {
+                        g2.drawString(new String(new char[getPassword().length]).replace("\0", "•"), x, y);
+                    }
+                    g2.dispose();
+                } else {
+                    super.paintComponent(g);
+                }
+            }
+        };
+        field.setPreferredSize(new Dimension(300, 40));
+        field.setMaximumSize(new Dimension(300, 40));
+        field.setOpaque(false);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(DARK_BLUE, 2),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        field.setForeground(Color.BLACK);
+        field.setFont(MONOSPACE_FONT);
+        field.setEchoChar((char)0);
+        field.setAlignmentX(Component.CENTER_ALIGNMENT);
+        setupPasswordFieldPlaceholder(field, placeholder);
+        return field;
+    }
 
-        submitButton = new JButton("Submit");
+    private JPanel setForgotPasswordPopup(JFrame forgotPasswordPopup){
+        //Setting up label that contains the text to be displayed at the top of the popup
+        JLabel Info = new JLabel("Enter your username to get reset code sent to your associated email");
+        Info.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        Info.setForeground(CustomColor.WHITE_2);
+        Info.setBorder(BorderFactory.createEmptyBorder(20,0,10,0));
+        Info. setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        //Setting up the text field for the username
+        JTextField usernameFieldPopup = createTextField("Username");
+        usernameFieldPopup.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        //Setting up the submit button the user clicks after entering the username
+        Box submitButtonBox = Box.createVerticalBox();
+        JButton submitButton = new JButton("Submit");
+        submitButton.setBorder(BorderFactory.createEmptyBorder(10,0,20,0));
+        submitButton.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
         submitButton.setPreferredSize(new Dimension(100, 30));
         submitButton.setMaximumSize(new Dimension(100, 30));
         submitButton.setBackground(CustomColor.BLUE_1);
         submitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        submitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        submitButtonBox.add(submitButton);
+        submitButtonBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
 
-        width = Math.min(loginPanel.getWidth(), width);
-        height = Math.min(loginPanel.getHeight(), width);
+        //Setting up the panel that would be added to the popup which would contain all the components
+        JPanel forgotPasswordPanel = new JPanel();
+        forgotPasswordPanel.setLayout(new BoxLayout(forgotPasswordPanel, BoxLayout.Y_AXIS));
+        forgotPasswordPanel.setBackground(CustomColor.BLUE_2);
 
-        int divWidth = width /2;
-        int divHeight = height/2 ;
+        forgotPasswordPanel.add(Info);
+        forgotPasswordPanel.add(usernameField);
+        forgotPasswordPanel.add(submitButtonBox);
 
-        int centreX = width /2;
-        int centreY = height /2;
+        Box codeFieldBox = Box.createVerticalBox();
+        JTextField codeField = createTextField("Code");
+        codeField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        codeFieldBox.add(codeField);
+        codeFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
+
+        Box codeSubmitButtonBox = Box.createVerticalBox();
+        JButton codeSubmitButton = new JButton("Submit Code");
+        codeSubmitButton.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        codeSubmitButton.setPreferredSize(new Dimension(100,30));
+        codeSubmitButton.setBackground(CustomColor.BLUE_1);
+        codeSubmitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        codeSubmitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        codeSubmitButtonBox.add(codeSubmitButton);
+        codeSubmitButtonBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
+
+        submitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(!checkIfTextFieldEmpty(usernameField, "Username", "Please enter your username", forgotPasswordPopup)) return;
+                //TODO: add code to send the reset code to the email associated with the username
+
+                forgotPasswordPanel.add(codeFieldBox);
+                forgotPasswordPanel.add(codeSubmitButtonBox);
+                forgotPasswordPanel.revalidate();
+                forgotPasswordPanel.repaint();
+
+                //TODO: add code to validate the email input by the user
+            }
+        });
+
+        Box newPasswordFieldBox = Box.createVerticalBox();
+        JPasswordField newPasswordField = createPasswordField("New Password");
+        newPasswordField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        newPasswordFieldBox.add(newPasswordField);
+        newPasswordFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
+
+        Box confirmNewPasswordFieldBox = Box.createVerticalBox();
+        JPasswordField confirmNewPasswordField = createPasswordField("Confirm New Password");
+        confirmNewPasswordField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        confirmNewPasswordFieldBox.add(confirmNewPasswordField);
+        confirmNewPasswordFieldBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
+
+        JButton newPasswordSubmitButton = new JButton("Submit");
+        Box newPasswordSubmitBox = Box.createVerticalBox();
+        newPasswordSubmitButton.setBorder(BorderFactory.createEmptyBorder(10,0,20,0));
+        newPasswordSubmitButton.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        newPasswordSubmitButton.setPreferredSize(new Dimension(100, 30));
+        newPasswordSubmitButton.setMaximumSize(new Dimension(100, 30));
+        newPasswordSubmitButton.setBackground(CustomColor.BLUE_1);
+        newPasswordSubmitButton.setBorder(BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1,3));
+        newPasswordSubmitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        newPasswordSubmitBox.add(newPasswordSubmitButton);
+        newPasswordSubmitBox.setBorder(BorderFactory.createEmptyBorder(10,0,0,0));
+
+        codeSubmitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(!checkIfTextFieldEmpty(codeField, "Code", "Please enter the code sent to your email", forgotPasswordPopup)) return;
+                forgotPasswordPanel.remove(Info);
+                forgotPasswordPanel.remove(usernameFieldPopup);
+                forgotPasswordPanel.remove(submitButtonBox);
+                forgotPasswordPanel.remove(codeFieldBox);
+                forgotPasswordPanel.remove(codeSubmitButtonBox);
+
+                forgotPasswordPanel.add(newPasswordFieldBox);
+                forgotPasswordPanel.add(confirmNewPasswordFieldBox);
+                forgotPasswordPanel.add(newPasswordSubmitBox);
+                forgotPasswordPanel.revalidate();
+                forgotPasswordPanel.repaint();
+                //TODO: add code to store the new password and then user is sent back to login page to re-login
+            }
+        });
+
+        newPasswordSubmitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(!checkIfPasswordFieldEmpty(newPasswordField, forgotPasswordPopup)) return;
+                if(!checkIfPasswordFieldEmpty(confirmNewPasswordField, forgotPasswordPopup)) return;
+                forgotPasswordPopup.dispose();
+            }
+        });
 
 
-        divLoginPanel.setBounds(centreX - divWidth/2, centreY - divHeight/2, divWidth, divHeight); // Fixed position and size
-        divLoginPanel.setBackground(CustomColor.BLUE_2);
-        divLoginPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK,3));
+        return forgotPasswordPanel;
+    }
 
-        divUserInfoPanel.setBackground(CustomColor.BLUE_2);
+    private boolean checkIfTextFieldEmpty(JTextField field, String placeholder, String message, Component parent){
+        String text = field.getText();
+        if (text.isEmpty() || text.equals(placeholder)) {
+            JOptionPane.showMessageDialog(parent, message, "Missing Input", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+    private boolean checkIfPasswordFieldEmpty(JPasswordField field, Component parent){
+        char[] password = field.getPassword();
+        if(password.length ==0 || String.valueOf(password).equals("Password") || String.valueOf(password).equals("Confirm New Password")) {
+            JOptionPane.showMessageDialog(parent, "Please enter your password", "Missing Input", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+    /**
+     * This method creates a text field with Username text displayed inside the field
+     * @param placeholder
+     * @return
+     */
+    private JTextField createTextField(String placeholder) {
+        JTextField field = new JTextField(placeholder);
+        field.setForeground(Color.GRAY);
+        field.setPreferredSize(new Dimension(300, 30));
+        field.setMaximumSize(new Dimension(300, 30));
+        field.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3),
+                BorderFactory.createEmptyBorder(0, 0, 0, 0)
+        ));
 
-        divLoginPanel.add(loginTitle);
-        divLoginPanel.add(Box.createRigidArea(new Dimension(0, 10))); // 20px vertical space
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                }
+            }
 
-        Box verticalLoginTitleBox = Box.createVerticalBox();
-        verticalLoginTitleBox.add(loginTitle);
-        verticalLoginTitleBox.add(Box.createVerticalStrut(10));
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getText().isEmpty()) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                }
+            }
+        });
+
+        return field;
+    }
+
+    /**
+     * This method creates a password field with Password text displayed inside the field
+     * @param placeholder  text to be displayed in field
+     * @return  the password field to be displayed
+     */
+    private JPasswordField createPasswordField(String placeholder) {
+        JPasswordField field = new JPasswordField(placeholder);
+        field.setPreferredSize(new Dimension(300,30));
+        field.setMaximumSize(new Dimension(300,30));
+        field.setFont(MONOSPACE_FONT.deriveFont(Font.BOLD));
+        field.setForeground(Color.GRAY);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(CustomColor.DARK_BLUE_1, 3),
+                BorderFactory.createEmptyBorder(0, 0, 0, 0)
+        ));
+        field.setEchoChar((char)0);
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (String.valueOf(field.getPassword()).equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                    field.setEchoChar('•'); // Show bullets when typing
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getPassword().length == 0) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                    field.setEchoChar((char)0);
+                }
+            }
+        });
+
+        return field;
+    }
 
 
-        Box verticalUsernameBox = Box.createVerticalBox();
-        verticalUsernameBox.add(usernameLabel);
-        verticalUsernameBox.add(usernameField);
-        verticalUsernameBox.add(Box.createVerticalStrut(10));
-        verticalUsernameBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+    private void setupFieldPlaceholder(JTextField field, String placeholder) {
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                }
+            }
 
-        Box verticalPasswordBox = Box.createVerticalBox();
-        verticalPasswordBox.add(passwordLabel);
-        verticalPasswordBox.add(passwordField);
-        verticalPasswordBox.add(Box.createVerticalStrut(10));
-        verticalPasswordBox.setBorder(BorderFactory.createEmptyBorder(0,75,0,0));
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getText().isEmpty()) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                }
+            }
+        });
+    }
 
-        Box submitBox = Box.createVerticalBox();
-        submitBox.add(submitButton);
-        submitBox.add(Box.createVerticalStrut(10));
-        submitBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
+    private void setupPasswordFieldPlaceholder(JPasswordField field, String placeholder) {
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (String.valueOf(field.getPassword()).equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                    field.setEchoChar('•');
+                }
+            }
 
-        Box createAccountBox = Box.createVerticalBox();
-        createAccountBox.add(createAccountButton);
-        createAccountBox.add(Box.createVerticalStrut(10));
-        createAccountBox.setBorder(BorderFactory.createEmptyBorder(0,95,0,0));
-
-        Box verticalBox = Box.createVerticalBox();
-        verticalBox.setBorder(BorderFactory.createEmptyBorder(0,50,0,0));
-
-
-        verticalBox.add(verticalUsernameBox);
-        verticalBox.add(verticalPasswordBox);
-        verticalBox.add(submitBox);
-        verticalBox.add(Box.createVerticalStrut(10));
-        verticalBox.add(labelToCreateAccount);
-        verticalBox.add(createAccountBox);
-
-        divUserInfoPanel.add(verticalBox);
-
-//        divUserInfoPanel.add(usernameLabel);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(usernameField);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(passwordLabel);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(passwordField);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(submitButton);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 20))); // 20px vertical space
-//        divUserInfoPanel.add(labelToCreateAccount);
-//        divUserInfoPanel.add(Box.createRigidArea(new Dimension(0, 5))); // 5px vertical space
-//        divUserInfoPanel.add(createAccountButton);
-
-
-        divLoginPanel.add(verticalLoginTitleBox, BorderLayout.CENTER);
-        divLoginPanel.add(divUserInfoPanel);
-        loginPanel.add(divLoginPanel);
-//        window.setSize(width, height);  // Set a fixed size
-//        window.setResizable(false); // Optional: Prevent resizing
-        this.add(loginPanel);
-//        window.setVisible(true);
-        loginPanel.revalidate();
-        loginPanel.repaint();
-        setupListeners();
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getPassword().length == 0) {
+                    field.setForeground(Color.GRAY);
+                    field.setText(placeholder);
+                    field.setEchoChar((char)0);
+                }
+            }
+        });
     }
 
     @Override
     protected void initializeComponents() {
-        /*
-        TODO: optional?
-        to make code neater
-         */
+        // Already initialized in constructor
     }
 
     @Override
@@ -198,7 +531,7 @@ public class LoginScene extends Scene {
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER && passwordField.isFocusOwner()) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     login();
                 }
             }
@@ -207,26 +540,15 @@ public class LoginScene extends Scene {
         usernameField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER && usernameField.isFocusOwner()) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     login();
                 }
             }
         });
 
-        createAccountButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                showScene(App.CREATE_ACCOUNT);
-            }
-        });
+        createAccountButton.addActionListener(e -> showScene(App.CREATE_ACCOUNT));
 
-        submitButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                login();
-            }
-        });
+        submitButton.addActionListener(e -> login());
     }
 
     private void login() {
@@ -244,16 +566,16 @@ public class LoginScene extends Scene {
 
     @Override
     protected void assignImages() {
-
+        // Not needed for this implementation
     }
 
     @Override
     protected void resizeComponents() {
-
+        // Not needed for this implementation
     }
 
     @Override
     protected void updateScene() {
-
+        // Not needed for this implementation
     }
 }

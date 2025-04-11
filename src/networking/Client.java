@@ -12,8 +12,7 @@ import java.util.*;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import static networking.PlatformServerManager.SERVER_IP;
-import static networking.PlatformServerManager.SERVER_PORT;
+import static networking.PlatformServerManager.*;
 
 public class Client {
     private Socket socket;
@@ -43,11 +42,13 @@ public class Client {
     }
 
     /**
-     * Construct a client network communicator with default network configurations.
+     * Construct a client network communicator with custom network configurations.
+     * @param serverIP the IP the server is hosted on
+     * @param serverPort the port the server is hosted on
      */
-    public Client() {
+    public Client(String serverIP, int serverPort) {
         try {
-            this.socket = new Socket(SERVER_IP, SERVER_PORT);
+            this.socket = new Socket(SERVER_IP_LOCAL, SERVER_PORT_DEFAULT);
             this.streamWriter = new ObjectOutputStream(socket.getOutputStream());
             this.streamReader = new ObjectInputStream(socket.getInputStream());
             listenForMessages();
@@ -55,6 +56,21 @@ public class Client {
             closeEverything(socket, streamReader, streamWriter);
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * Construct a client network communicator using the default port and custom IP.
+     * @param serverIP the IP the server is hosted on
+     */
+    public Client(String serverIP) {
+        this(serverIP, SERVER_PORT_DEFAULT);
+    }
+
+    /**
+     * Construct a client network communicator with default network configurations.
+     */
+    public Client() {
+        this(SERVER_IP_LOCAL, SERVER_PORT_DEFAULT);
     }
 
     /**
@@ -231,8 +247,8 @@ public class Client {
         return ((BooleanResponse) getResponse()).bool();
     }
 
-    public boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
-        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword));
+    public boolean verifyPasswordChange(String code, String username,String newPassword, String retypePassword) {
+        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword, retypePassword));
         return ((BooleanResponse) getResponse()).bool();
     }
 
@@ -443,8 +459,8 @@ public class Client {
      * @param retypeNewPassword Confirmed New Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean CompleteUpdatePassword(String code, String currentPassword, String newPassword, String retypeNewPassword){
-        sendMessage(new VerifyPasswordChange(code, newPassword, retypeNewPassword));
+    public boolean CompleteUpdatePassword(String code, String username,String currentPassword, String newPassword, String retypeNewPassword){
+        sendMessage(new VerifyPasswordChange(code, username,newPassword, retypeNewPassword));
         return ((BooleanResponse) getResponse()).bool();
     }
 
