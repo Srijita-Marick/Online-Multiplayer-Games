@@ -237,7 +237,7 @@ public abstract class GameScene extends Scene {
                         showScene(App.VICTORY);
                     }
                     else {
-                    showScene(App.GAME_OVER);
+                        showScene(App.GAME_OVER);
                     }
                 }
                 else if (status == GameStatus.DRAW) {

@@ -209,7 +209,7 @@ public class Client {
                 }
                 break;
             case GameStateResponse m:
-                event = new GameStateEvent(this, m.gameState(), m.winner());
+                event = new GameStateEvent(this, m.gameState());
                 for (var listener : gameEventListeners) {
                     listener.gameStateChanged((GameStateEvent) event);
                 }
@@ -616,12 +616,9 @@ public class Client {
 
     /**
      * Forfeit the current match the user is in.
-     *
-     * @return boolean value whether the request is successful or not
      */
-    public boolean forfeitMatch(){
+    public void forfeitMatch(){
         sendMessage(new ForfeitMatch());
-        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
