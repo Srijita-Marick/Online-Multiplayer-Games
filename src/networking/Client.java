@@ -199,11 +199,11 @@ public class Client {
                 }
                 break;
             case ExceptionResponse m:
-                System.out.println("Here we got an exception");
-                event = new ServerExceptionEvent(this, m.errorMessage());
+                /*event = new ServerExceptionEvent(this, m.errorMessage());
                 for (var listener : gameEventListeners) {
                     listener.exceptionOccurred((ServerExceptionEvent) event);
-                }
+                }*/
+                responseQueue.add(message);
                 break;
             default:
                 responseQueue.add(message);
@@ -411,7 +411,13 @@ public class Client {
      */
     public boolean updateBio(String newBio) {
         sendMessage(new UpdateBio(newBio));
-        return ((BooleanResponse) getResponse()).bool();
+        Response response = getResponse();
+        try{
+            return ((BooleanResponse) response).bool();
+        }
+        catch(Exception e){
+            throw new RuntimeException(((ExceptionResponse)response).errorMessage());
+        }
     }
 
     /**

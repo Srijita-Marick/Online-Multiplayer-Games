@@ -176,7 +176,12 @@ public class ProfileHomepageScene extends Scene {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && bioTextArea.isFocusOwner()) {
-                    updateBio();
+                    try{
+                        updateBio();
+                    }
+                    catch (RuntimeException exception){
+                        JOptionPane.showMessageDialog(null, exception.getMessage(), "Error Occurred", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });
@@ -254,6 +259,7 @@ public class ProfileHomepageScene extends Scene {
      * Calls client method to update bio.
      */
     private void updateBio() {
-        client.updateBio(bioTextArea.getText());
+        String newBio = bioTextArea.getText();
+        client.updateBio(newBio);
     }
 }
