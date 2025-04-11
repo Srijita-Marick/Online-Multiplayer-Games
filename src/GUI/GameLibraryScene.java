@@ -156,6 +156,7 @@ public class GameLibraryScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         gameSearchArea.addFocusListener(new FocusAdapter() {

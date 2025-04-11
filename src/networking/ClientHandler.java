@@ -271,6 +271,7 @@ public class ClientHandler implements Runnable {
                         int challenged = getPlayerIDFromUsername(challengedUsername);
                         if (challenged != -1 && m.game() != null) {
                             manager.registerChallenge(m.game(), clientID, challenged);
+                            sendMessage(true);
                         } else {
                             sendMessage(new ExceptionResponse("Invalid register challenge request. Missing required fields."));
                         }
@@ -378,7 +379,7 @@ public class ClientHandler implements Runnable {
      */
     public void setMatch(Match match) {
         this.match = match;
-        sendMessage(new MatchFoundResponse(match.getGameState()));
+        sendMessage(new MatchFoundResponse(match.getGameState(), match.getGame()));
     }
 
     public void leaveMatch() {

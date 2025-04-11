@@ -285,6 +285,12 @@ public class MatchMaker {
      * @return A GameServerController that hosts the match for the two players.
      */
     public GameServerController acceptChallenge(MatchChallenge challenge) {
+
+        for (MatchChallenge i : challenges) {
+            System.out.println("Challenger: " + i.getChallenger() + " Challenged: " + i.getChallenged());
+        }
+        System.out.println("AAAAAAAA Challenger: " + challenge.getChallenger() + " Challenged: " + challenge.getChallenged());
+
         if (!challenges.contains(challenge))
             throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), "");
         //TODO: Generate match IDs properly instead of just giving this an empty string

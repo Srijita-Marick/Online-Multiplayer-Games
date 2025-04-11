@@ -2,6 +2,7 @@ package networking;
 
 import game.GameServerController;
 import game.GameStatus;
+import match_making.Game;
 import networking.requestMessages.ForfeitMatch;
 import networking.requestMessages.GameAction;
 import networking.requestMessages.GameState;
@@ -15,6 +16,7 @@ public class Match {
     private GameServerController gameController;
     private ArrayList<ClientHandler> clients;
     private RecordEloCallback recordEloCallback;
+    private Game game;
 
     /**
      * Match constructor
@@ -22,7 +24,7 @@ public class Match {
      * @param gameController game server controller
      * @param clients arraylist of clients
      */
-     Match(GameServerController gameController, ArrayList<ClientHandler> clients, RecordEloCallback recordEloCallback) {
+     Match(GameServerController gameController, ArrayList<ClientHandler> clients, RecordEloCallback recordEloCallback, Game game) {
         System.out.print("New match with ");
         for (var c : clients) {
             System.out.printf(c.clientID + ", ");
@@ -30,6 +32,7 @@ public class Match {
         System.out.println("");
         this.gameController = gameController;
         this.clients = clients;
+        this.game = game;
         for (var client : clients) {
             client.setMatch(this);
         }
@@ -91,5 +94,9 @@ public class Match {
 
     protected GameState getGameState() {
         return gameController.getGameState();
+    }
+
+    protected Game getGame() {
+        return game;
     }
 }

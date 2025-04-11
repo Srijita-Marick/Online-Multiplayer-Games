@@ -195,7 +195,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
             var client = loggedInClients.get(ID);
             clients.add(client);
         }
-        new Match(controller, clients, this::recordElo);
+        new Match(controller, clients, this::recordElo, game);
         return true;
     }
 
@@ -252,7 +252,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
         if (joiningHandler != null) {
             players.add(joiningHandler);
         }
-        new Match(controller, players, this::recordElo);
+        new Match(controller, players, this::recordElo, game);
     }
 
     /**
@@ -307,7 +307,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
         ArrayList<ClientHandler> players = new ArrayList<>();
         players.add(challengerHandler);
         players.add(challengedHandler);
-        new Match(controller, players, this::recordElo);
+        new Match(controller, players, this::recordElo, challenge.getGame());
         return true;
     }
 

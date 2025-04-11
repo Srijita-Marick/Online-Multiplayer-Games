@@ -173,6 +173,7 @@ public class ProfileHomepageScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         bioTextArea.addKeyListener(new KeyAdapter() {

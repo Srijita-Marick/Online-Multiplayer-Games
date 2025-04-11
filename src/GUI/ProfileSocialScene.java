@@ -385,6 +385,7 @@ public class ProfileSocialScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         libraryButton.addActionListener(new ActionListener() {
