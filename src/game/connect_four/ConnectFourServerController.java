@@ -160,8 +160,6 @@ public class ConnectFourServerController extends GameServerController {
         if (input.action() instanceof PlacePiece) {
             if(input.playerID() == players.current().getPlayerID()){
                 placePiece(((PlacePiece) input.action()).col() );
-            }else{
-                System.out.println("Not player turn game.");
             }
         } else if (input.action() instanceof ForfeitMatch) {
             if(input.playerID() == players.current().getPlayerID()){
