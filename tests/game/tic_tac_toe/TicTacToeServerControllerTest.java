@@ -8,10 +8,7 @@ import game.connect_four.pieces.BlueCircle;
 import game.connect_four.pieces.RedCircle;
 import game.tic_tac_toe.pieces.O;
 import game.tic_tac_toe.pieces.X;
-import networking.requestMessages.ForfeitMatch;
-import networking.requestMessages.GameAction;
-import networking.requestMessages.GameState;
-import networking.requestMessages.PlacePiece;
+import networking.requestMessages.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -185,6 +182,42 @@ class TicTacToeServerControllerTest {
 
         assertEquals( GameStatus.WIN, g.status() );
         assertEquals( 2, g.players().current().getPlayerID() );
+    }
+
+    /**
+     * Tests the case where a player makes an invalid move
+     */
+    @Test
+    void handleInputMove6() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        OfferDraw offerDraw = new OfferDraw();
+        // try to take an extra move
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> controller.handleInput(new GameAction(offerDraw,1)));
+
+        // double check that the error message is correct
+        String expectedMessage = "Invalid action";
+        assertTrue(exception.getMessage().contains(expectedMessage));
+    }
+    /**
+     * Tests the case where someone places a winning piece
+     */
+    @Test
+    void handleInputMove7() {
+        controller = new TicTacToeServerController(new int[]{1,2});
+
+        // order that the cells are filled
+        int[] rows = new int[]{0,1,0,1};
+        int[] cols = new int[]{0,0,1,1};
+
+        // make all the moves
+        for (int i=0;i<rows.length;i++){
+            controller.handleInput(makeGameAction(rows[i],cols[i],(i%2+1)));
+        }
+
+        // check that it ends with a win when you place three in a row
+        GameState gameState = controller.handleInput(makeGameAction(0,2,1));
+        assertEquals(GameStatus.WIN, gameState.status());
     }
 
     /**
