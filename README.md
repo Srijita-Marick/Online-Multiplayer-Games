@@ -22,14 +22,24 @@ The platform features an ocean-themed design and currently supports Chess, Conne
     3. To add the library use the "+" button
     4. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
 - Step 2: Installation
-  - Download the code
-- Step 3: Run Main.java
-- Step 4: SignUp
-- Step 5: Navigation
-  - Games
-  - Profile Page
-  - Community Tab
-  - Settings
+  - Download the repository from: https://csgit.ucalgary.ca/srijita.marick/seng300-w25-project
+- Step 3: Run the Server
+  - As the client, run the file: `src/networking/PlatformServerManager.java`
+- Step 4: Run `src/Main.java`
+- Step 5: SignUp
+  - Follow the steps from the Login page in order to create your own account.
+  - The program will send a verification email to the preferred email that was entered.
+  - Once you have followed the necessary steps, congratulations! You are now registered on our platform.
+- Step 6: Login
+  - Now that you have an account on the platform, you can return to the login page and enter your account.
+- Step 7: Navigation
+  - Games:
+  - Profile:
+  - Community:
+  - Settings:
+    - Change Name
+    - Change Email
+    - Change Password
 
 # Project Structure
     seng300-project             # GitLab repository (for project)
