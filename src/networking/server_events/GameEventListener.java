@@ -1,5 +1,7 @@
 package networking.server_events;
 
+import networking.requestMessages.PromotePawn;
+
 import java.util.EventListener;
 
 public interface GameEventListener extends EventListener {

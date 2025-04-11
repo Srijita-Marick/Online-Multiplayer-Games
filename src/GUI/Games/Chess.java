@@ -3,9 +3,13 @@ package GUI.Games;
 import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
+import GUI.ListOfGames;
+import game.GameStatus;
 import game.Piece;
 import game.chess.ChessPiece;
 import networking.Client;
+import networking.requestMessages.PromotePawn;
+import networking.server_events.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -99,19 +103,18 @@ public class Chess extends GameScene {
             newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 7, 12), null);
         }
 
-        // TODO finish
         switch (newPiece) {
             case 0:
-                System.out.println("Rook");
+                client.promotePawn(PromotePawn.Promotion.Rook);
                 break;
             case 1:
-                System.out.println("Horse");
+                client.promotePawn(PromotePawn.Promotion.Knight);
                 break;
             case 2:
-                System.out.println("Bishop");
+                client.promotePawn(PromotePawn.Promotion.Bishop);
                 break;
             case 3:
-                System.out.println("Queen");
+                client.promotePawn(PromotePawn.Promotion.Queen);
                 break;
         }
     }
@@ -202,6 +205,16 @@ public class Chess extends GameScene {
             client.movePiece(startI, startJ, endI, endJ);
         } else {
             client.movePiece(flipCoordinate(startI), flipCoordinate(startJ), flipCoordinate(endI), flipCoordinate(endJ));
+        }
+
+        pawnCheck(endI, endJ);
+    }
+
+    private void pawnCheck(int i, int j) {
+        if (i == 0 || i == BOARD_LENGTH - 1) {
+            if (grid[i][j].getSprite() == SPRITES[0] || grid[i][j].getSprite() == SPRITES[6]) {
+                promotePawnScreen();
+            }
         }
     }
 

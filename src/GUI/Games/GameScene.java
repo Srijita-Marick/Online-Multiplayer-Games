@@ -2,11 +2,9 @@ package GUI.Games;
 
 import GUI.App;
 import GUI.CustomColor;
-import GUI.GameOverScene;
 import GUI.Scene;
 import game.GameStatus;
 import game.Piece;
-import networking.Client;
 import networking.server_events.ChatMessageEvent;
 import networking.server_events.GameStateEvent;
 import networking.server_events.GameEventListener;
@@ -134,7 +132,7 @@ public abstract class GameScene extends Scene {
         gameArea.add(game, BorderLayout.CENTER);
         gameArea.add(botOfGame, BorderLayout.PAGE_END);
 
-        addMessage("<Type !help to see commands>\n", Color.RED);
+        addMessage("<Type !surrender to concede>\n", Color.RED);
 
         setupListeners();
         defaultLookAndFeel();
@@ -229,8 +227,8 @@ public abstract class GameScene extends Scene {
 
             @Override
             public void gameStateChanged(GameStateEvent e) {
-                updateBoard(e.getGameState().board());
                 var status = e.getGameState().status();
+                updateBoard(e.getGameState().board());
                 if (status == GameStatus.WIN) {
                     var winner = e.getGameState().players().current().getPlayerID();
                     if (winner == client.getMyID()) {
@@ -314,15 +312,9 @@ public abstract class GameScene extends Scene {
      */
     private void sendMessage() {
         if (!messageInput.getText().isEmpty()) {
-            if (messageInput.getText().equals("!help")) {
-                addMessage("<Type !draw to ask for a draw>\n<Type !surrender to concede>\n", Color.RED);
-            } else if (messageInput.getText().equals("!draw")) {
-                // TODO add draw command
-                addMessage("<Draw Request Sent>", Color.RED);
-                // getApp().getClient().
-            } else if (messageInput.getText().equals("!surrender")) {
+            if (messageInput.getText().equals("!surrender")) {
                 addMessage("<Match Surrendered>", Color.RED);
-                getApp().getClient().forfeitMatch();
+                client.forfeitMatch();
             } else {
                 client.chatMessage(messageInput.getText());
             }
