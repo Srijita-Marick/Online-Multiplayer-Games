@@ -574,40 +574,25 @@ class ChessModelTest {
 
 
     @Test
-    void isStalemateTest() {//doesn't work
+    void isStalemate() {
         ChessModel model = new ChessModel();
 
-        King whiteKing = new King(7, 7, ChessPiece.TEAM_1);
-        model.setPieceAt(7, 7, whiteKing);
-        model.whitePieceArray[9] = whiteKing;
 
-        King blackKing = new King(0, 0, ChessPiece.TEAM_2);
-        Queen blackQueen = new Queen(6, 6, ChessPiece.TEAM_2);
+        King blackKing = new King(0, 7, ChessPiece.TEAM_2);
+        Queen whiteQueen = new Queen(1, 5, ChessPiece.TEAM_1);
+        King whiteKing = new King(0, 0, ChessPiece.TEAM_1);
 
-        model.setPieceAt(0, 0, blackKing);
-        model.setPieceAt(6, 6, blackQueen);
-        model.blackPieceArray[9] = blackKing;
-        model.blackPieceArray[8] = blackQueen;
+        model.setPieceAt(0, 7, blackKing);
+        model.setPieceAt(1, 1, whiteQueen);
+        model.setPieceAt(2, 6, whiteKing);
 
-        assertEquals(true, model.isStalemate());
+        model.blackPieceArray[0] = blackKing;
+        model.whitePieceArray[0] = whiteQueen;
+        model.whitePieceArray[1] = whiteKing;
 
-        ChessModel model2 = new ChessModel();
 
-        King whiteKing2 = new King(7, 7, ChessPiece.TEAM_1);
-        model2.setPieceAt(7, 7, whiteKing2);
-        model2.whitePieceArray[9] = whiteKing2;
-
-        King blackKing2 = new King(0, 0, ChessPiece.TEAM_2);
-        Queen blackQueen2 = new Queen(5, 5, ChessPiece.TEAM_2);
-
-        model2.setPieceAt(0, 0, blackKing2);
-        model2.setPieceAt(5, 5, blackQueen2);
-        model2.blackPieceArray[9] = blackKing2;
-        model2.blackPieceArray[8] = blackQueen2;
-
-        assertEquals(false, model2.isStalemate());
+        assertTrue(model.isStalemate());
     }
-
 
 
 

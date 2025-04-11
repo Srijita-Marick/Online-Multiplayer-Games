@@ -609,7 +609,6 @@ public class ChessModel extends GameModel {
                     }
                 }
                 System.out.printf( "done big for loop" );
-                for()
                 System.out.println(Arrays.toString(piecesAttackingKing.toArray()));
 
                 if (piecesAttackingKing.size() > 1){//funny size
@@ -851,59 +850,52 @@ public class ChessModel extends GameModel {
     }
 
     private boolean isTeamInStalemate(ChessPiece[] teamPieces, long teamOwnerID) {
-        int whiteOtherPieceCount = 0;
-        int blackOtherPieceCount = 0;
-        for (ChessPiece piece : whitePieceArray) {
-            if (!(piece == NO_PIECE)) {
-                if (!(piece instanceof King)){
-                    whiteOtherPieceCount++;
-                }
-            }
-        }
-        for (ChessPiece piece : blackPieceArray) {
-            if (!(piece == NO_PIECE)) {
-                if (!(piece instanceof King)){
-                    blackOtherPieceCount++;
-                }
-            }
-        }
-        if (whiteOtherPieceCount == 0 && blackOtherPieceCount == 0){
-            return true;
-        }
-        ChessPiece king = (ChessPiece) NO_PIECE;//talk about this
+        ChessPiece king = (ChessPiece) NO_PIECE;
+
         for (ChessPiece piece : teamPieces) {
             if (piece instanceof King) {
                 king = piece;
                 break;
             }
         }
-        if (king == NO_PIECE) {
-            return false;
-        }
-        int kingRow = king.getCol();
-        int kingCol = king.getRow();
-        if (isUnderAttack(kingRow, kingCol, teamOwnerID)) {
-            return false;
-        }
+
+        if (king == NO_PIECE) return false;
+
+        if (isKingUnderAttack(teamOwnerID, this)) return false;
+
         for (ChessPiece piece : teamPieces) {
-            if (piece == NO_PIECE) {
-                continue;
-            }
-            int row = piece.getRow();
-            int col = piece.getCol();
-            for (int r = 0; r < ROWS; r++) {
-                for (int c = 0; c < COLUMNS; c++) {
-                    if (piece instanceof King && ! isUnderAttack(kingRow, kingCol, teamOwnerID)) {
-                        continue;
-                    }
-                    if (piece.isValid(row, col, r, c, this)) {
+            if (piece == NO_PIECE) continue;
+
+            int fromRow = piece.getRow();
+            int fromCol = piece.getCol();
+
+            for (int toRow = 0; toRow < ROWS; toRow++) {
+                for (int toCol = 0; toCol < COLUMNS; toCol++) {
+                    if (!piece.isValid(fromRow, fromCol, toRow, toCol, this)) continue;
+
+                    ChessPiece captured = (ChessPiece) getPieceAt(toRow, toCol);
+
+
+                    movePiece(toRow, toCol, piece);
+                    setPieceAt(fromRow, fromCol, NO_PIECE);
+
+                    boolean kingSafe = !isKingUnderAttack(teamOwnerID, this);
+
+
+                    setPieceAt(fromRow, fromCol, piece);
+                    setPieceAt(toRow, toCol, captured);
+
+                    if (kingSafe) {
                         return false;
                     }
                 }
             }
         }
-        return true; //no valid move found, then stalemate
+
+        return true;
     }
+
+
 
     /**
      * Checks if a location is under attack.
