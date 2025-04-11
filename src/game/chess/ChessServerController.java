@@ -5,6 +5,7 @@ import game.GameStatus;
 import game.Piece;
 import game.PlayerController;
 import game.chess.pieces.*;
+import match_making.Game;
 import networking.requestMessages.*;
 
 import java.util.Arrays;
@@ -25,7 +26,7 @@ public class ChessServerController extends GameServerController {
     public ChessServerController(int[] arrayOfPlayers){
         super(new ChessModel(), MAX_PLAYERS);
 
-//        gameType = Game.Chess;
+        gameType = Game.Chess;
 
         for (int arrayOfPlayer : arrayOfPlayers) {
             addPlayer( arrayOfPlayer );
