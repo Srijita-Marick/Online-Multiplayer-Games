@@ -54,8 +54,9 @@ public class Match {
             for (var client : clients) {
                 client.sendMessage(new GameStateResponse(update, client.getUsername()));
             }
-            var matchInfo = gameController.getMatchInfo();
+
             if (update.status() == GameStatus.WIN || update.status() == GameStatus.DRAW) {
+                var matchInfo = gameController.getMatchInfo();
                 // If the match is over, record stats and clean up
                 recordEloCallback.matchOver(update, matchInfo);
                 for (var client : clients) {

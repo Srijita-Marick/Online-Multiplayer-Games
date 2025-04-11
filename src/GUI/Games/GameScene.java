@@ -114,7 +114,7 @@ public abstract class GameScene extends Scene {
 
         sendMessageButton.setText("Send");
         sendMessageButton.setFocusable(false);
-        sendMessageButton.addActionListener(e -> sendMessage());
+                    sendMessageButton.addActionListener(e -> sendMessage());
 
         chatMessages.setFocusable(false);
 
@@ -238,8 +238,8 @@ public abstract class GameScene extends Scene {
                         showScene(App.VICTORY);
                     }
                     else {
-                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
-                    showScene(App.GAME_OVER);
+                        getApp().add(new GameOverScene(app, false), App.GAME_OVER);
+                        showScene(App.GAME_OVER);
                     }
                 }
                 else if (status == GameStatus.DRAW) {

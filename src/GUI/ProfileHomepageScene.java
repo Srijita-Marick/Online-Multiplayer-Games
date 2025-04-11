@@ -151,17 +151,12 @@ public class ProfileHomepageScene extends Scene {
 
         Leaderboard leaderboard;
 
-        leaderboard = client.requestLeaderboard(Game.valueOf("Chess"));
-        gbc.gridy = 0;
-        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Chess:"), gbc);
-
-        leaderboard = client.requestLeaderboard(Game.valueOf("TicTacToe"));
-        gbc.gridy = 1;
-        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Tic Tac Toe:"), gbc);
-
-        leaderboard = client.requestLeaderboard(Game.valueOf("ConnectFour"));
-        gbc.gridy = 2;
-        statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), "Connect Four:"), gbc);
+        for (int i = 0; i < Game.values().length; i++) {
+            Game game = Game.values()[i];
+            leaderboard = client.requestLeaderboard(game);
+            gbc.gridy = i;
+            statsEntriesPanel.add(getDisplayInfo(leaderboard.getData(), game.toString() + ":"), gbc);
+        }
     }
 
     /**
