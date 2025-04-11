@@ -189,7 +189,7 @@ public class UserAuthentication {
      * 
      * @return true if password was successfully reset, false otherwise
      */
-    public static boolean resetPassword(String username, String resetCode, String newPassword) throws Exception {
+    public static boolean resetPassword(String username, String resetCode, String newPassword, String retypePassword) throws Exception {
         int userID = AbstractDatabaseManager.getPlayerIDFromUsername(username);
         // Check to see user and code exists
         // Check to see code in database matches user entered one
@@ -208,6 +208,10 @@ public class UserAuthentication {
                     - Include 1 number (0-9)
                     - Include 1 special character (!@#$%^&*...)
                     """);
+        }
+        // Checks to see if both passwords entered by user matches
+        if (!newPassword.equals(retypePassword)) {
+            throw new Exception("Passwords do not match!\n");
         }
 
         String newSalt = PasswordManager.createSalt();

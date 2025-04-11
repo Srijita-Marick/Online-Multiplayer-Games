@@ -247,8 +247,8 @@ public class Client {
         return ((BooleanResponse) getResponse()).bool();
     }
 
-    public boolean verifyPasswordChange(String code, String newPassword, String retypePassword) {
-        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword));
+    public boolean verifyPasswordChange(String code, String username,String newPassword, String retypePassword) {
+        sendMessage(new VerifyPasswordChange(code, newPassword, retypePassword, retypePassword));
         return ((BooleanResponse) getResponse()).bool();
     }
 
@@ -459,8 +459,8 @@ public class Client {
      * @param retypeNewPassword Confirmed New Password
      * @return boolean value whether the request is successful or not
      */
-    public boolean CompleteUpdatePassword(String code, String currentPassword, String newPassword, String retypeNewPassword){
-        sendMessage(new VerifyPasswordChange(code, newPassword, retypeNewPassword));
+    public boolean CompleteUpdatePassword(String code, String username,String currentPassword, String newPassword, String retypeNewPassword){
+        sendMessage(new VerifyPasswordChange(code, username,newPassword, retypeNewPassword));
         return ((BooleanResponse) getResponse()).bool();
     }
 
