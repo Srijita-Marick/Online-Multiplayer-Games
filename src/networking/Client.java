@@ -616,12 +616,9 @@ public class Client {
 
     /**
      * Forfeit the current match the user is in.
-     *
-     * @return boolean value whether the request is successful or not
      */
-    public boolean forfeitMatch(){
+    public void forfeitMatch(){
         sendMessage(new ForfeitMatch());
-        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
