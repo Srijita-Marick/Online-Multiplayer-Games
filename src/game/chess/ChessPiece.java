@@ -41,28 +41,16 @@ public abstract class ChessPiece extends Piece {
 
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean checkmate, boolean testTake) {
-//        System.out.println("we in cap");
-//        System.out.println(Arrays.toString(game.whitePieceArray));
-//        System.out.println(Arrays.toString(game.blackPieceArray));
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
         if (checkmate) {
             if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
-//                System.out.println("11");
-//                System.out.println(Arrays.toString(game.whitePieceArray));
-//                System.out.println(Arrays.toString(game.blackPieceArray));
                 return false;
             }
         }else{
             if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
-//                System.out.println("22");
-//                System.out.println(Arrays.toString(game.whitePieceArray));
-//                System.out.println(Arrays.toString(game.blackPieceArray));
                 return false;
             }
         }
-//        System.out.println("half way check");
-//        System.out.println(Arrays.toString(game.whitePieceArray));
-//        System.out.println(Arrays.toString(game.blackPieceArray));
         ChessPiece[] opponentPieces;
         if (TEAM_1 == targetPiece.getOwnerID()) {
             opponentPieces =  game.whitePieceArray;
@@ -78,9 +66,6 @@ public abstract class ChessPiece extends Piece {
                 }
             }
         }
-//        System.out.println("333");
-//        System.out.println(Arrays.toString(game.whitePieceArray));
-//        System.out.println(Arrays.toString(game.blackPieceArray));
         return true;
     }
     public boolean isClearPathInPiece(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {

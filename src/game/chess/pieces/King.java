@@ -22,10 +22,7 @@ public class King extends ChessPiece {
         if (targetPiece != GameModel.NO_PIECE || targetPiece != null || targetPiece instanceof King) {
             checkmate = true;
         }
-        System.out.println(endCol);
-        System.out.println(startCol);
-        System.out.println(endRow);
-        System.out.println(startRow);
+
         if (Math.abs(endRow - startRow) == 0 && Math.abs(endCol - startCol) == 0) {
             return false;
         }

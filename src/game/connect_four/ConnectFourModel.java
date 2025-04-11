@@ -59,7 +59,6 @@ public class ConnectFourModel extends GameModel {
     // check the top row of that specific column. as long as it is null, the board is not full yet
     protected boolean checkFull( int column) {
         if(board[0][column]==null){
-            //System.out.println("k");
             return false;
         }else{
             return true;
@@ -102,15 +101,5 @@ public class ConnectFourModel extends GameModel {
      * This function is used for getting a view of the board, used in debugging.
      * @return String returns a string representation of the board
      */
-   // @Override
-  // public String toString(){
-   //        StringBuilder printout = new StringBuilder( "/n CONNECT4 GAME BOARD\n" );
-   //        for (int i = 0; i < this.board.length; i++) {
-   //            for (int j = 0; j < this.board[i].length; j++) {
-   //                printout.append( "[" ).append( getPieceAt( i, j ) ).append( "]" );
-   //            }
-  //            printout.append( "\n" );
-  //        }
-  //        return printout.toString();
-    // }
+
 }

@@ -39,7 +39,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,6,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 0, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
     }
@@ -95,7 +94,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,0,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 0, wRook.getRow() );
     }
@@ -125,7 +123,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,5,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 5, wRook.getRow() );
     }
@@ -150,12 +147,9 @@ class RookTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        //System.out.println(model.movePiece(5,5,wRook ));
-        //
        MovePiece m = new MovePiece(6,6,5,5);
        GameAction action = new GameAction( m, 1 );
        GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 6, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
     }
@@ -192,7 +186,6 @@ class RookTest {
         m = new MovePiece(6,7,6,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-        //System.out.println(g.status());
         assertEquals( 0, bRook.getCol() );
        assertEquals( 6, bRook.getRow() );
     }
@@ -364,7 +357,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,6,0);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 0, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
 
@@ -427,7 +419,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,0,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 0, wRook.getRow() );
         assertNotEquals( g.board()[6][7], bpawn2.getSymbol() );
@@ -461,7 +452,6 @@ class RookTest {
         MovePiece m = new MovePiece(6,7,5,7);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 7, wRook.getCol() );
         assertEquals( 5, wRook.getRow() );
         assertNotEquals( g.board()[5][7], bpawn2.getSymbol() );
@@ -490,12 +480,10 @@ class RookTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        //System.out.println(model.movePiece(5,5,wRook ));
-        //
+
         MovePiece m = new MovePiece(6,6,5,5);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );
-        System.out.println(g.status());
         assertEquals( 6, wRook.getCol() );
         assertEquals( 6, wRook.getRow() );
         assertNotEquals( g.board()[6][7], bpawn2.getSymbol() );
@@ -537,7 +525,6 @@ class RookTest {
         m = new MovePiece(6,7,6,0);
         action = new GameAction( m, 2 );
         g = controllerCopy.handleInput( action );
-        //System.out.println(g.status());
         assertEquals( 0, bRook.getCol() );
         assertEquals( 6, bRook.getRow() );
         assertNotEquals( g.board()[6][0], wpawn2.getSymbol() );
@@ -639,13 +626,10 @@ class RookTest {
         model.whitePieceArray[11] = wpawn2;
         model.blackPieceArray[9] = bking;
         model.blackPieceArray[10] = bRook;
-        // model.PieceArray[10] = p;
 
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-        //System.out.println(wRook.isValid( 5,0,6,0,model ));
-        //model.movePiece(6,0,wRook );
         MovePiece m = new MovePiece(2,2,1,2);
         GameAction action = new GameAction( m, 1 );
         GameState g = controllerCopy.handleInput( action );

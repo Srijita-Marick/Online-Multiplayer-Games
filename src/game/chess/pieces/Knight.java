@@ -11,9 +11,7 @@ public class Knight extends ChessPiece {
     }
     @Override
     public boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean testTake) {
-//        System.out.println("we in in knight");
-//        System.out.println(Arrays.toString(game.whitePieceArray));
-//        System.out.println(Arrays.toString(game.blackPieceArray));
+
         if (!game.isValidCoordinate(startRow, startCol) || !game.isValidCoordinate(endRow, endCol)) {
             return false;
         }
@@ -39,8 +37,6 @@ public class Knight extends ChessPiece {
         }
 
 
-//        System.out.println(Arrays.toString(game.whitePieceArray));
-//        System.out.println(Arrays.toString(game.blackPieceArray));
         if (validSpace){
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
