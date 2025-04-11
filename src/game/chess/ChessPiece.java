@@ -38,10 +38,17 @@ public abstract class ChessPiece extends Piece {
     public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
 
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean checkmate) {
+
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
-            return false;
+        if (checkmate) {
+            if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
+                return false;
+            }
+        }else{
+            if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
+                return false;
+            }
         }
         ChessPiece[] opponentPieces;
         if (TEAM_1 == targetPiece.getOwnerID()) {
@@ -68,7 +75,30 @@ public abstract class ChessPiece extends Piece {
         boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
         boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
         boolean isVertical = deltaCol == 0 && deltaRow != 0;
-
+        //This causes some tests to fail
+        if (game.getPieceAt(fromRow, fromCol) instanceof Pawn) {
+            Pawn pawn = (Pawn) game.getPieceAt( fromRow, fromCol );
+            if (!pawn.isFirstMove()) {
+                int direction;
+                if (pawn.getOwnerID() == TEAM_1) {
+                    direction = -1;
+                } else {
+                    direction = 1;
+                }
+                if (game.isValidCoordinate( fromRow + direction, fromCol + 1 )) {
+                    if (game.getPieceAt( fromRow + direction, fromCol + 1 ) instanceof King) {
+                        return true;
+                    }
+                }
+                if (game.isValidCoordinate( fromRow + direction, fromCol - 1 )) {
+                    if (game.getPieceAt( fromRow + direction, fromCol - 1 ) instanceof King) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
         if (!(isDiagonal || isHorizontal || isVertical)) {
             return false;
         }

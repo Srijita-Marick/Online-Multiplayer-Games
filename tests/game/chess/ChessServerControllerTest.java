@@ -1,6 +1,9 @@
 package game.chess;
 
 import game.GameStatus;
+import game.chess.pieces.King;
+import game.chess.pieces.Pawn;
+import game.chess.pieces.Queen;
 import game.tic_tac_toe.pieces.O;
 import match_making.Game;
 import networking.requestMessages.GameAction;
@@ -97,5 +100,30 @@ class ChessServerControllerTest {
         // Game should accept this move now, meaning promotion process was successfully finished
         assertNotEquals(stateAfterPromotion, stateAfterBlackMove,
                 "State should change after a valid move from player 2 post-promotion");
+    }
+    @Test
+    void testEndGame(){
+        ChessModel model = new ChessModel();
+        ChessServerController controller = new ChessServerController(model);
+        Queen wqueen = new Queen( 5,0,ChessPiece.TEAM_1 );
+        King bking = new King(0,4, ChessPiece.TEAM_2);
+        Pawn bpawn = new Pawn(1,1,ChessPiece.TEAM_2);
+        model.setPieceAt( 5,0, wqueen);
+        model.setPieceAt( 0,4, bking);
+        model.setPieceAt( 1,1, bpawn );
+        model.whitePieceArray[10] = wqueen;
+        model.blackPieceArray[9] = bking;
+        model.blackPieceArray[10] = bpawn;
+
+        controller.addPlayer( 1 );
+        controller.addPlayer( 2 );
+
+        MovePiece m = new MovePiece(5,0,6,0);
+        GameAction action = new GameAction( m, 1 );
+        GameState g = controller.handleInput( action );
+
+        assertEquals(GameStatus.WIN, g.status(),"board" + Arrays.deepToString( g.board() ));
+        assertEquals(2, g.players().current().getPlayerID());
+
     }
 }

@@ -38,12 +38,16 @@ public class Pawn extends ChessPiece {
         if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Pawn)) {
             return false;
         }
+        boolean checkmate = false;
+        if ((targetPiece != GameModel.NO_PIECE || targetPiece != null) && targetPiece instanceof King) {
+            checkmate = true;
+        }
 
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
 
         if (deltaCol != 0) {
-            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game);
+            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
         } else {
             if(game.getPieceAt((piece.getRow()+1), startCol)== GameModel.NO_PIECE){
                 int rankAdvancingDirection = getRankAdvancingDirection();
@@ -65,16 +69,25 @@ public class Pawn extends ChessPiece {
         }
     }
 
-    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game) {
+    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
         int rankAdvancingDisplacement = deltaRow * rankAdvancingDirection;
         int colChangingDistance = Math.abs(deltaCol);
         if (rankAdvancingDisplacement == 1 && colChangingDistance == 1) {
-            if (targetPiece == GameModel.NO_PIECE) {
-                ChessPiece rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
-                ChessPiece leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+            System.out.println("pawnvalid"+rankAdvancingDisplacement);
+            if (targetPiece == GameModel.NO_PIECE || targetPiece ==null) {
+                ChessPiece rightPiece = (ChessPiece) GameModel.NO_PIECE;
+                ChessPiece leftPiece = (ChessPiece) GameModel.NO_PIECE;
+                if(game.isValidCoordinate( startRow, startCol+1 )){
+                    rightPiece = (ChessPiece) game.getPieceAt(startRow, startCol+1);
+
+                }
+               if(game.isValidCoordinate( startRow, startCol-1 )){
+                   leftPiece = (ChessPiece) game.getPieceAt(startRow, startCol-1);
+
+               }
                 //get the square
                 boolean isLeft = false;
                 ChessPiece sidePiece;
@@ -83,17 +96,19 @@ public class Pawn extends ChessPiece {
 
                 } else if (rightPiece != GameModel.NO_PIECE) {
                     sidePiece = rightPiece;
+
                 }
                 else{
+                    System.out.println("????????????????????????????f");
                     return false;
                 }
                 if(sidePiece.getOwnerID() != this.getOwnerID() && sidePiece instanceof Pawn){
                     ArrayList<String> moveList = GameModel.getMoveList();
-                    if (moveList.size() > 3){
-                        String mostRecentMove = moveList.get(moveList.size());
+                   // if (moveList.size() > 3){
+                        String mostRecentMove = moveList.getLast();
                         if (mostRecentMove.indexOf("P") == 0 && mostRecentMove.indexOf("o") == 3){
                             ChessPiece[] opponentPieces;
-                            if (TEAM_1 == targetPiece.getOwnerID()) {
+                            if (TEAM_1 == sidePiece.getOwnerID()) {
                                 opponentPieces =  game.whitePieceArray;
                             }else {
                                 opponentPieces = game.blackPieceArray;
@@ -107,16 +122,17 @@ public class Pawn extends ChessPiece {
                             }
                             return true;
                         }else {
+
                             return false;
                         }
-                    }else {
-                        return false;
-                    }
+                    //}else {
+                     //   return false;
+                   // }
                 }
             }
             else{
                 if(targetPiece.getOwnerID() != this.getOwnerID()) {
-                    return super.capture( startRow,startCol,endRow,endCol, game );
+                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate );
                 }
             }
         }

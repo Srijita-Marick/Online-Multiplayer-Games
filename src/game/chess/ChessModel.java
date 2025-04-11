@@ -130,7 +130,7 @@ public class ChessModel extends GameModel {
         else if (piece instanceof King) {
            // System.out.println("we in king");
             King king = (King) piece;
-            boolean check = isUnderAttack(king.getRow(), king.getCol(), king.getOwnerID());
+            boolean check = isUnderAttackCastle(king.getRow(), king.getCol(), king.getOwnerID());
             boolean castle = Math.abs(toCol - startCol) == 2;
 
            // System.out.println("=============================================================================");
@@ -160,14 +160,16 @@ public class ChessModel extends GameModel {
                                 direction = -1;
                                 rookCol = 0;
                             }
+                            System.out.println("?????????????????");
                             if (getPieceAt(toRow, rookCol) != NO_PIECE && getPieceAt(toRow, rookCol).getOwnerID() == teamNum && getPieceAt( toRow, rookCol ) instanceof Rook) {
                                 Rook rook = (Rook) getPieceAt(toRow, rookCol);
                                 if (!rook.hasMoved) {
                                     //check that the squares are empty
 //                                    System.out.println("here1");
                                     boolean canCastle = true;
+                                    System.out.println(COLUMNS - direction);
                                     for (int i = startCol + direction; (0 < i) && (i < COLUMNS - direction); i= i + direction) {
-                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttack(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
+                                        if (getPieceAt(toRow, i) != NO_PIECE || isUnderAttackCastle(toRow, i, king.getOwnerID()) || getPieceAt(toRow, i) instanceof Rook) {
                                             canCastle = false;
                                         }
                                     }
@@ -256,6 +258,8 @@ public class ChessModel extends GameModel {
         }
         else if (piece instanceof Queen) {
             Queen queen = (Queen) piece;
+            System.out.println(queen.isValid(startRow, startCol, toRow, toCol, this));
+
             if (queen.isValid(startRow, startCol, toRow, toCol, this)) {
                 if (super.movePiece(toRow, toCol, piece) && checkToUndoMove(startRow, startCol, piece, targetPiece)){
                     return true;
@@ -277,7 +281,7 @@ public class ChessModel extends GameModel {
 //        System.out.println("unhehe");
 //        System.out.println(Arrays.toString(whitePieceArray));
 //        System.out.println(Arrays.toString(blackPieceArray));
-        if (isKingUnderAttack(piece.getOwnerID())) {
+        if (isKingUnderAttack(piece.getOwnerID(), this)) {
             super.movePiece(startRow, startCol ,piece);
             ChessPiece[] opponentPieces;
             if (target != NO_PIECE){
@@ -298,14 +302,82 @@ public class ChessModel extends GameModel {
                 //System.out.println(Arrays.toString(blackPieceArray));
 
                 return false;
-            }else {
+            }
+            else {
                 return true;
             }
-        }else{
+        }else {
             return true;
         }
     }
-
+    protected boolean isKingUnderAttack(long ownerID, ChessModel game) {
+        ChessPiece[] opponentPieces;
+        ChessPiece[] myTeam;
+        if (TEAM_1 == ownerID) {
+            opponentPieces =  blackPieceArray;
+            myTeam = whitePieceArray;
+        }else {
+            opponentPieces = whitePieceArray;
+            myTeam = blackPieceArray;
+        }
+        int myKingRow = -1;
+        int myKingCol = -1;
+        for (int i = 0; i < myTeam.length; i++){
+            if (myTeam[i] instanceof King){
+                myKingRow = myTeam[i].getRow();
+                myKingCol = myTeam[i].getCol();
+            }
+        }
+        if (myKingRow != -1 && myKingCol != -1){
+            int opponentPieceRow;
+            int opponentPieceCol;
+            for (int i = 0; i < opponentPieces.length; i++) {
+                if (opponentPieces[i] != null || opponentPieces[i] != NO_PIECE){
+                    opponentPieceRow = opponentPieces[i].getRow();
+                    opponentPieceCol = opponentPieces[i].getCol();
+                    if(opponentPieces[i] instanceof Bishop){
+                        if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                            return true;
+                        }else{
+                            return false;
+                        }
+                    } else if (opponentPieces[i] instanceof King) {
+                        System.out.println("checking if king is attacking king function: iskingunderattack");
+                        if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                            return true;
+                        }else {
+                            return false;
+                        }
+                    } else if (opponentPieces[i] instanceof Knight) {
+                        if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                            return true;
+                        }else {
+                            return false;
+                        }
+                    } else if (opponentPieces[i] instanceof Pawn){
+                        System.out.println("pawn function: iskingunderattack");
+                    } else if (opponentPieces[i] instanceof Queen) {
+                        if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                            return true;
+                        }else {
+                            return false;
+                        }
+                    } else if (opponentPieces[i] instanceof Rook) {
+                        if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                            return true;
+                        }else {
+                            return false;
+                        }
+                    }
+                }
+            }
+            System.out.println("the loop never found something attacking king");
+        }else {
+            System.out.println("no king, function: iskingunderattack");
+            return false;
+        }
+        return false;
+    }
     //implement a  promotePawn that will handle promotion
     public void promotePawn(int atRow, int atCol, PromotePawn.Promotion promotion) {
         Pawn pawn = (Pawn) getPieceAt(atRow, atCol);
@@ -337,36 +409,7 @@ public class ChessModel extends GameModel {
         }
         return false;
     }
-    private boolean squareUnderAttack(int row, int col, long otherPlayer){
-        ChessPiece[] opponentPieces;
-        if (TEAM_1 == otherPlayer) {
-            opponentPieces =  whitePieceArray;
-        }else {
-            opponentPieces = blackPieceArray;
-        }
-        for (ChessPiece piece : opponentPieces) {
-            if (piece == NO_PIECE) {
-                continue;
-            }
-            if (piece.isValid(piece.getRow(), piece.getCol(), row, col, this)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Checks if there is a clear path between two positions
-     * if they form a horizontal, vertical, or 45 degree diagonal line.
-     *
-     * @param fromRow origin row
-     * @param fromCol origin column
-     * @param toRow   destination row
-     * @param toCol   destination column
-     * @return True, iff there is a clear path along the line between the two positions.
-     */
-
-    public boolean isClearPath(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+    public boolean isClearPathCastle(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         //System.out.println("clearpathclearpathclearpathclearpathclearpath make me false");
 //        System.out.println(game.getPieceAt(fromRow, fromCol));
 //        System.out.println(Arrays.toString(whitePieceArray));
@@ -439,234 +482,187 @@ public class ChessModel extends GameModel {
             return true;
         }
     }
-    protected boolean isStalemate() {
-       // System.out.println("stalestalestalestalestalestalestale");
-        if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
-            return true;
-        }
-        if (isTeamInStalemate(blackPieceArray, TEAM_2)) {
-            return true;
-        }
-        return false;
-    }
-    private boolean isTeamInStalemate(ChessPiece[] teamPieces, long teamOwnerID) {
-        int whiteOtherPieceCount = 0;
-        int blackOtherPieceCount = 0;
-        for (ChessPiece piece : whitePieceArray) {
-            if (!(piece == NO_PIECE)) {
-                if (!(piece instanceof King)){
-                    whiteOtherPieceCount++;
-                }
-            }
-        }
-        for (ChessPiece piece : blackPieceArray) {
-            if (!(piece == NO_PIECE)) {
-                if (!(piece instanceof King)){
-                    blackOtherPieceCount++;
-                }
-            }
-        }
-        if (whiteOtherPieceCount == 0 && blackOtherPieceCount == 0){
-            return true;
-        }
-        ChessPiece king = (ChessPiece) NO_PIECE;//talk about this
-        for (ChessPiece piece : teamPieces) {
-            if (piece instanceof King) {
-                king = piece;
-                break;
-            }
-        }
-        if (king == NO_PIECE) {
-            return false;
-        }
-        int kingRow = king.getCol();
-        int kingCol = king.getRow();
-        if (isUnderAttack(kingRow, kingCol, teamOwnerID)) {
-            return false;
-        }
-        for (ChessPiece piece : teamPieces) {
-            if (piece == NO_PIECE) {
-                continue;
-            }
-            int row = piece.getRow();
-            int col = piece.getCol();
-            for (int r = 0; r < ROWS; r++) {
-                for (int c = 0; c < COLUMNS; c++) {
-                    if (piece instanceof King && ! isUnderAttack(kingRow, kingCol, teamOwnerID)) {
-                        continue;
-                    }
-                    if (piece.isValid(row, col, r, c, this)) {
-                        return false;
-                    }
-                }
-            }
-        }
-        return true; //no valid move found, then stalemate
-    }
-
-    /*
-    TODO: Helper method for determining if a piece can be attacked if it were at some position.
-    This could probably be made as a recursive algorithm that disperses from an origin.
-    It should search vertically, horizontally, and diagonally for the first pieces that can be found in those directions:
-    check if those pieces are on the opposing team and could attack the origin position, return true if yes
-    Check the locations where a Knight that could attack the origin may be:
-    return true if there is a knight on the opposing team at one of those locations
-     */
-    public boolean isCheckmate(long ownerID)  {
-      //  System.out.println("matematematematematemate");
-       // System.out.println(ownerID);
-//        System.out.println(Arrays.toString(whitePieceArray));
-//        System.out.println(Arrays.toString(blackPieceArray));
-        ChessPiece[] ourPieces;
-        if (TEAM_1 == ownerID) {
-            ourPieces =  whitePieceArray;
-        }else {
-            ourPieces = blackPieceArray;
-
-        }
-//        System.out.println(Arrays.toString(whitePieceArray));
-        ChessPiece king = (ChessPiece) NO_PIECE;
-        for (ChessPiece piece : ourPieces) {
-            if (piece instanceof King) {
-                king = piece;
-//                System.out.println(king);
-//                System.out.println(king.getCol());
-//                System.out.println(king.getRow());
-                break;
-            }
-        }
-        if (king == NO_PIECE || !isKingUnderAttack(ownerID)) {
-            System.out.println("::;:::;:;;:");
-            return false;
-        }
-        //System.out.println("[;[;[;][;][;][;][;][;][;][;");
-        //System.out.println(Arrays.toString(whitePieceArray));
-        //System.out.println(Arrays.toString(blackPieceArray));
-        //checking if the king and run away
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
-                }
-                int newRow = king.getRow() + i;
-                int newCol = king.getCol() + j;
-                if (isValidCoordinate(newRow, newCol)) {
-          //          System.out.println(",..,.,./,./,.,./");
-            //        System.out.println(newCol);
-              //      System.out.println(newRow);
-                    ChessPiece target = (ChessPiece) getPieceAt(newRow, newCol);
-                    if (target == NO_PIECE || target.getOwnerID() != ownerID) {
-
-                        if (! isUnderAttack(newRow, newCol, ownerID)) {
-                            //            System.out.println("pl,pl,pl,pl,pl,pl,pl,pl,");
-                            //System.out.println(Arrays.toString(whitePieceArray));
-                            //System.out.println(Arrays.toString(blackPieceArray));
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-        //check if something can block or take
-        for (ChessPiece piece : ourPieces) {
-            if (piece == NO_PIECE || piece instanceof King) {
-                continue;
-            }
-            int fromRow = piece.getRow();
-            int fromCol = piece.getCol();
-            for (int row = 0; row < ROWS; row++) {
-                for (int col = 0; col < COLUMNS; col++) {
-                    if (piece.isValid(fromRow, fromCol, row, col, this)) {
-                        ChessPiece captured = (ChessPiece) getPieceAt(row, col);
-                        movePiece(row, col, piece);
-                        boolean kingSafe = !isUnderAttack(king.getRow(), king.getCol(), ownerID);
-                        movePiece(fromRow, fromCol, piece);
-                        movePiece(row, col, captured);
-                        if (kingSafe) {
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-        return true;
-    }
-
-    protected boolean isKingUnderAttack(long ownerID) {
-        //System.out.println("kingunderkingunderkingunderkingunderkingunder");
-        //System.out.println(Arrays.toString(whitePieceArray));
-        //System.out.println(Arrays.toString(blackPieceArray));
-        ChessPiece[] ourPieces;
-        if (TEAM_1 == ownerID) {
-            ourPieces =  whitePieceArray;
-        }else {
-            ourPieces = blackPieceArray;
-        }
-        int kingRow = -1;
-        int kingCol = -1;
-        for (ChessPiece piece : ourPieces) {
-            if (piece instanceof King) {
-                kingRow = piece.getRow();
-                kingCol = piece.getCol();
-                break;
-            }
-        }
-        System.out.println(kingCol);
-        System.out.println(kingRow);
-        if (kingRow == -1 || kingCol == -1) {
-            System.err.println("King not found for ownerID: " + ownerID);
-            return false;
-        }
-        //System.out.println(getPieceAt(kingRow, kingCol));
-        //System.out.println("][[][][][][][][][][][");
-        //System.out.println(ownerID);
-        return isUnderAttack(kingRow, kingCol, ownerID);
-    }
-
-    /**
-     * Checks if a location is under attack.
-     * @param row row position
-     * @param col column position
-     * @param ownerID ID of team which would be defending
-     * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
-     */
-    protected boolean isUnderAttack(int row, int col, long ownerID) {
-        //System.out.println("unactunactunactunactunactunact");
-        //System.out.println(col);
-        //System.out.println(row);
-        //System.out.println(getPieceAt(row, col));
+    protected boolean isUnderAttackCastle(int row, int col, long ownerID) {
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
             opponentPieces =  blackPieceArray;
         }else {
             opponentPieces = whitePieceArray;
         }
-        //System.out.println(Arrays.toString(whitePieceArray));
-        //System.out.println(Arrays.toString(blackPieceArray));
+
         for (ChessPiece piece : opponentPieces) {
-          //  System.out.println(piece);
-            //System.out.println("false?");
-            //System.out.println(col);
-            //System.out.println(row);
-            if (piece != null){
-              //  System.out.println("not null");
-                //System.out.println(piece.getCol());
-                //System.out.println(piece.getRow());
-            }
-            if (piece == NO_PIECE || piece == null) {
+            if (piece == NO_PIECE|| piece == null) {
                 continue;
             }
+
             if (piece instanceof King) {
                 continue;
             }
 
-            if (isClearPath(piece.getRow(), piece.getCol(), row, col, this)) {
-                //System.out.println("rtyuiertyuiertyui");
-               // System.out.println(piece);
+            if (isClearPathCastle(piece.getRow(), piece.getCol(), row, col, this)) {
                 return true;
             }
         }
+
         return false;
+    }
+    public boolean amIInCheckmate(long ownerID, ChessModel game){
+        System.out.println( Arrays.deepToString( getBoard() ) );
+        ChessPiece[] opponentPieces;
+        ChessPiece[] myTeam;
+        int myTeamNum;
+        if (TEAM_1 == ownerID) {
+            opponentPieces =  blackPieceArray;
+            myTeam = whitePieceArray;
+            myTeamNum = 1;
+        }else {
+            opponentPieces = whitePieceArray;
+            myTeam = blackPieceArray;
+            myTeamNum = 2;
+        }
+        boolean myTeamHasKing = false;
+        boolean opponentTeamHsKing = false;
+        int myKingRow = 0;
+        int myKingCol = 0;
+        for (int i = 0; i < myTeam.length; i++){
+            if (myTeam[i] instanceof King){
+                myKingRow = myTeam[i].getRow();
+                myKingCol = myTeam[i].getCol();
+                myTeamHasKing = true;
+            }
+            if (opponentPieces[i] instanceof King){
+                opponentTeamHsKing = true;
+            }
+        }
+        //check if there are kings on the board
+        if (myTeamHasKing && opponentTeamHsKing){
+            boolean canKingRun = false;
+            for (int i = -1; i < 1; i++){//add to row
+                for (int j = -1; j < 1; j++){//add to col
+                    System.out.printf( "================="+i+"  "+j );
+                    if (!((i == 0) && (j == 0))){//skipping over where is king is already
+                        System.out.printf( ";lj.ljkh;.lkj.ljk.l" );
+                        if (isValidCoordinate(myKingRow + i, myKingCol + j)){//if the new row, col is on the board
+                            System.out.println("Valid good");
+                            System.out.println(getPieceAt(myKingRow + i, myKingCol + j));
+                            if (! isUnderAttack(myKingRow + i, myKingCol + j, myTeamNum)) {//if new row, col is not underattack
+                                System.out.println("check isunderattack works");
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+            //king can't run away
+            if (! canKingRun){
+                boolean canBeTaken = false;
+                ArrayList<Piece> piecesAttackingKing = new ArrayList<>();
+                int countForCanBeTaken = 0;
+                int opponentPieceRow = 0;
+                int opponentPieceCol = 0;
+                System.out.println( Arrays.toString( opponentPieces ) );
+                for (int i = 0; i < opponentPieces.length; i++){
+                    System.out.println( "start of loop" );
+                    if (opponentPieces[i] != null || opponentPieces[i] != NO_PIECE){
+//                        System.out.println("row col of none null piece "+opponentPieces[i] +", "=opponentPieces[i]);
+                        opponentPieceRow = opponentPieces[i].getRow();
+                        opponentPieceCol = opponentPieces[i].getCol();
+//                        System.out.println("not null piece");
+                        if (opponentPieces[i] instanceof Bishop){
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                countForCanBeTaken += 1;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }
+                        } else if (opponentPieces[i] instanceof King) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                System.out.println("checking king in checkmate");
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }
+                        } else if (opponentPieces[i] instanceof Knight) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }
+                        }else if (opponentPieces[i] instanceof Pawn){
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }
+                        } else if (opponentPieces[i] instanceof Queen) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                countForCanBeTaken += 1;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                                System.out.println("hi again");
+                            }
+                        } else if (opponentPieces[i] instanceof Rook) {
+                            if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
+                                countForCanBeTaken += 1;
+                                piecesAttackingKing.add(opponentPieces[i]);
+                            }
+                        }
+                    }
+                }
+                System.out.println( "done big for loop" );
+
+                System.out.println(piecesAttackingKing.size());
+                for (int i = 0; i < piecesAttackingKing.size(); i++) {
+                    System.out.println(piecesAttackingKing.get(i));
+                }
+                boolean doubleCheckCanBlockAttack = true;
+                boolean countVaildBlock = false;
+                if (countForCanBeTaken == 1){
+                    countVaildBlock = true;
+                }
+                if (piecesAttackingKing.size() > 1){//funny size
+                    doubleCheckCanBlockAttack = false;
+                }
+
+                System.out.println(doubleCheckCanBlockAttack && countVaildBlock);
+                System.out.println(doubleCheckCanBlockAttack);
+                System.out.println(countVaildBlock);
+
+                if (doubleCheckCanBlockAttack && countVaildBlock){
+                    int deltaColToKing;
+                    int deltaRowToKing;
+                    for (int i = 0; i < piecesAttackingKing.size(); i++){
+                        System.out.println("this is i this is i this is i this is i this is i "+i);
+                        deltaColToKing = Math.abs(piecesAttackingKing.get(i).getCol() - myKingCol);
+                        deltaRowToKing = Math.abs(piecesAttackingKing.get(i).getRow() - myKingRow);
+                        System.out.println(deltaColToKing+" "+deltaRowToKing);
+                        if (deltaColToKing == 1 || deltaRowToKing == 1){
+                            countVaildBlock = false;
+                        }
+                    }
+                }
+                for (int i = 0; i < myTeam.length; i++){
+                    for (int j = 0; j < piecesAttackingKing.size(); j++){
+                        if (myTeam[i] != null || myTeam[i] != NO_PIECE){
+                            if (myTeam[i] instanceof King){
+                                if (myTeam[i].isValid(myTeam[i].getRow(), myTeam[i].getCol(), piecesAttackingKing.get(j).getRow(), piecesAttackingKing.get(j).getCol(), game)){
+                                    canBeTaken = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                System.out.println("()()()()()()()()()()()9");
+                System.out.println(doubleCheckCanBlockAttack && countVaildBlock);
+                System.out.println(doubleCheckCanBlockAttack);
+                System.out.println(countVaildBlock);
+                System.out.println(canBeTaken);
+
+                if (canBeTaken || (doubleCheckCanBlockAttack && countVaildBlock)){
+                    return false;
+                }else {
+                    return true;
+                }
+            }else {
+                return false;
+            }
+        }
+        if (myTeamHasKing){
+            return false;
+        }else {
+            return true;
+        }
     }
 
     protected boolean isDraw() {
@@ -728,40 +724,40 @@ public class ChessModel extends GameModel {
                 whiteKingCount == 1 &&
                         whiteOtherPieces == 0 &&
                         (
-                        (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
+                                (whiteKnights == 0 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
-                                    (whiteKnights == 1 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
+                                        (whiteKnights == 1 && whiteBishopWhite == 0 && whiteBishopBlack == 0) ||
 
-                                    (whiteKnights == 0 && (
-                                    (whiteBishopWhite == 1 && whiteBishopBlack == 0) ||
-                                    (whiteBishopBlack == 1 && whiteBishopWhite == 0)
+                                        (whiteKnights == 0 && (
+                                                (whiteBishopWhite == 1 && whiteBishopBlack == 0) ||
+                                                        (whiteBishopBlack == 1 && whiteBishopWhite == 0)
 
-                                    )) ||
+                                        )) ||
 
-                                    (whiteKnights == 0 && (
-                                    (whiteBishopWhite >= 2 && whiteBishopBlack == 0) ||
-                                    (whiteBishopBlack >= 2 && whiteBishopWhite == 0)
-                                    ))
+                                        (whiteKnights == 0 && (
+                                                (whiteBishopWhite >= 2 && whiteBishopBlack == 0) ||
+                                                        (whiteBishopBlack >= 2 && whiteBishopWhite == 0)
+                                        ))
                         );
 
         boolean blackInsufficient =
                 blackKingCount == 1 &&
                         blackOtherPieces == 0 &&
                         (
-                        (blackKnights == 0 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
+                                (blackKnights == 0 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
 
-                                (blackKnights == 1 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
+                                        (blackKnights == 1 && blackBishopWhite == 0 && blackBishopBlack == 0) ||
 
-                                (blackKnights == 0 && (
-                                (blackBishopWhite == 1 && blackBishopBlack == 0) ||
-                                (blackBishopBlack == 1 && blackBishopWhite == 0)
+                                        (blackKnights == 0 && (
+                                                (blackBishopWhite == 1 && blackBishopBlack == 0) ||
+                                                        (blackBishopBlack == 1 && blackBishopWhite == 0)
 
-                                )) ||
+                                        )) ||
 
-                                (blackKnights == 0 && (
-                                (blackBishopWhite >= 2 && blackBishopBlack == 0) ||
-                                (blackBishopBlack >= 2 && blackBishopWhite == 0)
-                                ))
+                                        (blackKnights == 0 && (
+                                                (blackBishopWhite >= 2 && blackBishopBlack == 0) ||
+                                                        (blackBishopBlack >= 2 && blackBishopWhite == 0)
+                                        ))
                         );
 
 
@@ -853,5 +849,255 @@ public class ChessModel extends GameModel {
 //        System.out.println(drawByFiftyMoveRule);
 //        System.out.println(drawByThreefoldRepetition);
         return drawByInsufficientMaterial || drawByFiftyMoveRule || drawByThreefoldRepetition;
+    }
+
+    protected boolean isStalemate() {
+       // System.out.println("stalestalestalestalestalestalestale");
+        if (isTeamInStalemate(whitePieceArray, TEAM_1)) {
+            return true;
+        }
+        if (isTeamInStalemate(blackPieceArray, TEAM_2)) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean isTeamInStalemate(ChessPiece[] teamPieces, long teamOwnerID) {
+        ChessPiece king = (ChessPiece) NO_PIECE;
+
+        for (ChessPiece piece : teamPieces) {
+            if (piece instanceof King) {
+                king = piece;
+                break;
+            }
+        }
+
+        if (king == NO_PIECE) return false;
+
+        if (isKingUnderAttack(teamOwnerID, this)) return false;
+
+        for (ChessPiece piece : teamPieces) {
+            if (piece == NO_PIECE) continue;
+
+            int fromRow = piece.getRow();
+            int fromCol = piece.getCol();
+
+            for (int toRow = 0; toRow < ROWS; toRow++) {
+                for (int toCol = 0; toCol < COLUMNS; toCol++) {
+                    if (!piece.isValid(fromRow, fromCol, toRow, toCol, this)) continue;
+
+                    ChessPiece captured = (ChessPiece) getPieceAt(toRow, toCol);
+
+
+                    movePiece(toRow, toCol, piece);
+                    setPieceAt(fromRow, fromCol, NO_PIECE);
+
+                    boolean kingSafe = !isKingUnderAttack(teamOwnerID, this);
+
+
+                    setPieceAt(fromRow, fromCol, piece);
+                    setPieceAt(toRow, toCol, captured);
+
+                    if (kingSafe) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+
+
+    /**
+     * Checks if a location is under attack.
+     * @param row row position
+     * @param col column position
+     * @param ownerID ID of team which would be defending
+     * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
+     */
+    protected boolean isUnderAttack(int row, int col, long ownerID) {
+        System.out.println("Goes in isUnderAttackWith: row:" + row + ", col: " + col + ", ownerID: " + ownerID);
+//        System.out.println(getPieceAt( row, col ));
+        ChessPiece[] opponentPieces;
+        if (TEAM_1 == ownerID) {
+//            System.out.println("Opponents pieces are black");
+//            System.out.println("Opp Pieces: \n"+ Arrays.toString( blackPieceArray ) );
+            opponentPieces =  blackPieceArray;
+        }else {
+//            System.out.println("Opponents pieces are white");
+//            System.out.println("Opp Pieces: \n"+ Arrays.toString( whitePieceArray ) );
+            opponentPieces = whitePieceArray;
+        }
+        //System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println("Loop of opponents pieces" );
+        for (ChessPiece piece : opponentPieces) {
+            System.out.println(piece);
+
+            if (piece == NO_PIECE || piece == null) {
+                continue;
+            }
+            if (piece instanceof King) {
+//                System.out.println("The king is found, however he does not count as a piece");
+                continue;
+            }
+            // Logic for finding a square
+//            System.out.println("==============================");
+//            System.out.println(row);
+//            System.out.println(col);
+//            System.out.println(getPiamiieceAt(row, col));
+            if (isCP(piece.getRow(), piece.getCol(), row, col, this)) {
+                System.out.println("There is a clear path from piece: " + piece +"to: row: "+ row+ "col: " + col);
+               // System.out.println(piece);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isCP(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+        System.out.println("clearpathclearpathclearpathclearpathclearpath make me false");
+   System.out.println(game.getPieceAt(fromRow, fromCol));
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
+        if (isValidCoordinate(fromRow, fromCol)) {
+            if (getPieceAt(fromRow, fromCol) instanceof Pawn) {
+                Pawn pawn = (Pawn) getPieceAt(fromRow, fromCol);
+//                if (!pawn.isFirstMove()) {
+                    int direction;
+                    System.out.println("][][][][][][[]");
+                    System.out.println(pawn.getOwnerID());
+                    if (pawn.getOwnerID() == TEAM_1) {
+                        direction = -1;
+                    } else {
+                        direction = 1;
+                    }
+
+                    System.out.println("Into is valid");
+                    if (isValidCoordinate(fromRow + direction, fromCol + 1)) {
+                        if (getPieceAt(fromRow + direction, fromCol + 1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    if (isValidCoordinate(fromRow + direction, fromCol - 1)) {
+                        if (getPieceAt(fromRow + direction, fromCol - 1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    return false;
+//                }
+//                System.out.println("err pawn was first move");
+//                return false;
+            } else if (getPieceAt(fromRow, fromCol) instanceof Knight) {
+                System.out.println("Horse");
+                System.out.println(fromRow + " " + fromCol);
+                    // up left
+                    if(isValidCoordinate(fromRow - 2, fromCol - 1)){
+                        System.out.println("111111111111");
+                        if (getPieceAt(fromRow -2, fromCol -1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // up right
+                    if(isValidCoordinate(fromRow - 2, fromCol + 1)){
+                        System.out.println("222222222222");
+                        if (getPieceAt(fromRow -2, fromCol +1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // down left
+                    if(isValidCoordinate(fromRow + 2, fromCol - 1)){
+                        System.out.println("333333333333");
+                        if (getPieceAt(fromRow +2, fromCol -1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // down right
+                    if(isValidCoordinate(fromRow + 2, fromCol + 1)){
+                        System.out.println("444444444444");
+                        if (getPieceAt(fromRow +2, fromCol +1) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // up left
+                    if(isValidCoordinate(fromRow - 1, fromCol - 2)){
+                        System.out.println("55555555555555");
+                        if (getPieceAt(fromRow -1, fromCol -2) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // down left
+                    if(isValidCoordinate(fromRow + 1, fromCol- 2)){
+                        System.out.println("6666666666666");
+                        if (getPieceAt(fromRow +1, fromCol -2) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // up right
+                    if(isValidCoordinate(fromRow - 1, fromCol + 2)){
+                        System.out.println("77777777777777");
+                        if (getPieceAt(fromRow -1, fromCol +2) instanceof King) {
+                            return true;
+                        }
+                    }
+                    // down right
+                    if(isValidCoordinate(fromRow + 1, fromCol + 2)){
+                        System.out.println("88888888");
+                        if (getPieceAt(fromRow +1, fromCol +2) instanceof King) {
+                            return true;
+                        }
+                    }
+
+                return false;
+            } else {
+                  System.out.println(getPieceAt(fromRow, fromCol));
+                int deltaRow = toRow - fromRow;
+                int deltaCol = toCol - fromCol;
+                int rowStep = 0, colStep = 0;
+                if(deltaRow < 0) rowStep = -1;
+                if(deltaRow > 0) rowStep = 1;
+                if(deltaCol < 0) colStep = -1;
+                if(deltaCol > 0) colStep = 1;
+
+                System.out.println("col" + colStep + "row" + rowStep);
+                boolean isDiagonal = false;
+                if (deltaRow != 0 && deltaCol != 0) {
+                    isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+                }
+
+                boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+                boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+
+                System.out.println("Diagonal: " + isDiagonal);
+
+
+                System.out.println("Horizontal" + isHorizontal);
+                System.out.println(isVertical);
+
+                if (!(isDiagonal || isHorizontal || isVertical)) {
+                    System.out.println("we in clearpath");
+                    return false;
+                }
+
+                int row = fromRow + rowStep;
+                int col = fromCol + colStep;
+
+                while (row != toRow || col != toCol) {//does this ever run //talk about this
+                    ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+                    // If there is a piece, and it's not the King, the path is blocked
+                    if (piece != NO_PIECE && !(piece instanceof King)) {
+                        return false;
+                    }
+                    row += rowStep;
+                    col += colStep;
+                }
+//        System.out.println(Arrays.toString(whitePieceArray));
+//        System.out.println(Arrays.toString(blackPieceArray));
+                return true;
+            }
+        }
+        return false;
     }
 }

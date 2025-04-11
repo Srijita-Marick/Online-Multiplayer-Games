@@ -18,15 +18,21 @@ public class Rook extends ChessPiece {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        boolean checkmate = false;
+        if (targetPiece != GameModel.NO_PIECE || targetPiece != null || targetPiece instanceof King) {
+            checkmate = true;
+        }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
-        if (deltaRow == 0 && deltaCol == 0){
+        System.out.println(startRow + "," + startCol + "," + endRow + "," + endCol);
+        if ((deltaCol== 0 && deltaRow != 0) || (deltaCol!= 0 && deltaRow == 0)){
+            //if ((deltaCol== 0 && deltaRow == 0) ){
             if (super.isClearPathInPiece(startRow, startCol, endRow, endCol, game)){
                 if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                     return false;
                 }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
                     hasMoved = true;
-                    return super.capture(startRow, startCol, endRow, endCol, game);
+                    return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
                 }else {
                     hasMoved = true;
                     return true;
