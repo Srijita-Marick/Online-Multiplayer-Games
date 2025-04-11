@@ -92,7 +92,7 @@ public class LeaderboardScene extends Scene {
     private void startTimer() {
         timer = new Timer();
         TimerTask task = new MatchQueryTask(client, Game.valueOf(selectedGame));
-        timer.schedule(task, 0, 5000);
+        timer.schedule(task, 0, 2000);
     }
 
     private void cancelTimer() {

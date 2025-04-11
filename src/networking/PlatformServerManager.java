@@ -167,7 +167,7 @@ public class PlatformServerManager extends AbstractNetworkManager {
         matchDb.setPlayerELO(matchInfo.getPlayer2ID(), matchInfo.getGame(), player2Stats.getELO());
         matchDb.setGamesPlayed(player1ID, matchDb.getGamesPlayed(player1ID, matchInfo.getGame()) + 1, matchInfo.getGame());
         matchDb.setGamesPlayed(player2ID, matchDb.getGamesPlayed(player2ID, matchInfo.getGame()) + 1, matchInfo.getGame());
-        matchDb.setGameWins(matchInfo.getWinnerID(), matchDb.getGameWins(matchInfo.getWinnerID(), matchInfo.getGame()), matchInfo.getGame());
+        matchDb.setGameWins(matchInfo.getWinnerID(), matchDb.getGameWins(matchInfo.getWinnerID(), matchInfo.getGame()) + 1, matchInfo.getGame());
         matchDb.setTimePlayed(player1ID, matchDb.getTimePlayed(player1ID, matchInfo.getGame()) + (int)matchInfo.getTimePlayed(), matchInfo.getGame());
         matchDb.setTimePlayed(player2ID, matchDb.getTimePlayed(player2ID, matchInfo.getGame()) + (int)matchInfo.getTimePlayed(), matchInfo.getGame());
     }
