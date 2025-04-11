@@ -15,14 +15,17 @@ import java.util.ArrayList;
  * The player can also go to their profile page from here.
  */
 public class GameLibraryScene extends Scene {
-    private JPanel searchPanel = new JPanel();
-    private JTextField gameSearchArea = new JTextField();
-    private JPanel gamesPanel = new JPanel();
+    public static final String GAME_ICONS_ROOT = "resources/game_icons/";
+    public static final String GAME_ICON_EXTENSION = ".png";
+
+    private final JPanel searchPanel = new JPanel();
+    private final JTextField gameSearchArea = new JTextField();
+    private final JPanel gamesPanel = new JPanel();
     private JScrollPane gameScrollPane = new JScrollPane();
     /**
      * This array list seems to be used to help with filtering games by name.
      */
-    private ArrayList<JButton> originalGameButtons = new ArrayList<>();
+    private final ArrayList<JButton> originalGameButtons = new ArrayList<>();
     /**
      * Base constructor
      */
@@ -116,7 +119,7 @@ public class GameLibraryScene extends Scene {
 
             for (Component component : gamesPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage("game_icons/"+ button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage(GAME_ICONS_ROOT + button.getName() + GAME_ICON_EXTENSION, button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
 

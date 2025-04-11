@@ -7,15 +7,18 @@ import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
 
 /**
  * Displays UI components for selecting finding a player.
  */
 public class PlayerSearchScene extends Scene {
-    private JPanel playersPanel = new JPanel();
+    public static final String IMG_NAME_PROFILE = "ProfileButton.png";
+    public static final String IMG_NAME_FRIEND = "ProfileSearchPlayerButton.png";
+    public static final String IMG_NAME_CHALLENGE = "ChallengePlayerButton.png";
+
+    private final JPanel playersPanel = new JPanel();
+    private final JTextField playerSearchField = new JTextField();
     private JScrollPane playersScrollPane = new JScrollPane();
-    private JTextField playerSearchField = new JTextField();
 
     private JFrame playerSearchFrame;
 
@@ -81,7 +84,7 @@ public class PlayerSearchScene extends Scene {
 
             JButton playerAvatar = new JButton();
             playerAvatar.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            playerAvatar.setIcon(getButtonImage("ProfileButton.png", buttonSize, buttonSize));
+            playerAvatar.setIcon(getButtonImage(IMG_NAME_PROFILE, buttonSize, buttonSize));
             playerInfoPanel.add(playerAvatar, gbc);
 
             gbc.gridx = 1;
@@ -103,7 +106,7 @@ public class PlayerSearchScene extends Scene {
 
             JButton sendFriendRequestButton = new JButton();
             sendFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            sendFriendRequestButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
+            sendFriendRequestButton.setIcon(getButtonImage(IMG_NAME_FRIEND, buttonSize, buttonSize));
             sendFriendRequestButton.setName("FriendRequestButton");
             playerInfoPanel.add(sendFriendRequestButton, gbc);
 
@@ -119,7 +122,7 @@ public class PlayerSearchScene extends Scene {
 
             JButton sendChallengeRequestButton = new JButton();
             sendChallengeRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            sendChallengeRequestButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            sendChallengeRequestButton.setIcon(getButtonImage(IMG_NAME_CHALLENGE, buttonSize, buttonSize));
             sendChallengeRequestButton.setName("ChallengeButton");
             playerInfoPanel.add(sendChallengeRequestButton, gbc);
 
@@ -183,9 +186,9 @@ public class PlayerSearchScene extends Scene {
         challengePopup.setLayout(new FlowLayout());
         challengePopup.setResizable(false);
 
-        JButton chessButton = new JButton("Chess");
-        JButton connect4Button = new JButton("Connect 4");
-        JButton ticTacToeButton = new JButton("Tic Tac Toe");
+        JButton chessButton = new JButton(Game.Chess.toString());
+        JButton connect4Button = new JButton(Game.ConnectFour.toString());
+        JButton ticTacToeButton = new JButton(Game.TicTacToe.toString());
 
         String finalUsername = username;
         chessButton.addActionListener(new ActionListener() {

@@ -12,22 +12,22 @@ import java.awt.event.*;
  */
 public class ProfileSettingsScene extends Scene {
 
-    private JPanel changePanels = new JPanel();
+    private final JPanel changePanels = new JPanel();
 
-    private JPanel usernamePanel = new JPanel();
-    private JPanel emailPanel = new JPanel();
-    private JPanel passwordPanel = new JPanel();
+    private final JPanel usernamePanel = new JPanel();
+    private final JPanel emailPanel = new JPanel();
+    private final JPanel passwordPanel = new JPanel();
 
-    private JTextField usernameField = new JTextField();
-    private JTextField emailField = new JTextField();
-    private JTextField passwordField = new JTextField();
+    private final JTextField usernameField = new JTextField();
+    private final JTextField emailField = new JTextField();
+    private final JTextField passwordField = new JTextField();
 
-    private JTextField changeUsernameField = new JTextField();
-    private JTextField changeEmailField = new JTextField();
-    private JTextField changePasswordField = new JTextField();
+    private final JTextField changeUsernameField = new JTextField();
+    private final JTextField changeEmailField = new JTextField();
+    private final JTextField changePasswordField = new JTextField();
 
-    private JPanel extraComponentsPanel = new JPanel();
-    private JButton logoutAndExitButton = new JButton();
+    private final JPanel extraComponentsPanel = new JPanel();
+    private final JButton logoutAndExitButton = new JButton();
 
     public ProfileSettingsScene(Client client) {
         super(client);
