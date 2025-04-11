@@ -180,6 +180,7 @@ public class ProfileSettingsScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         setupMenuButtonListeners();
 
         logoutAndExitButton.addActionListener(new ActionListener() {

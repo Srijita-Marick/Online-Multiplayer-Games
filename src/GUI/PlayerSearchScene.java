@@ -159,6 +159,7 @@ public class PlayerSearchScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         playerSearchField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
@@ -194,6 +195,8 @@ public class PlayerSearchScene extends Scene {
         chessButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                playerSearchFrame.dispose();
+                challengePopup.dispose();
                 client.registerChallenge(Game.Chess, finalUsername);
             }
         });
@@ -201,6 +204,8 @@ public class PlayerSearchScene extends Scene {
         connect4Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                playerSearchFrame.dispose();
+                challengePopup.dispose();
                 client.registerChallenge(Game.ConnectFour, finalUsername);
             }
         });
@@ -208,6 +213,8 @@ public class PlayerSearchScene extends Scene {
         ticTacToeButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                playerSearchFrame.dispose();
+                challengePopup.dispose();
                 client.registerChallenge(Game.TicTacToe, finalUsername);
             }
         });

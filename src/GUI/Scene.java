@@ -1,6 +1,9 @@
 package GUI;
 
+import match_making.Game;
 import networking.Client;
+import networking.server_events.MatchFoundEvent;
+import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
@@ -240,7 +243,16 @@ public abstract class Scene extends JPanel {
     /**
      * Method for initializing the listeners for a scene.
      */
-    protected abstract void setupListeners();
+    protected void setupListeners() {
+        client.addServerEventListener(new ServerEventListener() {
+            @Override
+            public void matchFound(MatchFoundEvent e) {
+                var scene = ListOfGames.getGame(getApp(), e.getGame().name(), client);
+                scene.initBoard(e.getGameState().board(), e.getGameState().players().current().getPlayerID());
+                showScene(App.GAME_SCENE);
+            }
+        });
+    }
 
     /**
      * Method for assigning images.

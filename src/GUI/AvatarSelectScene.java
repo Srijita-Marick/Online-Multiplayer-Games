@@ -103,6 +103,7 @@ public class AvatarSelectScene extends Scene {
      */
     @Override
     protected void setupListeners() {
+        super.setupListeners();
         int i = 0;
         for (Component component : avatarsPanel.getComponents()) {
             JButton button = (JButton) component;

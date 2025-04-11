@@ -53,8 +53,8 @@ public class MatchChallenge implements Serializable {
         return (obj instanceof MatchChallenge m &&
                 m.getChallengerID() == getChallengerID() &&
                 m.getChallengedID() == getChallengedID() &&
-                m.getDate().equals(getDate()) &&
-                m.getGame().equals(getGame())) ||
-                super.equals(obj);
+                m.date.equals(date) &&
+                m.game.equals(game) ||
+                super.equals(obj));
     }
 }
