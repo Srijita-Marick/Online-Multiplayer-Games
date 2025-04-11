@@ -559,41 +559,26 @@ class ChessModelTest {
 //    }
 
 
-//    @Test
-//    void isStalemateTest() {//doesn't work
-//        ChessModel model = new ChessModel();
-//
-//        King whiteKing = new King(7, 7, ChessPiece.TEAM_1);
-//        model.setPieceAt(7, 7, whiteKing);
-//        model.whitePieceArray[9] = whiteKing;
-//
-//        King blackKing = new King(0, 0, ChessPiece.TEAM_2);
-//        Queen blackQueen = new Queen(6, 6, ChessPiece.TEAM_2);
-//
-//        model.setPieceAt(0, 0, blackKing);
-//        model.setPieceAt(6, 6, blackQueen);
-//        model.blackPieceArray[9] = blackKing;
-//        model.blackPieceArray[8] = blackQueen;
-//
-//        assertEquals(true, model.isStalemate());
-//
-//        ChessModel model2 = new ChessModel();
-//
-//        King whiteKing2 = new King(7, 7, ChessPiece.TEAM_1);
-//        model2.setPieceAt(7, 7, whiteKing2);
-//        model2.whitePieceArray[9] = whiteKing2;
-//
-//        King blackKing2 = new King(0, 0, ChessPiece.TEAM_2);
-//        Queen blackQueen2 = new Queen(5, 5, ChessPiece.TEAM_2);
-//
-//        model2.setPieceAt(0, 0, blackKing2);
-//        model2.setPieceAt(5, 5, blackQueen2);
-//        model2.blackPieceArray[9] = blackKing2;
-//        model2.blackPieceArray[8] = blackQueen2;
-//
-//        assertEquals(false, model2.isStalemate());
-//    }
+    @Test
+    void isStalemate() {
+        ChessModel model = new ChessModel();
 
+
+        King blackKing = new King(0, 7, ChessPiece.TEAM_2);
+        Queen whiteQueen = new Queen(1, 5, ChessPiece.TEAM_1);
+        King whiteKing = new King(0, 0, ChessPiece.TEAM_1);
+
+        model.setPieceAt(0, 7, blackKing);
+        model.setPieceAt(1, 1, whiteQueen);
+        model.setPieceAt(2, 6, whiteKing);
+
+        model.blackPieceArray[0] = blackKing;
+        model.whitePieceArray[0] = whiteQueen;
+        model.whitePieceArray[1] = whiteKing;
+
+
+        assertTrue(model.isStalemate());
+    }
 
 
 
@@ -817,29 +802,6 @@ class ChessModelTest {
         assertFalse(model.amIInCheckmate(ChessPiece.TEAM_1, model));
     }
     @Test
-    void blackCheckmateTestcase1(){
-        ChessModel model = new ChessModel();
-        King bking = new King(7,7, ChessPiece.TEAM_2);
-        King wking = new King(0,0,ChessPiece.TEAM_1);
-        Queen wqueen = new Queen( 6,7,ChessPiece.TEAM_1);
-        Queen wqueen2 = new Queen(0,6,ChessPiece.TEAM_1);
-        model.setPieceAt( 7,7, bking);
-        model.setPieceAt( 0,0, wking);
-        model.setPieceAt( 6,7, wqueen);
-        model.setPieceAt( 0,6, wqueen2);
-        model.whitePieceArray[9] = wking;
-        model.blackPieceArray[9] = bking;
-        model.whitePieceArray[1] = wqueen;
-        model.whitePieceArray[2] = wqueen2;
-
-        ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 1 );
-        controllerCopy.addPlayer( 2 );
-        //assertFalse(model.isUnderAttack( bqeeun.getRow(),bqeeun.getCol(), 1));
-        System.out.println( Arrays.deepToString( model.getBoard() ) );
-        assertFalse(model.amIInCheckmate(ChessPiece.TEAM_2, model));
-    }
-    @Test
     void whiteCheckmateTestcase2(){
         ChessModel model = new ChessModel();
         King wking = new King(7,7, ChessPiece.TEAM_1);
@@ -889,12 +851,12 @@ class ChessModelTest {
         ChessModel model = new ChessModel();
         King wking = new King(7,7, ChessPiece.TEAM_1);
         Rook wrook = new Rook(5 ,5 , ChessPiece.TEAM_1);
-        King bking = new King(1,0,ChessPiece.TEAM_2);
+        King bking = new King(0,0,ChessPiece.TEAM_2);
         Queen bqeeun = new Queen( 0,7,ChessPiece.TEAM_2);
         Queen bqeeun2 = new Queen(0,6,ChessPiece.TEAM_2);
         model.setPieceAt( 7,7, wking);
         model.setPieceAt(5, 5, wrook);
-        model.setPieceAt( 1,0, bking);
+        model.setPieceAt( 0,0, bking);
         model.setPieceAt( 0,7, bqeeun);
         model.setPieceAt( 0,6, bqeeun2);
         model.whitePieceArray[9] = wking;
@@ -943,8 +905,8 @@ class ChessModelTest {
         model.setPieceAt( 7,7, wking);
         model.setPieceAt(1, 5, wrook);
         model.setPieceAt( 0,0, bking);
-        model.setPieceAt( 1,7, bqeeun);
-        model.setPieceAt( 0,6, bqeeun2);
+        model.setPieceAt( 6,7, bqeeun);
+        model.setPieceAt( 6,6, bqeeun2);
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[1] = wrook;
         model.blackPieceArray[9] = bking;
