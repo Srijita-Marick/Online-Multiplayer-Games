@@ -38,10 +38,17 @@ public abstract class ChessPiece extends Piece {
     public abstract boolean isValid(int startRow, int startCol, int endRow, int endCol, ChessModel game );
 
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
-    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
+    public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game, boolean checkmate) {
+
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
-            return false;
+        if (checkmate) {
+            if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID()) {
+                return false;
+            }
+        }else{
+            if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
+                return false;
+            }
         }
         ChessPiece[] opponentPieces;
         if (TEAM_1 == targetPiece.getOwnerID()) {

@@ -19,6 +19,10 @@ public class Bishop extends ChessPiece {
         if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
             return false;
         }
+        boolean checkmate = false;
+        if (targetPiece != GameModel.NO_PIECE || targetPiece != null || targetPiece instanceof King) {
+            checkmate = true;
+        }
         int deltaRow = Math.abs(endRow - startRow);
         int deltaCol = Math.abs(endCol - startCol);
         if (deltaRow != deltaCol) {
@@ -28,7 +32,7 @@ public class Bishop extends ChessPiece {
             if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() == this.getOwnerID()) {
                 return false;
             }else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()){
-                return super.capture(startRow, startCol, endRow, endCol, game);
+                return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
             }else{
                 return true;
             }

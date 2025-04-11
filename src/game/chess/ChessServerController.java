@@ -117,27 +117,28 @@ private int findOtherPlayerIndex(){
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
-//            System.out.println("1------------------");
+            System.out.println("1------------------");
 //            System.out.println(Arrays.toString(chessModel.whitePieceArray));
 //            System.out.println(Arrays.toString(chessModel.blackPieceArray));
-           // if(!chessModel.isCheckmate(players.current().getOwnerID())) {
-  //              System.out.println("2------------------");
+            if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
+
+                System.out.println("2------------------");
                //if(!chessModel.isStalemate()||! chessModel.isDraw()){
-            ChessPiece[] myPiece;
-            if(players.current().getOwnerID() == TEAM_1){
-                myPiece = chessModel.whitePieceArray;
-                //white
-            }
-            else {
-                myPiece = chessModel.blackPieceArray;
-            }
-            boolean hasKing = false;
-            for (int i = 0; i < 16; i++){
-                if (myPiece[i] instanceof King){
-                    hasKing = true;
-                }
-            }
-            if (hasKing){//check if a piece can take the king
+//            ChessPiece[] myPiece;
+//            if(players.current().getOwnerID() == TEAM_1){
+//                myPiece = chessModel.whitePieceArray;
+//                //white
+//            }
+//            else {
+//                myPiece = chessModel.blackPieceArray;
+//            }
+//            boolean hasKing = false;
+//            for (int i = 0; i < 16; i++){
+//                if (myPiece[i] instanceof King){
+//                    hasKing = true;
+//                }
+//            }
+//            if (hasKing){//check if a piece can take the king
                 // System.out.println("3------------------");
                 if (input.action() instanceof MovePiece) {
                     //   System.out.println("4------------------");
@@ -165,6 +166,7 @@ private int findOtherPlayerIndex(){
                     // }
 
                 }
+//            }
 //                else{
 //                    players.next();
 //                    timeEnd = System.currentTimeMillis();

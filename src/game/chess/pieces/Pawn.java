@@ -38,12 +38,16 @@ public class Pawn extends ChessPiece {
         if (piece == null || piece.getOwnerID() != this.getOwnerID() || !(piece instanceof Pawn)) {
             return false;
         }
+        boolean checkmate = false;
+        if ((targetPiece != GameModel.NO_PIECE || targetPiece != null) && targetPiece instanceof King) {
+            checkmate = true;
+        }
 
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
 
         if (deltaCol != 0) {
-            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game);
+            return isValidAttackPattern( startRow, startCol, endRow, endCol, targetPiece, game, checkmate);
         } else {
             if(game.getPieceAt((piece.getRow()+1), startCol)== GameModel.NO_PIECE){
                 int rankAdvancingDirection = getRankAdvancingDirection();
@@ -65,7 +69,7 @@ public class Pawn extends ChessPiece {
         }
     }
 
-    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game) {
+    public boolean isValidAttackPattern(int startRow, int startCol, int endRow, int endCol, Piece targetPiece, ChessModel game, boolean checkmate) {
         int deltaRow = endRow - startRow;
         int deltaCol = endCol - startCol;
         int rankAdvancingDirection = getRankAdvancingDirection();
@@ -128,7 +132,7 @@ public class Pawn extends ChessPiece {
             }
             else{
                 if(targetPiece.getOwnerID() != this.getOwnerID()) {
-                    return super.capture( startRow,startCol,endRow,endCol, game );
+                    return super.capture( startRow,startCol,endRow,endCol, game, checkmate );
                 }
             }
         }

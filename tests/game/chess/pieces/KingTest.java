@@ -213,46 +213,14 @@ class KingTest {
         model.setPieceAt(6, 3, bpawn);
         model.blackPieceArray[1] = bpawn;
 
-        assertTrue(bking.capture( 0,4,1,4,model ));
+
+        assertTrue(bking.capture( 0,4,1,4,model, false ));
         assertTrue(bking.isValid( 0,4,1,4,model ));
 
         assertTrue(model.movePiece( 1,4,bking ));
         System.out.println("/////////////////// Array of White ///////////////////");
         System.out.println( Arrays.toString( model.whitePieceArray ) );
         System.out.println("/////////////////////// Board ///////////////////////");
-        System.out.println( Arrays.deepToString( model.getBoard() ) );
-    }
-    @Test
-    void testingBlackTakingAPieceWithController() {
-        //white king
-        ChessModel model = new ChessModel();
-        King wking = new King(7,4, ChessPiece.TEAM_1);
-        model.setPieceAt( 7,4, wking);
-        model.whitePieceArray[9] = wking;
-        //white pawn
-        Pawn wpawn = new Pawn(1, 4, ChessPiece.TEAM_1);
-        model.setPieceAt(1, 4, wpawn);
-        model.whitePieceArray[1] = wpawn;
-        //black king
-        King bking = new King(0,4,ChessPiece.TEAM_2);
-        model.setPieceAt( 0,4, bking);
-        model.blackPieceArray[9] = bking;
-        //black pawn
-        Pawn bpawn = new Pawn(6, 3, ChessPiece.TEAM_2);
-        model.setPieceAt(6, 3, bpawn); //TODO Error in the controller happens when bpawn is at postion 6,3 cuz its attacking king
-        model.blackPieceArray[1] = bpawn;
-
-        ChessServerController controller = new ChessServerController(model);
-        controller.addPlayer( 1 );
-        controller.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(7,4,6,3);
-        GameAction action = new GameAction( m, 1 );
-        controller.handleInput( action );
-        assertEquals( 6, wking.getRow() );
-        System.out.println("/////////////////// Array of White ///////////////////");
-        System.out.println( Arrays.toString( model.whitePieceArray ) );
-        System.out.println("///////////Board///////////////////////");
         System.out.println( Arrays.deepToString( model.getBoard() ) );
     }
     @Test

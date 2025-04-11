@@ -19,6 +19,10 @@ public class King extends ChessPiece {
             return false;
         }
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
+        boolean checkmate = false;
+        if (targetPiece != GameModel.NO_PIECE || targetPiece != null || targetPiece instanceof King) {
+            checkmate = true;
+        }
         System.out.println(endCol);
         System.out.println(startCol);
         System.out.println(endRow);
@@ -32,7 +36,7 @@ public class King extends ChessPiece {
                 return false;
             } else if (targetPiece != GameModel.NO_PIECE && targetPiece.getOwnerID() != this.getOwnerID()) {
                 hasMoved = true;
-                return super.capture(startRow, startCol, endRow, endCol, game);
+                return super.capture(startRow, startCol, endRow, endCol, game, checkmate);
             } else {
 //                System.out.println(targetPiece);
 //                System.out.println("for y");

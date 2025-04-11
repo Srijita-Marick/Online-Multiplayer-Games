@@ -58,8 +58,11 @@ class KnightTest {
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
 
-        MovePiece m = new MovePiece(7,2,5,3);
+        MovePiece m = new MovePiece(7,4,7,3);
         GameAction action = new GameAction( m, 1 );
+        controllerCopy.handleInput( action );
+        m = new MovePiece(7,2,5,3);
+        action = new GameAction( m, 2 );
         controllerCopy.handleInput( action );
 
         assertEquals( 3, knight.getCol() );

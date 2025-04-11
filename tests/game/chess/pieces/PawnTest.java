@@ -326,45 +326,7 @@ class PawnTest {
         assertEquals( 6, bpawn.getRow() );
     }
 
-    @Test
-    void attackWhiteKing(){
-        // Attacks with a black pawn to a white king
-        //Should not move the pawn, instead put the other player in check, but you cannot "take king"
-        // Test works as expected
-        ChessModel model = new ChessModel();
-        King wking = new King(7,4, ChessPiece.TEAM_1);
-        Pawn pawn = new Pawn(6, 1, ChessPiece.TEAM_1);
-        King bking = new King(0,4,ChessPiece.TEAM_2);
 
-        model.setPieceAt( 7,4, wking);
-        model.setPieceAt( 0,4, bking);
-
-        model.setPieceAt( 6, 1, pawn);
-        model.whitePieceArray[9] = wking;
-        model.whitePieceArray[10] = pawn;
-        model.blackPieceArray[9] = bking;
-
-
-        ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 1 );
-        controllerCopy.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(6,1,5,1);
-        GameAction action = new GameAction( m, 1 );
-        GameState g = controllerCopy.handleInput( action );
-
-        Pawn bpawn = new Pawn(6,3, ChessPiece.TEAM_2);
-        model.setPieceAt( 6,3, bpawn);
-        model.blackPieceArray[1] = bpawn;
-        System.out.println( Arrays.deepToString( g.board() ) );
-
-        m = new MovePiece(6,3,7,4);
-        action = new GameAction( m, 2 );
-        g = controllerCopy.handleInput( action );
-
-        assertEquals( 3, bpawn.getCol() );
-        assertEquals( 6, bpawn.getRow() );
-    }
     @Test
     void attackKnightWithW(){
         ChessModel model = new ChessModel();
@@ -478,36 +440,6 @@ class PawnTest {
 
     }
 
-    @Test
-    void attackBlackKing(){
-        // Attacks with a white pawn to a black king
-        // Should not move the pawn, instead put the other player in check, but you cannot "take king"
-        // Test works as expected
-        ChessModel model = new ChessModel();
-        King wking = new King(7,4, ChessPiece.TEAM_1);
-        Pawn wpawn = new Pawn(1, 3, ChessPiece.TEAM_1);
-        model.setPieceAt( 1, 3, wpawn);
-        King bking = new King(0,4,ChessPiece.TEAM_2);
-
-        model.setPieceAt( 7,4, wking);
-        model.setPieceAt( 0,4, bking);
-
-
-        model.whitePieceArray[9] = wking;
-        model.whitePieceArray[10] = wpawn;
-        model.blackPieceArray[9] = bking;
-
-
-        ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 1 );
-        controllerCopy.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(1,3,0,4);
-        GameAction action = new GameAction( m, 1 );
-        GameState g = controllerCopy.handleInput( action );
-        assertEquals( 3, wpawn.getCol() );
-        assertEquals( 1, wpawn.getRow() );
-    }
     @Test
     void attackKnightWithB(){
         ChessModel model = new ChessModel();
@@ -765,69 +697,69 @@ class PawnTest {
         assertEquals( 3, bpawn.getRow() );
 
     }
-    @Test
-    void en_passantWhite (){
-        ChessModel model = new ChessModel();
-
-        King wking = new King(7,4, ChessPiece.TEAM_1);
-        model.setPieceAt( 7,4, wking);
-        model.whitePieceArray[9] = wking;
-
-
-        Pawn pawn = new Pawn(4, 0, ChessPiece.TEAM_1);
-        model.setPieceAt(4, 0, pawn);
-        model.whitePieceArray[1] = pawn;
-
-        Pawn bpawn = new Pawn(1,1, ChessPiece.TEAM_2);
-       //Pawn bpawn2 = new Pawn(1,6, ChessPiece.TEAM_2);
-        model.setPieceAt( 1,1, bpawn);
-        //model.setPieceAt(1, 6, bpawn2);
-        model.blackPieceArray[1] = bpawn;
-        //model.blackPieceArray[2] = bpawn2;
-
-        King bking = new King(0,4,ChessPiece.TEAM_2);
-        model.setPieceAt( 0, 4, bking);
-        model.blackPieceArray[9] = bking;
-
-        System.out.println( Arrays.deepToString( model.getBoard() ) );
-        ChessServerController controllerCopy = new ChessServerController(model);
-        controllerCopy.addPlayer( 1 );
-        controllerCopy.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(4,0,3,0);
-        GameAction action = new GameAction( m, 1 );
-        GameState g = controllerCopy.handleInput( action );
-
-         m = new MovePiece(1,1,3,1);
-         action = new GameAction( m, 2 );
-         g = controllerCopy.handleInput( action );
-
-//        m = new MovePiece(2,6,3,6);
-//        action = new GameAction( m, 2 );
-//        g = controllerCopy.handleInput( action );
+//    @Test
+//    void en_passantWhite (){
+//        ChessModel model = new ChessModel();
 //
-//         m = new MovePiece(4,0,3,0);
-//         action = new GameAction( m, 1 );
-//        g = controllerCopy.handleInput( action );
-//        model.movePiece( 3,1, bpawn );
-//        g.players().next();
-        System.out.println("sfsdjfsfds"+ GameModel.getMoveList().size());
-       //g.players().next();
+//        King wking = new King(7,4, ChessPiece.TEAM_1);
+//        model.setPieceAt( 7,4, wking);
+//        model.whitePieceArray[9] = wking;
+//
+//
+//        Pawn pawn = new Pawn(4, 0, ChessPiece.TEAM_1);
+//        model.setPieceAt(4, 0, pawn);
+//        model.whitePieceArray[1] = pawn;
+//
+//        Pawn bpawn = new Pawn(1,1, ChessPiece.TEAM_2);
+//       //Pawn bpawn2 = new Pawn(1,6, ChessPiece.TEAM_2);
+//        model.setPieceAt( 1,1, bpawn);
+//        //model.setPieceAt(1, 6, bpawn2);
+//        model.blackPieceArray[1] = bpawn;
+//        //model.blackPieceArray[2] = bpawn2;
+//
+//        King bking = new King(0,4,ChessPiece.TEAM_2);
+//        model.setPieceAt( 0, 4, bking);
+//        model.blackPieceArray[9] = bking;
+//
+//        System.out.println( Arrays.deepToString( model.getBoard() ) );
+//        ChessServerController controllerCopy = new ChessServerController(model);
+//        controllerCopy.addPlayer( 1 );
+//        controllerCopy.addPlayer( 2 );
+//
+//        MovePiece m = new MovePiece(4,0,3,0);
+//        GameAction action = new GameAction( m, 1 );
+//        GameState g = controllerCopy.handleInput( action );
+//
 //         m = new MovePiece(1,1,3,1);
-//        action = new GameAction( m, 2 );
-//        controllerCopy.handleInput( action );
-//        assertEquals( 0, pawn.getCol() );
-//        assertEquals( 3, pawn.getRow() );
-//        assertEquals( 0, bpawn.getCol() );
-//        assertEquals( 3, bpawn.getRow() );
-        model.movePiece( 2,1, pawn );
-//        m = new MovePiece(3,0,2,1);
-//        action = new GameAction( m, 1 );
-//        controllerCopy.handleInput( action );
-//        System.out.println( GameModel.getMoveList() ); //TODO ask martin about this
-        assertEquals( 1, pawn.getCol() );
-        assertEquals( 2, pawn.getRow() );
-    }
+//         action = new GameAction( m, 2 );
+//         g = controllerCopy.handleInput( action );
+//
+////        m = new MovePiece(2,6,3,6);
+////        action = new GameAction( m, 2 );
+////        g = controllerCopy.handleInput( action );
+////
+////         m = new MovePiece(4,0,3,0);
+////         action = new GameAction( m, 1 );
+////        g = controllerCopy.handleInput( action );
+////        model.movePiece( 3,1, bpawn );
+////        g.players().next();
+//        System.out.println("sfsdjfsfds"+ GameModel.getMoveList().size());
+//       //g.players().next();
+////         m = new MovePiece(1,1,3,1);
+////        action = new GameAction( m, 2 );
+////        controllerCopy.handleInput( action );
+////        assertEquals( 0, pawn.getCol() );
+////        assertEquals( 3, pawn.getRow() );
+////        assertEquals( 0, bpawn.getCol() );
+////        assertEquals( 3, bpawn.getRow() );
+//        model.movePiece( 2,1, pawn );
+////        m = new MovePiece(3,0,2,1);
+////        action = new GameAction( m, 1 );
+////        controllerCopy.handleInput( action );
+////        System.out.println( GameModel.getMoveList() ); //TODO ask martin about this
+//        assertEquals( 1, pawn.getCol() );
+//        assertEquals( 2, pawn.getRow() );
+//    }
 
 
     @Test

@@ -520,6 +520,7 @@ public class ChessModel extends GameModel {
             myTeam = blackPieceArray;
             myTeamNum = 2;
         }
+        System.out.println(myTeamNum);
         boolean myTeamHasKing = false;
         boolean opponentTeamHsKing = false;
         int myKingRow = 0;
@@ -534,6 +535,7 @@ public class ChessModel extends GameModel {
                 opponentTeamHsKing = true;
             }
         }
+        System.out.println(myKingCol+", "+myKingRow+" pirnt out svjhr");
         //check if there are kings on the board
         if (myTeamHasKing && opponentTeamHsKing){
             boolean canKingRun = false;
@@ -542,87 +544,102 @@ public class ChessModel extends GameModel {
                     System.out.printf( "================="+i+"  "+j );
                     if (!((i == 0) && (j == 0))){//skipping over where is king is already
                         System.out.printf( ";lj.ljkh;.lkj.ljk.l" );
+                        System.out.println(myKingCol+", "+myKingRow);
+                        System.out.println(myKingCol + j +", "+myKingRow + i);
                         if (isValidCoordinate(myKingRow + i, myKingCol + j)){//if the new row, col is on the board
                             System.out.println("Valid good");
                             System.out.println(getPieceAt(myKingRow + i, myKingCol + j));
                             if (! isUnderAttack(myKingRow + i, myKingCol + j, myTeamNum)) {//if new row, col is not underattack
                                 System.out.println("check isunderattack works");
+//                                canKingRun = false;
                                 return false;
                             }
                         }
                     }
                 }
             }
+            System.out.println("the king can movethe king can movethe king can movethe king can movethe king can movethe king can move");
+            System.out.println(canKingRun);
             //king can't run away
             if (! canKingRun){
-                boolean canBlockAttack = false;
                 boolean canBeTaken = false;
                 ArrayList<Piece> piecesAttackingKing = new ArrayList<>();
+                int countForCanBeTaken = 0;
                 int opponentPieceRow = 0;
                 int opponentPieceCol = 0;
+                System.out.println( Arrays.toString( opponentPieces ) );
                 for (int i = 0; i < opponentPieces.length; i++){
+                    System.out.println( "start of loop" );
                     if (opponentPieces[i] != null || opponentPieces[i] != NO_PIECE){
+//                        System.out.println("row col of none null piece "+opponentPieces[i] +", "=opponentPieces[i]);
+                        opponentPieceRow = opponentPieces[i].getRow();
+                        opponentPieceCol = opponentPieces[i].getCol();
+//                        System.out.println("not null piece");
                         if (opponentPieces[i] instanceof Bishop){
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
-                                canBlockAttack = true;
+                                countForCanBeTaken += 1;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else {
-                                canBlockAttack = false;
                             }
                         } else if (opponentPieces[i] instanceof King) {
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
                                 System.out.println("checking king in checkmate");
-                                canBlockAttack = false;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else {
-                                canBlockAttack = false;
                             }
                         } else if (opponentPieces[i] instanceof Knight) {
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
-                                canBlockAttack = false;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else{
-                                canBlockAttack = false;
                             }
                         }else if (opponentPieces[i] instanceof Pawn){
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
-                                canBlockAttack = false;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else{
-                                canBlockAttack = false;
                             }
                         } else if (opponentPieces[i] instanceof Queen) {
+                            System.out.println("hi");
+                            System.out.println(opponentPieces[i]);
+                            System.out.println((opponentPieceRow+" " +opponentPieceCol+" "+ myKingRow +" "+myKingCol));
+                            System.out.println(opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game));
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
-                                canBlockAttack = true;
+                                countForCanBeTaken += 1;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else{
-                                canBlockAttack = false;
+                                System.out.println("hi again");
                             }
                         } else if (opponentPieces[i] instanceof Rook) {
                             if (opponentPieces[i].isValid(opponentPieceRow, opponentPieceCol, myKingRow, myKingCol, game)){
-                                canBlockAttack = true;
+                                countForCanBeTaken += 1;
                                 piecesAttackingKing.add(opponentPieces[i]);
-                            }else{
-                                canBlockAttack = false;
                             }
                         }
                     }
                 }
-                System.out.printf( "done big for loop" );
-                for()
-                System.out.println(Arrays.toString(piecesAttackingKing.toArray()));
+                System.out.println( "done big for loop" );
 
-                if (piecesAttackingKing.size() > 1){//funny size
-                    canBlockAttack = false;
+                System.out.println(piecesAttackingKing.size());
+                for (int i = 0; i < piecesAttackingKing.size(); i++) {
+                    System.out.println(piecesAttackingKing.get(i));
                 }
-                if (canBlockAttack){
+                boolean doubleCheckCanBlockAttack = true;
+                boolean countVaildBlock = false;
+                if (countForCanBeTaken == 1){
+                    countVaildBlock = true;
+                }
+                if (piecesAttackingKing.size() > 1){//funny size
+                    doubleCheckCanBlockAttack = false;
+                }
+
+                System.out.println(doubleCheckCanBlockAttack && countVaildBlock);
+                System.out.println(doubleCheckCanBlockAttack);
+                System.out.println(countVaildBlock);
+
+                if (doubleCheckCanBlockAttack && countVaildBlock){
                     int deltaColToKing;
                     int deltaRowToKing;
                     for (int i = 0; i < piecesAttackingKing.size(); i++){
-                        deltaColToKing = piecesAttackingKing.get(i).getCol() - myKingCol;
-                        deltaRowToKing = piecesAttackingKing.get(i).getRow() - myKingRow;
-                        if (deltaColToKing == 0 || deltaRowToKing == 0){
-                            canBlockAttack = false;
+                        System.out.println("this is i this is i this is i this is i this is i "+i);
+                        deltaColToKing = Math.abs(piecesAttackingKing.get(i).getCol() - myKingCol);
+                        deltaRowToKing = Math.abs(piecesAttackingKing.get(i).getRow() - myKingRow);
+                        System.out.println(deltaColToKing+" "+deltaRowToKing);
+                        if (deltaColToKing == 1 || deltaRowToKing == 1){
+                            countVaildBlock = false;
                         }
                     }
                 }
@@ -637,7 +654,13 @@ public class ChessModel extends GameModel {
                         }
                     }
                 }
-                if (canBeTaken || canBlockAttack){
+                System.out.println("()()()()()()()()()()()9");
+                System.out.println(doubleCheckCanBlockAttack && countVaildBlock);
+                System.out.println(doubleCheckCanBlockAttack);
+                System.out.println(countVaildBlock);
+                System.out.println(canBeTaken);
+
+                if (canBeTaken || (doubleCheckCanBlockAttack && countVaildBlock)){
                     return false;
                 }else {
                     return true;
@@ -913,7 +936,7 @@ public class ChessModel extends GameModel {
      * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
      */
     protected boolean isUnderAttack(int row, int col, long ownerID) {
-        //System.out.println("Goes in isUnderAttackWith: row:" + row + ", col: " + col + ", ownerID: " + ownerID);
+        System.out.println("Goes in isUnderAttackWith: row:" + row + ", col: " + col + ", ownerID: " + ownerID);
 //        System.out.println(getPieceAt( row, col ));
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
@@ -989,35 +1012,59 @@ public class ChessModel extends GameModel {
                 System.out.println(fromRow + " " + fromCol);
                     // up left
                     if(isValidCoordinate(fromRow - 2, fromCol - 1)){
+                        System.out.println("111111111111");
+                        if (getPieceAt(fromRow -2, fromCol -1) instanceof King) {
                             return true;
+                        }
                     }
                     // up right
                     if(isValidCoordinate(fromRow - 2, fromCol + 1)){
+                        System.out.println("222222222222");
+                        if (getPieceAt(fromRow -2, fromCol +1) instanceof King) {
                             return true;
+                        }
                     }
                     // down left
                     if(isValidCoordinate(fromRow + 2, fromCol - 1)){
+                        System.out.println("333333333333");
+                        if (getPieceAt(fromRow +2, fromCol -1) instanceof King) {
                             return true;
+                        }
                     }
                     // down right
                     if(isValidCoordinate(fromRow + 2, fromCol + 1)){
+                        System.out.println("444444444444");
+                        if (getPieceAt(fromRow +2, fromCol +1) instanceof King) {
                             return true;
+                        }
                     }
                     // up left
                     if(isValidCoordinate(fromRow - 1, fromCol - 2)){
+                        System.out.println("55555555555555");
+                        if (getPieceAt(fromRow -1, fromCol -2) instanceof King) {
                             return true;
+                        }
                     }
                     // down left
-                    if(isValidCoordinate(fromRow - 1, fromCol- 2)){
+                    if(isValidCoordinate(fromRow + 1, fromCol- 2)){
+                        System.out.println("6666666666666");
+                        if (getPieceAt(fromRow +1, fromCol -2) instanceof King) {
                             return true;
+                        }
                     }
                     // up right
                     if(isValidCoordinate(fromRow - 1, fromCol + 2)){
+                        System.out.println("77777777777777");
+                        if (getPieceAt(fromRow -1, fromCol +2) instanceof King) {
                             return true;
+                        }
                     }
                     // down right
-                    if(isValidCoordinate(fromRow - 1, fromCol + 2)){
+                    if(isValidCoordinate(fromRow + 1, fromCol + 2)){
+                        System.out.println("88888888");
+                        if (getPieceAt(fromRow +1, fromCol +2) instanceof King) {
                             return true;
+                        }
                     }
 
                 return false;
