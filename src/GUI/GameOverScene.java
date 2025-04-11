@@ -84,6 +84,7 @@ public class GameOverScene extends Scene{
         } else {
             background = new ImageIcon(LOSS_BG);
         }
+        background = new ImageIcon(background.getImage().getScaledInstance(app.getWidth(), app.getHeight(), Image.SCALE_SMOOTH));
         gameEndBackground.setIcon(background);
     }
 }
