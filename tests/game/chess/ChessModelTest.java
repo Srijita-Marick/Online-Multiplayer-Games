@@ -933,14 +933,7 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(7,7,6,7);
-        GameAction action = new GameAction( m, 1 );
-        GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
-
-        assertEquals( 7, wking.getRow());
-        assertEquals( 7, wking.getCol());
+        assertTrue( model.amIInCheckmate( ChessPiece.TEAM_1, model ) );
     }
     @Test
     void whiteCheckmateTestcase3(){
@@ -953,8 +946,8 @@ class ChessModelTest {
         model.setPieceAt( 7,7, wking);
         model.setPieceAt(5, 5, wrook);
         model.setPieceAt( 0,0, bking);
-        model.setPieceAt( 6,7, bqeeun);
-        model.setPieceAt( 6,6, bqeeun2);
+        model.setPieceAt( 0,7, bqeeun);
+        model.setPieceAt( 0,6, bqeeun2);
         model.whitePieceArray[9] = wking;
         model.whitePieceArray[1] = wrook;
         model.blackPieceArray[9] = bking;
@@ -964,14 +957,7 @@ class ChessModelTest {
         ChessServerController controllerCopy = new ChessServerController(model);
         controllerCopy.addPlayer( 1 );
         controllerCopy.addPlayer( 2 );
-
-        MovePiece m = new MovePiece(5,5,5,7);
-        GameAction action = new GameAction( m, 1 );
-        GameState g = controllerCopy.handleInput( action );
-//        System.out.println(g.status());
-
-        assertEquals( 7, wking.getRow());
-        assertEquals( 7, wking.getCol());
+        assertFalse( model.amIInCheckmate( ChessPiece.TEAM_1, model ) );
     }
     @Test
     void whiteCheckmateTestcase4(){

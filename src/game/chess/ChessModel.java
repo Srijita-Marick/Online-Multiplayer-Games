@@ -539,8 +539,12 @@ public class ChessModel extends GameModel {
             boolean canKingRun = false;
             for (int i = -1; i < 1; i++){//add to row
                 for (int j = -1; j < 1; j++){//add to col
-                    if ((i != 0) && (j != 0)){//skipping over where is king is already
+                    System.out.printf( "================="+i+"  "+j );
+                    if (!((i == 0) && (j == 0))){//skipping over where is king is already
+                        System.out.printf( ";lj.ljkh;.lkj.ljk.l" );
                         if (isValidCoordinate(myKingRow + i, myKingCol + j)){//if the new row, col is on the board
+                            System.out.println("Valid good");
+                            System.out.println(getPieceAt(myKingRow + i, myKingCol + j));
                             if (! isUnderAttack(myKingRow + i, myKingCol + j, myTeamNum)) {//if new row, col is not underattack
                                 System.out.println("check isunderattack works");
                                 return false;
@@ -604,6 +608,10 @@ public class ChessModel extends GameModel {
                         }
                     }
                 }
+                System.out.printf( "done big for loop" );
+                for()
+                System.out.println(Arrays.toString(piecesAttackingKing.toArray()));
+
                 if (piecesAttackingKing.size() > 1){//funny size
                     canBlockAttack = false;
                 }
@@ -905,19 +913,20 @@ public class ChessModel extends GameModel {
      * @return True, iff a piece belonging to the defending ID would be able to be attacked at that position.
      */
     protected boolean isUnderAttack(int row, int col, long ownerID) {
-        System.out.println("Goes in isUnderAttackWith: row:" + row + ", col: " + col + ", ownerID: " + ownerID);
+        //System.out.println("Goes in isUnderAttackWith: row:" + row + ", col: " + col + ", ownerID: " + ownerID);
+//        System.out.println(getPieceAt( row, col ));
         ChessPiece[] opponentPieces;
         if (TEAM_1 == ownerID) {
-            System.out.println("Opponents pieces are black");
-            System.out.println("Opp Pieces: \n"+ Arrays.toString( blackPieceArray ) );
+//            System.out.println("Opponents pieces are black");
+//            System.out.println("Opp Pieces: \n"+ Arrays.toString( blackPieceArray ) );
             opponentPieces =  blackPieceArray;
         }else {
-            System.out.println("Opponents pieces are white");
-            System.out.println("Opp Pieces: \n"+ Arrays.toString( whitePieceArray ) );
+//            System.out.println("Opponents pieces are white");
+//            System.out.println("Opp Pieces: \n"+ Arrays.toString( whitePieceArray ) );
             opponentPieces = whitePieceArray;
         }
         //System.out.println(Arrays.toString(whitePieceArray));
-        System.out.println("Loop of opponents pieces" );
+//        System.out.println("Loop of opponents pieces" );
         for (ChessPiece piece : opponentPieces) {
             System.out.println(piece);
 
@@ -925,14 +934,14 @@ public class ChessModel extends GameModel {
                 continue;
             }
             if (piece instanceof King) {
-                System.out.println("The king is found, however he does not count as a piece");
+//                System.out.println("The king is found, however he does not count as a piece");
                 continue;
             }
             // Logic for finding a square
-            System.out.println("==============================");
-            System.out.println(row);
-            System.out.println(col);
-//            System.out.println(getPieceAt(row, col));
+//            System.out.println("==============================");
+//            System.out.println(row);
+//            System.out.println(col);
+//            System.out.println(getPiamiieceAt(row, col));
             if (isCP(piece.getRow(), piece.getCol(), row, col, this)) {
                 System.out.println("There is a clear path from piece: " + piece +"to: row: "+ row+ "col: " + col);
                // System.out.println(piece);
@@ -944,7 +953,7 @@ public class ChessModel extends GameModel {
 
     public boolean isCP(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
         System.out.println("clearpathclearpathclearpathclearpathclearpath make me false");
-//        System.out.println(game.getPieceAt(fromRow, fromCol));
+   System.out.println(game.getPieceAt(fromRow, fromCol));
 //        System.out.println(Arrays.toString(whitePieceArray));
 //        System.out.println(Arrays.toString(blackPieceArray));
         if (isValidCoordinate(fromRow, fromCol)) {
@@ -1013,7 +1022,7 @@ public class ChessModel extends GameModel {
 
                 return false;
             } else {
-                //  System.out.println(getPieceAt(fromRow, fromCol));
+                  System.out.println(getPieceAt(fromRow, fromCol));
                 int deltaRow = toRow - fromRow;
                 int deltaCol = toCol - fromCol;
                 int rowStep = 0, colStep = 0;
