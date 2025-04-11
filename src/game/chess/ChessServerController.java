@@ -120,11 +120,9 @@ private int findOtherPlayerIndex(){
         }
         // Ask about the playerID TURN BASED
         if(input.playerID() == players.current().getPlayerID()){
-            System.out.println("1------------------");
 //
             if(!chessModel.amIInCheckmate(players.current().getOwnerID(), (ChessModel) model)) {
 
-                System.out.println("2------------------");
                //if(!chessModel.isStalemate()||! chessModel.isDraw()){
 //            ChessPiece[] myPiece;
 //            if(players.current().getOwnerID() == TEAM_1){
@@ -143,12 +141,10 @@ private int findOtherPlayerIndex(){
 //            if (hasKing){//check if a piece can take the king
 
                 if (input.action() instanceof MovePiece) {
-                     System.out.println("4------------------");
                     Piece targetPiece = chessModel.getPieceAt(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol());
                     Piece piece = chessModel.getPieceAt( ((MovePiece) input.action()).fromRow(),((MovePiece) input.action()).fromCol() );
 
                     if(chessModel.movePiece(((MovePiece) input.action()).toRow(),((MovePiece) input.action()).toCol(), piece )){
-                        //     System.out.println("5------------------");
                         //Only switch turns once the promotion check is done
                         if(!chessModel.isAwaitingPromotion()){
                             players.next();
@@ -156,9 +152,6 @@ private int findOtherPlayerIndex(){
                         }
                         //update movelist either way because the move has been done
                         game.GameModel.updateMoveList(((MovePiece) input.action()).toRow(), ((MovePiece) input.action()).toCol(), piece, targetPiece);
-                        //  System.out.println("6------------------");
-                    }else{
-                        System.out.println("Player " + players.current().getPlayerID() + " tried to move ");
                     }
 //                    }
                     // }
