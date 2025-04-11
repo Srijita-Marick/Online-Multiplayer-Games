@@ -12,7 +12,6 @@ import javax.swing.border.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -26,15 +25,17 @@ public class LeaderboardScene extends Scene {
     private JPanel userListPanel;
 
     // Using the pixel art theme color palette from the image
-    private final Color BACKGROUND_COLOR = new Color(43, 83, 71);      // Darker teal background
-    private final Color PANEL_COLOR = new Color(53, 93, 81);           // Medium teal panel
-    private final Color ACCENT_COLOR = new Color(140, 171, 115);       // Light green accent
-    private final Color SECONDARY_ACCENT = new Color(207, 219, 157);   // Pale yellow accent
-    private final Color TEXT_COLOR = new Color(230, 237, 208);         // Off-white text
-    private final Color SECONDARY_TEXT_COLOR = new Color(190, 210, 182); // Slightly darker text
-    private final Color HIGHLIGHT_COLOR = new Color(88, 129, 105);     // Highlight green
-    private final Color BUTTON_COLOR = new Color(90, 134, 127);        // Teal button
-    private final Color POSITIVE_BUTTON_COLOR = new Color(126, 174, 118); // Green button
+
+    // Inside your class:
+    private final Color BACKGROUND_COLOR = CustomColor.DARK_BLUE_1;        // (15, 40, 55)
+    private final Color PANEL_COLOR = CustomColor.BLUE_2;                  // (30, 75, 93)
+    private final Color ACCENT_COLOR = CustomColor.GREEN_1;                // (130, 180, 165)
+    private final Color SECONDARY_ACCENT = CustomColor.WHITE_2;            // (180, 210, 220)
+    private final Color TEXT_COLOR = CustomColor.WHITE_1;                  // (210, 225, 230)
+    private final Color SECONDARY_TEXT_COLOR = CustomColor.GRAY;           // (150, 170, 180)
+    private final Color HIGHLIGHT_COLOR = CustomColor.BLUE_1;              // (70, 130, 150)
+    private final Color BUTTON_COLOR = CustomColor.GREEN_2;                // (100, 160, 145)
+    private final Color POSITIVE_BUTTON_COLOR = CustomColor.GREEN;         // (120, 189, 130)
 
     // Rank colors
     private final Color GOLD_COLOR = new Color(217, 201, 127);         // Gold for 1st place
@@ -49,18 +50,33 @@ public class LeaderboardScene extends Scene {
     private Leaderboard leaderboard;
 
     private String selectedGame;
+    // User
+    private class User{
+        public String username;
+        public int elo;
+        public float winRate;
 
-    private boolean sortedGreatestToLeast = false;
-    private boolean isFriendFiltered = false;
+        public User(String username, int elo, float winRate) {
+            this.username = username;
+            this.elo = elo;
+            this.winRate = winRate;
+        }
+
+    }
+
+    private ArrayList<User> users = new ArrayList<>();
+
+    private boolean isFriendsSorted = false;
 
 
-    public LeaderboardScene(Client client, String selectedGame) {
-        super(client);
+    public LeaderboardScene(App app, String selectedGame) {
+        super(app);
         this.selectedGame = selectedGame;
         leaderboard = client.requestLeaderboard(Game.valueOf(selectedGame));
+        getUsers(leaderboard.getData());
         initializeComponents();
         setupListeners();
-        displayUsers(leaderboard.getSortedBy(true, GameStatistics::getELO).getData());
+        displayUsers();
     }
 
     @Override
@@ -234,24 +250,23 @@ public class LeaderboardScene extends Scene {
         footerPanel.setBackground(PANEL_COLOR);
 
         // sort if friend
-        JButton sortButton = createPixelStyledButton("Sort by Friends", POSITIVE_BUTTON_COLOR);
+        JButton sortButton = createPixelStyledButton("Sort by Friends", SECONDARY_ACCENT);
         sortButton.setFont(FONT);
         sortButton.setHorizontalAlignment(SwingConstants.LEFT);
         sortButton.addActionListener(e -> {
-            ArrayList<GameStatistics> stats;
-            if (!isFriendFiltered) {
-                stats = leaderboard.getFilteredByFriends().getData();
+            if (!isFriendsSorted) {
+                getUsers(leaderboard.getFilteredByFriends().getData());
             }
             else{
-                stats = leaderboard.getData();
+                getUsers(leaderboard.getData());
             }
-            isFriendFiltered = !isFriendFiltered;
-            displayUsers(stats);
+            isFriendsSorted = !isFriendsSorted;
+            displayUsers();
         });
 
         footerPanel.add(sortButton);
 
-        JButton joinQueueButton = createPixelStyledButton("Join Queue", POSITIVE_BUTTON_COLOR);
+        JButton joinQueueButton = createPixelStyledButton("Join Queue", SECONDARY_ACCENT);
         joinQueueButton.setFont(FONT);
         joinQueueButton.addActionListener(e -> {
             if (isQueued) return;
@@ -261,7 +276,7 @@ public class LeaderboardScene extends Scene {
 
         footerPanel.add(joinQueueButton);
 
-        JButton leaveQueueButton = createPixelStyledButton("Leave Queue", POSITIVE_BUTTON_COLOR);
+        JButton leaveQueueButton = createPixelStyledButton("Leave Queue", SECONDARY_ACCENT);
         leaveQueueButton.setFont(FONT);
         leaveQueueButton.addActionListener(e -> {
             if (!isQueued) return;
@@ -284,7 +299,7 @@ public class LeaderboardScene extends Scene {
                 BorderFactory.createEmptyBorder(0, 10, 0, 10)
         ));
 
-        JButton rankLabel = createSimpleButton("Rank");
+        JLabel rankLabel = new JLabel("Rank");
         rankLabel.setFont(FONT);
         rankLabel.setForeground(TEXT_COLOR);
 
@@ -303,35 +318,26 @@ public class LeaderboardScene extends Scene {
         winRateLabel.setForeground(TEXT_COLOR);
         winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
-        rankLabel.addActionListener(e -> {
-            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getRank).getData());
-            sortedGreatestToLeast = !sortedGreatestToLeast;
-        });
-
         // Add action listeners for sorting buttons
         winRateLabel.addActionListener(e -> {
             // Sort users by wins
-            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getWins).getData());
-            sortedGreatestToLeast = !sortedGreatestToLeast;
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> Float.compare(u2.winRate, u1.winRate));
+            displayUsers();
         });
 
         eloLabel.addActionListener(e -> {
             // Sort users by ELO
-            displayUsers(leaderboard.getSortedBy(sortedGreatestToLeast, GameStatistics::getELO).getData());
-            sortedGreatestToLeast = !sortedGreatestToLeast;
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
+            displayUsers();
         });
 
         userLabel.addActionListener(e -> {
             // Sort users by name
-            var sorted = leaderboard.getData();
-            if (sortedGreatestToLeast) {
-                sorted.sort(Comparator.comparing(GameStatistics::getUsername).reversed());
-            }
-            else {
-                sorted.sort(Comparator.comparing(GameStatistics::getUsername));
-            }
-            displayUsers(sorted);
-            sortedGreatestToLeast = !sortedGreatestToLeast;
+            ArrayList<User> sortedUsers = users;
+            sortedUsers.sort((u1, u2) -> u1.username.compareTo(u2.username));
+            displayUsers();
         });
 
 
@@ -407,30 +413,32 @@ public class LeaderboardScene extends Scene {
             public void matchFound(MatchFoundEvent e) {
                 timer.cancel();
                 timer.purge();
-                var scene = ListOfGames.getGame(getApp(), selectedGame, client);
+                var scene = ListOfGames.getGame(getApp(), selectedGame);
                 scene.updateBoard(e.getGameState().board());
-                showScene(App.GAME_SCENE);
+                showScene(selectedGame);
             }
         });
     }
 
-//    private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {
-//        users.clear();
-//        for (GameStatistics s : stats) {
-//            users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
-//        }
-//
-//        // Sort users by score (highest first)
-//        users.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
-//        return users;
-//    }
+    private ArrayList<User> getUsers(ArrayList<GameStatistics> stats) {
+        users.clear();
+        for (GameStatistics s : stats) {
+            users.add(new User(s.getUsername(), s.getELO(), s.getWinRate()));
+        }
 
-    private void displayUsers(ArrayList<GameStatistics> stats) {
+        // Sort users by score (highest first)
+        users.sort((u1, u2) -> Integer.compare(u2.elo, u1.elo));
+        return users;
+    }
+
+    private void displayUsers() {
         userListPanel.removeAll(); // Clear old data
 
-        for (var stat : stats) {
-            JPanel userPanel = createUserRow(stat);
+        int rank = 1;
+        for (User user : users) {
+            JPanel userPanel = createUserRow(user, rank);
             userListPanel.add(userPanel);
+            rank++;
         }
 
         userListPanel.revalidate();
@@ -438,10 +446,8 @@ public class LeaderboardScene extends Scene {
     }
 
 
-    private JPanel createUserRow(GameStatistics user) {
+    private JPanel createUserRow(User user, int rank) {
         JPanel rowPanel = new JPanel(new GridLayout(1, 3));
-
-        int rank = user.getRank();
 
         // Apply styling based on rank
         styleUserRow(rowPanel, rank);
@@ -450,18 +456,18 @@ public class LeaderboardScene extends Scene {
         JLabel rankLabel = createRankLabel(rank);
 
         // Username label with pixel art styling
-        JLabel nameLabel = new JLabel(user.getUsername());
+        JLabel nameLabel = new JLabel(user.username);
         nameLabel.setFont(FONT);
         nameLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
 
         // Score label
-        JLabel eloLabel = new JLabel(String.valueOf(user.getELO()));
+        JLabel eloLabel = new JLabel(String.valueOf(user.elo));
         eloLabel.setFont(FONT);
         eloLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
         eloLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // win rate
-        JLabel winRateLabel = new JLabel(String.format("%.2f%%", user.getWinRate() * 100));
+        JLabel winRateLabel = new JLabel(String.format("%.2f%%", user.winRate * 100));
         winRateLabel.setFont(FONT);
         winRateLabel.setForeground(rank <= 3 ? SECONDARY_ACCENT : TEXT_COLOR);
         winRateLabel.setHorizontalAlignment(SwingConstants.RIGHT);

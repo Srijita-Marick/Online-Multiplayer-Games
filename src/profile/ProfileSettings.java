@@ -12,6 +12,7 @@ public class ProfileSettings {
 
     private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
     private AbstractDatabaseManager abstractDatabaseManager = new AbstractDatabaseManager() {};
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
     private String lastVerificationCode;
     // The testing flag controls whether production validations are enforced.
     private boolean testing = false;
@@ -40,7 +41,20 @@ public class ProfileSettings {
         }
         if (newBio.length() > 120) {
             throw new Exception("Bio must be less than 120 characters.");
+        // Validate bio length.
+        if (newBio.length() > 120) {
+            throw new Exception("Bio must be between 10 and 120 characters.");
         }
+        // Validate that the bio contains only alphanumeric characters.
+        //if (!newBio.matches("^[a-zA-Z0-9]+$")) {
+        //    throw new Exception("Bio must contain only alphanumeric characters.");
+        //}
+        // Update the bio in the database.
+        int result = profileDatabaseManager.setBio(userId, newBio);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update bio.");
+        }
+        return true;
         if (!newBio.matches("^[a-zA-Z0-9\\s]*$")) {
             throw new Exception("Bio must contain only alphanumeric characters.");
         }

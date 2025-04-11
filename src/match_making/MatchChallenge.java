@@ -39,12 +39,13 @@ public class MatchChallenge implements Serializable {
         return game;
     }
 
-    public MatchChallenge(int challengerID, int challengedID, ProfileDatabaseManager profileDb) {
+    public MatchChallenge(int challengerID, int challengedID, ProfileDatabaseManager profileDb, Game game) {
         this.challengerID = challengerID;
         this.challengedID = challengedID;
         this.challenger = profileDb.getPlayerUsername(challengerID);
         this.challenged = profileDb.getPlayerUsername(challengedID);
         this.date = LocalDateTime.now();
+        this.game = game;
     }
 
     @Override
@@ -52,8 +53,8 @@ public class MatchChallenge implements Serializable {
         return (obj instanceof MatchChallenge m &&
                 m.getChallengerID() == getChallengerID() &&
                 m.getChallengedID() == getChallengedID() &&
-                m.getDate() == getDate() &&
-                m.getGame() == getGame()) ||
-                super.equals(obj);
+                m.date.equals(date) &&
+                m.game.equals(game) ||
+                super.equals(obj));
     }
 }

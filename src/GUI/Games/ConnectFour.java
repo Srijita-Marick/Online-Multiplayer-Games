@@ -1,14 +1,15 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomColor;
 import GUI.RoundButton;
 import game.Piece;
 import game.connect_four.ConnectFourPiece;
-import game.tic_tac_toe.TicTacToePiece;
-import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 public class ConnectFour extends GameScene {
 
@@ -21,8 +22,8 @@ public class ConnectFour extends GameScene {
     private final ImageIcon[] SPRITES;
     private RoundButton[][] grid = new RoundButton[BOARD_HEIGHT][BOARD_WIDTH];
 
-    public ConnectFour(Client client) {
-        super(client);
+    public ConnectFour(App app) {
+        super(app);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_HEIGHT + 1);
@@ -77,13 +78,15 @@ public class ConnectFour extends GameScene {
             for (int j = 0; j < BOARD_WIDTH; j++) {
                 grid[i][j] = new RoundButton();
                 int finalI = i; int finalJ = j;
-                grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
+                //grid[i][j].addActionListener(e -> pieceClick(finalI, finalJ));
                 // TODO show where piece would go when hovering over a spot
-                /*
+
                 grid[i][j].addMouseListener(new MouseListener() {
+                    int changedI = -1;
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         pieceClick(finalI, finalJ);
+                        changedI = -1;
                     }
 
                     @Override
@@ -98,9 +101,10 @@ public class ConnectFour extends GameScene {
 
                     @Override
                     public void mouseEntered(MouseEvent e) {
-                        for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getSprite() == null) {
-                                grid[k][finalJ].setSprite(SPRITES[0]);
+                        for (int i = BOARD_HEIGHT - 1; i >= 0; i--) {
+                            if (grid[i][finalJ].getSprite() == null) {
+                                grid[i][finalJ].setSprite(teamPiece());
+                                changedI = i;
                                 break;
                             }
                         }
@@ -108,17 +112,22 @@ public class ConnectFour extends GameScene {
 
                     @Override
                     public void mouseExited(MouseEvent e) {
-                        for (int k = BOARD_HEIGHT - 1; k >= 0; k--) {
-                            if (grid[k][finalJ].getSprite() == SPRITES[0]) {
-                                grid[k][finalJ].setSprite(null);
-                                break;
-                            }
+                        if (changedI != -1) {
+                            grid[changedI][finalJ].setSprite(null);
                         }
                     }
                 });
-                 */
+
                 connectFourBoard.add(grid[i][j]);
             }
+        }
+    }
+
+    private ImageIcon teamPiece() {
+        if (client.getMyID() != getPlayer1()) {
+            return SPRITES[0];
+        } else {
+            return SPRITES[1];
         }
     }
 
@@ -132,7 +141,7 @@ public class ConnectFour extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[2];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/images/game_pieces/connect_four/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }
@@ -144,10 +153,10 @@ public class ConnectFour extends GameScene {
                     grid[i][j].setSprite(null);
                 } else {
                     switch (board[i][j].getSymbol()) {
-                        case ConnectFourPiece.HOLLOW_CIRCLE:
+                        case ConnectFourPiece.HOLLOW_CIRCLE:    // Team 1
                             grid[i][j].setSprite(SPRITES[0]);
                             break;
-                        case ConnectFourPiece.SOLID_CIRCLE:
+                        case ConnectFourPiece.SOLID_CIRCLE:     // Team 2
                             grid[i][j].setSprite(SPRITES[1]);
                             break;
                     }

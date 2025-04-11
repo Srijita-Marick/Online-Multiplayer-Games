@@ -1,6 +1,9 @@
 package GUI;
 
+import match_making.Game;
 import networking.Client;
+import networking.server_events.MatchFoundEvent;
+import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
@@ -11,6 +14,12 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
 public abstract class Scene extends JPanel {
+    public static final String IMAGES_PATH = "resources/images/";
+    public static final String UI_ICON_SETTINGS = "ui_icons/SettingButton.png";
+    public static final String UI_ICON_SOCIAL = "ui_icons/SocialButton.png";
+    public static final String UI_ICON_PROFILE = "ui_icons/ProfileButton.png";
+    public static final String UI_ICON_GAME_LIBRARY = "ui_icons/GameLibraryButton.png";
+
     public Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
     public JPanel buttonPanel = new JPanel();
@@ -20,8 +29,9 @@ public abstract class Scene extends JPanel {
     public JButton settingsButton = new JButton();
 
     protected final Client client;
+    protected final App app;
 
-    public Scene(Client client) {
+    public Scene(App app) {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -31,7 +41,8 @@ public abstract class Scene extends JPanel {
             }
         });
         setLayout(new GridLayout(1, 1));
-        this.client = client;
+        this.app = app;
+        this.client = app.getClient();
     }
 
     /**
@@ -74,10 +85,10 @@ public abstract class Scene extends JPanel {
 
         int buttonSize = (int) (this.getHeight() * 0.0925);
 
-        libraryButton = createButton("Library", buttonSize, buttonSize);
-        homepageButton = createButton("Homepage", buttonSize, buttonSize);
-        socialButton = createButton("Social", buttonSize, buttonSize);
-        settingsButton = createButton("Settings", buttonSize, buttonSize);
+        libraryButton = createButton(App.GAME_LIBRARY, buttonSize, buttonSize);
+        homepageButton = createButton(App.PROFILE_HOME, buttonSize, buttonSize);
+        socialButton = createButton(App.PROFILE_SOCIAL, buttonSize, buttonSize);
+        settingsButton = createButton(App.PROFILE_SETTINGS, buttonSize, buttonSize);
 
         buttonPanel.add(libraryButton);
         buttonPanel.add(homepageButton);
@@ -127,10 +138,10 @@ public abstract class Scene extends JPanel {
      * Adds Images to the menu buttons related to scene switching used in game library and profile scenes.
      */
     public void addMenuButtonImages() {
-        settingsButton.setIcon(getButtonImage("SettingButton.png", settingsButton.getWidth(), settingsButton.getHeight()));
-        socialButton.setIcon(getButtonImage("SocialButton.png", socialButton.getWidth(), socialButton.getHeight()));
-        homepageButton.setIcon(getButtonImage("ProfileButton.png", homepageButton.getWidth(), homepageButton.getHeight()));
-        libraryButton.setIcon(getButtonImage("GameLibraryButton.png", libraryButton.getWidth(), libraryButton.getHeight()));
+        settingsButton.setIcon(getButtonImage(UI_ICON_SETTINGS, settingsButton.getWidth(), settingsButton.getHeight()));
+        socialButton.setIcon(getButtonImage(UI_ICON_SOCIAL, socialButton.getWidth(), socialButton.getHeight()));
+        homepageButton.setIcon(getButtonImage(UI_ICON_PROFILE, homepageButton.getWidth(), homepageButton.getHeight()));
+        libraryButton.setIcon(getButtonImage(UI_ICON_GAME_LIBRARY, libraryButton.getWidth(), libraryButton.getHeight()));
     }
 
     /**
@@ -141,7 +152,7 @@ public abstract class Scene extends JPanel {
      * @return the resized image.
      */
     public ImageIcon getButtonImage(String fileName, int width, int height) {
-        ImageIcon original = new ImageIcon("src/GUI/images/" + fileName);
+        ImageIcon original = new ImageIcon(IMAGES_PATH + fileName);
         ImageIcon resized = new ImageIcon(original.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH));
         return resized;
     }
@@ -185,7 +196,7 @@ public abstract class Scene extends JPanel {
      * @return a reference to the top level of the application.
      */
     protected App getApp() {
-        return (App) getTopLevelAncestor();
+        return app;
     }
 
     /**
@@ -207,68 +218,46 @@ public abstract class Scene extends JPanel {
         getApp().showScene(title);
     }
 
-//    protected void removeScene(String title) {
-//        getApp().
-//    }
-
     /**
      * Call this method to launch a leaderBoard.
      * @param game the game to launch
      */
     protected void launchLeaderboard(String game) {
-        getApp().add(new LeaderboardScene(client, game), "L"+game);
+        getApp().add(new LeaderboardScene(app, game), "L"+game);
         showScene("L"+game);
     }
 
     /**
      * Method for initializing the components of a scene.
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
     protected abstract void initializeComponents();
 
     /**
      * Method for resizing the components for a scene.
-     * <p>
-     *
-     * </p>
      */
     protected abstract void resizeComponents();
 
     /**
-     * used to update the scene
+     * Used to update the scene.
      */
     protected abstract void updateScene(); // TODO Bug where it only updates the scene when you click off the scene
 
     /**
      * Method for initializing the listeners for a scene.
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
      */
-    protected abstract void setupListeners();
+    protected void setupListeners() {
+        client.addServerEventListener(new ServerEventListener() {
+            @Override
+            public void matchFound(MatchFoundEvent e) {
+                var scene = ListOfGames.getGame(getApp(), e.getGame().name());
+                scene.initBoard(e.getGameState().board(), e.getGameState().players().current().getPlayerID());
+                showScene(App.GAME_SCENE);
+            }
+        });
+    }
 
     /**
-     * Method for assigning images
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
+     * Method for assigning images.
      */
     protected abstract void assignImages();
-
-    /*
-    TODO: It would be good to add an abstract method for setting the size of scene components
-     in relation to the result of getParent() or some constants when a parent is not available. (getParent() == null)
-    Motivation: size cannot always be set on construction using the getParent() method,
-    because a scene may not always have access to a parent reference, particularly not during initial construction.
-    SO: if there were an updateSize() method or something of the like it would be helpful to call that method
-    on componentResized events (see the addComponentListener chunk of code in the constructor for Scene above).
-    And in the updateSize() method, it could check if there is a parent available, and if so,
-    size and space the components in the scene in relation to that parent, and if no parent is available,
-    size and space the components in the scene in relation to some constants.
-     */
 }

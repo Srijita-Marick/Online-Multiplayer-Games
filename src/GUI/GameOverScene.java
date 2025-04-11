@@ -12,16 +12,17 @@ import java.io.File;
 import java.io.IOException;
 
 public class GameOverScene extends Scene{
-    private JPanel gameEndBackground = new JPanel();
-    private JPanel gameOverPanel = new JPanel();
-    //private ImageIcon victoryBG;
-    //private ImageIcon lossBG;
-    private JButton continueButton = new JButton();
+    private static final String VICTORY_BG = "resources/images/backgrounds/VictoryBG.png";
+    private static final String LOSS_BG = "resources/images/backgrounds/LossBG.png";
 
-    private boolean victory;
+    private final JLabel gameEndBackground = new JLabel();
+    private final JPanel gameOverPanel = new JPanel();
+    private final JButton continueButton = new JButton();
+    private final boolean victory;
 
-    public GameOverScene(Client client, boolean victory) {
-        super(client);
+
+    public GameOverScene(App app, boolean victory) {
+        super(app);
 
         this.victory = victory;
 
@@ -48,16 +49,12 @@ public class GameOverScene extends Scene{
         gameOverPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         gameOverPanel.add(continueButton);
 
+        gameEndBackground.setLayout(new GridLayout(1, 1));
+
         add(gameEndBackground, BorderLayout.CENTER);
         add(gameOverPanel, BorderLayout.SOUTH);
     }
 
-    /**
-     * Method for resizing the components for a scene.
-     * <p>
-     *
-     * </p>
-     */
     @Override
     protected void resizeComponents() {
 
@@ -68,13 +65,6 @@ public class GameOverScene extends Scene{
 
     }
 
-    /**
-     * Method for initializing the listeners for a scene.
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
-     */
     @Override
     protected void setupListeners() {
         continueButton.addActionListener(new ActionListener() {
@@ -86,26 +76,15 @@ public class GameOverScene extends Scene{
         });
     }
 
-    /**
-     * Method for assigning images
-     * <p>
-     *
-     * </p>
-     * Some of the scenes had this method, and it seemed like a nice way to split up some of the code so it is more readable.
-     */
     @Override
     protected void assignImages() {
-        /*
+        ImageIcon background;
         if (victory) {
-            BufferedImage victoryBG = ImageIO.read(new File("src/GUI/images/VictoryBG.png"));
-            JLabel picLabel = new JLabel(new ImageIcon(victoryBG));
-            gameEndBackground.add(picLabel);
+            background = new ImageIcon(VICTORY_BG);
         } else {
-            BufferedImage lossBG = ImageIO.read(new File("src/GUI/images/LossBG.png"));
-            JLabel picLabel = new JLabel(new ImageIcon(lossBG));
-            gameEndBackground.add(picLabel);
+            background = new ImageIcon(LOSS_BG);
         }
-
-         */
+        background = new ImageIcon(background.getImage().getScaledInstance(app.getWidth(), app.getHeight(), Image.SCALE_SMOOTH));
+        gameEndBackground.setIcon(background);
     }
 }

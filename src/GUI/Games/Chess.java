@@ -1,5 +1,6 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
@@ -33,13 +34,9 @@ public class Chess extends GameScene {
     6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_Queen | 11 = B_King
      */
 
-    public Chess(Client client) {
-        super(client);
+    public Chess(App app) {
+        super(app);
         nimbusLookAndFeel();
-
-        // TODO fix getID
-        System.out.println("getID: " + client.getMyID());
-        System.out.println("currentPlayer: " + getPlayer1());
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
         SPRITES = initSprites();
@@ -95,8 +92,7 @@ public class Chess extends GameScene {
 
         int newPiece;
 
-        //if (currentPlayer == client.getID()) {
-        if (true) {
+        if (getPlayer1() == client.getMyID()) {
             newPiece = optionPane.showOptionDialog(roundBorder, null, "Pawn Promotion", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, Arrays.copyOfRange(SPRITES, 1, 5), null);
 
         } else {
@@ -158,16 +154,19 @@ public class Chess extends GameScene {
 
                     @Override
                     public void mousePressed(MouseEvent e) {
-                        newImageIcon = grid[finalI][finalJ].getSprite();
-                        if (newImageIcon != null) {
-                            startHoldXY = new int[]{finalI, finalJ};
-                            pieceHeld = true;
+                        if (isOwnPiece(finalI, finalJ)) {
+                            newImageIcon = grid[finalI][finalJ].getSprite();
+                            if (newImageIcon != null) {
+                                startHoldXY = new int[]{finalI, finalJ};
+                                pieceHeld = true;
+                            }
                         }
                     }
 
                     @Override
                     public void mouseReleased(MouseEvent e) {
                         if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
+                            System.out.println("Start I: " + startHoldXY[0] + " Start J: " + startHoldXY[1] + " End I: " + endHoldXY[0] + " End J: " + endHoldXY[1]);
                             movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
                         }
                         pieceHeld = false;
@@ -199,8 +198,7 @@ public class Chess extends GameScene {
     }
 
     private void movePiece(int startI, int startJ, int endI, int endJ) {
-        //if (currentPlayer == client.getID()) {
-        if (true) {
+        if (getPlayer1() == client.getMyID()) {
             client.movePiece(startI, startJ, endI, endJ);
         } else {
             client.movePiece(flipCoordinate(startI), flipCoordinate(startJ), flipCoordinate(endI), flipCoordinate(endJ));
@@ -231,8 +229,7 @@ public class Chess extends GameScene {
     }
 
     private boolean isOwnPiece(int i, int j) {
-        //if (client.getID() == currentPlayer) {
-        if (true) {
+        if (client.getMyID() == getPlayer1()) {
             // White pieces from 0 -> 5
             for (int k = 0; k <= 5; k++) {
                 if (grid[i][j].getSprite() == SPRITES[k]) {
@@ -270,13 +267,13 @@ public class Chess extends GameScene {
         };
         ImageIcon[] sprites = new ImageIcon[12];
         for (int i = 0; i < sprites.length; i++) {
-            sprites[i] = new ImageIcon(new ImageIcon("resources/chess/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
+            sprites[i] = new ImageIcon(new ImageIcon("resources/images/game_pieces/chess/" + fileNames[i] + ".png").getImage().getScaledInstance(SQUARE_SIZE - 15, SQUARE_SIZE - 15, Image.SCALE_SMOOTH));
         }
         return sprites;
     }
 
     public void updateBoard(Piece[][] board) {
-        //if (currentPlayer == client.getID()) board = flipGrid(board);
+        if (getPlayer1() != client.getMyID()) board = flipGrid(board);
 
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid[i].length; j++) {

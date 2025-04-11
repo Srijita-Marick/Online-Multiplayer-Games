@@ -43,11 +43,11 @@ public abstract class GameScene extends Scene {
     private LookAndFeel defaultLAF;
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
-    private int currentPlayer;
+    private int player1;
 
-    GameScene (Client client) {
-        super(client);
-        currentPlayer = -1;
+    GameScene (App app) {
+        super(app);
+        player1 = -1;
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
 
@@ -232,18 +232,18 @@ public abstract class GameScene extends Scene {
                 updateBoard(e.getGameState().board());
                 var status = e.getGameState().status();
                 if (status == GameStatus.WIN) {
-                    var winner = e.getWinner();
-//                    if (winner.equals(client.getUsername())) {
-//                        getApp().add(new GameOverScene(client, true), App.VICTORY);
-//                        showScene(App.VICTORY);
-//                    }
-//                    else {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    var winner = e.getGameState().players().current().getPlayerID();
+                    if (winner == client.getMyID()) {
+                        getApp().add(new GameOverScene(app, true), App.VICTORY);
+                        showScene(App.VICTORY);
+                    }
+                    else {
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
-//                    }
+                    }
                 }
                 else if (status == GameStatus.DRAW) {
-                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    getApp().add(new GameOverScene(app, false), App.GAME_OVER);
                     showScene(App.GAME_OVER);
                 }
             }
@@ -257,14 +257,13 @@ public abstract class GameScene extends Scene {
     }
 
     public abstract void updateBoard(Piece[][] board);
-    public void initBoard(Piece[][] board, int currentPlayer) {
-        this.currentPlayer = currentPlayer;
-        System.out.println("In game scene: " + this.currentPlayer);
+    public void initBoard(Piece[][] board, int player1) {
+        this.player1 = player1;
         updateBoard(board);
     }
 
     protected int getPlayer1() {
-        return currentPlayer;
+        return player1;
     }
 
     /**

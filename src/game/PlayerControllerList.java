@@ -15,6 +15,19 @@ public class PlayerControllerList extends ArrayList<PlayerController> implements
         this.maxPlayers = initialCapacity;
     }
 
+    /**
+     * Deep copy constructor.
+     * @param other object to deep copy
+     */
+    public PlayerControllerList(PlayerControllerList other) {
+        super(other.getMaxPlayers());
+        this.maxPlayers = other.getMaxPlayers();
+        this.currentIndex = other.currentIndex;
+        for (int i = 0; i < other.getMaxPlayers(); i++) {
+            this.add(new PlayerController(other.get(i)));
+        }
+    }
+
     public PlayerController current() {
         return this.get(currentIndex);
     }

@@ -10,25 +10,27 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class CreateAccountScene extends Scene {
-    private JPanel createAccountPanel;
-    private JPanel divCreateAccountPanel;
-    private JPanel divUserInfoPanel;
-    private JLabel titleLabel;
-    private JTextField usernameField;
-    private JTextField emailField;
-    private JPasswordField passwordField;
-    private JPasswordField confirmPasswordField;
-    private JButton createAccountButton;
-    private JLabel loginLabel;
-    private ImageIcon backgroundImage;
+    public static final String BACKGROUND_IMG = "resources/images/backgrounds/LoginBG.png";
+
+    private final JPanel createAccountPanel;
+    private final JPanel divCreateAccountPanel;
+    private final JPanel divUserInfoPanel;
+    private final JLabel titleLabel;
+    private final JTextField usernameField;
+    private final JTextField emailField;
+    private final JPasswordField passwordField;
+    private final JPasswordField confirmPasswordField;
+    private final JButton createAccountButton;
+    private final JLabel loginLabel;
+    private final ImageIcon backgroundImage;
 
     /**
      * This is the constructor for the create account scene. It creates the account creation page
      * and displays all the components.
      */
-    public CreateAccountScene(Client client) {
-        super(client);
-        backgroundImage = new ImageIcon("src/GUI/images/Image_for_background_2.png");
+    public CreateAccountScene(App app) {
+        super(app);
+        backgroundImage = new ImageIcon(BACKGROUND_IMG);
 
         createAccountPanel = new JPanel(new GridBagLayout()) {
             @Override
