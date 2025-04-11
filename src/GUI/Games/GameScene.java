@@ -1,7 +1,16 @@
 package GUI.Games;
 
+import GUI.App;
 import GUI.CustomColor;
+import GUI.GameOverScene;
 import GUI.Scene;
+import game.GameStatus;
+import game.Piece;
+import networking.Client;
+import networking.server_events.ChatMessageEvent;
+import networking.server_events.GameStateEvent;
+import networking.server_events.GameEventListener;
+import networking.server_events.ServerExceptionEvent;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
@@ -12,6 +21,7 @@ import javax.swing.text.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.util.Objects;
 
 public abstract class GameScene extends Scene {
 
@@ -34,7 +44,8 @@ public abstract class GameScene extends Scene {
     protected final int SIDE_BORDER = 10;
     private final String FONT = "";
 
-    GameScene () {
+    GameScene (Client client) {
+        super(client);
         defaultLAF = UIManager.getLookAndFeel();
         nimbusLookAndFeel();
 
@@ -72,7 +83,7 @@ public abstract class GameScene extends Scene {
         game.setPreferredSize(new Dimension(-1, this.getHeight()));
         game.setLayout(new GridLayout(1, 1));
 
-        // TODO get opponents name
+        // TODO get opponents name!!!!!!
         opponentName.setText("Opponents Name Here");
         opponentName.setForeground(CustomColor.WHITE_1);
         opponentName.setFocusable(false);
@@ -123,6 +134,7 @@ public abstract class GameScene extends Scene {
 
         addMessage("<Type !help to see commands>\n", Color.RED);
 
+        setupListeners();
         defaultLookAndFeel();
     }
 
@@ -207,11 +219,41 @@ public abstract class GameScene extends Scene {
 
     @Override
     protected void setupListeners() {
-        /*
-        TODO: optional?
-        to make code neater
-         */
+        client.addGameEventListener(new GameEventListener() {
+            @Override
+            public void chatMessageReceived(ChatMessageEvent e) {
+                addMessage(e.getMessage(), e.getSender());
+            }
+
+            @Override
+            public void gameStateChanged(GameStateEvent e) {
+                updateBoard(e.getGameState().board());
+                var status = e.getGameState().status();
+                if (status == GameStatus.WIN) {
+                    var winner = e.getWinner();
+                    if (Objects.equals(winner, client.getUsername())) {
+                        getApp().add(new GameOverScene(client, true), App.VICTORY);
+                        showScene(App.VICTORY);
+                    }
+                    else {
+                        getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                        showScene(App.GAME_OVER);
+                    }
+                }
+                else if (status == GameStatus.DRAW) {
+                    getApp().add(new GameOverScene(client, false), App.GAME_OVER);
+                    showScene(App.GAME_OVER);
+                }
+            }
+
+            @Override
+            public void exceptionOccurred(ServerExceptionEvent e) {
+                addMessage("<" + e.getExceptionMessage() + ">\n", Color.RED);
+            }
+        });
     }
+
+    public abstract void updateBoard(Piece[][] board);
 
     /**
      * Adds a message to the chat section
@@ -261,17 +303,21 @@ public abstract class GameScene extends Scene {
     }
 
     /**
-     * Submits text from messageInput is the field is not empty
+     * Submits text from messageInput if the field is not empty
      */
     private void sendMessage() {
         if (!messageInput.getText().isEmpty()) {
             if (messageInput.getText().equals("!help")) {
                 addMessage("<Type !draw to ask for a draw>\n<Type !surrender to concede>\n", Color.RED);
-            } else if (messageInput.getText().equals("!draw") || messageInput.getText().equals("!surrender")) {
-                // TODO commands
+            } else if (messageInput.getText().equals("!draw")) {
+                // TODO add draw command
+                addMessage("<Draw Request Sent>", Color.RED);
+                // getApp().getClient().
+            } else if (messageInput.getText().equals("!surrender")) {
+                addMessage("<Match Surrendered>", Color.RED);
+                getApp().getClient().forfeitMatch();
             } else {
-                // TODO send message to networking? Someone lol
-                addMessage(messageInput.getText(), "Player");
+                client.chatMessage(messageInput.getText());
             }
             messageInput.setText(null);
         }

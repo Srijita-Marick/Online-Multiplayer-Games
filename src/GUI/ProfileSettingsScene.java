@@ -1,12 +1,11 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 
 /**
  * Displays UI components for editing a players profile.
@@ -27,7 +26,11 @@ public class ProfileSettingsScene extends Scene {
     private JTextField changeEmailField = new JTextField();
     private JTextField changePasswordField = new JTextField();
 
-    public ProfileSettingsScene() {
+    private JPanel extraComponentsPanel = new JPanel();
+    private JButton logoutAndExitButton = new JButton();
+
+    public ProfileSettingsScene(Client client) {
+        super(client);
         initializeComponents();
         setupListeners();
     }
@@ -129,8 +132,20 @@ public class ProfileSettingsScene extends Scene {
         initializeMenuButtons();
         settingsButton.setBorder(new LineBorder(CustomColor.DARK_BLUE_2, 3));
 
+
+
+        logoutAndExitButton.setFocusable(false);
+        logoutAndExitButton.setText("Logout and Exit");
+        logoutAndExitButton.setBackground(CustomColor.RED);
+        logoutAndExitButton.setForeground(CustomColor.WHITE_1);
+
+        extraComponentsPanel.setBackground(CustomColor.BLUE_2);
+        extraComponentsPanel.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        extraComponentsPanel.add(logoutAndExitButton);
+
         add(buttonPanel, BorderLayout.NORTH);
         add(changePanels, BorderLayout.CENTER);
+        add(extraComponentsPanel, BorderLayout.SOUTH);
 
     }
 
@@ -155,12 +170,25 @@ public class ProfileSettingsScene extends Scene {
 
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */
     @Override
     protected void setupListeners() {
         setupMenuButtonListeners();
+
+        logoutAndExitButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.LogOut();
+                System.exit(0);
+            }
+        });
 
         changeUsernameField.addFocusListener(new FocusAdapter() {
             @Override
@@ -221,9 +249,11 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeUsernameField.isFocusOwner()) {
                     String newUsername = changeUsernameField.getText();
-                    System.out.println(newUsername);
-                    // TODO Set new password here
-
+                    // TODO Integration set new username here
+                    if (!client.updateUsername(client.getUsername(), newUsername)) {
+                        // TODO better error message
+                        System.out.println("Falied to update username");
+                    }
                     changeUsernameField.setText("");
                 }
             }
@@ -234,8 +264,8 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changeEmailField.isFocusOwner()) {
                     String newEmail = changeEmailField.getText();
-                    System.out.println(newEmail);
-                    // TODO Set new password here
+                    // TODO need TFA code sent
+                    // client.updateEmail(newEmail, );
 
                     changeEmailField.setText("");
                 }
@@ -247,8 +277,8 @@ public class ProfileSettingsScene extends Scene {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER && changePasswordField.isFocusOwner()) {
                     String newPassword = changePasswordField.getText();
-                    System.out.println(newPassword);
-                    // TODO Set new password and password constraints here
+                    // TODO Integration set new password here
+                    // TODO Need TFA code sent
 
                     changePasswordField.setText("");
                 }

@@ -7,5 +7,5 @@ import java.io.Serializable;
  *
  * @param newAvatar New Avatar
  */
-public record UpdateAvatar(String newAvatar) implements Serializable {
+public record UpdateAvatar(int newAvatar) implements Serializable {
 }

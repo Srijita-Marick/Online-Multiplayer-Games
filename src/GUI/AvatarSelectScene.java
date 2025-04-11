@@ -1,8 +1,12 @@
 package GUI;
 
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 /**
@@ -11,22 +15,15 @@ import java.util.ArrayList;
 public class AvatarSelectScene extends Scene {
     private JPanel avatarsPanel = new JPanel();
     private JScrollPane avatarsScrollPane = new JScrollPane();
-    private ArrayList<String> avatarsNames = new ArrayList<>();
-
     private JFrame avatarSelectFrame;
+    private ArrayList<String> avatarsNames;
+    private JButton avatarButton;
 
-    public AvatarSelectScene(JFrame frame) {
-        avatarsNames.add("GreenSnorkelAvatar");
-        avatarsNames.add("BlueSnorkelAvatar");
-        avatarsNames.add("FishAvatarTest");
-        avatarsNames.add("AaaaaCat");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
-        avatarsNames.add("StarfishAvatarTest");
+    public AvatarSelectScene(JFrame frame, Client client, ArrayList<String> avatarsNames, JButton avatarButton) {
+        super(client);
 
+        this.avatarButton = avatarButton;
+        this.avatarsNames = avatarsNames;
         avatarSelectFrame = frame;
         avatarSelectFrame.add(this);
 
@@ -68,7 +65,7 @@ public class AvatarSelectScene extends Scene {
         try {
             for (Component component : avatarsPanel.getComponents()) {
                 JButton button = (JButton) component;
-                button.setIcon(getButtonImage( "avatars/" + button.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
+                button.setIcon(getButtonImage( "avatars/" + component.getName() + ".png", button.getPreferredSize().width, button.getPreferredSize().height));
             }
 
         } catch (Exception e) {
@@ -93,12 +90,32 @@ public class AvatarSelectScene extends Scene {
         avatarsPanel.setBorder(BorderFactory.createEmptyBorder((int) (this.getHeight() * 0.01), (int) (this.getWidth() * 0.01), (int) (this.getHeight() * 0.10), 0));
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */
     @Override
     protected void setupListeners() {
+        int i = 0;
+        for (Component component : avatarsPanel.getComponents()) {
+            JButton button = (JButton) component;
 
+            int finalI = i;
+            button.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // Assign to numbers for client
+                    client.updateAvatar(finalI);
+                    avatarButton.setIcon(getButtonImage("avatars/" + avatarsNames.get(client.getAvatar()) + ".png", avatarButton.getWidth(), avatarButton.getHeight()));
+                }
+            });
+            i++;
+        }
     }
+
 }
 

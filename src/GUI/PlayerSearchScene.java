@@ -1,12 +1,12 @@
 package GUI;
 
+import match_making.Game;
+import networking.Client;
+
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
 import java.awt.*;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 import java.util.ArrayList;
 
 /**
@@ -21,9 +21,10 @@ public class PlayerSearchScene extends Scene {
 
     private static ArrayList<String> players = new ArrayList<>(); // TODO replace with proper integration
 
-    private static int fakePeopleCount = 100;
+    private static int fakePeopleCount = 7;
 
-    public PlayerSearchScene(JFrame frame) {
+    public PlayerSearchScene(JFrame frame, Client client) {
+        super(client);
         playerSearchFrame = frame;
         playerSearchFrame.add(this);
 
@@ -40,7 +41,7 @@ public class PlayerSearchScene extends Scene {
         setLayout(new BorderLayout());
 
         playersPanel.setBackground(CustomColor.BLUE_1);
-        playersPanel.setLayout(new GridLayout(0, 1, 0, (int) (this.getWidth() * 0.005)));
+        playersPanel.setLayout(new GridBagLayout());
 
         playersScrollPane = new JScrollPane(playersPanel);
         playersScrollPane.setBackground(CustomColor.BLUE_2);
@@ -54,7 +55,7 @@ public class PlayerSearchScene extends Scene {
         playerSearchField.setBackground(CustomColor.WHITE_1);
         playerSearchField.setForeground(CustomColor.GRAY);
 
-        createFakePeople();
+        retrievePlayers();
         createPlayerInfoPanels(players);
 
         add(playerSearchField, BorderLayout.NORTH);
@@ -65,14 +66,18 @@ public class PlayerSearchScene extends Scene {
      * Creates a panel for each player.
      * @param people list of players to create an info panel for.
      */
-    public void createPlayerInfoPanels(ArrayList<String> people) {
-        for (String player : people) {
+    public void createPlayerInfoPanels(ArrayList<String> people) { // TODO get from client
+        int i = 0;
+
+        for (String username : client.getOnlinePLayers()) {
             JPanel playerInfoPanel = new JPanel();
             playerInfoPanel.setLayout(new GridBagLayout());
+            playerInfoPanel.setBackground(CustomColor.BLUE_1);
+            playerInfoPanel.setBorder(BorderFactory.createEmptyBorder(1,0, 1, 0));
 
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.fill = GridBagConstraints.BOTH;
-            gbc.weighty = 1;
+            gbc.weighty = 0;
 
             gbc.gridx = 0;
             gbc.gridy = 0;
@@ -89,7 +94,8 @@ public class PlayerSearchScene extends Scene {
             gbc.weightx = 1;
 
             JTextField usernameField = new JTextField();
-            usernameField.setText(player); // TODO: replace with player name
+            usernameField.setText(username);
+            usernameField.setName(username);
             usernameField.setFocusable(false);
             usernameField.setBackground(CustomColor.BLUE_2);
             usernameField.setForeground(CustomColor.GREEN_2);
@@ -101,38 +107,56 @@ public class PlayerSearchScene extends Scene {
             gbc.gridx = 2;
             gbc.weightx = 0;
 
-            JButton friendButton = new JButton();
-            friendButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            friendButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(friendButton, gbc);
+            JButton sendFriendRequestButton = new JButton();
+            sendFriendRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendFriendRequestButton.setIcon(getButtonImage("ProfileSearchPlayerButton.png", buttonSize, buttonSize));
+            sendFriendRequestButton.setName("FriendRequestButton");
+            playerInfoPanel.add(sendFriendRequestButton, gbc);
+
+            sendFriendRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    client.sendFriendRequest(usernameField.getName()); // TODO: need to make usernameField.getName() works above.
+                }
+            });
 
             gbc.gridx = 3;
             gbc.weightx = 0;
 
-            JButton challengeButton = new JButton();
-            challengeButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
-            challengeButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
-            playerInfoPanel.add(challengeButton, gbc);
+            JButton sendChallengeRequestButton = new JButton();
+            sendChallengeRequestButton.setPreferredSize(new Dimension(buttonSize, buttonSize));
+            sendChallengeRequestButton.setIcon(getButtonImage("ChallengePlayerButton.png", buttonSize, buttonSize));
+            sendChallengeRequestButton.setName("ChallengeButton");
+            playerInfoPanel.add(sendChallengeRequestButton, gbc);
 
-            playersPanel.add(playerInfoPanel);
+            sendChallengeRequestButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    // TODO make a popup window appear with a selection of each game. this will only work for one game right now.
+                    //client.registerChallenge(missing game stuff, usernameField.getName()); // TODO make it so usernameField.getName() works above
+                }
+            });
+
+            gbc.gridy = i;
+            gbc.weightx = 1;
+            gbc.weighty = 0;
+
+            playersPanel.add(playerInfoPanel, gbc);
+            i++;
         }
     }
 
     /**
      * Creates fake people for the purpose of testing.
      */
-    public static void createFakePeople() {
+    public static void retrievePlayers() {
         for (int i = 0; i < fakePeopleCount; i++) {
             players.add("username " + i);
         }
     }
 
-    /**
-     * Assigns images to components.
-     */
-    @Override
-    protected void assignImages() {
-    }
+
+
 
     /**
      * Resize components not already resized by a layout.
@@ -141,11 +165,34 @@ public class PlayerSearchScene extends Scene {
     protected void resizeComponents() {
     }
 
+    @Override
+    protected void updateScene() {
+
+    }
+
     /**
      * Adds specific listeners to components.
      */
     @Override
     protected void setupListeners() {
+        for (Component componentOuter : playersPanel.getComponents()) {
+            JPanel panel = (JPanel) componentOuter;
+
+            for (Component componentInner: panel.getComponents()) {
+                if (componentInner.getName() != null && componentInner.getName().equals("ChallengeButton")) {
+                    JButton button = (JButton) componentInner;
+
+
+                    button.addActionListener(new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent e) {
+                            gameSelectChallengePopup(panel);
+                        }
+                    });
+                }
+            }
+        }
+
         playerSearchField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
@@ -165,6 +212,63 @@ public class PlayerSearchScene extends Scene {
                 }
             }
         });
+    }
+
+    private void gameSelectChallengePopup(JPanel panel) {
+        String username = null;
+
+        for (Component component : panel.getComponents()) {
+            if (component instanceof JTextField) {
+                username = component.getName();
+            }
+        }
+
+        JDialog challengePopup = new JDialog();
+        challengePopup.setBounds((int) (this.getWidth() * 0.25), (int) (this.getHeight() * 0.25), (int) (this.getWidth() * 0.5), (int) (this.getHeight() * 0.5));
+        challengePopup.setLayout(new FlowLayout());
+
+        JButton chessButton = new JButton("Chess");
+        JButton connect4Button = new JButton("Connect 4");
+        JButton ticTacToeButton = new JButton("Tic Tac Toe");
+
+        String finalUsername = username;
+        chessButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.Chess, finalUsername);
+            }
+        });
+
+        connect4Button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.ConnectFour, finalUsername);
+            }
+        });
+
+        ticTacToeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                client.registerChallenge(Game.TicTacToe, finalUsername);
+            }
+        });
+
+        Dimension buttonSize = new Dimension(100, 100);
+        chessButton.setPreferredSize(buttonSize);
+        connect4Button.setPreferredSize(buttonSize);
+        ticTacToeButton.setPreferredSize(buttonSize);
+
+        challengePopup.add(chessButton);
+        challengePopup.add(connect4Button);
+        challengePopup.add(ticTacToeButton);
+
+        challengePopup.setVisible(true);
+
+    }
+
+    @Override
+    protected void assignImages() {
+
     }
 
     /**

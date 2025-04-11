@@ -1,5 +1,11 @@
 package game;
 
+import game.chess.ChessPiece;
+import game.chess.pieces.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /**
  * A class for modelling game data. Stores game data and methods for interacting with that data.
  */
@@ -12,12 +18,19 @@ public abstract class GameModel {
      * A two-dimensional array of pieces which represents the game board
      */
     protected final Piece[][] board;
+    /**
+     * An array list of all the moves in that game
+     */
+    public static ArrayList<String> moveList = new ArrayList<String>();
 
     /**
      * Abstract game model constructor.
      * @param board the 2D array of pieces that this game model should work with.
      */
     public GameModel(Piece[][] board) {
+//        System.out.println("gamemodel");
+//        System.out.println(Arrays.deepToString(board));
+//        System.out.println("game");
         this.board = board;
     }
 
@@ -59,12 +72,22 @@ public abstract class GameModel {
      * @param piece the piece to set at the given location.
      */
     public void setPieceAt(int atRow, int atCol, Piece piece) {
+//        System.out.println("insetpiece");
         if (!isValidCoordinate(atRow, atCol)) {
             throw new IllegalArgumentException("Invalid position: " + atRow + ", " + atCol);
         }
         board[atRow][atCol] = piece;
-        piece.setRow(atRow);
-        piece.setCol(atCol);
+        if(piece!=null){ //I added null condition check to avoid system attempting to setRow for a null pointer
+//            System.out.println("ooooooooooooo");
+            piece.setRow(atRow);
+            piece.setCol(atCol);
+//            System.out.println(getPieceAt(piece.getRow(), piece.getCol()));
+        }
+//        System.out.println("setp");
+//        System.out.println(Arrays.deepToString(board));
+//        System.out.println("set p");
+
+
     }
 
     /**
@@ -90,6 +113,7 @@ public abstract class GameModel {
         int oldRow = piece.getRow();
         int oldCol = piece.getCol();
         if (isValidCoordinate(toRow, toCol)) {
+//            System.out.println("works");
             setPieceAt(toRow, toCol, piece);
             board[oldRow][oldCol] = NO_PIECE;
             return true;
@@ -106,7 +130,7 @@ public abstract class GameModel {
      */
     public int getHorizontalLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 return getHorizontalLineLength(row, col-1, piece, true) + 1 + getHorizontalLineLength(row, col+1, piece, false);
             }
         } catch (IllegalArgumentException e) {
@@ -126,7 +150,7 @@ public abstract class GameModel {
      */
     public int getHorizontalLineLength(int row, int col, Class<?> piece, boolean left) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 if (left) {
                     return getHorizontalLineLength(row, col-1, piece, true) + 1;
                 }
@@ -149,7 +173,7 @@ public abstract class GameModel {
      */
     public int getVerticalLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 return getVerticalLineLength(row-1, col, piece, true) + 1 + getVerticalLineLength(row+1, col, piece, false);
             }
         } catch (IllegalArgumentException e) {
@@ -169,7 +193,7 @@ public abstract class GameModel {
      */
     public int getVerticalLineLength(int row, int col, Class<?> piece, boolean up) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 if (up) {
                     return getVerticalLineLength(row-1, col, piece, true) + 1;
                 }
@@ -184,7 +208,7 @@ public abstract class GameModel {
     }
 
     /**
-     * Calculates the amount of consecutive pieces in a line, following the '\' pattern.
+     * Calculates the amount of consecutive pieces in a line, following the '/' pattern.
      * @param row row being checked
      * @param col column being checked
      * @param piece piece type that is being checked
@@ -192,8 +216,8 @@ public abstract class GameModel {
      */
     public int getForwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
-                return getForwardSlashLineLength(row-1, col-1, piece, true) + 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
+                return getForwardSlashLineLength(row-1, col+1, piece, true) + 1 + getForwardSlashLineLength(row+1, col-1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -212,12 +236,12 @@ public abstract class GameModel {
      */
     public int getForwardSlashLineLength(int row, int col, Class<?> piece, boolean up) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
                 if (up) {
-                    return getForwardSlashLineLength(row-1, col-1, piece, true) + 1;
+                    return getForwardSlashLineLength(row-1, col+1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getForwardSlashLineLength(row+1, col+1, piece, false);
+                    return 1 + getForwardSlashLineLength(row+1, col-1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -227,7 +251,7 @@ public abstract class GameModel {
     }
 
     /**
-     * Calculates the amount of consecutive pieces in a line, following the '/' pattern.
+     * Calculates the amount of consecutive pieces in a line, following the '\' pattern.
      * @param row row being checked
      * @param col column being checked
      * @param piece piece type that is being checked
@@ -235,8 +259,8 @@ public abstract class GameModel {
      */
     public int getBackwardSlashLineLength(int row, int col, Class<?> piece) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
-                return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
+            if ( (getPieceAt(row, col)) !=null && getPieceAt(row, col).getClass() == piece) {
+                return getBackwardSlashLineLength(row+1, col+1, piece, true) + 1 + getBackwardSlashLineLength(row-1, col-1, piece, false);
             }
         } catch (IllegalArgumentException e) {
             return 0;
@@ -255,17 +279,74 @@ public abstract class GameModel {
      */
     public int getBackwardSlashLineLength(int row, int col, Class<?> piece, boolean down) {
         try {
-            if (getPieceAt(row, col).getClass() == piece) {
+            if ( (getPieceAt(row, col)) !=null &&getPieceAt(row, col).getClass() == piece) {
                 if (down) {
-                    return getBackwardSlashLineLength(row+1, col-1, piece, true) + 1;
+                    return getBackwardSlashLineLength(row+1, col+1, piece, true) + 1;
                 }
                 else {
-                    return 1 + getBackwardSlashLineLength(row-1, col+1, piece, false);
+                    return 1 + getBackwardSlashLineLength(row-1, col-1, piece, false);
                 }
             }
         } catch (IllegalArgumentException e) {
             return 0;
         }
         return 0;
+    }
+    public static ArrayList<String> getMoveList(){
+        return moveList;
+    }
+    public static void updateMoveList(int toRow, int toCol, Piece piece, Piece targetPiece){
+        String move = getMove(toRow, toCol, piece, targetPiece);
+        moveList.add(move);
+    }
+
+    public static String getMove(int toRow, int toCol, Piece piece, Piece targetPiece){
+        //format (piece)(where piece came from)(if piece killed)(where piece is going to)
+        String output = null;
+        int startRow = piece.getRow();
+        int startCol = piece.getCol();
+        ArrayList<Integer> rows = new ArrayList<Integer>();
+        ArrayList<String> columns = new ArrayList<String>();
+        int castle = Math.abs(startCol - toCol);
+        for (int i = 1; i < 9; i++) {
+            rows.add(i);
+        }
+        columns.add(String.valueOf('a'));
+        columns.add(String.valueOf('b'));
+        columns.add(String.valueOf('c'));
+        columns.add(String.valueOf('d'));
+        columns.add(String.valueOf('e'));
+        columns.add(String.valueOf('f'));
+        columns.add(String.valueOf('g'));
+        columns.add(String.valueOf('h'));
+        if ((piece instanceof King) && castle == 2){
+            if (rows.get(toCol) == 'c') {
+                output = "O-O-O_";
+            }else{
+                output = "O-O___";
+            }
+            return output;
+        }
+        if (piece instanceof Bishop){
+            output = output + "B";
+        } else if (piece instanceof King) {
+            output = output + "K";
+        } else if (piece instanceof Knight) {
+            output = output + "N";
+        } else if (piece instanceof Pawn){
+            output = output + "P";
+        } else if (piece instanceof Queen) {
+            output = output + "Q";
+        } else if (piece instanceof Rook) {
+            output = output + "R";
+        }
+        output = output + rows.get(startRow) + rows.get(startCol);
+        if (targetPiece != NO_PIECE && targetPiece.getOwnerID() != piece.getOwnerID()){
+            output = output + "x";
+        }else {
+            output = output + "o";
+        }
+        output = output + rows.get(toRow) + rows.get(toCol);
+        return output;
     }
 }

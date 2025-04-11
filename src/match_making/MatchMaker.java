@@ -74,7 +74,7 @@ public class MatchMaker {
             return null;
         }
 
-        System.out.println("Finding Match");
+        System.out.println("Finding Match for " + player1ID);
 
         //Setting ELO difference dependents on match making attempts
         int ELODifference;
@@ -102,9 +102,14 @@ public class MatchMaker {
         queueDB.setPlayerMatchmakingAttempts(player1ID, game, 0);
         queueDB.setPlayerMatchmakingAttempts(opponentID, game, 0);
 
-        return getGameController(player1ID, opponentID, game);
+        return getGameController(new int[]{player1ID, opponentID}, game);
     }
 
+    /**
+     * Removes the specified player from the matchmaking queue.
+     * @param playerID ID of player to remove
+     * @param game Game for which the player is queued
+     */
     public void leaveQueue(int playerID, Game game) {
         queueDB.removePlayerFromQueue(playerID, game);
         queueDB.setPlayerMatchmakingAttempts(playerID, game, 0);
@@ -148,18 +153,16 @@ public class MatchMaker {
         }
     }
 
-    private GameServerController getGameController(int player1ID, int player2ID, Game game) {
+    private GameServerController getGameController(int[] playerIDs, Game game) {
         GameServerController controller;
         switch (game) {
             case Chess -> controller = new ChessServerController();
             case ConnectFour -> controller = new ConnectFourServerController();
-            case TicTacToe -> controller = new TicTacToeServerController();
+            case TicTacToe -> controller = new TicTacToeServerController(playerIDs);
             default -> {
                 return null;
             }
         }
-        controller.addPlayer(player1ID);
-        controller.addPlayer(player2ID);
         return controller;
     }
 
@@ -213,14 +216,16 @@ public class MatchMaker {
     public GameServerController joinMatch(int playerID, int hostID, Game game){
         if (!hosts.get(game).contains(hostID)) {
             System.out.println("Join match failed: The host ID " + hostID + " could not be found in the list of lobbies.");
-            throw new MatchNotFoundException("Failed to find match hosted by " + playerID, playerID);
+            throw new MatchNotFoundException("Failed to find match hosted by " + playerID, "");
+            //TODO: Generate match IDs properly instead of just giving this an empty string
+
         }
 
-        GameServerController controller = getGameController(hostID, playerID, game);
+        GameServerController controller = getGameController(new int[]{hostID, playerID}, game);
         if (controller == null) {
             return null; //TODO: Possibly also throw an exception here?
         }
-        hosts.get(game).remove(hostID);
+        hosts.get(game).remove((Integer) hostID);
         return controller;
     }
 
@@ -240,14 +245,28 @@ public class MatchMaker {
         if (!containsChallenged) {
             throw new IllegalArgumentException("ID "+ challengerID + " of challenger not in database.");
         }
-        challenges.add(new MatchChallenge(challengerID, challengedID));
+
+        // Block check
+        int[] challengerBlocked = profileDB.getHasBlocked(challengerID);
+        int[] challengedBlocked = profileDB.getHasBlocked(challengedID);
+
+        boolean blockedEitherWay =
+                Arrays.stream(challengerBlocked).anyMatch(id -> id == challengedID) ||
+                        Arrays.stream(challengedBlocked).anyMatch(id -> id == challengerID);
+
+        if (blockedEitherWay) {
+            System.out.println("Challenge blocked: one of the players has blocked the other.");
+            return; // or throw new IllegalStateException("Challenge not allowed due to blocking.");
+        }
+
+        challenges.add(new MatchChallenge(challengerID, challengedID, profileDB));
     }
 
     public void unregisterChallenge(MatchChallenge challenge) {
         challenges.remove(challenge);
     }
 
-    public ArrayList<MatchChallenge> getChallengesFor(int challengedID, Game game) {
+    public ArrayList<MatchChallenge> getChallengesFor(int challengedID) {
         return (ArrayList<MatchChallenge>) challenges.stream()
                 .filter(c -> c.getChallengedID() == challengedID)
                 .collect(Collectors.toList());
@@ -266,9 +285,10 @@ public class MatchMaker {
      */
     public GameServerController acceptChallenge(MatchChallenge challenge) {
         if (!challenges.contains(challenge))
-            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), challenge.getChallengerID());
+            throw new MatchNotFoundException("Failed to find challenge from player ID "+ challenge.getChallengerID() + " to " + challenge.getChallengedID(), "");
+        //TODO: Generate match IDs properly instead of just giving this an empty string
 
-        GameServerController controller = getGameController(challenge.getChallengerID(), challenge.getChallengedID(), challenge.getGame());
+        GameServerController controller = getGameController(new int[]{challenge.getChallengerID(), challenge.getChallengedID()}, challenge.getGame());
         if (controller == null) {
             return null;
         }

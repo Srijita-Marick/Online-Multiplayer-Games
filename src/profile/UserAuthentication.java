@@ -4,7 +4,6 @@ import networking.ProfileDatabaseManager;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Random;
-import networking.AbstractDatabaseManager;
 
 /*
  * UserAuthentication class allows users to login and signup
@@ -16,51 +15,47 @@ public class UserAuthentication {
 
     private static final int MAX_LOGIN_ATTEMPTS = 5;
     private static final int TIMEOUT_MINUTES = 15;
-    private static final HashMap<String, Integer> loginAttempts = new HashMap<>();
-    private static final HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
-    private static final HashMap<String, String> verificationCodes = new HashMap<>();
+    private static HashMap<String, Integer> loginAttempts = new HashMap<>();
+    private static HashMap<String, LocalDateTime> timeoutTracker = new HashMap<>();
+    private static HashMap<String, String> verificationCodes = new HashMap<>();
     private static ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
 
     /*
      * Method facilitates the login process with error checking
      * @param username - user entered name
      * @param password - user entered password
-     * 
+     *
      * @return true if login was successful, false otherwise
      */
-    public static boolean login(String username, String password) {
+    public static boolean login(String username, String password) throws Exception {
 
-        int userID = profileDatabaseManager.getPlayerIDFromUsername(username);
+        int userID = AbstractDatabaseManager.getPlayerIDFromUsername(username);
 
         // Check to see user exists in database
-        if (profileDatabaseManager.playerExists(userID) == false) {
-            System.err.println("User does not exist");
-            return false;
+        if (!AbstractDatabaseManager.playerExists(userID)) {
+            throw new Exception("User does not exist");
         }
 
         // Check if account is timed out
         if (isAccountTimedOut(username)) {
-            System.err.println("Account temporarily locked due to too many failed attempts. Please try again later.");
-            return false;
+            throw new Exception ("Account temporarily locked due to too many failed attempts. Please try again later.");
         }
+        boolean validPass;
         try {
             // Verify entered password with password/salt in database
             String databaseUserPass = profileDatabaseManager.getPlayerPass(userID);
             String databaseUserSalt = profileDatabaseManager.getPlayerSalt(userID);
-            boolean validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
-
-            if (validPass) {
-                // Reset login attempts on successful password
-                loginAttempts.remove(username);
-                return true;
-            } else {
-                System.err.println("Username or Password is incorrect");
-                updateLoginAttempts(username);
-                return false;
-            }
+            validPass = PasswordManager.verifyPassword(databaseUserPass, password, databaseUserSalt);
         } catch (Exception e) {
+            throw new Exception ("Cannot read player information");
+        }
+        if (validPass) {
+            // Reset login attempts on successful password
+            loginAttempts.remove(username);
+            return true;
+        } else {
             updateLoginAttempts(username);
-            return false;
+            throw new Exception ("Username or Password is incorrect");
         }
     }
 
@@ -68,17 +63,15 @@ public class UserAuthentication {
      * Compares code stored to user enter code
      * @param username - user entered username
      * @param code - user entered code
-     * 
+     *
      * @return true if 2FA was verified, false otherwise
      */
     public static boolean verify2FA(String username, String code) {
         String storedCode = verificationCodes.get(username);
         if (storedCode != null && storedCode.equals(code)) {
             verificationCodes.remove(username);
-            System.out.println("Welcome " + username + "!");
             return true;
         }
-        System.err.println("Invalid verification code");
         return false;
     }
 
@@ -88,16 +81,16 @@ public class UserAuthentication {
      * @param password - user entered password
      * @param user - use entered username
      * @param confirmPass - user enters password again to confirm
-     * 
+     *
      * @return true if signup was successful, false otherwise
      */
-    public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
+    public boolean signup(String email, String password, String user, String confirmPass) throws Exception {
         // Check if any args contains '~'; cannot be stored in database
         char invalidChar = '~';
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
             throw new Exception("Invalid character in use: '~'\n");
         }
-        
+
         // Check to see user email is a valid email address
         if (!EmailManager.validateEmail(email)) {
             throw new Exception("Invalid email address\n");
@@ -114,7 +107,7 @@ public class UserAuthentication {
                     - Include 1 special character (!@#$%^&*...)
                     """);
         }
-                
+
         // Checks to see if both passwords entered by user matches
         if (!password.equals(confirmPass)) {
             throw new Exception("Passwords do not match!\n");
@@ -128,19 +121,18 @@ public class UserAuthentication {
         }
 
         // Send welcome email with verification
-        String verificationCode = generateVerificationCode();
-        sendVerificationEmail(email, verificationCode);
-
-        //System.out.println("User successfully signed up. Please verify your email.");
+        String code = generateVerificationCode();
+        this.sendVerificationEmail(email, code);
+        verificationCodes.put(user, code);
         return true;
     }
 
     /**
      * Create new profile after verify 2fa
-     * @param code
-     * @param username
-     * @param password
-     * @param email
+     * @param code - verification code to verify successful signup
+     * @param username - username of user attempting to signup
+     * @param password - password of user attempting to signup
+     * @param email - email of user
      * @return true if code match, false otherwise
      */
     public static boolean verifySignup (String code, String username, String password, String email){
@@ -162,7 +154,7 @@ public class UserAuthentication {
      * Method finds a target value within an array
      * @param list - array of Strings
      * @param target - String that we are trying to find in list
-     * 
+     *
      * @return true if the array contains target, false otherwise
      */
     public static boolean contains(String[] list, String target) {
@@ -175,19 +167,17 @@ public class UserAuthentication {
     /*
      * Method sends verification code to email to allow user to reset password
      * @param username - user profile's username
-     * 
+     *
      * @return true if code successfully sent to email, false otherwise
      */
-    public static boolean forgotPassword(int userID) {
-        if (!profileDatabaseManager.playerExists(userID)) {
-            System.err.println("User does not exist");
-            return false;
+    public static boolean forgotPassword(int userID) throws Exception{
+        if (!AbstractDatabaseManager.playerExists(userID)) {
+            throw new Exception("User does not exist");
         }
 
         String resetCode = generateVerificationCode();
         verificationCodes.put(profileDatabaseManager.getPlayerUsername(userID), resetCode);
         sendResetPasswordEmail(profileDatabaseManager.getEmail(userID), resetCode);
-        System.out.println("Password reset code sent to your email");
         return true;
     }
 
@@ -196,28 +186,28 @@ public class UserAuthentication {
      * @param username - username of profile requesting reset
      * @param resetCode - code that is sent to user email
      * @param newPassword - user enters new password to replace previous
-     * 
+     *
      * @return true if password was successfully reset, false otherwise
      */
-    public static boolean resetPassword(String username, String resetCode, String newPassword) {
-        int userID = profileDatabaseManager.getPlayerIDFromUsername(username);
+    public static boolean resetPassword(String username, String resetCode, String newPassword) throws Exception {
+        int userID = AbstractDatabaseManager.getPlayerIDFromUsername(username);
         // Check to see user and code exists
         // Check to see code in database matches user entered one
-        if ( !profileDatabaseManager.playerExists(userID) || !verificationCodes.containsKey(profileDatabaseManager.getPlayerUsername(userID)) ||
+        if ( !AbstractDatabaseManager.playerExists(userID) || !verificationCodes.containsKey(profileDatabaseManager.getPlayerUsername(userID)) ||
                 !verificationCodes.get(profileDatabaseManager.getPlayerUsername(userID)).equals(resetCode)) {
-            System.err.println("Invalid reset code or email");
-            return false;
+            throw new Exception("Invalid reset code or email");
         }
 
         // Check new password strength
         if (!PasswordManager.checkPasswordStrength(newPassword)) {
-            System.err.println("Password strength weak: Must contain at least:");
-            System.err.println("- 8+ characters");
-            System.err.println("- Include 1 uppercase letter");
-            System.err.println("- Include 1 lowercase letter");
-            System.err.println("- Include 1 number (0-9)");
-            System.err.println("- Include 1 special character (!@#$%^&*...)");
-            return false;
+            throw new Exception("""
+                    Password strength weak: Must contain at least:
+                    - 8+ characters
+                    - Include 1 uppercase letter
+                    - Include 1 lowercase letter
+                    - Include 1 number (0-9)
+                    - Include 1 special character (!@#$%^&*...)
+                    """);
         }
 
         String newSalt = PasswordManager.createSalt();
@@ -225,13 +215,12 @@ public class UserAuthentication {
         profileDatabaseManager.setPlayerPass(userID, newHashedPassword);
         profileDatabaseManager.setPlayerSalt(userID, newSalt);
         verificationCodes.remove(profileDatabaseManager.getPlayerUsername(userID));
-        System.out.println("Password successfully reset");
         return true;
     }
 
     /*
      * Method updates the number of login attempts
-     * @param username - user that is attempting to logign
+     * @param username - user that is attempting to login
      */
     private static void updateLoginAttempts(String username) {
         int attempts = loginAttempts.getOrDefault(username, 0) + 1;
@@ -247,7 +236,7 @@ public class UserAuthentication {
     /*
      * Method checks to see if account is locked/timed out
      * @param username - user profile
-     * 
+     *
      * @return true if account is locked/timed out, false otherwise
      */
     private static boolean isAccountTimedOut(String username) {
@@ -264,7 +253,7 @@ public class UserAuthentication {
 
     /*
      * Method generates a random 6 digit verification code
-     * 
+     *
      * @return 000000 - 999999 String erification code
      */
     private static String generateVerificationCode() {
@@ -277,9 +266,13 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    private static void sendVerificationEmail(String email, String code) {
-        EmailManager.sendEmail(email, "Verification Code",
-                "Please use the following code to verify your login: " + code);
+    public void sendVerificationEmail(String email, String code) throws Exception{
+        try {
+            EmailManager.sendEmail(email, "Verification Code",
+                    "Please use the following code to verify your login: " + code);
+        } catch(Exception e) {
+            throw new Exception("Unable to send email" + e.getMessage());
+        }
     }
 
     /*
@@ -287,8 +280,12 @@ public class UserAuthentication {
      * @param email - email of the user
      * @param code - randomly generated 2FA code
      */
-    private static void sendResetPasswordEmail(String email, String code) {
-        EmailManager.sendEmail(email, "Password Reset Code",
-                "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
+    public static void sendResetPasswordEmail(String email, String code) throws Exception{
+        try {
+            EmailManager.sendEmail(email, "Password Reset Code",
+                    "Use this code to reset your password: " + code + "\nIf you didn’t request this, ignore this email.");
+        } catch(Exception e) {
+            throw new Exception("Unable to send email" + e.getMessage());
+        }
     }
 }

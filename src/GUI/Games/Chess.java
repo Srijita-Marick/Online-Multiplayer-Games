@@ -3,6 +3,10 @@ package GUI.Games;
 import GUI.CustomButton;
 import GUI.CustomColor;
 import GUI.CustomColor;
+import game.Piece;
+import game.chess.ChessPiece;
+import game.tic_tac_toe.TicTacToePiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
@@ -30,19 +34,9 @@ public class Chess extends GameScene {
     0 = W_Pawn | 1 = W_Rook | 2 = W_Horse | 3 = W_Bishop | 4 = W_Queen | 5 = W_King
     6 = B_Pawn | 7 = B_Rook | 8 = B_Horse | 9 = B_Bishop | 10 = B_Queen | 11 = B_King
      */
-    private final int[][] START_BOARD = {
-            {7, 8, 9, 10, 11, 9, 8, 7},
-            {6, 6, 6, 6, 6, 6, 6, 6},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {-1, -1, -1, -1, -1, -1, -1, -1},
-            {0, 0, 0, 0, 0, 0, 0, 0},
-            {1, 2, 3, 4, 5, 3, 2, 1},
-    };
 
-    public Chess() {
-        super();
+    public Chess(Client client) {
+        super(client);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
@@ -70,8 +64,6 @@ public class Chess extends GameScene {
         roundBorder.setBackground(null);
 
         initGrid();
-        updateBoard(START_BOARD);
-        //updateBoard(flipGrid(START_BOARD));
 
         roundBorder.add(chessBoard);
         chessPanel.add(roundBorder, BorderLayout.CENTER);
@@ -82,6 +74,11 @@ public class Chess extends GameScene {
 
     @Override
     protected void resizeComponents() {
+
+    }
+
+    @Override
+    protected void updateScene() {
 
     }
 
@@ -118,8 +115,6 @@ public class Chess extends GameScene {
             case 3:
                 System.out.println("Queen");
                 break;
-            default:
-                System.out.println("how");
         }
     }
 
@@ -149,7 +144,6 @@ public class Chess extends GameScene {
     private void initGrid() {
         for (int i = 0; i < BOARD_LENGTH; i++) {
             for (int j = 0; j < BOARD_LENGTH; j++) {
-                // TODO make button less like a button, no click feedback and no gradient
                 grid[i][j] = new CustomButton();
                 if ((i + j) % 2 == 0) grid[i][j].setBackground(CustomColor.WHITE_2);
                 else grid[i][j].setBackground(CustomColor.BLUE_2);
@@ -172,15 +166,7 @@ public class Chess extends GameScene {
                     @Override
                     public void mouseReleased(MouseEvent e) {
                         if (pieceHeld && (startHoldXY[0] != endHoldXY[0] || startHoldXY[1] != endHoldXY[1])) {
-                            if (true) {
-                                // TODO add legal move logic
-                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(null);
-                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(newImageIcon);
-                            } else {
-                                grid[endHoldXY[0]][endHoldXY[1]].setSprite(oldImageIcon);
-                                grid[startHoldXY[0]][startHoldXY[1]].setSprite(newImageIcon);
-                                addMessage("<INVALID MOVE>\n", Color.RED);
-                            }
+                            getApp().getClient().movePiece(startHoldXY[0], startHoldXY[1], endHoldXY[0], endHoldXY[1]);
                         }
                         pieceHeld = false;
                         oldImageIcon = null;
@@ -206,7 +192,6 @@ public class Chess extends GameScene {
                     }
                 });
                 chessBoard.add(grid[i][j]);
-                // TODO show where a piece can go?
             }
         }
     }
@@ -219,12 +204,11 @@ public class Chess extends GameScene {
      * @param j X location of click
      */
     private void pieceClick(int i, int j) {
-        promotePawnScreen();
         if (pieceTapped) {
             if (i != tappedXY[0] || j != tappedXY[1]) {
-                // TODO add legal move logic
-                grid[i][j].setSprite(grid[tappedXY[0]][tappedXY[1]].getSprite());
-                grid[tappedXY[0]][tappedXY[1]].setSprite(null);
+                client.movePiece(tappedXY[0], tappedXY[1], i, j);
+//                grid[i][j].setSprite(grid[tappedXY[0]][tappedXY[1]].getSprite());
+//                grid[tappedXY[0]][tappedXY[1]].setSprite(null);
             }
             resetPieceTapped();
         } else {
@@ -262,40 +246,52 @@ public class Chess extends GameScene {
         return sprites;
     }
 
-    /**
-     * Makes Board bassed off START_BOARD
-     * Can be made to work with an input board
-     */
-    private void updateBoard(int[][] board) {
-        for (int i = 0; i < BOARD_LENGTH; i++) {
-            for (int j = 0; j < BOARD_LENGTH; j++) {
-                if (board[i][j] >= 0) {
-                    grid[i][j].setSprite((SPRITES[board[i][j]]));
-                } else {
+    public void updateBoard(Piece[][] board) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (board[i][j] == null) {
                     grid[i][j].setSprite(null);
+                } else {
+                    switch (board[i][j].getSymbol()) {
+                        case ChessPiece.PAWN_SOLID:
+                            grid[i][j].setSprite(SPRITES[0]);
+                            break;
+                        case ChessPiece.ROOK_SOLID:
+                            grid[i][j].setSprite(SPRITES[1]);
+                            break;
+                        case ChessPiece.KNIGHT_SOLID:
+                            grid[i][j].setSprite(SPRITES[2]);
+                            break;
+                        case ChessPiece.BISHOP_SOLID:
+                            grid[i][j].setSprite(SPRITES[3]);
+                            break;
+                        case ChessPiece.QUEEN_SOLID:
+                            grid[i][j].setSprite(SPRITES[4]);
+                            break;
+                        case ChessPiece.KING_SOLID:
+                            grid[i][j].setSprite(SPRITES[5]);
+                            break;
+                        case ChessPiece.PAWN_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[6]);
+                            break;
+                        case ChessPiece.ROOK_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[7]);
+                            break;
+                        case ChessPiece.KNIGHT_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[8]);
+                            break;
+                        case ChessPiece.BISHOP_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[9]);
+                            break;
+                        case ChessPiece.QUEEN_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[10]);
+                            break;
+                        case ChessPiece.KING_HOLLOW:
+                            grid[i][j].setSprite(SPRITES[11]);
+                            break;
+                    }
                 }
             }
         }
     }
-
-    /*
-    TODO NEED TO FINISHED SWITCH
-    private int[][] boardConvert(Piece[][] board) {
-        int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
-        for (Piece[] i : board) {
-            for (Piece j : i) {
-                switch (j.getSymbol()) {
-                    case :
-                        intBoard[j.getRow()][j.getCol()] = 0;
-                        break;
-                    case :
-                        intBoard[j.getRow()][j.getCol()] = 1;
-                        break;
-                }
-            }
-        }
-        return intBoard;
-    }
-
-     */
 }

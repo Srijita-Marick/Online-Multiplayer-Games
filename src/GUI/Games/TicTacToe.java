@@ -4,9 +4,11 @@ import GUI.CustomButton;
 import GUI.CustomColor;
 import game.Piece;
 import game.tic_tac_toe.TicTacToePiece;
+import networking.Client;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
 
 public class TicTacToe extends GameScene {
 
@@ -18,10 +20,8 @@ public class TicTacToe extends GameScene {
     private final ImageIcon[] SPRITES;
     private CustomButton[][] grid = new CustomButton[BOARD_LENGTH][BOARD_LENGTH];
 
-    private boolean alternate = true;
-
-    public TicTacToe() {
-        super();
+    public TicTacToe(Client client) {
+        super(client);
         nimbusLookAndFeel();
 
         SQUARE_SIZE = this.getHeight()/(BOARD_LENGTH + 1);
@@ -62,6 +62,11 @@ public class TicTacToe extends GameScene {
     }
 
     @Override
+    protected void updateScene() {
+
+    }
+
+    @Override
     protected void assignImages() {
 
     }
@@ -79,13 +84,7 @@ public class TicTacToe extends GameScene {
     }
 
     private void pieceClick(int i, int j) {
-        if (alternate) {
-            grid[i][j].setSprite(SPRITES[0]);
-            alternate = false;
-        } else {
-            grid[i][j].setSprite(SPRITES[1]);
-            alternate = true;
-        }
+        client.placePiece(i, j);
     }
 
     private ImageIcon[] initSprites() {
@@ -99,38 +98,22 @@ public class TicTacToe extends GameScene {
         return sprites;
     }
 
-    private void updateBoard(int[][] board) {
-        for (int i = 0; i < BOARD_LENGTH; i++) {
-            for (int j = 0; j < BOARD_LENGTH; j++) {
-                if (board[i][j] >= 0) {
-                    grid[i][j].setSprite((SPRITES[board[i][j]]));
-                } else {
+    public void updateBoard(Piece[][] board) {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (board[i][j] == null) {
                     grid[i][j].setSprite(null);
+                } else {
+                    switch (board[i][j].getSymbol()) {
+                        case TicTacToePiece.SYMBOL_X:
+                            grid[i][j].setSprite(SPRITES[0]);
+                            break;
+                        case TicTacToePiece.SYMBOL_O:
+                            grid[i][j].setSprite(SPRITES[1]);
+                            break;
+                    }
                 }
             }
         }
-    }
-
-    /**
-     * Should convert Piece[][] to int[][]
-     * Needs to be tested
-     * @param board the board in a Piece[][]
-     * @return the board in an int[][]
-     */
-    private int[][] boardConvert(Piece[][] board) {
-        int[][] intBoard = new int[BOARD_LENGTH][BOARD_LENGTH];
-        for (Piece[] i : board) {
-            for (Piece j : i) {
-                switch (j.getSymbol()) {
-                    case TicTacToePiece.SYMBOL_X:
-                        intBoard[j.getRow()][j.getCol()] = 0;
-                        break;
-                    case TicTacToePiece.SYMBOL_O:
-                        intBoard[j.getRow()][j.getCol()] = 1;
-                        break;
-                }
-            }
-        }
-        return intBoard;
     }
 }

@@ -2,6 +2,7 @@ package game.chess;
 
 import game.GameModel;
 import game.Piece;
+import game.chess.pieces.*;
 
 public abstract class ChessPiece extends Piece {
     /*
@@ -39,22 +40,69 @@ public abstract class ChessPiece extends Piece {
     //public abstract boolean move(int startRow, int startCol, int endRow, int endCol, ChessModel game);
     public boolean capture(int startRow, int startCol, int endRow, int endCol, ChessModel game) {
         ChessPiece targetPiece = (ChessPiece) game.getPieceAt(endRow, endCol);
-        if (targetPiece == null || targetPiece.getOwnerID() == this.getOwnerID()) {
+        if (targetPiece == GameModel.NO_PIECE || targetPiece.getOwnerID() == this.getOwnerID() || targetPiece instanceof King) {
             return false;
         }
-        if (this.getOwnerID() == TEAM_1){
-            for (int i = 0; i < game.whitePieceArray.length; i++) {
-                if (game.whitePieceArray[i].getCol() == endCol && game.whitePieceArray[i].getRow() == endRow){
-                    game.whitePieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
-                }
-            }
-        }else if (this.getOwnerID() == TEAM_2){
-            for (int i = 0; i < game.blackPieceArray.length; i++) {
-                if (game.blackPieceArray[i].getCol() == endCol && game.blackPieceArray[i].getRow() == endRow){
-                    game.blackPieceArray[i] = (ChessPiece) GameModel.NO_PIECE;
+        ChessPiece[] opponentPieces;
+        if (TEAM_1 == targetPiece.getOwnerID()) {
+            opponentPieces =  game.whitePieceArray;
+        }else {
+            opponentPieces = game.blackPieceArray;
+        }
+        for (int i = 0; i < opponentPieces.length; i++) {
+            if (opponentPieces[i] == targetPiece) {
+                if (opponentPieces[i].getRow() == endRow && opponentPieces[i].getCol() == endCol){
+                    opponentPieces[i] = (ChessPiece) GameModel.NO_PIECE;
                 }
             }
         }
         return true;
     }
+    public boolean isClearPathInPiece(int fromRow, int fromCol, int toRow, int toCol, ChessModel game) {
+        int deltaRow = toRow - fromRow;
+        int deltaCol = toCol - fromCol;
+
+        int rowStep = Integer.compare(deltaRow, 0);
+        int colStep = Integer.compare(deltaCol, 0);
+
+        boolean isDiagonal = Math.abs(deltaRow) == Math.abs(deltaCol);
+        boolean isHorizontal = deltaRow == 0 && deltaCol != 0;
+        boolean isVertical = deltaCol == 0 && deltaRow != 0;
+
+        if (!(isDiagonal || isHorizontal || isVertical)) {
+            return false;
+        }
+
+        int row = fromRow + rowStep;
+        int col = fromCol + colStep;
+
+        while (row != toRow || col != toCol) {
+            ChessPiece piece = (ChessPiece) game.getPieceAt(row, col);
+            if (piece != GameModel.NO_PIECE) {
+                return false;
+            }
+            row += rowStep;
+            col += colStep;
+        }
+        return true;
+    }
+    //Hashcode and equals for comparison when updating array after a prommotion
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + getClass().hashCode(); // Distinguish different types of pieces
+        result = 31 * result + getRow();
+        result = 31 * result + getCol();
+        result = (int) (31 * result + getOwnerID());
+        return result;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ChessPiece that = (ChessPiece) obj;
+        return this.hashCode() == that.hashCode(); //check if they have the same hashcode
+    }
+
+
 }

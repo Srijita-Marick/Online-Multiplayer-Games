@@ -1,12 +1,8 @@
 package GUI;
 
-import GUI.Games.Chess;
-import GUI.Games.ConnectFour;
-import GUI.Games.TicTacToe;
+import GUI.Games.GameScene;
 import match_making.Game;
 import networking.Client;
-import networking.server_events.ChatMessageEvent;
-import networking.server_events.ServerEventListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,49 +29,43 @@ public class App extends JFrame {
     /**
      * Title for the login scene.
      */
-    public static String LOGIN = "Login";
+    public static final String LOGIN = "Login";
     /**
      * Title for the create account scene.
      */
-    public static String CREATE_ACCOUNT = "Create Account";
+    public static final String CREATE_ACCOUNT = "Create Account";
     /**
      * Title for the game library scene.
      */
-    public static String GAME_LIBRARY = "Game Library";
+    public static final String GAME_LIBRARY = "Game Library";
     /**
      * Title for the leaderboard scene.
      */
-    public static String LEADERBOARD = "Leaderboard";
+    public static final String LEADERBOARD = "Leaderboard";
     /**
      * Title for the profile home scene.
      */
-    public static String PROFILE_HOME = "Profile Home";
+    public static final String PROFILE_HOME = "Profile Home";
     /**
      * Title for the profile social scene.
      */
-    public static String PROFILE_SOCIAL = "Profile Social";
+    public static final String PROFILE_SOCIAL = "Profile Social";
     /**
      * Title for the profile settings scene.
      */
-    public static String PROFILE_SETTINGS = "Profile Settings";
+    public static final String PROFILE_SETTINGS = "Profile Settings";
     /**
-     * Title for the Chess scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
+     *
      */
-    public static String CHESS = "Chess";
+    public static final String LOADING = "Loading";
     /**
-     * Title for the Tic-Tac-Toe scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
+     * Title for the game over scene.
      */
-    public static String TIC_TAC_TOE = "Tic-Tac-Toe";
+    public static final String GAME_OVER = "Game Over";
     /**
-     * Title for the Connect Four scene.
-     * TODO: game scenes probably do not belong in the top level of the app.
-     * This may not be changed before the deadline.
+     * Title for the victory scene.
      */
-    public static String CONNECT_FOUR = "Connect Four";
+    public static final String VICTORY = "Victory";
 
     /**
      * The layout for the top level of the application.
@@ -87,17 +77,12 @@ public class App extends JFrame {
      */
     private Client CLIENT;
 
+
+    private Game currentGame = null;
+    private GameScene currentGameScene = null;
+
     public App() {
         super(TITLE);
-        // initialize the game
-        new ListOfGames();
-        /*
-        Initializing graphical stuff.
-         */
-        SCENES = new CardLayout();
-        initAppDefaults();
-        initScenes();
-        setVisible(true);
         /*
         Connecting to server.
 
@@ -120,10 +105,10 @@ public class App extends JFrame {
                 if (
                         JOptionPane.showConfirmDialog(
                                 this,
-                                "Unable to connect to server. Would you like to retry?",
-                                "Error",
+                                "Unable to connect to the OMG! server. Would you like to retry?",
+                                "OMG! (Online Multiplayer (Board) Games!)",
                                 JOptionPane.YES_NO_OPTION)
-                        != JOptionPane.YES_OPTION
+                                != JOptionPane.YES_OPTION
                 ) {
                     throw new RuntimeException("User gave up on the server :(");
                 };
@@ -132,6 +117,16 @@ public class App extends JFrame {
         /*
         End of code for connecting to server.
          */
+        /*
+        Initializing graphical stuff.
+         */
+        SCENES = new CardLayout();
+        new ListOfGames();
+        initAppDefaults();
+        add(new LoginScene(this), LOGIN);
+        add(new CreateAccountScene(CLIENT), CREATE_ACCOUNT);
+        showScene(GAME_LIBRARY);
+        setVisible(true);
     }
 
     /**
@@ -149,7 +144,6 @@ public class App extends JFrame {
     public void showScene(String title) {
         SCENES.show(getContentPane(), title);
     }
-
     /**
      * Initialize the default configurations for the application.
      */
@@ -170,23 +164,10 @@ public class App extends JFrame {
     /**
      * Initialize the scenes for the application.
      */
-    private void initScenes() {
-        add(new LoginScene(), LOGIN);
-        add(new CreateAccountScene(), CREATE_ACCOUNT);
-        add(new GameLibraryScene(), GAME_LIBRARY);
-        add(new LeaderboardScene(Game.TicTacToe), LEADERBOARD);
-        add(new ProfileHomepageScene(), PROFILE_HOME);
-        add(new ProfileSocialScene(), PROFILE_SOCIAL);
-        add(new ProfileSettingsScene(), PROFILE_SETTINGS);
-        /*
-        TODO: it may eventually make more sense for games to be separate from the main application.
-         But for now they may remain, and we may not get a chance to change this before the deadline.
-         */
-        // part of LeaderboardScene and ListOfGames
-//        add(new Chess(), CHESS);
-//        add(new TicTacToe(), TIC_TAC_TOE);
-//        add(new ConnectFour(), CONNECT_FOUR);
-
-        showScene(LOGIN);
+    public void initScenes() {
+        add(new GameLibraryScene(CLIENT), GAME_LIBRARY);
+        add(new ProfileHomepageScene(CLIENT), PROFILE_HOME);
+        add(new ProfileSocialScene(CLIENT), PROFILE_SOCIAL);
+        add(new ProfileSettingsScene(CLIENT), PROFILE_SETTINGS);
     }
 }

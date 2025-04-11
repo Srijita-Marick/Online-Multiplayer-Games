@@ -4,18 +4,11 @@ import match_making.Game;
 import match_making.MatchChallenge;
 import networking.requestMessages.*;
 import networking.responseMessages.*;
-import networking.server_events.ChatMessageEvent;
-import networking.server_events.GameStateEvent;
-import networking.server_events.ServerEventListener;
-import networking.server_events.ServerExceptionEvent;
-import profile.Notification;
+import networking.server_events.*;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.EventObject;
-import java.util.HashMap;
-import java.util.Scanner;
+import java.util.*;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -27,8 +20,8 @@ public class Client {
     private ObjectInputStream streamReader;
     private ObjectOutputStream streamWriter;
     private BlockingQueue<Object> responseQueue = new LinkedBlockingQueue<>();
-    private ArrayList<ServerEventListener> eventListeners = new ArrayList<>();
-    EventObject event;
+    private ArrayList<ServerEventListener> serverEventListeners = new ArrayList<>();
+    private ArrayList<GameEventListener> gameEventListeners = new ArrayList<>();
 
     /**
      * Constructor a client socket
@@ -63,13 +56,17 @@ public class Client {
         }
     }
 
+    public void addServerEventListener(ServerEventListener listener) {
+        this.serverEventListeners.add(listener);
+    }
+
     /**
      * Add a listener to an array list of ServerEventListener
      *
      * @param listener an instance of ServerEventListener
      */
-    public void addEventListener(ServerEventListener listener) {
-        this.eventListeners.add(listener);
+    public void addGameEventListener(GameEventListener listener) {
+        this.gameEventListeners.add(listener);
     }
 
     /**
@@ -82,6 +79,7 @@ public class Client {
             if (socket.isConnected()) {
                 streamWriter.writeObject(message);
                 streamWriter.flush();
+                System.out.println("SENT MESSAGE:\nFROM " + this + " TO " + socket + ":\n" + message + "\n");
             }
         }
         catch (IOException e){
@@ -96,14 +94,19 @@ public class Client {
         new Thread(new Runnable() {
             @Override
             public void run() {
+                Object messageFromServer;
+
                 while (socket.isConnected()) {
                     try{
-                        Object message;
-                        while ((message = streamReader.readObject()) != null) {
-                            analyzeMessage(message);
+                        try {
+                            messageFromServer = streamReader.readObject();
+                            System.out.println("\nRECEIVED MESSAGE:\nTO " + this + " FROM " + socket + ":\n" + messageFromServer + "\n");
+                            analyzeMessage(messageFromServer);
+                        } catch (ClassNotFoundException e) {
+                            break;
                         }
                     }
-                    catch (IOException | ClassNotFoundException e) {
+                    catch (IOException e) {
                         closeEverything(socket, streamReader, streamWriter);
                     }
                 }
@@ -141,22 +144,29 @@ public class Client {
      * @param message Object received from the server as a response
      */
     private void analyzeMessage(Object message) {
+        EventObject event;
         switch (message){
+            case MatchFoundResponse m:
+                event = new MatchFoundEvent(this, m.GameState());
+                for (var listener : serverEventListeners) {
+                    listener.matchFound((MatchFoundEvent) event);
+                }
+                break;
             case ChatMessageResponse m:
                 event = new ChatMessageEvent(this, m.from(), m.message());
-                for (var listener : eventListeners) {
+                for (var listener : gameEventListeners) {
                     listener.chatMessageReceived((ChatMessageEvent) event);
                 }
                 break;
             case GameStateResponse m:
-                event = new GameStateEvent(this, m.gameState());
-                for (var listener : eventListeners) {
+                event = new GameStateEvent(this, m.gameState(), m.winner());
+                for (var listener : gameEventListeners) {
                     listener.gameStateChanged((GameStateEvent) event);
                 }
                 break;
             case ExceptionResponse m:
                 event = new ServerExceptionEvent(this, m.errorMessage());
-                for (var listener : eventListeners) {
+                for (var listener : gameEventListeners) {
                     listener.exceptionOccurred((ServerExceptionEvent) event);
                 }
                 break;
@@ -261,12 +271,31 @@ public class Client {
     }
 
     /**
+     * Accept the given friend request.
+     * @param sender The friend who sent the request.
+     * @return Success boolean.
+     */
+    public boolean acceptFriendRequest(String sender) {
+        sendMessage(new AcceptFriendRequest(sender));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
      * Get friend requests for the current player.
      * @return The list of friend request notifications.
      */
-    public ArrayList<Notification> getFriendRequests() {
+    public ArrayList<String> getFriendRequests() {
         sendMessage(new GetFriendRequests());
-        return (ArrayList<Notification>) ((ObjectResponse) getResponse()).data();
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Get the username of the current player.
+     * @return the username as a String.
+     */
+    public String getUsername() {
+        sendMessage(new GetUsername());
+        return (String) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -282,9 +311,9 @@ public class Client {
      * Get the avatar of the current player.
      * @return The name of the avatar in the standard set of avatars.
      */
-    public String getAvatar() {
+    public int getAvatar() {
         sendMessage(new GetAvatar());
-        return (String) ((ObjectResponse) getResponse()).data();
+        return (int) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -294,6 +323,26 @@ public class Client {
     public HashMap<String,Integer> getFriends() {
         sendMessage(new GetFriends());
         return (HashMap<String, Integer>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Block the given user.
+     * @param toBlock The username of the user to block.
+     * @return If the request was successful.
+     */
+    public boolean blockUser(String toBlock) {
+        sendMessage(new BlockUser(toBlock));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
+     * Unblock the given user.
+     * @param toUnblock The username of the user to unblock.
+     * @return If the unblock was successful.
+     */
+    public boolean unblockUser(String toUnblock) {
+        sendMessage(new UnblockUser(toUnblock));
+        return ((BooleanResponse) getResponse()).bool();
     }
 
     /**
@@ -369,7 +418,7 @@ public class Client {
      * @param newAvatar New Avatar
      * @return boolean value whether the request is successful or not
      */
-    public boolean updateAvatar(String newAvatar){
+    public boolean updateAvatar(int newAvatar){
         sendMessage(new UpdateAvatar(newAvatar));
         return ((BooleanResponse) getResponse()).bool();
     }
@@ -382,6 +431,11 @@ public class Client {
      */
     public boolean findGame(Game game){
         sendMessage(new FindGame(game));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    public boolean leaveQueue(Game game) {
+        sendMessage(new LeaveQueue(game));
         return ((BooleanResponse) getResponse()).bool();
     }
 
@@ -427,14 +481,11 @@ public class Client {
     }
 
     /**
-     * Accept the selected challenge.
-     *
-     * @param challenge The challenge being accepted
-     * @return boolean value whether the request is successful or not
+     * @return The list of all online players other than the current logged-in user.
      */
-    public boolean acceptChallenge(MatchChallenge challenge) {
-        sendMessage(new AcceptChallenge(challenge));
-        return ((BooleanResponse) getResponse()).bool();
+    public ArrayList<String> getOnlinePLayers() {
+        sendMessage(new RequestOnlinePlayers());
+        return (ArrayList<String>) ((ObjectResponse) getResponse()).data();
     }
 
     /**
@@ -481,6 +532,25 @@ public class Client {
     }
 
     /**
+     * @return Get the list of challenges for the currently logged-in player
+     */
+    public ArrayList<MatchChallenge> getChallenges() {
+        sendMessage(new RequestChallenges());
+        return (ArrayList<MatchChallenge>) ((ObjectResponse) getResponse()).data();
+    }
+
+    /**
+     * Accept the selected challenge.
+     *
+     * @param challenge The challenge being accepted
+     * @return boolean value whether the request is successful or not
+     */
+    public boolean acceptChallenge(MatchChallenge challenge) {
+        sendMessage(new AcceptChallenge(challenge));
+        return ((BooleanResponse) getResponse()).bool();
+    }
+
+    /**
      * Forfeit the current match the user is in.
      *
      * @return boolean value whether the request is successful or not
@@ -495,11 +565,11 @@ public class Client {
      *
      * @param fromRow Initial Row
      * @param fromCol Initial Column
-     * @param toCol Destination Column
-     * @param toRow Destination Row
+     * @param toRow Destination Column
+     * @param toCol Destination Row
      */
-    public void movePiece(int fromRow, int fromCol, int toCol, int toRow) {
-        sendMessage(new MovePiece(fromRow, fromCol, toCol, toRow));
+    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        sendMessage(new MovePiece(fromRow, fromCol, toRow, toCol));
     }
 
     /**
@@ -589,8 +659,8 @@ public class Client {
             }
         }
         System.out.println("----- Chat ------");
-        client.addEventListener(
-                new ServerEventListener() {
+        client.addGameEventListener(
+                new GameEventListener() {
                     @Override
                     public void chatMessageReceived(ChatMessageEvent e) {
                         System.out.printf("%s: %s\n", e.getSender(), e.getMessage());

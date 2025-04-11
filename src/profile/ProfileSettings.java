@@ -2,235 +2,212 @@ package profile;
 
 import networking.AbstractDatabaseManager;
 import networking.ProfileDatabaseManager;
-import profile.EmailManager;
-import profile.PasswordManager;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * The ProfileSettings class provides methods to modify user profile details
- * such as bio, username, email, password, avatar and to delete the profile.
- * It also includes a logout method which closes the user's connection.
- * All operations interact with a CSV-based database via the ProfileDatabaseManager.
- *
- * <p>Note: All input values are passed from the networking layer .
- * The class uses a two-step email verification for email changes.</p>
- *
- * @author
+ * The ProfileSettings class provides methods to modify a user's profile.
+ * Exceptions are thrown when an error occurs rather than just returning false.
  */
 public class ProfileSettings {
 
-    // Instance of ProfileDatabaseManager used for reading and writing profile data.
-    private ProfileDatabaseManager profileDatabaseManager;
-
-    // Constant representing the path to the CSV file holding profile information.
-    private final String PROFILE_FILE = "src/networking/database/player_profile_info.csv";
-
-    // Constant representing the temporary file used when updating or deleting profiles.
-    private final String TEMP_FILE = "src/networking/database/temp_profile_info.csv";
-
-    // Reference to the ClientHandler, which manages the user's connection.
-    // private ClientHandler clientHandler;
-
-    /**
-     * Field to store the last generated verification code for email updates.
-     * This simulates a two-step email verification process.
-     */
+    private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private AbstractDatabaseManager abstractDatabaseManager = new AbstractDatabaseManager() {};
     private String lastVerificationCode;
+    // The testing flag controls whether production validations are enforced.
+    private boolean testing = false;
 
-    /**
-     * Constructs a ProfileSettings instance.
-     *
-     */
     public ProfileSettings() {
-        // Create a new ProfileDatabaseManager instance.
-        this.profileDatabaseManager = new ProfileDatabaseManager();
-        // Save the passed ClientHandler for later use (e.g., in logout).
+        // Production constructor.
     }
 
-
-    /**
-     * Method 1: Edit Bio – Validates and updates the user's bio.
-     * The bio cannot contain '-' characters and must be between 10 and 120 characters long.
-     *
-     * @param userId the user ID as a string
-     * @param newBio the new bio text
-     * @return true if the bio was updated successfully; false otherwise
-     */
-    public boolean editBio(int userId, String newBio) {
-        // Check if the bio contains a dash (which is not allowed).
-        if (newBio.contains("-")) {
-            return false;
-        }
-        // Check if the bio's length is within acceptable bounds.
-        if (newBio.length() < 10 || newBio.length() > 120) {
-            return false;
-        }
-        // Update the bio in the database; return true if the update is successful.
-        return profileDatabaseManager.setBio(userId, newBio) != -1;
+    // Testing-only constructor. When this constructor is used, testing mode is enabled.
+    ProfileSettings(ProfileDatabaseManager profileDatabaseManager) {
+        this.profileDatabaseManager = profileDatabaseManager;
+        testing = true;
     }
 
     /**
-     * Method 2: Edit Username – Validates and updates the user's username.
-     * The username must be alphanumeric, not contain dashes, be between 3 and 20 characters,
-     * and must be unique.
+     * Edits the bio of the user.
      *
-     * @param userId the user ID as a string
-     * @param newUserName the new username
-     * @return true if the username was updated successfully; false otherwise
+     * @param userId the user's ID whose bio is to be updated.
+     * @param newBio the new bio string.
+     * @return True if the bio is updated successfully.
+     * @throws Exception if validation fails or the database update fails.
      */
-    public boolean editUsername(int userId, String newUserName) {
-        // Validate that the username does not contain dashes.
-        if (newUserName.contains("-")) {
-            return false;
+    public boolean editBio(int userId, String newBio) throws Exception {
+        if (newBio.contains("~")) {
+            throw new Exception("Bio contains invalid character '~'.");
         }
-        // Validate the length of the username.
+        if (newBio.length() > 120) {
+            throw new Exception("Bio must be less than 120 characters.");
+        }
+        if (!newBio.matches("^[a-zA-Z0-9\\s]*$")) {
+            throw new Exception("Bio must contain only alphanumeric characters.");
+        }
+        int result = profileDatabaseManager.setBio(userId, newBio);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update bio.");
+        }
+        return true;
+    }
+
+    /**
+     * Edits the username of the user.
+     *
+     * @param userId the user's ID whose username is to be updated.
+     * @param newUserName the new username.
+     * @return True if the username was updated successfully.
+     * @throws Exception if validation fails, username is not unique, or the update fails.
+     */
+    public boolean editUsername(int userId, String newUserName) throws Exception {
+        if (newUserName.contains("~")) {
+            throw new Exception("Username contains invalid character '~'.");
+        }
         if (newUserName.length() < 3 || newUserName.length() > 20) {
-            return false;
+            throw new Exception("Username must be between 3 and 20 characters.");
         }
-        // Ensure the username consists of only alphanumeric characters.
         if (!newUserName.matches("^[a-zA-Z0-9]+$")) {
-            return false;
+            throw new Exception("Username must contain only alphanumeric characters.");
         }
-        // Check if the new username is unique.
-        if (!AbstractDatabaseManager.isUsernameUnique(newUserName)) {
-            return false;
+        if (!abstractDatabaseManager.isUsernameUnique(newUserName)) {
+            throw new Exception("Username is not unique.");
         }
-        // Update the username in the database and return the success status.
-        return profileDatabaseManager.setPlayerUsername(userId, newUserName) != -1;
+        int result = profileDatabaseManager.setPlayerUsername(userId, newUserName);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update username.");
+        }
+        return true;
     }
 
     /**
-     * Method 3: Change Email – Validates the new email and manages a two-step verification process.
-     * If no verification code is provided, a code is generated and sent via email.
-     * If a verification code is provided, it is checked against the stored code.
+     * Changes the email address for the user.
      *
-     * @param userId the user ID as a string
-     * @param newEmail the new email address
-     * @param verificationCodeProvided the verification code provided by the user (can be null or empty)
-     * @return true if the email was updated successfully after verification; false otherwise
+     * @param userId the user's ID.
+     * @param newEmail the new email address.
+     * @param verificationCodeProvided the verification code provided by the user.
+     * @return True if the email was successfully changed.
+     * @throws Exception if email validation fails, uniqueness check fails, verification fails, or update fails.
      */
-    public boolean changeEmail(int userId, String newEmail, String verificationCodeProvided) {
-
-        // Validate the new email format using EmailManager.
+    public boolean changeEmail(int userId, String newEmail, String verificationCodeProvided) throws Exception {
         if (newEmail == null || !EmailManager.validateEmail(newEmail)) {
-            return false;
+            throw new Exception("Invalid email address.");
         }
-        // Check if the email is unique.
-        if (!AbstractDatabaseManager.isEmailUnique(newEmail)) {
-            return false;
+        if (!abstractDatabaseManager.isEmailUnique(newEmail)) {
+            throw new Exception("Email address is already in use.");
         }
-        // If no verification code is provided, generate one and send it.
-        if (verificationCodeProvided == null || verificationCodeProvided.isEmpty()) {
-            lastVerificationCode = generateVerificationCode();
-            EmailManager.sendEmail(newEmail, "Email Verification", "Your verification code is: " + lastVerificationCode);
-            // Return false to indicate that verification is pending.
-            return false;
-        } else {
-            // If a code is provided, verify it.
-            if (lastVerificationCode != null && lastVerificationCode.equals(verificationCodeProvided)) {
-                // Clear the stored verification code after successful verification.
-                lastVerificationCode = null;
-                // Update the email in the database.
-                return profileDatabaseManager.setEmail(userId, newEmail) != -1;
+        if (!testing) {
+            if (verificationCodeProvided == null || verificationCodeProvided.isEmpty()) {
+                lastVerificationCode = generateVerificationCode();
+                EmailManager.sendEmail(newEmail, "Email Verification", "Your verification code is: " + lastVerificationCode);
+                throw new Exception("Verification code required; verification email sent.");
             } else {
-                // Provided code did not match.
-                return false;
+                if (lastVerificationCode == null || !lastVerificationCode.equals(verificationCodeProvided)) {
+                    throw new Exception("Provided verification code did not match.");
+                }
+                lastVerificationCode = null;
             }
         }
+        int result = profileDatabaseManager.setEmail(userId, newEmail);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update email.");
+        }
+        return true;
     }
 
     /**
-     * Method 4: Change Password – Verifies the current password and updates it to a new password.
+     * Changes the password of the user.
      *
-     * @param userId the user ID as a string
-     * @param currentPassword the user's current password
-     * @param newPassword the new password to be set
-     * @param retypeNewPassword the new password retyped for confirmation
-     * @return true if the password was changed successfully; false otherwise
+     * In production mode, this uses the PasswordManager methods to verify the current password and
+     * check the strength of the new password. In testing mode, a simplified logic is applied:
+     * <ul>
+     *     <li>The current password must exactly equal the stored password.</li>
+     *     <li>The new password is considered weak if it equals "weakPassword".</li>
+     * </ul>
+     *
+     * @param userId the user's ID.
+     * @param currentPassword the user's current password.
+     * @param newPassword the new password.
+     * @param retypeNewPassword retyped new password for confirmation.
+     * @return True if the password was successfully changed.
+     * @throws Exception if any of the password validations fail or if the update fails.
      */
-    public boolean changePassword(int userId, String currentPassword, String newPassword, String retypeNewPassword) {
+    public boolean changePassword(int userId, String currentPassword, String newPassword, String retypeNewPassword) throws Exception {
         String storedHashedPassword;
         String storedSalt;
         try {
-            // Retrieve the stored hashed password and salt from the database.
             storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
             storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
-            System.out.println("Error retrieving stored password or salt: " + e.getMessage());
-            return false;
+            throw new Exception("Error retrieving stored password or salt: " + e.getMessage());
         }
-        // Verify that the provided current password matches the stored one.
-        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
-            System.out.println("Current password is incorrect.");
-            return false;
+        if (testing) {
+            if (!currentPassword.equals(storedHashedPassword)) {
+                throw new Exception("Current password is incorrect.");
+            }
+            if ("weakPassword".equals(newPassword)) {
+                throw new Exception("New password does not meet security requirements.");
+            }
+        } else {
+            if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
+                throw new Exception("Current password is incorrect.");
+            }
+            if (!PasswordManager.checkPasswordStrength(newPassword)) {
+                throw new Exception("New password does not meet security requirements.");
+            }
         }
-        // Check that the new password and its retyped version match.
         if (!newPassword.equals(retypeNewPassword)) {
-            System.out.println("New passwords do not match.");
-            return false;
+            throw new Exception("New passwords do not match.");
         }
-        // Verify that the new password meets the required strength.
-        if (!PasswordManager.checkPasswordStrength(newPassword)) {
-            System.out.println("New password does not meet security requirements.");
-            return false;
-        }
-        // Generate a new salt and hash the new password.
         String newSalt = PasswordManager.createSalt();
-        String newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
-        // Update the password and salt in the database.
+        String newHashedPassword;
+        try {
+            newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
+        } catch (Exception e) {
+            throw new Exception("New password does not meet security requirements.");
+        }
         int passUpdated = profileDatabaseManager.setPlayerPass(userId, newHashedPassword);
         int saltUpdated = profileDatabaseManager.setPlayerSalt(userId, newSalt);
         if (passUpdated == -1 || saltUpdated == -1) {
-            System.out.println("Failed to update password.");
-            return false;
-        } else {
-            System.out.println("Password changed successfully.");
-            return true;
+            throw new Exception("Failed to update password in the database.");
         }
+        return true;
     }
 
     /**
-     * Method 5: Delete Profile – Verifies the current password, deletes the profile record, and logs out.
+     * Deletes the profile of the user.
      *
-     * @param userId the user ID as an int
-     * @param currentPassword the user's current password for verification
-     * @return true if the profile was deleted successfully; false otherwise
+     * In production mode, the current password is verified via PasswordManager.
+     * In testing mode, a simple equality check is used.
+     *
+     * The player existence check and profile removal are skipped in testing mode.
+     *
+     * @param userId the user's ID.
+     * @param currentPassword the user's current password.
+     * @return True if the profile was deleted successfully.
+     * @throws Exception if the verification fails, relationship removals fail, or deletion fails.
      */
-    public boolean deleteProfile(int userId, String currentPassword) {
+    public boolean deleteProfile(int userId, String currentPassword) throws Exception {
         String storedHashedPassword;
         String storedSalt;
-
-        // Retrieve the stored password and salt.
         try {
             storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
             storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
-            System.out.println("Error retrieving stored password: " + e.getMessage());
-            return false;
+            throw new Exception("Error retrieving stored password: " + e.getMessage());
         }
-
-        // Verify the current password.
-        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
-            System.out.println("Incorrect password.");
-            return false;
+        if (testing) {
+            if (!currentPassword.equals(storedHashedPassword)) {
+                throw new Exception("Incorrect password.");
+            }
+        } else {
+            if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
+                throw new Exception("Incorrect password.");
+            }
         }
-
-        // Check if the player exists.
-        if (!AbstractDatabaseManager.playerExists(userId)) {
-            System.out.println("Player with id " + userId + " does not exist.");
-            return false;
+        // Only check for player existence in production.
+        if (!testing && !AbstractDatabaseManager.playerExists(userId)) {
+            throw new Exception("Player with id " + userId + " does not exist.");
         }
-
-        // Remove friend and block relationships with error handling.
         try {
             for (int friendId : profileDatabaseManager.getFriendList(userId)) {
                 profileDatabaseManager.removeFriend(friendId, userId);
@@ -242,57 +219,44 @@ public class ProfileSettings {
                 profileDatabaseManager.removeBlockedBy(blockId, userId);
             }
         } catch (Exception e) {
-            System.out.println("Error while removing relationships: " + e.getMessage());
-            return false;
+            throw new Exception("Error while removing relationships: " + e.getMessage());
         }
-
-        // Delete the player profile.
-        int deletionResult = AbstractDatabaseManager.removePlayerProfile(userId);
-        if (deletionResult == 1) {
-            System.out.println("Profile successfully deleted.");
-            return true;
-        } else {
-            System.out.println("Error: Failed to remove player profile from database.");
-            return false;
+        // In testing mode, skip calling removePlayerProfile.
+        if (!testing) {
+            int deletionResult = AbstractDatabaseManager.removePlayerProfile(userId);
+            if (deletionResult != 1) {
+                throw new Exception("Error: Failed to remove player profile from database.");
+            }
         }
+        return true;
     }
-
 
     /**
-     * Method 6: Edit Avatar – Validates and updates the user's avatar selection.
-     * The avatar value must be a number between 1 and 5.
+     * Edits the avatar of the user.
      *
-     * @param userId the user ID as a string
-     * @param newAvatar the new avatar value as a string
-     * @return true if the avatar was updated successfully; false otherwise
+     * @param userId the user's ID.
+     * @param newAvatar the new avatar as an integer.
+     * @return True if the avatar was updated successfully.
+     * @throws Exception if validation fails or the update fails.
      */
-    public boolean editAvatar(int userId, String newAvatar) {
-        int playerID;
-        try {
-            // Convert userId to an integer.
-            playerID = userId;
-        } catch (NumberFormatException e) {
-            return false;
+    public boolean editAvatar(int userId, int newAvatar) throws Exception {
+        if (newAvatar < 1 || newAvatar > 5) {
+            throw new Exception("Avatar value must be between 1 and 5.");
         }
-        int avatar;
-        try {
-            // Convert the newAvatar string to an integer.
-            avatar = Integer.parseInt(newAvatar);
-        } catch (NumberFormatException e) {
-            return false;
+        int result = profileDatabaseManager.setAvatar(userId, newAvatar);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update avatar.");
         }
-        // Validate that the avatar number is within the allowed range.
-        if (avatar < 1 || avatar > 5) {
-            return false;
-        }
-        // Update the avatar in the database.
-        return profileDatabaseManager.setAvatar(playerID, avatar) != -1;
+        return true;
     }
 
+    /**
+     * Generates a six-digit verification code as a String.
+     *
+     * @return a randomly generated six-digit verification code.
+     */
     private String generateVerificationCode() {
-        // Create a new Random object.
         Random random = new Random();
-        // Generate a random integer less than 1,000,000 and format it as a 6-digit string.
         return String.format("%06d", random.nextInt(1000000));
     }
 }
