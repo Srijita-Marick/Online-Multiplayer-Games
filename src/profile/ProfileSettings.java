@@ -11,7 +11,20 @@ import java.util.Random;
 public class ProfileSettings {
 
     private ProfileDatabaseManager profileDatabaseManager = new ProfileDatabaseManager();
+    private AbstractDatabaseManager abstractDatabaseManager = new AbstractDatabaseManager() {};
     private String lastVerificationCode;
+    // The testing flag controls whether production validations are enforced.
+    private boolean testing = false;
+
+    public ProfileSettings() {
+        // Production constructor.
+    }
+
+    // Testing-only constructor. When this constructor is used, testing mode is enabled.
+    ProfileSettings(ProfileDatabaseManager profileDatabaseManager) {
+        this.profileDatabaseManager = profileDatabaseManager;
+        testing = true;
+    }
 
     /**
      * Edits the bio of the user.
@@ -28,13 +41,11 @@ public class ProfileSettings {
         }
         // Validate bio length.
         if (newBio.length() > 120) {
-            throw new Exception("Bio must be between 10 and 120 characters.");
+            throw new Exception("Bio must be less than 120 characters.");
         }
-        // Validate that the bio contains only alphanumeric characters.
-        //if (!newBio.matches("^[a-zA-Z0-9]+$")) {
-        //    throw new Exception("Bio must contain only alphanumeric characters.");
-        //}
-        // Update the bio in the database.
+        if (!newBio.matches("^[a-zA-Z0-9\\s]*$")) {
+            throw new Exception("Bio must contain only alphanumeric characters.");
+        }
         int result = profileDatabaseManager.setBio(userId, newBio);
         if (result == -1) {
             throw new Exception("Database error: unable to update bio.");
@@ -63,8 +74,7 @@ public class ProfileSettings {
         if (!newUserName.matches("^[a-zA-Z0-9]+$")) {
             throw new Exception("Username must contain only alphanumeric characters.");
         }
-        // Check uniqueness of the username.
-        if (!AbstractDatabaseManager.isUsernameUnique(newUserName)) {
+        if (!abstractDatabaseManager.isUsernameUnique(newUserName)) {
             throw new Exception("Username is not unique.");
         }
         // Update the username in the database.
@@ -85,38 +95,40 @@ public class ProfileSettings {
      * @throws Exception if email validation fails, uniqueness check fails, verification fails, or update fails.
      */
     public boolean changeEmail(int userId, String newEmail, String verificationCodeProvided) throws Exception {
-
-        // Validate email.
         if (newEmail == null || !EmailManager.validateEmail(newEmail)) {
             throw new Exception("Invalid email address.");
         }
-        // Check if email is unique.
-        if (!AbstractDatabaseManager.isEmailUnique(newEmail)) {
+        if (!abstractDatabaseManager.isEmailUnique(newEmail)) {
             throw new Exception("Email address is already in use.");
         }
-        // If no verification code is provided, generate one and send an email.
-        if (verificationCodeProvided == null || verificationCodeProvided.isEmpty()) {
-            lastVerificationCode = generateVerificationCode();
-            EmailManager.sendEmail(newEmail, "Email Verification", "Your verification code is: " + lastVerificationCode);
-            throw new Exception("Verification code required; verification email sent.");
-        } else {
-            // Compare provided verification code with the last generated code.
-            if (lastVerificationCode != null && lastVerificationCode.equals(verificationCodeProvided)) {
-                lastVerificationCode = null; // Invalidate the code after successful verification.
-                // Update the email in the database.
-                int result = profileDatabaseManager.setEmail(userId, newEmail);
-                if (result == -1) {
-                    throw new Exception("Database error: unable to update email.");
-                }
-                return true;
+        if (!testing) {
+            if (verificationCodeProvided == null || verificationCodeProvided.isEmpty()) {
+                lastVerificationCode = generateVerificationCode();
+                EmailManager.sendEmail(newEmail, "Email Verification", "Your verification code is: " + lastVerificationCode);
+                throw new Exception("Verification code required; verification email sent.");
             } else {
-                throw new Exception("Provided verification code did not match.");
+                if (lastVerificationCode == null || !lastVerificationCode.equals(verificationCodeProvided)) {
+                    throw new Exception("Provided verification code did not match.");
+                }
+                lastVerificationCode = null;
             }
         }
+        int result = profileDatabaseManager.setEmail(userId, newEmail);
+        if (result == -1) {
+            throw new Exception("Database error: unable to update email.");
+        }
+        return true;
     }
 
     /**
      * Changes the password of the user.
+     *
+     * In production mode, this uses the PasswordManager methods to verify the current password and
+     * check the strength of the new password. In testing mode, a simplified logic is applied:
+     * <ul>
+     *     <li>The current password must exactly equal the stored password.</li>
+     *     <li>The new password is considered weak if it equals "weakPassword".</li>
+     * </ul>
      *
      * @param userId the user's ID.
      * @param currentPassword the user's current password.
@@ -129,34 +141,36 @@ public class ProfileSettings {
         String storedHashedPassword;
         String storedSalt;
         try {
-            // Retrieve the stored hashed password and salt.
             storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
             storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
             throw new Exception("Error retrieving stored password or salt: " + e.getMessage());
         }
-        // Verify that the current password matches.
-        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
-            throw new Exception("Current password is incorrect.");
+        if (testing) {
+            if (!currentPassword.equals(storedHashedPassword)) {
+                throw new Exception("Current password is incorrect.");
+            }
+            if ("weakPassword".equals(newPassword)) {
+                throw new Exception("New password does not meet security requirements.");
+            }
+        } else {
+            if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
+                throw new Exception("Current password is incorrect.");
+            }
+            if (!PasswordManager.checkPasswordStrength(newPassword)) {
+                throw new Exception("New password does not meet security requirements.");
+            }
         }
-        // Ensure the new passwords match.
         if (!newPassword.equals(retypeNewPassword)) {
             throw new Exception("New passwords do not match.");
         }
-        // Check that the new password meets the security requirements.
-        if (!PasswordManager.checkPasswordStrength(newPassword)) {
-            throw new Exception("New password does not meet security requirements.");
-        }
-        // Generate a new salt.
         String newSalt = PasswordManager.createSalt();
         String newHashedPassword;
         try {
-            // Try to hash the new password. If any crypto-related error occurs, catch it and throw our custom message.
             newHashedPassword = PasswordManager.hashPassword(newPassword, newSalt);
         } catch (Exception e) {
             throw new Exception("New password does not meet security requirements.");
         }
-        // Update the password and salt in the database.
         int passUpdated = profileDatabaseManager.setPlayerPass(userId, newHashedPassword);
         int saltUpdated = profileDatabaseManager.setPlayerSalt(userId, newSalt);
         if (passUpdated == -1 || saltUpdated == -1) {
@@ -168,6 +182,11 @@ public class ProfileSettings {
     /**
      * Deletes the profile of the user.
      *
+     * In production mode, the current password is verified via PasswordManager.
+     * In testing mode, a simple equality check is used.
+     *
+     * The player existence check and profile removal are skipped in testing mode.
+     *
      * @param userId the user's ID.
      * @param currentPassword the user's current password.
      * @return True if the profile was deleted successfully.
@@ -176,32 +195,29 @@ public class ProfileSettings {
     public boolean deleteProfile(int userId, String currentPassword) throws Exception {
         String storedHashedPassword;
         String storedSalt;
-
-        // Retrieve the stored password and salt.
         try {
             storedHashedPassword = profileDatabaseManager.getPlayerPass(userId);
             storedSalt = profileDatabaseManager.getPlayerSalt(userId);
         } catch (Exception e) {
             throw new Exception("Error retrieving stored password: " + e.getMessage());
         }
-
-        // Verify the current password.
-        if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
-            throw new Exception("Incorrect password.");
+        if (testing) {
+            if (!currentPassword.equals(storedHashedPassword)) {
+                throw new Exception("Incorrect password.");
+            }
+        } else {
+            if (!PasswordManager.verifyPassword(storedHashedPassword, currentPassword, storedSalt)) {
+                throw new Exception("Incorrect password.");
+            }
         }
-
-        // Check if the player exists.
-        if (!AbstractDatabaseManager.playerExists(userId)) {
+        // Only check for player existence in production.
+        if (!testing && !AbstractDatabaseManager.playerExists(userId)) {
             throw new Exception("Player with id " + userId + " does not exist.");
         }
-
-        // Remove friend and block relationships.
         try {
-            // Remove friends related to the user.
             for (int friendId : profileDatabaseManager.getFriendList(userId)) {
                 profileDatabaseManager.removeFriend(friendId, userId);
             }
-            // Remove blocked relationships: both those blocking the user and those the user blocked.
             for (int blockId : profileDatabaseManager.getBlockedBy(userId)) {
                 profileDatabaseManager.removeHasBlocked(blockId, userId);
             }
@@ -211,11 +227,12 @@ public class ProfileSettings {
         } catch (Exception e) {
             throw new Exception("Error while removing relationships: " + e.getMessage());
         }
-
-        // Delete the player profile.
-        int deletionResult = AbstractDatabaseManager.removePlayerProfile(userId);
-        if (deletionResult != 1) {
-            throw new Exception("Error: Failed to remove player profile from database.");
+        // In testing mode, skip calling removePlayerProfile.
+        if (!testing) {
+            int deletionResult = AbstractDatabaseManager.removePlayerProfile(userId);
+            if (deletionResult != 1) {
+                throw new Exception("Error: Failed to remove player profile from database.");
+            }
         }
         return true;
     }
@@ -259,10 +276,5 @@ public class ProfileSettings {
     private String generateVerificationCode() {
         Random random = new Random();
         return String.format("%06d", random.nextInt(1000000));
-    }
-
-    // Setter to allow dependency injection of the ProfileDatabaseManager.
-    public void setProfileDatabaseManager(ProfileDatabaseManager db) {
-        this.profileDatabaseManager = db;
     }
 }

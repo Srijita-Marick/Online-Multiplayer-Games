@@ -24,7 +24,7 @@ public class UserAuthentication {
      * Method facilitates the login process with error checking
      * @param username - user entered name
      * @param password - user entered password
-     * 
+     *
      * @return true if login was successful, false otherwise
      */
     public static boolean login(String username, String password) throws Exception {
@@ -63,7 +63,7 @@ public class UserAuthentication {
      * Compares code stored to user enter code
      * @param username - user entered username
      * @param code - user entered code
-     * 
+     *
      * @return true if 2FA was verified, false otherwise
      */
     public static boolean verify2FA(String username, String code) {
@@ -81,7 +81,7 @@ public class UserAuthentication {
      * @param password - user entered password
      * @param user - use entered username
      * @param confirmPass - user enters password again to confirm
-     * 
+     *
      * @return true if signup was successful, false otherwise
      */
     public static boolean signup(String email, String password, String user, String confirmPass) throws Exception {
@@ -90,7 +90,7 @@ public class UserAuthentication {
         if ((email.indexOf(invalidChar) != -1) || (user.indexOf(invalidChar) != -1) || (password.indexOf(invalidChar) != -1)) {
             throw new Exception("Invalid character in use: '~'\n");
         }
-        
+
         // Check to see user email is a valid email address
         if (!EmailManager.validateEmail(email)) {
             throw new Exception("Invalid email address\n");
@@ -107,7 +107,7 @@ public class UserAuthentication {
                     - Include 1 special character (!@#$%^&*...)
                     """);
         }
-                
+
         // Checks to see if both passwords entered by user matches
         if (!password.equals(confirmPass)) {
             throw new Exception("Passwords do not match!\n");
@@ -154,7 +154,7 @@ public class UserAuthentication {
      * Method finds a target value within an array
      * @param list - array of Strings
      * @param target - String that we are trying to find in list
-     * 
+     *
      * @return true if the array contains target, false otherwise
      */
     public static boolean contains(String[] list, String target) {
@@ -167,7 +167,7 @@ public class UserAuthentication {
     /*
      * Method sends verification code to email to allow user to reset password
      * @param username - user profile's username
-     * 
+     *
      * @return true if code successfully sent to email, false otherwise
      */
     public static boolean forgotPassword(int userID) throws Exception{
@@ -186,7 +186,7 @@ public class UserAuthentication {
      * @param username - username of profile requesting reset
      * @param resetCode - code that is sent to user email
      * @param newPassword - user enters new password to replace previous
-     * 
+     *
      * @return true if password was successfully reset, false otherwise
      */
     public static boolean resetPassword(String username, String resetCode, String newPassword, String retypePassword) throws Exception {
@@ -240,7 +240,7 @@ public class UserAuthentication {
     /*
      * Method checks to see if account is locked/timed out
      * @param username - user profile
-     * 
+     *
      * @return true if account is locked/timed out, false otherwise
      */
     private static boolean isAccountTimedOut(String username) {
@@ -257,7 +257,7 @@ public class UserAuthentication {
 
     /*
      * Method generates a random 6 digit verification code
-     * 
+     *
      * @return 000000 - 999999 String erification code
      */
     private static String generateVerificationCode() {
@@ -292,4 +292,5 @@ public class UserAuthentication {
             throw new Exception("Unable to send email" + e.getMessage());
         }
     }
+
 }

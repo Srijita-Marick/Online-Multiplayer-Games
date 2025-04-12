@@ -491,6 +491,7 @@ public class Client {
      * User wants to update the password
      *
      * @param code The 2FA code to complete the password change
+     * @param username Current username
      * @param currentPassword CurrentPassword
      * @param newPassword New Password
      * @param retypeNewPassword Confirmed New Password
