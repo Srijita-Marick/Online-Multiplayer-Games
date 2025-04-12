@@ -53,6 +53,10 @@ The platform features an ocean-themed design and currently supports Chess, Conne
     - Edit Password
     - Logout and Exit
 
+
+- For Developers:
+  - While running tests, after each test, rollback the changes made to the database files (.csv).
+
 # Project Structure
     seng300-project             # GitLab repository (for project)
     ├── Iteration_1             # Iteration 1 deliverables
