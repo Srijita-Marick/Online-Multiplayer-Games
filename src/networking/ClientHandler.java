@@ -130,7 +130,7 @@ public class ClientHandler implements Runnable {
                         verifyPasswordChange(m);
                         break;
                     case UpdatePassword m:
-                        sendMessage(new BooleanResponse(updatePassword(m.username())));
+                        updatePassword(m);
                         break;
                     case DeleteProfile m:
                         deleteProfile(m);

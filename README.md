@@ -17,10 +17,11 @@ The platform features an ocean-themed design and currently supports Chess, Conne
       3. To add the library use the "+" button
       4. Enter `com.sun.mail.:javax.mail:1.6.2` in the text box and press "Ok"
   - Junit
-    1. Go to "Project Structure"
-    2. Under "Project Settings"
-    3. To add the library use the "+" button
-    4. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
+    - In Intellij:
+      1. Go to "Project Structure"
+      2. Under "Project Settings"
+      3. To add the library use the "+" button
+      4. Enter `org.junit.jupiter:junit-jupiter:5.9.1` in the text box and press "Ok"
 - Step 2: Installation
   - Download the repository from: https://csgit.ucalgary.ca/srijita.marick/seng300-w25-project
 - Step 3: Run the Server
@@ -32,6 +33,7 @@ The platform features an ocean-themed design and currently supports Chess, Conne
   - Once you have followed the necessary steps, congratulations! You are now registered on our platform.
 - Step 6: Login
   - Now that you have an account on the platform, you can return to the login page and enter your account.
+  - You should also be able to use one of the users in the database. Try username "Herbert" and password "i<3Peter". 
 - Step 7: Navigation
   - Games:
     - Leaderboard for each game (Chess, Connect4, Tic-tac-toe)
